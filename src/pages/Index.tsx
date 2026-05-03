@@ -1,16 +1,145 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Link } from "react-router-dom";
+import { ArrowRight, BookOpen, Crown, Scroll } from "lucide-react";
+import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import heroImg from "@/assets/hero-rebbe.jpg";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const startHere = [
+  { icon: Scroll, title: "The Seven Laws", desc: "The eternal moral code given to all humanity at Sinai.", to: "/seven-laws" },
+  { icon: Crown, title: "Who is the Rebbe", desc: "The leader of our generation, the prophet of the Redemption.", to: "/the-rebbe" },
+  { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
+];
+
+const featured = [
+  { cat: "Geulah & Moshiach", title: "[PLACEHOLDER: Featured article title]", excerpt: "[PLACEHOLDER: A short, evocative summary of the article…]" },
+  { cat: "The Rebbe", title: "[PLACEHOLDER: Featured article title]", excerpt: "[PLACEHOLDER: A short, evocative summary of the article…]" },
+  { cat: "7 Noahide Laws", title: "[PLACEHOLDER: Featured article title]", excerpt: "[PLACEHOLDER: A short, evocative summary of the article…]" },
+];
+
+const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
-    </div>
+    <Layout>
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <img
+            src={heroImg}
+            alt="A dignified candlelit portrait evoking the Rebbe"
+            className="h-full w-full object-cover"
+            width={1920}
+            height={1080}
+          />
+          <div className="absolute inset-0 bg-gradient-hero" />
+        </div>
+
+        <div className="container flex min-h-[80vh] flex-col items-center justify-center py-24 text-center text-primary-foreground md:min-h-[88vh]">
+          <p className="mb-6 text-xs uppercase tracking-[0.4em] text-accent md:text-sm">
+            <span className="ornament">A Proclamation</span>
+          </p>
+          <h1 className="max-w-4xl font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl">
+            The Redemption<br />Has Begun
+          </h1>
+          <p className="mt-8 max-w-2xl font-serif text-lg italic text-primary-foreground/85 md:text-xl">
+            [PLACEHOLDER: A short, beautifully typeset proclamation about the Geulah and the Rebbe King Moshiach. You will edit this text in the admin panel.]
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+              <Link to="/seven-laws">Learn the 7 Laws <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10">
+              <Link to="/the-rebbe">Who is the Rebbe</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* The Announcement */}
+      <section className="container py-20 md:py-28">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">The Announcement</p>
+          <div className="gold-divider mx-auto my-6 w-32" />
+          <h2 className="font-serif text-4xl leading-tight md:text-5xl">
+            [PLACEHOLDER: The headline of the official announcement]
+          </h2>
+          <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/80 md:text-2xl">
+            [PLACEHOLDER: The full text of the proclamation about the Geulah and the identity of the Rebbe as Moshiach. This will be a longer, beautifully typeset paragraph that you will edit in the admin panel.]
+          </p>
+        </div>
+      </section>
+
+      {/* Start Here */}
+      <section className="bg-gradient-parchment py-20 md:py-28">
+        <div className="container">
+          <div className="text-center">
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">Start Here</p>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">A Path of Light</h2>
+            <div className="gold-divider mx-auto mt-6 w-24" />
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {startHere.map((s) => (
+              <Card key={s.to} className="group border-border bg-card p-8 shadow-soft transition-all hover:shadow-elegant">
+                <s.icon className="h-10 w-10 text-accent" strokeWidth={1.25} />
+                <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
+                <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                <Link to={s.to} className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
+                  Begin <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured articles */}
+      <section className="container py-20 md:py-28">
+        <div className="flex flex-col items-center text-center">
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">Latest</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">From the Library</h2>
+          <div className="gold-divider mt-6 w-24" />
+        </div>
+
+        <div className="mt-12 grid gap-8 md:grid-cols-3">
+          {featured.map((a, i) => (
+            <article key={i} className="group">
+              <div className="aspect-[4/3] overflow-hidden bg-muted">
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/10 to-accent/10 font-serif text-sm italic text-muted-foreground">
+                  [PLACEHOLDER IMAGE]
+                </div>
+              </div>
+              <p className="mt-4 text-xs uppercase tracking-widest text-accent">{a.cat}</p>
+              <h3 className="mt-2 font-serif text-2xl leading-snug">{a.title}</h3>
+              <p className="mt-2 font-sans text-sm text-muted-foreground">{a.excerpt}</p>
+              <Link to="/articles" className="mt-4 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary group-hover:text-accent">
+                Read <ArrowRight className="h-4 w-4" />
+              </Link>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-14 text-center">
+          <Button asChild variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+            <Link to="/articles">View All Articles</Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Donation strip */}
+      <section className="bg-primary py-20 text-primary-foreground">
+        <div className="container text-center">
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">Support the Mission</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">Light a Candle in the Darkness</h2>
+          <p className="mx-auto mt-6 max-w-2xl font-serif text-lg italic text-primary-foreground/85">
+            [PLACEHOLDER: A short, moving paragraph inviting visitors to support the spreading of the message of Geulah and the Seven Noahide Laws.]
+          </p>
+          <Button asChild size="lg" className="mt-10 bg-accent text-accent-foreground hover:bg-accent/90">
+            <Link to="/donate">Make a Donation</Link>
+          </Button>
+        </div>
+      </section>
+    </Layout>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
