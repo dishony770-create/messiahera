@@ -30,7 +30,7 @@ const Index = () => {
             width={1920}
             height={1080}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+          
         </div>
 
         <div className="container flex min-h-[100vh] flex-col items-center justify-end pb-8 text-center text-primary-foreground md:pb-12">
