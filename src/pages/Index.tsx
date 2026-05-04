@@ -33,22 +33,22 @@ const Index = () => {
           <div className="absolute inset-0 bg-gradient-hero" />
         </div>
 
-        <div className="container flex min-h-[80vh] flex-col items-center justify-center py-24 text-center text-primary-foreground md:min-h-[88vh]">
+        <div className="container flex min-h-[90vh] flex-col items-center justify-end pb-16 pt-24 text-center text-primary-foreground md:min-h-[100vh] md:pb-24">
           <p className="mb-6 text-xs uppercase tracking-[0.4em] text-accent md:text-sm">
-            <span className="ornament">A Proclamation</span>
+            <span className="ornament">THE TIDINGS OF REDEMPTION</span>
           </p>
           <h1 className="max-w-4xl font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl">
             The Redemption<br />Has Begun
           </h1>
           <p className="mt-8 max-w-2xl font-serif text-lg italic text-primary-foreground/85 md:text-xl">
-            [PLACEHOLDER: A short, beautifully typeset proclamation about the Geulah and the Rebbe King Moshiach. You will edit this text in the admin panel.]
+            We stand at the threshold of a new era. Under the leadership of the Lubavitcher Rebbe, King Messiah, humanity is awakening to a world of eternal peace, divine wisdom, and universal harmony.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-              <Link to="/seven-laws">Learn the 7 Laws <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              <Link to="/seven-laws">Explore the 7 Laws <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10">
-              <Link to="/the-rebbe">Who is the Rebbe</Link>
+              <Link to="/the-rebbe">Discover the Vision</Link>
             </Button>
           </div>
         </div>
