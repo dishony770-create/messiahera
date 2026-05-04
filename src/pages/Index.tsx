@@ -54,6 +54,14 @@ const Index = () => {
           <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/80 md:text-2xl">
             Moshiach (the "Anointed One") is the visionary leader who restores the Davidic Dynasty in our modern era. He is guiding humanity toward a new age—a world liberated from conflict, illness, and want. In this era, all nations will thrive in a climate of peace, unity, and divine purpose.
           </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+              <Link to="/seven-laws">Explore the 7 Laws <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+              <Link to="/the-rebbe">Discover the Vision</Link>
+            </Button>
+          </div>
         </div>
       </section>
 
