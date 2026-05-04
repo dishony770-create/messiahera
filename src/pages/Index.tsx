@@ -57,13 +57,13 @@ const Index = () => {
       {/* The Announcement */}
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">The Announcement</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">THE TIDINGS OF REDEMPTION</p>
           <div className="gold-divider mx-auto my-6 w-32" />
           <h2 className="font-serif text-4xl leading-tight md:text-5xl">
-            [PLACEHOLDER: The headline of the official announcement]
+            Moshiach: The Dawn of a Perfected<br />World
           </h2>
           <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/80 md:text-2xl">
-            [PLACEHOLDER: The full text of the proclamation about the Geulah and the identity of the Rebbe as Moshiach. This will be a longer, beautifully typeset paragraph that you will edit in the admin panel.]
+            Moshiach (the "Anointed One") is the visionary leader who restores the Davidic Dynasty in our modern era. He is guiding humanity toward a new age—a world liberated from conflict, illness, and want. In this era, all nations will thrive in a climate of peace, unity, and divine purpose.
           </p>
         </div>
       </section>
