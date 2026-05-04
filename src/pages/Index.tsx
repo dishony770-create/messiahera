@@ -30,17 +30,17 @@ const Index = () => {
             width={1920}
             height={1080}
           />
-          <div className="absolute inset-0 bg-gradient-hero" />
+          <div className="absolute inset-x-0 bottom-0 top-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
         </div>
 
-        <div className="container flex min-h-[90vh] flex-col items-center justify-end pb-16 pt-24 text-center text-primary-foreground md:min-h-[100vh] md:pb-24">
-          <p className="mb-6 text-xs uppercase tracking-[0.4em] text-accent md:text-sm">
+        <div className="container flex min-h-[90vh] flex-col items-center justify-end pb-16 text-center text-primary-foreground md:min-h-[100vh] md:pb-24" style={{ paddingTop: 'max(50vh, 400px)' }}>
+          <p className="mb-6 text-xs uppercase tracking-[0.4em] text-accent md:text-sm [text-shadow:0_2px_8px_rgba(0,0,0,0.6)]">
             <span className="ornament">THE TIDINGS OF REDEMPTION</span>
           </p>
-          <h1 className="max-w-4xl font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl">
+          <h1 className="max-w-4xl font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
             The Redemption<br />Has Begun
           </h1>
-          <p className="mt-8 max-w-2xl font-serif text-lg italic text-primary-foreground/85 md:text-xl">
+          <p className="mt-8 max-w-2xl font-serif text-lg italic text-primary-foreground/90 md:text-xl [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]">
             We stand at the threshold of a new era. Under the leadership of the Lubavitcher Rebbe, King Messiah, humanity is awakening to a world of eternal peace, divine wisdom, and universal harmony.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
