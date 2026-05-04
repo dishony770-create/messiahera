@@ -30,10 +30,10 @@ const Index = () => {
             width={1920}
             height={1080}
           />
-          <div className="absolute inset-x-0 bottom-0 top-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
         </div>
 
-        <div className="container flex min-h-[90vh] flex-col items-center justify-end pb-16 text-center text-primary-foreground md:min-h-[100vh] md:pb-24" style={{ paddingTop: 'max(50vh, 400px)' }}>
+        <div className="container flex min-h-[100vh] flex-col items-center justify-end pb-16 text-center text-primary-foreground md:pb-24">
           <p className="mb-6 text-xs uppercase tracking-[0.4em] text-accent md:text-sm [text-shadow:0_2px_8px_rgba(0,0,0,0.6)]">
             <span className="ornament">THE TIDINGS OF REDEMPTION</span>
           </p>
