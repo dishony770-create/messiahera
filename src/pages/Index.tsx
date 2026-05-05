@@ -114,7 +114,53 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Start Here */}
+      {/* The Seven Noahide Laws */}
+      <section className="bg-gradient-parchment py-20 md:py-28">
+        <div className="container">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">For All Humanity</p>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">The Seven Noahide Laws</h2>
+            <div className="gold-divider mx-auto mt-6 w-24" />
+            <p className="mt-6 font-serif text-lg italic text-foreground/75">
+              Click any commandment to read more.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
+            {noahideLaws.map((l, i) => (
+              <button key={l.num} onClick={() => setOpenLaw(i)} className="group text-left">
+                <Card className="border-border bg-card p-8 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant">
+                  <div className="flex items-start gap-5">
+                    <span className="font-serif text-5xl text-accent">{l.num}</span>
+                    <div className="flex-1">
+                      <h3 className="font-serif text-2xl text-primary">{l.title}</h3>
+                      <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
+                      <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
+                        Read more <ArrowRight className="h-3 w-3" />
+                      </span>
+                    </div>
+                  </div>
+                </Card>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Dialog open={openLaw !== null} onOpenChange={(o) => !o && setOpenLaw(null)}>
+        <DialogContent className="max-w-2xl">
+          {active && (
+            <DialogHeader>
+              <p className="font-serif text-4xl text-accent">{active.num}</p>
+              <DialogTitle className="font-serif text-3xl text-primary">{active.title}</DialogTitle>
+              <DialogDescription className="pt-4 font-serif text-base leading-relaxed text-foreground/80">
+                {active.full}
+              </DialogDescription>
+            </DialogHeader>
+          )}
+        </DialogContent>
+      </Dialog>
+
       <section className="bg-gradient-parchment py-20 md:py-28">
         <div className="container">
           <div className="text-center">
