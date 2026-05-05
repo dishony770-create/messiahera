@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
+import rebbePortrait from "@/assets/rebbe-portrait.jpg";
 
 const TheRebbe = () => {
   return (
@@ -12,10 +13,8 @@ const TheRebbe = () => {
         </div>
 
         <div className="mx-auto mt-16 grid max-w-5xl gap-12 md:grid-cols-[2fr_3fr]">
-          <div className="aspect-[3/4] bg-muted">
-            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/10 to-accent/10 font-serif italic text-muted-foreground">
-              [PLACEHOLDER: Portrait of the Rebbe]
-            </div>
+          <div className="aspect-[3/4] overflow-hidden bg-muted shadow-elegant">
+            <img src={rebbePortrait} alt="Portrait of the Lubavitcher Rebbe" className="h-full w-full object-cover" />
           </div>
           <div className="space-y-6 font-serif text-lg leading-relaxed text-foreground/85">
             <h2 className="font-serif text-3xl text-primary">Biography</h2>
