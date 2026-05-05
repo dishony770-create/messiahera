@@ -82,35 +82,10 @@ const Index = () => {
           
         </div>
 
-        <div className="container flex min-h-[100vh] flex-col items-center justify-end pb-8 text-center text-primary-foreground md:pb-12">
+        <div className="container flex min-h-[100vh] flex-col items-center justify-end pb-6 text-center text-primary-foreground md:pb-10">
           <h1 className="max-w-4xl font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
             The Redemption<br />Has Begun
           </h1>
-          <p className="mt-6 max-w-2xl font-serif text-lg italic text-primary-foreground/90 md:text-xl [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]">
-            We stand at the threshold of a new era. Under the leadership of the Lubavitcher Rebbe, King Messiah, humanity is awakening to a world of eternal peace, divine wisdom, and universal harmony.
-          </p>
-        </div>
-      </section>
-
-      {/* The Announcement */}
-      <section className="container py-20 md:py-28">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">THE TIDINGS OF REDEMPTION</p>
-          <div className="gold-divider mx-auto my-6 w-32" />
-          <h2 className="font-serif text-4xl leading-tight md:text-5xl">
-            Moshiach: The Dawn of a Perfected<br />World
-          </h2>
-          <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/80 md:text-2xl">
-            Moshiach (the "Anointed One") is the visionary leader who restores the Davidic Dynasty in our modern era. He is guiding humanity toward a new age—a world liberated from conflict, illness, and want. In this era, all nations will thrive in a climate of peace, unity, and divine purpose.
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-              <Link to="/seven-laws">Explore the 7 Laws <ArrowRight className="ml-2 h-4 w-4" /></Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-              <Link to="/the-rebbe">Discover the Vision</Link>
-            </Button>
-          </div>
         </div>
       </section>
 
