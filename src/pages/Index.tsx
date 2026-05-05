@@ -1,9 +1,56 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Crown, Scroll } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import heroImg from "@/assets/hero-rebbe.jpg";
+
+const noahideLaws = [
+  {
+    num: "I",
+    title: "Belief in One G-d",
+    short: "Reject idolatry and recognize the One Creator of heaven and earth.",
+    full: "The foundation of all the Noahide Laws is the recognition of one infinite Creator who brought the universe into being and continues to sustain it. This commandment forbids the worship of any created entity — sun, moon, stars, forces of nature, or man-made images — and calls upon every human being to direct their devotion exclusively to the One G-d. It is an invitation to a personal relationship with the Source of all existence.",
+  },
+  {
+    num: "II",
+    title: "Prohibition of Blasphemy",
+    short: "Honor the Name of G-d in speech and in thought.",
+    full: "Speech is the bridge between the soul and the world. To curse or speak disrespectfully of the Creator severs that bridge and corrupts the inner world of the speaker. This law calls us to cultivate reverence — to speak of G-d with awe, gratitude and care, and to use the gift of language to elevate rather than to diminish.",
+  },
+  {
+    num: "III",
+    title: "Prohibition of Murder",
+    short: "Every human life is sacred — created in the image of G-d.",
+    full: "Because every human being bears the divine image, taking an innocent life is an assault on the Creator Himself. This commandment includes not only murder but also embarrassing another publicly, standing idly by another's danger, and harming oneself. It calls us to protect, heal and honor life in all its forms.",
+  },
+  {
+    num: "IV",
+    title: "Prohibition of Theft",
+    short: "Respect what belongs to others — in property, time and trust.",
+    full: "Theft includes outright stealing, kidnapping, withholding wages, deceptive business practices, and even taking something of minimal value without permission. The Torah teaches that honest dealings are the foundation of a stable society and a refined character. To respect another's property is to respect their dignity.",
+  },
+  {
+    num: "V",
+    title: "Prohibition of Forbidden Relations",
+    short: "Sanctify intimacy through the framework of family.",
+    full: "Family is the cornerstone of civilization. This law forbids adultery, incest, and other forbidden unions, and calls humanity to channel the power of intimacy within the sacred bond of marriage between a man and a woman. A holy home becomes a dwelling place for the Divine Presence.",
+  },
+  {
+    num: "VI",
+    title: "The Limb of a Living Creature",
+    short: "Show mercy to animals — do not consume flesh from a living animal.",
+    full: "Though humanity is permitted to use animals for food and labor, cruelty is forbidden. This commandment specifically prohibits eating a limb torn from a living animal, and more broadly teaches sensitivity to all creatures. Compassion toward animals refines the human heart and trains it in mercy.",
+  },
+  {
+    num: "VII",
+    title: "Establish Courts of Justice",
+    short: "Build a just society where the other six laws are upheld.",
+    full: "Every society is obligated to establish honest courts and a working system of law that upholds the previous six commandments. Justice is not optional — it is the framework that allows a civilization to reflect divine order. A world of true justice is the foundation upon which the Redemption is built.",
+  },
+];
 
 const startHere = [
   { icon: Scroll, title: "The Seven Laws", desc: "The eternal moral code given to all humanity at Sinai.", to: "/seven-laws" },
