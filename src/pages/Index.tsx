@@ -86,9 +86,6 @@ const Index = () => {
           <h1 className="max-w-4xl font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
             The Redemption<br />Has Begun
           </h1>
-          <p className="mt-6 max-w-2xl font-serif text-lg italic text-primary-foreground/90 md:text-xl [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]">
-            We stand at the threshold of a new era. Under the leadership of the Lubavitcher Rebbe, King Messiah, humanity is awakening to a world of eternal peace, divine wisdom, and universal harmony.
-          </p>
         </div>
       </section>
 
