@@ -65,7 +65,8 @@ const featured = [
 ];
 
 const Index = () => {
-  return (
+  const [openLaw, setOpenLaw] = useState<number | null>(null);
+  const active = openLaw !== null ? noahideLaws[openLaw] : null;
     <Layout>
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
