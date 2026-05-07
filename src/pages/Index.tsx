@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Crown, Sunrise, Star } from "lucide-react";
-import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
+
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import heroImg from "@/assets/hero-rebbe.jpg";
+import sevenSeventyHouse from "@/assets/770-house.jpg";
 
 const noahideLaws = [
   {
@@ -56,7 +57,6 @@ const noahideLaws = [
 const startHere = [
   { icon: Star, title: "Moshiach", desc: "The anointed king who leads the world to its ultimate purpose.", to: "/moshiach" },
   { icon: Sunrise, title: "The Geulah", desc: "The dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/geulah" },
-  { icon: SevenSeventyIcon, title: "770 — The Rebbe's House", desc: "Beit Chayeinu, world headquarters of Chabad in Brooklyn, New York.", to: "/770" },
   { icon: Crown, title: "Who is the Rebbe", desc: "The leader of our generation, the prophet of the Redemption.", to: "/the-rebbe" },
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
 ];
@@ -186,6 +186,35 @@ const Index = () => {
                 </Link>
               </Card>
             ))}
+          </div>
+
+          {/* 770 — The Rebbe's House feature card */}
+          <div className="mt-12">
+            <Card className="group overflow-hidden border-border bg-card shadow-soft transition-all hover:shadow-elegant">
+              <div className="grid md:grid-cols-2">
+                <div className="relative aspect-[4/3] md:aspect-auto">
+                  <img
+                    src={sevenSeventyHouse}
+                    alt="770 Eastern Parkway — the Rebbe's house in Brooklyn"
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex flex-col justify-center p-8 md:p-12">
+                  <p className="text-xs uppercase tracking-[0.4em] text-accent">Beit Chayeinu</p>
+                  <h3 className="mt-3 font-serif text-3xl md:text-4xl">770 — The Rebbe's House</h3>
+                  <div className="gold-divider mt-5 w-20" />
+                  <p className="mt-5 font-serif text-base leading-relaxed text-foreground/80 md:text-lg">
+                    World headquarters of Chabad-Lubavitch in Brooklyn, New York — the home from which the Rebbe's light radiates to every corner of the world.
+                  </p>
+                  <Button asChild size="lg" className="mt-8 w-fit bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Link to="/770" className="inline-flex items-center gap-2">
+                      Begin <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </Card>
           </div>
         </div>
       </section>
