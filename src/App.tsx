@@ -12,6 +12,7 @@ import About from "./pages/About.tsx";
 import Moshiach from "./pages/Moshiach.tsx";
 import Geulah from "./pages/Geulah.tsx";
 import SevenSeventy from "./pages/SevenSeventy.tsx";
+import Article from "./pages/Article.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
 
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/770" element={<SevenSeventy />} />
           <Route path="/seven-laws" element={<SevenLaws />} />
           <Route path="/articles" element={<Articles />} />
+          <Route path="/articles/:topic/:id" element={<Article />} />
           <Route path="/donate" element={<Donate />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
