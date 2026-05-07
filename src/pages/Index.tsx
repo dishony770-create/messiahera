@@ -106,6 +106,22 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Yechi proclamation divider */}
+      <section className="bg-primary py-12 text-primary-foreground md:py-16">
+        <div className="container">
+          <div className="mx-auto flex max-w-4xl items-center gap-4 md:gap-6">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-accent" />
+            <span className="text-accent text-lg" aria-hidden>✦</span>
+            <p className="text-center font-serif text-base italic leading-relaxed text-accent md:text-xl">
+              Long live our Master, our Teacher and our Rebbe,<br />
+              the King Messiah, forever and ever
+            </p>
+            <span className="text-accent text-lg" aria-hidden>✦</span>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-accent" />
+          </div>
+        </div>
+      </section>
+
       {/* Divine Blueprint intro */}
       <section className="container pb-4 pt-20 md:pb-8 md:pt-28">
         <div className="mx-auto max-w-3xl text-center">
