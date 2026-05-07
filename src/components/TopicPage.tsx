@@ -1,15 +1,8 @@
-import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import type { TopicArticle } from "@/data/topics";
 
-export type TopicArticle = {
-  id: string;
-  title: string;
-  excerpt: string;
-  body: string;
-  image: string;
-  date?: string;
-};
+export type { TopicArticle };
 
 type Props = {
   eyebrow: string;
@@ -18,12 +11,10 @@ type Props = {
   intro: string;
   heroImage: string;
   articles: TopicArticle[];
+  topicSlug: string;
 };
 
-export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles }: Props) => {
-  const [openId, setOpenId] = useState<string | null>(null);
-  const open = articles.find((a) => a.id === openId) ?? null;
-
+export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles, topicSlug }: Props) => {
   return (
     <Layout>
       <section className="container py-20 md:py-28">
@@ -56,7 +47,11 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
 
         <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {articles.map((a) => (
-            <article key={a.id} className="group cursor-pointer" onClick={() => setOpenId(a.id)}>
+            <Link
+              key={a.id}
+              to={`/articles/${topicSlug}/${a.id}`}
+              className="group block"
+            >
               <div className="aspect-[4/3] overflow-hidden bg-muted">
                 <img
                   src={a.image}
@@ -74,28 +69,10 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
               {a.date && (
                 <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{a.date}</p>
               )}
-            </article>
+            </Link>
           ))}
         </div>
       </section>
-
-      <Dialog open={open !== null} onOpenChange={(o) => !o && setOpenId(null)}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-          {open && (
-            <>
-              <div className="-mx-6 -mt-6 aspect-[4/3] overflow-hidden">
-                <img src={open.image} alt={open.title} className="h-full w-full object-cover" />
-              </div>
-              <DialogHeader>
-                <DialogTitle className="font-serif text-3xl text-primary">{open.title}</DialogTitle>
-              </DialogHeader>
-              <p className="font-serif text-base leading-relaxed text-foreground/80 whitespace-pre-line">
-                {open.body}
-              </p>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </Layout>
   );
 };
