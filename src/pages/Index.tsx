@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Crown, Sunrise, Landmark, Star } from "lucide-react";
+import { ArrowRight, BookOpen, Crown, Sunrise, Star } from "lucide-react";
+import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -53,9 +54,9 @@ const noahideLaws = [
 ];
 
 const startHere = [
-  { icon: Star, title: "Moshiach", desc: "The anointed king who leads the world to its ultimate purpose.", to: "/the-rebbe" },
-  { icon: Sunrise, title: "The Geulah", desc: "The dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/the-rebbe" },
-  { icon: Landmark, title: "770 — The Rebbe's House", desc: "Beit Chayeinu, world headquarters of Chabad in Brooklyn, New York.", to: "/the-rebbe" },
+  { icon: Star, title: "Moshiach", desc: "The anointed king who leads the world to its ultimate purpose.", to: "/moshiach" },
+  { icon: Sunrise, title: "The Geulah", desc: "The dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/geulah" },
+  { icon: SevenSeventyIcon, title: "770 — The Rebbe's House", desc: "Beit Chayeinu, world headquarters of Chabad in Brooklyn, New York.", to: "/770" },
   { icon: Crown, title: "Who is the Rebbe", desc: "The leader of our generation, the prophet of the Redemption.", to: "/the-rebbe" },
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
 ];

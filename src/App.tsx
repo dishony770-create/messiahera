@@ -9,6 +9,9 @@ import SevenLaws from "./pages/SevenLaws.tsx";
 import Articles from "./pages/Articles.tsx";
 import Donate from "./pages/Donate.tsx";
 import About from "./pages/About.tsx";
+import Moshiach from "./pages/Moshiach.tsx";
+import Geulah from "./pages/Geulah.tsx";
+import SevenSeventy from "./pages/SevenSeventy.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
 
@@ -24,6 +27,9 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/the-rebbe" element={<TheRebbe />} />
+          <Route path="/moshiach" element={<Moshiach />} />
+          <Route path="/geulah" element={<Geulah />} />
+          <Route path="/770" element={<SevenSeventy />} />
           <Route path="/seven-laws" element={<SevenLaws />} />
           <Route path="/articles" element={<Articles />} />
           <Route path="/donate" element={<Donate />} />
