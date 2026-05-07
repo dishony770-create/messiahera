@@ -1,22 +1,34 @@
-## Update "A Path of Light" Cards on Home Page
+## הפרדה בין "The Tidings of Redemption" ל-"A Divine Blueprint"
 
-Edit only the `startHere` array in `src/pages/Index.tsx`.
+נוסיף בין שני הסעיפים פס הפרדה דקורטיבי המבוסס על הכרזת ה"יחי":
 
-### Remove
-- "The Seven Laws" card
+> **Long live our Master, our Teacher and our Rebbe, the King Messiah, forever and ever**
 
-### Keep
-- "Who is the Rebbe" → `/the-rebbe`
-- "Read & Reflect" → `/articles`
+### עיצוב מוצע (ברירת מחדל)
 
-### Add three new cards
-1. **Moshiach** — "The anointed king who leads the world to its ultimate purpose."  (icon: Crown or Star)
-2. **The Geulah (Redemption)** — "The dawn of a perfected world — peace, wisdom, and Divine revelation."  (icon: Sunrise)
-3. **770 — The Rebbe's House** — "Beit Chayeinu, world headquarters of Chabad in Brooklyn, New York."  (icon: Landmark)
+רצועה צרה ברוחב מלא על רקע נייבי כהה (`bg-primary`) עם הטקסט בזהב עתיק (`text-accent`):
 
-Final order in the grid (5 cards total): Moshiach · Geulah · 770 · Who is the Rebbe · Read & Reflect.
-The grid stays `md:grid-cols-3` so it wraps cleanly to 3 + 2.
+```text
+   ✦ ─────────────  Long live our Master, our Teacher and our Rebbe,  ─────────────  ✦
+                       the King Messiah, forever and ever
+```
 
-### Open
-- Confirm the wording above (or send your own text for each new card).
-- Where should each new card link to for now? Default suggestion: all three link to `/the-rebbe` until dedicated pages exist.
+- פונט serif (Cormorant Garamond), italic, tracking רחב
+- שני קווי זהב דקים משני הצדדים + עיטור ❦ או ✦ במרכז
+- padding אנכי נדיב (py-12 / py-16) כדי שייצור "נשימה" אמיתית בין הסעיפים
+- ללא כפתור, ללא אינטראקציה — רק הצהרה טקסית
+
+### רעיונות נוספים לבחירה
+
+1. **רצועת זהב מלאה** — רקע `bg-gradient-gold`, טקסט נייבי כהה. בולט יותר, חגיגי.
+2. **פרגמנט שקוף** — רקע `bg-gradient-parchment` (כמו הסעיפים הסמוכים) עם רק הטקסט במרכז וקווי זהב מעליו ומתחתיו. עדין ורציף.
+3. **קלף מורם** — Card צר ממורכז עם צל `shadow-elegant`, הטקסט בפנים, ורווח לבן סביב. תחושה של "חותם".
+4. **אנימציה עדינה** — הופעה בגלילה (fade-in) + הבהוב זהב על העיטור המרכזי, לכל אחת מהאופציות.
+
+### היכן
+
+ב-`src/pages/Index.tsx`, בין `</section>` של "The Tidings of Redemption" ל-`<section>` של "A Divine Blueprint".
+
+### שאלה אליך
+
+איזו וריאציה עיצובית להחיל — ברירת המחדל (נייבי + זהב), או אחת מ-1–4 לעיל? אפשר גם לשלב (למשל "פרגמנט שקוף" + אנימציה).
