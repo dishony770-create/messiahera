@@ -106,6 +106,20 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Divine Blueprint intro */}
+      <section className="container pb-4 pt-20 md:pb-8 md:pt-28">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">A Divine Blueprint</p>
+          <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
+            A Divine Blueprint for<br />Global Transformation
+          </h2>
+          <div className="gold-divider mx-auto my-6 w-24" />
+          <p className="font-serif text-lg leading-relaxed text-foreground/80 md:text-xl">
+            Just as the unsettling events of our time have shaken the world, we must recognize that every positive action possesses the power to reveal immense blessing and transform our reality for the better. This is why G-d gave the Seven Noahide Laws — the absolute moral foundation for all mankind.
+          </p>
+        </div>
+      </section>
+
       {/* The Seven Noahide Laws */}
       <section className="bg-gradient-parchment py-20 md:py-28">
         <div className="container">
