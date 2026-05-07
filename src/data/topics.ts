@@ -50,19 +50,19 @@ Presented below is a summary of that discourse.
 
 TEMPLE IN EXILE
 
-There is a remarkable teaching in the Talmud: "Wherever they were exiled, the Divine Presence is with them."
+There is a remarkable teaching in the Talmud: "Wherever they were exiled, the Divine Presence is with them."¹
 
-Jerusalem was destroyed, our Temple was burned to the ground, and our people were sent into exile. But the Divine Presence continues to dwell among us — even in the darkest moments. And where the Divine Presence dwells, the Holy Temple stands. Indeed, just as in Jerusalem the Divine Presence had a home — a physical structure that housed it — so too, in exile, the Divine Presence has a home. In the words of Ezekiel, "I have been for them a Small Temple in the lands where they arrived."
+Jerusalem was destroyed, our Temple was burned to the ground, and our people were sent into exile. But the Divine Presence continues to dwell among us — even in the darkest moments. And where the Divine Presence dwells, the Holy Temple stands. Indeed, just as in Jerusalem the Divine Presence had a home — a physical structure that housed it — so too, in exile, the Divine Presence has a home. In the words of Ezekiel, "I have been for them² a Small Temple in the lands where they arrived."³
 
 But the lands "where they arrived" are vast; where within them does this Divine abode, this Small Temple exist?
 
-"Since the day the Holy Temple was destroyed," declares the Talmud, "G-d has no [place] in His world but the four cubits [where] Torah law [is studied]." In particular, this refers to "the fixed place from which [Torah] instruction issues forth to the people of the city."
+"Since the day the Holy Temple was destroyed," declares the Talmud, "G-d has no [place] in His world but the four cubits [where] Torah law [is studied]." In particular, this refers to "the fixed place from which [Torah] instruction issues forth to the people of the city."⁴
 
 Some degree of Torah instruction issues forth from every synagogue and study hall; hence, the Divine Presence abides in all of them. There is, however, one unique place where the revelation of the Divine Presence surpasses all others, making it the primary divine abode in exile. This is the Master's House [Beit Rabbeinu], the holy sanctuary of the Nasi Hador — the foremost Torah sage and spiritual leader of the generation.
 
 LINKING THE SANCTUARIES
 
-We are taught that at the time of Redemption "the revelation of the Divine Presence will return to Jerusalem; it will not remain in the places where the Children of Israel had been exiled." Thus, the synagogues and study halls of exile, which house the Divine Presence, will relocate to Jerusalem, where "they will be attached to the Holy Temple," and become an actual part of it. More specifically, special synagogues and study halls, such as the Master's House, will be closest to the Temple, actually touching its walls. Sanctuaries ranking just below the Master's House will be attached to the Master's House, and so on in an orderly progression leading from the Holy Temple to the very last synagogues and study halls. In a sense, then, the synagogues and study halls that exist today, and that have existed throughout the course of the exile, are part of the Holy Temple — the Third Holy Temple.
+We are taught that at the time of Redemption "the revelation of the Divine Presence will return to Jerusalem; it will not remain in the places where the Children of Israel had been exiled."⁵ Thus, the synagogues and study halls of exile, which house the Divine Presence, will relocate to Jerusalem, where "they will be attached to the Holy Temple,"⁶ and become an actual part of it. More specifically, special synagogues and study halls, such as the Master's House, will be closest to the Temple, actually touching its walls. Sanctuaries ranking just below the Master's House will be attached to the Master's House, and so on in an orderly progression leading from the Holy Temple to the very last synagogues and study halls. In a sense, then, the synagogues and study halls that exist today, and that have existed throughout the course of the exile, are part of the Holy Temple — the Third Holy Temple.
 
 INITIAL REVELATION
 
@@ -70,7 +70,7 @@ It is popularly thought that the Third Temple will descend from the Heavens stra
 
 ON ACCOUNT OF THE JEWS
 
-"In every house of ten [Jews], the Divine Presence resides," says the Talmud. Commenting on this, Rabbi Shneur Zalman of Liadi says the following:
+"In⁷ every house of ten [Jews], the Divine Presence resides," says the Talmud. Commenting on this, Rabbi Shneur Zalman of Liadi says the following:⁸
 
 I heard from my masters that if there were an angel standing in the presence of a gathering of ten Jews, even if there are no words of Torah between them, an unlimited and infinite fear and awe would befall it from the Divine Presence that dwells over them, to the extent that it would become totally nullified.
 
@@ -78,7 +78,7 @@ In other words, the Divine Presence dwells in a given place primarily on account
 
 LAND OF THE FREE
 
-For thousands of years, we prepared the world for its elevation. Then the time came to carry out the elevation. But to raise an entire structure, the lowest part of the structure must be elevated. As such, the Divine Hand brought us — the final generation of exile and the first of Redemption — to America. Located in the Lower Hemisphere, America did not experience the revelation at Sinai, which is in the Upper Hemisphere, in an overt manner. Thus, by elevating America, we succeed in elevating the entire world and transforming it into the divine dwelling it was meant to be.
+For thousands of years, we prepared the world for its elevation. Then the time came to carry out the elevation. But to raise an entire structure, the lowest part of the structure must be elevated.⁹ As such, the Divine Hand brought us — the final generation of exile and the first of Redemption — to America. Located in the Lower Hemisphere, America did not experience the revelation at Sinai, which is in the Upper Hemisphere, in an overt manner.¹⁰ Thus, by elevating America, we succeed in elevating the entire world and transforming it into the divine dwelling it was meant to be.
 
 IT'S ALL IN THE NAME
 
@@ -88,7 +88,22 @@ REMODELING
 
 In order to accommodate the ever-growing numbers of Jews flocking to the Master's House of America, it is essential that 770 be enlarged and expanded. This should be done in a manner that bursts all limitation — "paratzta." Indeed, it should be renovated to the extent that it will appear as a new building. Moreover, since 770 is the place where the Holy Temple traveled and settled, and it is the place where the Third Temple will debut, every Jewish man and woman should consider it his/her honor and obligation to participate bodily and financially in its remaking.
 
-In the merit of our good resolutions regarding the remaking of 770, "may the pleasantness of G-d, our L-rd, be upon us…and establish for us our handiwork," and may we merit the imminent arrival of the time when "many people will go and say, 'Come let us go to the mountain of G-d, to the Temple of the G-d of Jacob, and He will teach us of His ways, and we will walk in His paths.'"
+In the merit of our good resolutions regarding the remaking of 770, "may the pleasantness of G-d, our L-rd, be upon us…and establish for us our handiwork,"¹¹ and may we merit the imminent arrival of the time when "many people will go and say, 'Come let us go to the mountain of G-d, to the Temple of the G-d of Jacob, and He will teach us of His ways, and we will walk in His paths.'"¹²
+
+NOTES
+
+1. Berachot, 8a.
+2. I.e., "I have given them."
+3. 11:16.
+4. Chiddushei Agaddot Maharsha, Megillah 29a.
+5. Ibid.
+6. See ibid.
+7. Sanhedrin 39a.
+8. Tanya, Iggeret HaKodesh 23.
+9. See Torah Ohr, Bereishit 4, beg. column 1.
+10. See translation, note 100.
+11. Psalms, 90.
+12. Isaiah 2:2-3.
 
 —
 
