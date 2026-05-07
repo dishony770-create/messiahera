@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Crown, Sunrise, Star } from "lucide-react";
+import { ArrowRight, BookOpen, Crown, Sunrise, Star, Scroll } from "lucide-react";
 
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -58,6 +58,7 @@ const startHere = [
   { icon: Star, title: "Moshiach", desc: "The anointed king who leads the world to its ultimate purpose.", to: "/moshiach" },
   { icon: Sunrise, title: "The Geulah", desc: "The dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/geulah" },
   { icon: Crown, title: "Who is the Rebbe", desc: "The leader of our generation, the prophet of the Redemption.", to: "/the-rebbe" },
+  { icon: Scroll, title: "The 7 Noahide Laws", desc: "The Divine moral foundation given to all of humanity.", to: "/seven-laws" },
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
 ];
 
