@@ -50,7 +50,7 @@ Presented below is a summary of that discourse.
 
 TEMPLE IN EXILE
 
-There is a remarkable teaching in the Talmud: "Wherever they were exiled, the Divine Presence is with them."
+There is a remarkable teaching in the Talmud: "Wherever they were exiled, the Divine Presence is with them."¹
 
 Jerusalem was destroyed, our Temple was burned to the ground, and our people were sent into exile. But the Divine Presence continues to dwell among us — even in the darkest moments. And where the Divine Presence dwells, the Holy Temple stands. Indeed, just as in Jerusalem the Divine Presence had a home — a physical structure that housed it — so too, in exile, the Divine Presence has a home. In the words of Ezekiel, "I have been for them a Small Temple in the lands where they arrived."
 
