@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Crown, Sunrise, Star } from "lucide-react";
-import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
+
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
