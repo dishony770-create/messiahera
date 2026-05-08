@@ -188,7 +188,7 @@ const Index = () => {
         <div className="container">
           <div className="text-center">
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Start Here</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">A Path of Light</h2>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">Click to learn more</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
