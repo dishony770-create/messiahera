@@ -28,17 +28,6 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
           <p className="mt-8 font-serif text-lg leading-relaxed text-foreground/80">{intro}</p>
         </div>
 
-        <div className="mx-auto mt-12 max-w-5xl overflow-hidden shadow-elegant">
-          <img
-            src={heroImage}
-            alt={title}
-            loading="lazy"
-            width={1024}
-            height={768}
-            className="h-full w-full object-cover"
-          />
-        </div>
-
         <div className="mt-20 text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">Articles</p>
           <h2 className="mt-3 font-serif text-3xl md:text-4xl">Read & Reflect</h2>
