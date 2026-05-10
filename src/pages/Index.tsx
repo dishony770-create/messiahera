@@ -148,6 +148,33 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Geulah Prophecies Video */}
+      <section className="bg-gradient-parchment py-16 md:py-24">
+        <div className="container">
+          <div className="mx-auto max-w-5xl text-center">
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">Visions of the Geulah</p>
+            <h2 className="mt-3 font-serif text-3xl md:text-4xl">
+              The Prophecies, Brought to Life
+            </h2>
+            <div className="gold-divider mx-auto mt-6 w-24" />
+          </div>
+
+          <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-sm shadow-elegant ring-1 ring-accent/30">
+            <video
+              src="/geulah-video.mp4"
+              className="h-auto w-full"
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              aria-label="Visions of the Geulah — prophecies brought to life"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Divine Blueprint intro */}
       <section className="container pb-4 pt-20 md:pb-8 md:pt-28">
         <div className="mx-auto max-w-3xl text-center">
