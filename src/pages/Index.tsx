@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Crown, Sunrise, Star, Scroll } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronRight, Crown, Sunrise, Star, Scroll } from "lucide-react";
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 
 import { Layout } from "@/components/layout/Layout";
