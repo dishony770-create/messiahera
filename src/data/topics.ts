@@ -43,7 +43,7 @@ export const topics: Record<string, Topic> = {
         title: "Temple in Exile — The Master's House and the Third Temple",
         excerpt:
           "A written discourse from the Lubavitcher Rebbe, King Moshiach שליט\"א, on the unique significance of 770 Eastern Parkway.",
-        image: article770_1,
+        image: sevenSeventyHouse,
         body: `The Lubavitcher Rebbe, King Moshiach שליט"א of Lubavitch, issued a written discourse addressed to the public, in which he explains the unique significance of his synagogue — 770 in Brooklyn.
 
 Presented below is a summary of that discourse.
