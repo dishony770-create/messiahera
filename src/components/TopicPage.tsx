@@ -41,16 +41,6 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
               to={`/articles/${topicSlug}/${a.id}`}
               className="group block"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-muted">
-                <img
-                  src={a.image}
-                  alt={a.title}
-                  loading="lazy"
-                  width={1024}
-                  height={768}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
               <h3 className="mt-4 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">
                 {a.title}
               </h3>
