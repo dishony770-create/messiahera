@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, ChevronRight, Crown, Sunrise, Star, Scroll } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Sunrise, Star, Scroll } from "lucide-react";
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 
 import { Layout } from "@/components/layout/Layout";
@@ -80,6 +80,7 @@ const Index = () => {
   const visible = [0, 1, 2].map((o) => ({ item: startHere[(startIdx + o) % total], key: (startIdx + o) % total }));
   const ghosts = [3, 4].map((o) => ({ item: startHere[(startIdx + o) % total], key: (startIdx + o) % total }));
   const advance = () => setStartIdx((i) => (i + 1) % total);
+  const retreat = () => setStartIdx((i) => (i - 1 + total) % total);
   useEffect(() => {
     if (paused) return;
     const id = setInterval(() => setStartIdx((i) => (i + 1) % total), 5000);
@@ -242,15 +243,25 @@ const Index = () => {
               ))}
             </div>
 
-            {/* Advance button */}
-            <button
-              type="button"
-              onClick={advance}
-              aria-label="Show next card"
-              className="absolute -right-3 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-elegant transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground md:-right-6"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
+            {/* Nav buttons */}
+            <div className="mt-10 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={retreat}
+                aria-label="Show previous card"
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={advance}
+                aria-label="Show next card"
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
           </div>
 
         </div>
