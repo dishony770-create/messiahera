@@ -72,6 +72,20 @@ const featured = [
 const Index = () => {
   const [openLaw, setOpenLaw] = useState<number | null>(null);
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
+
+  // Start Here carousel
+  const [startIdx, setStartIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const total = startHere.length;
+  const visible = [0, 1, 2].map((o) => ({ item: startHere[(startIdx + o) % total], key: (startIdx + o) % total }));
+  const ghosts = [3, 4].map((o) => ({ item: startHere[(startIdx + o) % total], key: (startIdx + o) % total }));
+  const advance = () => setStartIdx((i) => (i + 1) % total);
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => setStartIdx((i) => (i + 1) % total), 5000);
+    return () => clearInterval(id);
+  }, [paused, total]);
+
   return (
     <Layout>
       {/* Hero */}
