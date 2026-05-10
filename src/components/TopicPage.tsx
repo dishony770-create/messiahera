@@ -28,29 +28,6 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
           <p className="mt-8 font-serif text-lg leading-relaxed text-foreground/80">{intro}</p>
         </div>
 
-        <div className="mt-20 text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">Articles</p>
-          <h2 className="mt-3 font-serif text-3xl md:text-4xl">Read & Reflect</h2>
-          <div className="gold-divider mx-auto mt-6 w-24" />
-        </div>
-
-        <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-          {articles.map((a) => (
-            <Link
-              key={a.id}
-              to={`/articles/${topicSlug}/${a.id}`}
-              className="group block"
-            >
-              <h3 className="mt-4 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">
-                {a.title}
-              </h3>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
-              {a.date && (
-                <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{a.date}</p>
-              )}
-            </Link>
-          ))}
-        </div>
       </section>
     </Layout>
   );
