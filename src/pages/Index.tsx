@@ -207,17 +207,50 @@ const Index = () => {
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {startHere.map((s) => (
-              <Card key={s.to} className="group border-border bg-card p-8 shadow-soft transition-all hover:shadow-elegant">
-                <s.icon className="h-10 w-10 text-accent" strokeWidth={1.25} />
-                <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                <Link to={s.to} className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                  Begin <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Card>
-            ))}
+          <div
+            className="relative mt-12"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            {/* Ghost stack — reflections of upcoming cards peeking from behind */}
+            <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 md:block" aria-hidden>
+              {ghosts.map((g, i) => (
+                <div
+                  key={`ghost-${g.key}`}
+                  className="absolute inset-0 -z-10 transition-all duration-500"
+                  style={{
+                    transform: `translateX(${(i + 1) * 18}px) translateY(${(i + 1) * 10}px) scale(${1 - (i + 1) * 0.04})`,
+                    opacity: 0.35 - i * 0.18,
+                    filter: `blur(${i * 0.5}px)`,
+                  }}
+                >
+                  <Card className="h-full border-border bg-card p-8 shadow-soft" />
+                </div>
+              ))}
+            </div>
+
+            <div key={startIdx} className="grid animate-fade-in gap-6 md:grid-cols-3">
+              {visible.map(({ item: s, key }) => (
+                <Card key={key} className="group relative z-10 border-border bg-card p-8 shadow-soft transition-all hover:shadow-elegant">
+                  <s.icon className="h-10 w-10 text-accent" strokeWidth={1.25} />
+                  <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
+                  <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                  <Link to={s.to} className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
+                    Begin <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Card>
+              ))}
+            </div>
+
+            {/* Advance button */}
+            <button
+              type="button"
+              onClick={advance}
+              aria-label="Show next card"
+              className="absolute -right-3 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-elegant transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground md:-right-6"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
           </div>
 
         </div>
