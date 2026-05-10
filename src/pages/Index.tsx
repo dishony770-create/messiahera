@@ -76,16 +76,25 @@ const Index = () => {
   // Start Here carousel
   const [startIdx, setStartIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const total = startHere.length;
   const visible = [0, 1, 2].map((o) => ({ item: startHere[(startIdx + o) % total], key: (startIdx + o) % total }));
   const ghosts = [3, 4].map((o) => ({ item: startHere[(startIdx + o) % total], key: (startIdx + o) % total }));
   const advance = () => setStartIdx((i) => (i + 1) % total);
   const retreat = () => setStartIdx((i) => (i - 1 + total) % total);
   useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => setStartIdx((i) => (i + 1) % total), 5000);
+    const el = carouselRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  useEffect(() => {
+    if (paused || !inView) return;
+    const id = setInterval(() => setStartIdx((i) => (i + 1) % total), 4000);
     return () => clearInterval(id);
-  }, [paused, total]);
+  }, [paused, inView, total]);
 
   return (
     <Layout>
@@ -209,6 +218,7 @@ const Index = () => {
           </div>
 
           <div
+            ref={carouselRef}
             className="relative mt-12"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
