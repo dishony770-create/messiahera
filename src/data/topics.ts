@@ -5,7 +5,7 @@ import lawHero from "@/assets/law-7-justice.jpg";
 import law1 from "@/assets/law-1-belief.jpg";
 import law2 from "@/assets/law-2-blaspheme.jpg";
 import law3 from "@/assets/law-3-murder.jpg";
-import article770_1 from "@/assets/article-770-temple-1.jpg";
+import sevenSeventyHouse from "@/assets/770-house.jpg";
 import article770_2 from "@/assets/article-770-temple-2.jpg";
 import article770_3 from "@/assets/article-770-temple-3.jpg";
 
@@ -43,7 +43,7 @@ export const topics: Record<string, Topic> = {
         title: "Temple in Exile — The Master's House and the Third Temple",
         excerpt:
           "A written discourse from the Lubavitcher Rebbe, King Moshiach שליט\"א, on the unique significance of 770 Eastern Parkway.",
-        image: article770_1,
+        image: sevenSeventyHouse,
         body: `The Lubavitcher Rebbe, King Moshiach שליט"א of Lubavitch, issued a written discourse addressed to the public, in which he explains the unique significance of his synagogue — 770 in Brooklyn.
 
 Presented below is a summary of that discourse.
