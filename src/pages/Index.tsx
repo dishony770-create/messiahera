@@ -218,6 +218,7 @@ const Index = () => {
           </div>
 
           <div
+            ref={carouselRef}
             className="relative mt-12"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
