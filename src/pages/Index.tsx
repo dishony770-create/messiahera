@@ -248,9 +248,13 @@ const Index = () => {
               ))}
             </div>
 
-            <div key={startIdx} className="grid animate-fade-in gap-6 md:grid-cols-3">
-              {visible.map(({ item: s, key }) => (
-                <Card key={key} className="group relative z-10 border-border bg-card p-8 shadow-soft transition-all hover:shadow-elegant">
+            <div key={startIdx} className="grid gap-6 md:grid-cols-3">
+              {visible.map(({ item: s, key }, i) => (
+                <Card
+                  key={key}
+                  style={{ animationDelay: `${i * 120}ms`, animationFillMode: "both" }}
+                  className="group relative z-10 animate-fade-in border-border bg-card p-8 shadow-soft transition-all duration-500 hover:shadow-elegant"
+                >
                   <s.icon className="h-10 w-10 text-accent" strokeWidth={1.25} />
                   <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
                   <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
