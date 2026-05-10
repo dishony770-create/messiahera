@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Crown, Sunrise, Star, Scroll } from "lucide-react";
+import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import heroImg from "@/assets/hero-rebbe.jpg";
-import sevenSeventyHouse from "@/assets/770-house.jpg";
 
 const noahideLaws = [
   {
