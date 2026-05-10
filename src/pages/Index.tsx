@@ -80,6 +80,7 @@ const Index = () => {
   const visible = [0, 1, 2].map((o) => ({ item: startHere[(startIdx + o) % total], key: (startIdx + o) % total }));
   const ghosts = [3, 4].map((o) => ({ item: startHere[(startIdx + o) % total], key: (startIdx + o) % total }));
   const advance = () => setStartIdx((i) => (i + 1) % total);
+  const retreat = () => setStartIdx((i) => (i - 1 + total) % total);
   useEffect(() => {
     if (paused) return;
     const id = setInterval(() => setStartIdx((i) => (i + 1) % total), 5000);
