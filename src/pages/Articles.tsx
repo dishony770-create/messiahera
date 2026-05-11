@@ -2,13 +2,6 @@ import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import law1 from "@/assets/law-1-belief.jpg";
-import law2 from "@/assets/law-2-blaspheme.jpg";
-import law3 from "@/assets/law-3-murder.jpg";
-import law4 from "@/assets/law-4-steal.jpg";
-import law5 from "@/assets/law-5-family.jpg";
-import law6 from "@/assets/law-6-animals.jpg";
-import law7 from "@/assets/law-7-justice.jpg";
 
 const categories = [
   "All",
@@ -30,71 +23,7 @@ type Article = {
   date: string;
 };
 
-const articles: Article[] = [
-  {
-    id: "law-1",
-    category: "7 Noahide Laws",
-    title: "Belief in G-d",
-    excerpt: "The foundation of all morality — recognizing the One Creator of Heaven and Earth.",
-    body: "Every person is commanded to believe in the one G-d who created Heaven and Earth. This includes recognizing G-d as the only true power and rejecting all forms of idolatry. Belief in G-d is the foundation of the entire Noahide Code and the starting point for a moral and meaningful life.",
-    image: law1,
-    date: "The Seven Laws · I",
-  },
-  {
-    id: "law-2",
-    category: "7 Noahide Laws",
-    title: "Do Not Blaspheme",
-    excerpt: "Honoring the sanctity of G-d's Name in speech, in thought, and in life.",
-    body: "It is forbidden to curse or speak disrespectfully about G-d. This includes any expression that dishonors His Holy Name. Even in challenging times, one must speak of G-d with reverence. This law protects the sanctity of our relationship with the Creator and reminds us to honor Him in word and thought.",
-    image: law2,
-    date: "The Seven Laws · II",
-  },
-  {
-    id: "law-3",
-    category: "7 Noahide Laws",
-    title: "Do Not Murder",
-    excerpt: "Every human life is sacred — created in the Divine Image.",
-    body: "Taking the life of another is absolutely forbidden. Human life is sacred because every person is created in the Divine Image. This law not only prohibits murder but also teaches us to value life, pursue peace, and avoid causing harm to others in any form.",
-    image: law3,
-    date: "The Seven Laws · III",
-  },
-  {
-    id: "law-4",
-    category: "7 Noahide Laws",
-    title: "Do Not Steal",
-    excerpt: "Integrity, fairness, and respect for what belongs to others.",
-    body: "Noahides are commanded not to steal, cheat, or take anything without permission. This law applies to both individuals and societies. It forms the basis of trust and fairness in human interaction and ensures that everyone's rights and property are respected.",
-    image: law4,
-    date: "The Seven Laws · IV",
-  },
-  {
-    id: "law-5",
-    category: "7 Noahide Laws",
-    title: "Forbidden Relationships",
-    excerpt: "Guarding the moral foundation of family and society.",
-    body: "This law defines the boundaries of moral conduct. It strictly prohibits adultery, male-to-male relationships, and incestuous unions as defined by the Torah. By upholding these Divine standards, we protect the sanctity of the family unit and ensure a morally healthy and stable society.",
-    image: law5,
-    date: "The Seven Laws · V",
-  },
-  {
-    id: "law-6",
-    category: "7 Noahide Laws",
-    title: "Do Not Eat the Limb of a Living Animal",
-    excerpt: "Compassion for all creatures of the Creator.",
-    body: "It is forbidden to eat meat taken from an animal while it is still alive. This law teaches fundamental compassion and respect for all creatures. While people are permitted to eat meat, they must never cause unnecessary cruelty to living beings.",
-    image: law6,
-    date: "The Seven Laws · VI",
-  },
-  {
-    id: "law-7",
-    category: "7 Noahide Laws",
-    title: "Establish Courts of Justice",
-    excerpt: "A just society is built on Divine law applied with fairness.",
-    body: "Human society must create systems of justice. This includes setting up courts and appointing judges to apply these laws fairly and consistently. Through law and order, this command ensures peace, responsibility, and moral behavior across all communities and nations.",
-    image: law7,
-    date: "The Seven Laws · VII",
-  },
-];
+const articles: Article[] = [];
 
 const Articles = () => {
   const [active, setActive] = useState("All");
