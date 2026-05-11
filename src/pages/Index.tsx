@@ -14,6 +14,16 @@ import { SafeVideo } from "@/components/SafeVideo";
 const revealCls = (on: boolean) =>
   `transition-all duration-1000 ease-out ${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`;
 
+const noahideLawSlugs = [
+  "belief-in-god",
+  "respect-god",
+  "respect-life",
+  "respect-property",
+  "respect-family",
+  "respect-creatures",
+  "judicial-system",
+];
+
 const noahideLaws = [
   {
     num: "1",
