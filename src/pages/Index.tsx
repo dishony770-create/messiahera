@@ -79,9 +79,7 @@ const startHere = [
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
 ];
 
-import { getFeaturedArticles } from "@/data/articles";
-
-const featured = getFeaturedArticles(3);
+import { useFeaturedArticles } from "@/hooks/use-article-views";
 
 const Index = () => {
   const [openLaw, setOpenLaw] = useState<number | null>(null);
