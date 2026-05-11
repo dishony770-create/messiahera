@@ -39,6 +39,10 @@ const Article = () => {
           description: article.excerpt,
           image: article.image,
           articleSection: topic.title,
+          datePublished: article.publishedAt,
+          dateModified: article.publishedAt,
+          author: { "@type": "Organization", name: "Geulah — The Redemption" },
+          publisher: { "@type": "Organization", name: "Geulah — The Redemption", logo: { "@type": "ImageObject", url: "/og-image.jpg" } },
           inLanguage: "en-US",
         }}
       />
