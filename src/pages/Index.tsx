@@ -8,6 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import heroImg from "@/assets/hero-rebbe.jpg";
+import { useReveal } from "@/hooks/use-reveal";
+
+const revealCls = (on: boolean) =>
+  `transition-all duration-1000 ease-out ${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`;
 
 const noahideLaws = [
   {
@@ -74,6 +78,12 @@ const Index = () => {
   const [blueprintExpanded, setBlueprintExpanded] = useState(false);
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
 
+  // Smooth scroll-reveal for the welcome → yechi → video → blueprint flow
+  const welcomeReveal = useReveal<HTMLElement>();
+  const yechiReveal = useReveal<HTMLElement>();
+  const videoReveal = useReveal<HTMLElement>();
+  const blueprintReveal = useReveal<HTMLElement>();
+
   // Start Here carousel
   const [startIdx, setStartIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -119,7 +129,7 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="container py-20 md:py-28">
+      <section ref={welcomeReveal.ref} className={`container py-20 md:py-28 ${revealCls(welcomeReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">THE TIDINGS OF REDEMPTION</p>
           <div className="gold-divider mx-auto my-6 w-32" />
@@ -133,7 +143,7 @@ const Index = () => {
       </section>
 
       {/* Yechi proclamation divider */}
-      <section className="bg-primary py-12 text-primary-foreground md:py-16">
+      <section ref={yechiReveal.ref} className={`bg-primary py-12 text-primary-foreground md:py-16 ${revealCls(yechiReveal.revealed)}`}>
         <div className="container">
           <div className="mx-auto flex max-w-4xl items-center gap-4 md:gap-6">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent to-accent" />
@@ -149,7 +159,7 @@ const Index = () => {
       </section>
 
       {/* Geulah Prophecies Video */}
-      <section className="bg-gradient-parchment py-16 md:py-24">
+      <section ref={videoReveal.ref} className={`bg-gradient-parchment py-16 md:py-24 ${revealCls(videoReveal.revealed)}`}>
         <div className="container">
           <div className="mx-auto max-w-5xl text-center">
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Visions of the Geulah</p>
@@ -176,7 +186,7 @@ const Index = () => {
       </section>
 
       {/* Divine Blueprint intro */}
-      <section className="container pb-4 pt-20 md:pb-8 md:pt-28">
+      <section ref={blueprintReveal.ref} className={`container pb-4 pt-20 md:pb-8 md:pt-28 ${revealCls(blueprintReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">A Divine Blueprint</p>
           <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
