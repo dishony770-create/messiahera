@@ -18,6 +18,7 @@ import ArticleView from "./pages/ArticleView.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Auth from "./pages/Auth.tsx";
 import Admin from "./pages/Admin.tsx";
+import AdminDonations from "./pages/AdminDonations.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
