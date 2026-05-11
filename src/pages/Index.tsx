@@ -170,7 +170,7 @@ const Index = () => {
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
-          <div className="relative mx-auto mt-10 max-w-5xl overflow-hidden rounded-sm shadow-elegant ring-1 ring-accent/30">
+          <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-sm shadow-elegant ring-1 ring-accent/30">
             <SafeVideo
               src="/geulah-video.mp4"
               className="h-auto w-full"
@@ -183,16 +183,6 @@ const Index = () => {
               aria-label="Visions of the Geulah — prophecies brought to life"
               fallbackMessage="The video is currently unavailable."
             />
-            <div
-              dir="rtl"
-              lang="he"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-12 flex justify-center px-4 md:bottom-16"
-            >
-              <p className="rounded-sm bg-black/45 px-4 py-2 font-serif text-lg text-accent backdrop-blur-sm md:px-6 md:py-3 md:text-3xl [text-shadow:0_2px_8px_rgba(0,0,0,0.7)]">
-                הָקִיצוּ וְרַנְּנוּ שׁוֹכְנֵי עָפָר
-              </p>
-            </div>
           </div>
         </div>
       </section>
