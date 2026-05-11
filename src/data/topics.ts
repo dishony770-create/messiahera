@@ -112,12 +112,12 @@ Translated by Rabbi Alexander Zushe Kohn. Special thanks to Adam Leventhal for i
   },
   moshiach: {
     slug: "moshiach",
-    eyebrow: "The Anointed King",
-    title: "Moshiach",
-    subtitle: "The Redeemer of Israel and the Nations",
+    eyebrow: "The Anointed King & The Redemption",
+    title: "Moshiach & Geulah",
+    subtitle: "The Redeemer and the Dawn of a Perfected World",
     heroImage: topicMoshiach,
     intro:
-      "Moshiach is the righteous king from the House of David who will lead the world to its ultimate purpose — a time of peace, wisdom, and the universal recognition of the One Creator. Belief in his coming is one of the foundations of Jewish faith and a beacon of hope for all of humanity.",
+      "Moshiach is the righteous king from the House of David who ushers in the Geulah — the final Redemption foretold by the prophets. An era of peace, wisdom, and the universal recognition of the One Creator, when 'the earth shall be filled with the knowledge of G-d as the waters cover the sea.' Belief in his coming, and in the perfected world he reveals, is one of the foundations of Jewish faith and a beacon of hope for all of humanity.",
     articles: [
       {
         id: "science-and-moshiach",
