@@ -1,143 +1,13 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import lawBelief from "@/assets/law-1-belief.jpg";
-import topicMoshiach from "@/assets/topic-moshiach.jpg";
-
-const categories = [
-  "All",
-  "Geulah & Moshiach",
-  "7 Noahide Laws",
-  "Rebbe's Teachings",
-  "Current Events",
-  "Stories",
-  "Weekly Essays",
-];
-
-type Article = {
-  id: string;
-  category: string;
-  title: string;
-  excerpt: string;
-  body: string[];
-  image: string;
-  date: string;
-};
-
-const articles: Article[] = [
-  {
-    id: "source-of-happiness",
-    category: "7 Noahide Laws",
-    title: "The Source of Happiness",
-    excerpt:
-      "A real-life encounter with a delivery worker reveals where happiness truly begins — and how a single good deed can change a life forever.",
-    image: lawBelief,
-    date: "Story · Seven Noahide Laws",
-    body: [
-      "A logical question arises: is happiness material or spiritual? Closer to human understanding, it is material. No one can deny the fact of feeling happiness when something pleasant is done for us. But if it is a feeling, then it is spiritual!",
-      "And the most important part of these questions, as yet unanswered: where is the source of this feeling? How does one maintain spirituality within materiality? Is it possible to have it constantly and without limits?",
-      'To come closer to resolving this dilemma, let us listen to a "miracle" of today.',
-      "About two years ago, we were preparing to open a new business. This involved all the necessary expenditures of time and money, documentation, and the scrupulous selection of equipment and location. The ordered furniture and equipment began to arrive via FedEx and were temporarily stored in one of the rooms of our apartment, which was on the third floor and, by the way, without an elevator.",
-      'During the second round of lifting heavy equipment, I noticed that the same young, slender, postal worker was engaged in this unenviable and low-paying "sport." Heartily sympathizing with his labor, I decided, as a gesture of gratitude, to give him a few dollars, a bar of kosher chocolate, and, of course, not missing the moment, a Moshiach card with the Seven Laws of Noah. He was pleased and happy.',
-      "After that incident, he appeared at our place one more time with an order. And… not again until today, with another order. But with a difference in time — about two years.",
-      'Today, I was expecting a heavy package. I opened the door at the ring. I recognized him, but with difficulty. The same slender, "young" man of the same color. What had changed him? A beard — of a decent length. He greeted me joyfully and handed over my boxes. I signed and thanked him.',
-      'And suddenly he said: *"This is my mitzvah for today."* Seeing my surprised face, he continued: *"I am studying."* And laughing, he added: *"I saw an angel in a dream who told me what I must do."*',
-      'Not fully understanding the seriousness of such an unexpected transformation, I asked what his words meant. To which he replied with confidence and respect: *"You probably forgot how you once gave me a few dollars, chocolate, and a card of the Rebbe? By the way, it was him who told me what I should do. I am studying!"*',
-      "**And this answers our questions.**",
-      "Many years of searching for happiness often lead a person to its realization. It can be a rapid and short burst of emotions if they were born of material joys. It can take a long time and culminate in long-awaited and, at times, hard-earned feelings. But whatever their nature, they remain in the memory for a long time, if not forever — for a simple reason: we felt very good during that period.",
-      "So how does one grasp happiness and hold on to it? It is not difficult at all. Just as everything in this world has its source, happiness also has its beginning. And that beginning is in the Almighty, Who teaches us how to be constantly happy.",
-      "The lesson is absolutely simple and accessible to everyone — live in step with the times, concentrate on the present moment: here and now, there is work for us. And this work is holy, and no one will do it if we do not. The world needs us and is ready to accept this holiness.",
-      "As we see in our story, when the opportunity to sanctify the Name of the Almighty arises at a certain moment, one simply must not miss it. And the result is a feeling of happiness — under one condition: caring for another person.",
-      "And the unsurpassed advice for constant happiness: **one good deed, one good word, and even one good thought…** will ultimately tip the scales and lead to the full revelation of Moshiach.",
-    ],
-  },
-  {
-    id: "belief-one-name-one",
-    category: "Rebbe's Teachings",
-    title: 'The L-rd Shall Be One, and His Name One',
-    excerpt:
-      "On the future revelation of the Almighty's unity — and why it transforms not only what we know, but how we experience every moment of life.",
-    image: lawBelief,
-    date: "Essay · Rebbe's Teachings",
-    body: [
-      '"...to call upon the Name of the L-rd," and it is said, "On that day the L-rd shall be One, and His Name One."',
-      'At first glance, this prophecy is astonishing: can it be that only during the time of the Redemption "the L-rd shall be One, and His Name One"? After all, one of the foundations of our faith is the knowledge that the Creator is one and unique! The explanation is very simple: of course, even now the Almighty is One; the question is merely who believes in this!',
-      "At present, the Jewish people carry the banner of faith. In the future, every created thing will attain this knowledge. Then, after the full revelation of the Almighty's presence, the nations of the world will also understand and feel this.",
-      '**RASHI** reaches a similar conclusion to explain two different statements by our forefather Abraham (see Genesis 24:7). In one instance, Abraham calls the Almighty "the G-d of heaven," while in another, he calls Him "the G-d of heaven and the G-d of earth." Why is this so?',
-      'The essence of what Abraham meant was this: "Now He is [recognized as] the G-d of heaven and the G-d of earth because I have made His Name familiar on the lips of men. But when He took me from my father\'s house, He was the G-d of heaven but not the G-d of earth, because people did not know Him, and His Name was not familiar [i.e., known] on earth." The same applies to our subject: during the Redemption, the glory of the Almighty and His authority throughout the world will be revealed; then it will be known to all that "the L-rd is One, and His Name One."',
-      'The realization of this is more important than all levels of faith. The Lubavitcher Rebbe, King Moshiach, explains that as long as there remains anything in creation that does not fully identify with the exclusivity of the Almighty, it means that this exclusivity is not yet perfect. For exclusivity to be complete, it must be tangibly perceptible and evident in all aspects of creation. Therefore, the fact that everyone will know that "the L-rd is One, and His Name One" is particularly emphasized.',
-      'The Talmud speaks of another change in consciousness that will result from the revelation of the Almighty\'s unity. Today, we identify events happening to us as partly good and partly bad. According to Jewish law, regarding things that appear good to us, we recite the blessing "...Who is good and does good," while regarding things that appear bad to us, the blessing is "...the True Judge." Even though the Creator is the essence of good, we perceive some events as evil because we lack the capacity to endure the full intensity of the Divine good within them. But during the Redemption, we will be able to perceive all this benevolence; therefore, nothing will be considered negative by us, and we will always recite the blessing "...Who is good and does good."',
-      "**Sources:** RAMBAM's *Book of Commandments*, Positive Commandment #2; Talmud, Tractate *Pesachim* 50a and commentaries of RASHI and MAHARSHA there; *Likkutei Torah*, Portion of *Devarim* 4b; *Likkutei Sichos* Vol. 4, p. 1171, note 22.",
-    ],
-  },
-  {
-    id: "our-evolving-universe",
-    category: "Geulah & Moshiach",
-    title: "Our Evolving Universe",
-    excerpt:
-      "An ancient Jewish vision is unfolding right now. The signs of Moshiach and the Redemption — through the lens of a rapidly changing world.",
-    image: topicMoshiach,
-    date: "Essay · Moshiach & Redemption",
-    body: [
-      "**THE WORLD IS CHANGING FAST.** Science and technology are evolving at mind boggling speed. In the world of ideas, the age of reason is giving way to new age spirituality, and the outlook of science is shifting from hard-nosed materialism to higher notions of reality that include the existence of G-d and the significance of man.",
-      "In the past, earth as a global village was an eccentric's dream. Now it's an undisputed fact, as video, telecommunications and the Internet intimately connect people and communities across the world.",
-      "Three decades ago, the delicate balance between two hostile superpowers had a generation concerned about the prospect of nuclear Armageddon. Now, fears of a world war between superpowers have been diminished along with the collapse of the most extreme aspects of Communism, nuclear disarmament in many parts of the world, and the channeling of military budgets into peacetime uses. Democratic policies have begun to take hold in many dictatorships and monarchies, while economic sanctions in a global marketplace can keep the peace better than military hardball.",
-      "Of course, progress is not seen everywhere. Although human rights are flourishing in a great number of countries, some aspects of societies are failing. People are increasingly alienated from their neighbors, their families, and even themselves. Events can seem out of control, even senseless, with random acts of violence and terrorism permeating society to an unprecedented degree.",
-      "The world has never changed so significantly with such speed, but where is it headed? And how do we fit in? Or do we?",
-      "Most cultures have a view to the future, a concept of the destiny of humanity and the world. What's fascinating is the ancient Jewish vision is unfolding right now.",
-      "For the Jew who studies the teachings of the written and oral Torah, which together comprise the tradition from Sinai, the vision of the far future has always been Moshiach and Geulah. This is the Messianic Redemption of the Jewish people and the nations of the world in an everlasting era of material and spiritual well being, through a singular redeemer.",
-      'Now that the predictions of this future vision have started to come into focus, many are having trouble reconciling this faith with reality. The modern, rational and "realistic" mind starts to question: Are we to take this utopian projection seriously? Even if true, are we to believe that it\'s happening now?',
-      'But what if it really is happening now? For some this is a pretty big "if." Nonetheless even a skeptic would admit some possibility that optimism is the realistic outlook for today and tomorrow. After all, good and evil are two sides of one moral coin. If one man could start a world war to the detriment of mankind, might one man also be able to redeem mankind through championing world peace?',
-      "New outlooks have arisen before in human history and they typically meet with resistance, especially at first. Before we consider the contours of things to come, let's remember the evolution of attitudes regarding the shape of the world we are standing on now.",
-      "For centuries people were certain that the world was flat. What else could a sane person believe? When you look at the ground around you … behold! It is flat. Even the view from the top of a mountain confirmed a flat earth in all directions. Why should anyone think otherwise?",
-      'Suddenly a new understanding about our planet arose. One person proposed that the earth is round like a ball. The reactions were predictably emotional: "Insane! Stupid! Foolish!"',
-      "Gradually, however, people began to examine this new idea using their intellect instead of their emotions or ingrained personal beliefs. As the evidence steadily increased, the new idea became accepted as knowledge by most. There were still some people who remained with their certainty that the earth is flat. No amount of evidence could persuade them to let go of their mistaken belief.",
-      "There are other examples of dogmatic resistance to new facts or ideas: Based on Newtonian Physics, 18th century scientists unanimously discounted the possibility of meteorites falling from the sky. But what happened when the French countryside got pummeled by hundreds of large meteorites? Scientists around the world rejected the evidence for months and even years. Of course now we know it is true.",
-      "Similarly, for months following the Wright Brothers' successful airplane flights witnessed by hundreds of locals, there were no media reports at all and Scientific American magazine ran editorials ridiculing the idea of heavier-than-air flying machines. Even more recently, there are still people who deny that man has ever landed on the moon.",
-      '*"The more I learn, the more I realize how little I know."* In general, a thirst for knowledge with a dose of humility is enough to prepare a person for new information and different views on life.',
-      "Who among us can claim complete knowledge about such fundamental issues as the nature of G-d and man's purpose on this planet? Who might propose with certainty where the ultimate destiny of individuals and society may lie, who will take us there, and what to do while we wait?",
-      "Yet all this and more are addressed in the universal teachings of Judaism regarding Moshiach and Redemption, and will be discussed below and in subsequent articles.",
-      "Ancient Jewish prophets and sages have foreseen our current era. Their predictions, as recorded in the Jewish Bible and the rabbinic writings of the Tradition from Sinai, have been unfolding over the most recent times. Now that the stage is set, based on these sources, it is realistic to expect that Moshiach will soon enter the global arena.",
-      'The Alter Rebbe, the first leader of the Chabad Lubavitch Chassidic dynasty, once explained to a group of his students, *"The Moshiach you\'re waiting for will never come; And the Moshiach that\'s coming, you don\'t want."*',
-      "Once we know what we are looking for we can be in tune with Moshiach's call, even before the Redemption is fully realized.",
-      "Moshiach comes for the atheist, and for the believer. He comes for the agnostic, the religious, and for all religions. Within the religions, he will address the fervent and the lax alike. All will experience the redemption in their level and in their way. It will be a common redemption but with different shades of meaning for each person.",
-      "What does it mean for an atheist to be redeemed by G-d? Atheism has a kernel of religious truth. Very often the atheist's problem is that a Biblical G-d seems to have human dimensions and frailties, like anger, jealousy, and regret. Such qualities seem quite inconsistent with a transcendent, omnipotent and omniscient entity for which the whole universe is smaller than a tiny speck. A person with such beliefs is ready for the infinite aspect of G-d, and rejects any trivialization of Divinity.",
-      'As one sage responded to an atheist, *"The G-d that you don\'t believe in, I don\'t believe in either."*',
-      "Yet this sage did believe, both in G-d and in the promised redeemer. In fact the two are inextricably linked. Moses Maimonides codified 13 Principles of Faith that form the core and essence of Jewish belief. Without any of these, there is no Judaism. These principles include G-d's existence, infinity, non-corporeality, awareness, and concern for our actions. They include the permanence of G-d's will as expressed in the Torah, and the justice of his rewards and punishments. And it includes believing Moshiach will come and that the dead will rise.",
-      "The following is a brief outline of what Judaism teaches regarding Moshiach and redemption: As the Messianic Redemption unfolds, the tradition from Sinai predicts peace, prosperity, health, and harmony within the individual, society, and the environment.",
-      "The Jews will all be gathered to Israel, and their Holy Temple rebuilt in Jerusalem. The Torah will be observed in full. The dead of previous generations are to live again, souls in bodies, eternally.",
-      "G-dliness will be revealed within this physical world and all humanity will pursue and attain the knowledge of their creator with great joy and delight.",
-      "Moshiach will not come to disrupt man's life or to create world upheaval. Everything that is good about life will remain and become enhanced as the era of the Redemption progresses. On the other hand the negativity, fear, hatred, pettiness, greed, violence and so on that is also part of our daily context will diminish and in fact disappear.",
-      "The coming of Moshiach is something to look forward to for everyone, except of course those people who are so committed to negativity that when it disappears there will be nothing left of their lives to reap in a world of good.",
-      "**Footnote:** Maimonides, one of the greatest Jewish scholars of all time, was a generational leader and court physician to Sultans in the 13th Century. He is best known today for his authoritative magnum opus, *Mishnah Torah*, that was the first codification of Jewish Law.",
-    ],
-  },
-];
-
-// Renders **bold** and *italic* markers inline.
-const renderInline = (text: string) => {
-  const parts: React.ReactNode[] = [];
-  const regex = /\*\*([^*]+)\*\*|\*([^*]+)\*/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  let key = 0;
-  while ((m = regex.exec(text)) !== null) {
-    if (m.index > last) parts.push(text.slice(last, m.index));
-    if (m[1]) parts.push(<strong key={key++} className="font-semibold text-primary">{m[1]}</strong>);
-    else if (m[2]) parts.push(<em key={key++}>{m[2]}</em>);
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) parts.push(text.slice(last));
-  return parts;
-};
+import { articles, categories } from "@/data/articles";
 
 const Articles = () => {
   const [active, setActive] = useState("All");
-  const [openId, setOpenId] = useState<string | null>(null);
   const filtered = active === "All" ? articles : articles.filter((a) => a.category === active);
-  const open = articles.find((a) => a.id === openId) ?? null;
 
   return (
     <Layout>
@@ -178,48 +48,29 @@ const Articles = () => {
 
         <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((a) => (
-            <article key={a.id} className="group cursor-pointer" onClick={() => setOpenId(a.id)}>
-              <div className="aspect-[4/3] overflow-hidden bg-muted">
-                <img
-                  src={a.image}
-                  alt={a.title}
-                  loading="lazy"
-                  width={1024}
-                  height={768}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <p className="mt-4 text-xs uppercase tracking-widest text-accent">{a.category}</p>
-              <h2 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">
-                {a.title}
-              </h2>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
-              <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{a.date}</p>
-            </article>
+            <Link key={a.id} to={`/articles/${a.id}`} className="group block">
+              <article>
+                <div className="aspect-[4/3] overflow-hidden bg-muted">
+                  <img
+                    src={a.image}
+                    alt={a.title}
+                    loading="lazy"
+                    width={1024}
+                    height={768}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <p className="mt-4 text-xs uppercase tracking-widest text-accent">{a.category}</p>
+                <h2 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">
+                  {a.title}
+                </h2>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
+                <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{a.date}</p>
+              </article>
+            </Link>
           ))}
         </div>
       </section>
-
-      <Dialog open={open !== null} onOpenChange={(o) => !o && setOpenId(null)}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-          {open && (
-            <>
-              <div className="-mx-6 -mt-6 aspect-[4/3] overflow-hidden">
-                <img src={open.image} alt={open.title} className="h-full w-full object-cover" />
-              </div>
-              <DialogHeader>
-                <p className="text-xs uppercase tracking-[0.3em] text-accent">{open.category}</p>
-                <DialogTitle className="font-serif text-3xl text-primary">{open.title}</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-5 font-serif text-base leading-relaxed text-foreground/80">
-                {open.body.map((p, i) => (
-                  <p key={i}>{renderInline(p)}</p>
-                ))}
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </Layout>
   );
 };
