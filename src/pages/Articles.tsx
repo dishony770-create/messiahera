@@ -72,6 +72,17 @@ const Articles = () => {
 
   return (
     <Layout>
+      <Seo
+        title="Articles — Read &amp; Reflect"
+        description="Essays, stories, and weekly inspiration on the Geulah, the Rebbe King Moshiach, the Seven Noahide Laws, and the Rebbe's teachings."
+        canonicalPath="/articles"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Articles — Read & Reflect",
+          inLanguage: "en-US",
+        }}
+      />
       <section className="container py-20 md:py-28">
         <div className="text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">The Library</p>

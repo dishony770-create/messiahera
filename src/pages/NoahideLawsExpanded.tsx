@@ -24,6 +24,11 @@ const NoahideLawsExpanded = () => {
 
   return (
     <Layout>
+      <Seo
+        title="The Seven Noahide Laws — Expanded"
+        description="An in-depth look at the Seven Noahide Laws given by G-d to all humanity through Noah and reaffirmed at Sinai — the moral foundation of a redeemed world."
+        canonicalPath="/seven-laws/expanded"
+      />
       <article className="bg-gradient-parchment">
         <header className="container pt-16 pb-10 md:pt-24 md:pb-14 text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">
