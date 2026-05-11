@@ -57,8 +57,8 @@ export const Seo = ({
 
     const desc = description.length > 158 ? description.slice(0, 155) + "…" : description;
 
-    setMeta('meta[name="description"]', "content", desc);
-    setMeta('meta[name="robots"]', "content", noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+    setMeta("name", "description", desc);
+    setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
 
     const origin = typeof window !== "undefined" ? window.location.origin : "";
     const path = canonicalPath ?? pathname;
@@ -67,18 +67,18 @@ export const Seo = ({
 
     setLink("canonical", url);
 
-    setMeta('meta[property="og:title"]', "content", fullTitle);
-    setMeta('meta[property="og:description"]', "content", desc);
-    setMeta('meta[property="og:type"]', "content", type);
-    setMeta('meta[property="og:url"]', "content", url);
-    setMeta('meta[property="og:image"]', "content", imgUrl);
-    setMeta('meta[property="og:site_name"]', "content", SITE_NAME);
-    setMeta('meta[property="og:locale"]', "content", "en_US");
+    setMeta("property", "og:title", fullTitle);
+    setMeta("property", "og:description", desc);
+    setMeta("property", "og:type", type);
+    setMeta("property", "og:url", url);
+    setMeta("property", "og:image", imgUrl);
+    setMeta("property", "og:site_name", SITE_NAME);
+    setMeta("property", "og:locale", "en_US");
 
-    setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
-    setMeta('meta[name="twitter:title"]', "content", fullTitle);
-    setMeta('meta[name="twitter:description"]', "content", desc);
-    setMeta('meta[name="twitter:image"]', "content", imgUrl);
+    setMeta("name", "twitter:card", "summary_large_image");
+    setMeta("name", "twitter:title", fullTitle);
+    setMeta("name", "twitter:description", desc);
+    setMeta("name", "twitter:image", imgUrl);
 
     // JSON-LD
     const existing = document.head.querySelector<HTMLScriptElement>(
