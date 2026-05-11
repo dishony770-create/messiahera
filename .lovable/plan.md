@@ -1,7 +1,1 @@
-## מטרה
-להוסיף תוכן מורחב באנגלית על 7 מצוות בני נח (מתוך 7 מסמכי Google שסופקו) בדף נפרד ארוך עם עוגנים, ולקשר אליו מה-Dialog הקיים בעמוד הבית.
-
-## מה ייבנה
-
-### 1. נתוני התוכן — `src/data/noahideExpanded.ts` (חדש)
-מערך של 7 אובייקטים, אחד לכל מצווה, מבוסס על המסמכים שהמשתמש ס
+החלפת ה-placeholder של מצווה #4 ב-`src/data/noahideExpanded.ts` עם הטקסט המלא של "Respect for Others' Rights and Property — Do Not Steal" מהמסמך שסופק (כותרת, subtitle, ושלושה סעיפים: The Core Principle, Practical Implementation, A Slightly Deeper Look).
