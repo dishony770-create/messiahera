@@ -48,12 +48,12 @@ const Donate = () => {
     const amount = custom ? customNum : presetAmount;
 
     if (!amount || amount <= 0) {
-      toast.error("בחר סכום תרומה");
+      toast.error("Please choose a donation amount");
       return;
     }
 
     if (mode === "monthly" && custom) {
-      toast.error("לתרומה חודשית יש לבחור סכום מהאפשרויות");
+      toast.error("For monthly donations, please choose one of the preset amounts");
       return;
     }
 
@@ -76,11 +76,11 @@ const Donate = () => {
 
       const { data, error } = await supabase.functions.invoke("create-donation-checkout", { body });
       if (error || !data?.clientSecret) {
-        throw new Error(error?.message || "שגיאה בפתיחת התשלום");
+        throw new Error(error?.message || "Could not open payment");
       }
       setClientSecret(data.clientSecret);
     } catch (e: any) {
-      toast.error(e.message || "שגיאה ביצירת התשלום");
+      toast.error(e.message || "Could not create payment");
     } finally {
       setLoading(false);
     }
@@ -94,18 +94,18 @@ const Donate = () => {
   return (
     <Layout>
       <Seo
-        title="תרומה — הדלק נר"
-        description="תמכו בהפצת בשורת הגאולה ושבע מצוות בני נח. כל תרומה מקרבת את הגאולה השלמה."
+        title="Donate — Light a Candle"
+        description="Support the spreading of the message of Geulah and the Seven Noahide Laws. Every donation brings the Complete Redemption closer."
         canonicalPath="/donate"
       />
       <PaymentTestModeBanner />
-      <section className="container py-20 md:py-28" dir="rtl">
+      <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-2xl text-center">
           <Heart className="mx-auto h-10 w-10 text-burgundy" strokeWidth={1.25} />
-          <h1 className="mt-6 font-serif text-5xl md:text-6xl">תרומה</h1>
+          <h1 className="mt-6 font-serif text-5xl md:text-6xl">Donate</h1>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-            הצטרפו לשליחות הקדושה של הפצת בשורת הגאולה ושבע מצוות בני נח לכל באי עולם.
+            Join the sacred mission of spreading the message of Geulah and the Seven Noahide Laws to all of humanity.
           </p>
         </div>
 
@@ -122,7 +122,7 @@ const Donate = () => {
                     currency === c ? "bg-primary text-primary-foreground" : "text-foreground/70"
                   )}
                 >
-                  {c === "ils" ? "שקל ₪" : "דולר $"}
+                  {c === "ils" ? "ILS ₪" : "USD $"}
                 </button>
               ))}
             </div>
@@ -136,7 +136,7 @@ const Donate = () => {
                   mode === "one_time" ? "bg-primary text-primary-foreground" : "text-foreground/70"
                 )}
               >
-                חד-פעמי
+                One-time
               </button>
               <button
                 onClick={() => { setMode("monthly"); setCustom(""); if (selectedIdx === null) setSelectedIdx(1); }}
@@ -145,11 +145,11 @@ const Donate = () => {
                   mode === "monthly" ? "bg-primary text-primary-foreground" : "text-foreground/70"
                 )}
               >
-                חודשי
+                Monthly
               </button>
             </div>
 
-            <p className="mt-6 text-xs uppercase tracking-widest text-accent">בחר סכום</p>
+            <p className="mt-6 text-xs uppercase tracking-widest text-accent">Choose an amount</p>
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {presets.map((p, i) => (
                 <button
@@ -172,7 +172,7 @@ const Donate = () => {
                 <Input
                   type="number"
                   min="1"
-                  placeholder={`סכום אחר (${symbol})`}
+                  placeholder={`Other amount (${symbol})`}
                   value={custom}
                   onChange={(e) => { setCustom(e.target.value); setSelectedIdx(null); }}
                 />
@@ -181,14 +181,14 @@ const Donate = () => {
 
             <div className="mt-6 space-y-3">
               <Input
-                placeholder="שם מלא (אופציונלי)"
+                placeholder="Full name (optional)"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 maxLength={100}
               />
               <Input
                 type="email"
-                placeholder="אימייל (אופציונלי, לקבלה)"
+                placeholder="Email (optional, for receipt)"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 maxLength={255}
@@ -201,13 +201,13 @@ const Donate = () => {
               className="mt-6 w-full bg-burgundy text-burgundy-foreground hover:bg-burgundy/90"
               onClick={handleSubmit}
             >
-              <Lock className="ml-2 h-4 w-4" />
-              {loading ? "טוען..." : `תרום ${mode === "monthly" ? "חודשי" : "עכשיו"}`}
+              <Lock className="mr-2 h-4 w-4" />
+              {loading ? "Loading..." : `Donate ${mode === "monthly" ? "monthly" : "now"}`}
             </Button>
 
             <div className="mt-4 flex items-center justify-center gap-2 text-center font-sans text-xs text-muted-foreground">
               <ShieldCheck className="h-4 w-4" />
-              <span>תשלום מאובטח · Stripe · כרטיסי אשראי, Apple Pay, Google Pay</span>
+              <span>Secure payment · Stripe · Credit cards, Apple Pay, Google Pay</span>
             </div>
           </div>
         </div>
@@ -219,8 +219,8 @@ const Donate = () => {
           <div className="relative my-8 w-full max-w-xl rounded-sm bg-background shadow-elegant">
             <button
               onClick={() => setClientSecret(null)}
-              className="absolute left-3 top-3 z-10 rounded-full bg-background p-2 shadow hover:bg-muted"
-              aria-label="סגור"
+              className="absolute right-3 top-3 z-10 rounded-full bg-background p-2 shadow hover:bg-muted"
+              aria-label="Close"
             >
               <X className="h-4 w-4" />
             </button>
