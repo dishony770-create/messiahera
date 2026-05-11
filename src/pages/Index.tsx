@@ -173,13 +173,12 @@ const Index = () => {
             <video
               src="/geulah-video.mp4"
               className="h-auto w-full"
-              autoPlay
-              muted
               loop
               playsInline
               controls
               preload="metadata"
-              aria-label="Visions of the Geulah — prophecies brought to life"
+              poster=""
+              aria-label="Visions of the Geulah — prophecies brought to life with narration"
             />
           </div>
         </div>
