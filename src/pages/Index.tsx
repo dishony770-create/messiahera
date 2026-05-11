@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import heroImg from "@/assets/hero-rebbe.jpg";
 import { useReveal } from "@/hooks/use-reveal";
+import { SafeVideo } from "@/components/SafeVideo";
 
 const revealCls = (on: boolean) =>
   `transition-all duration-1000 ease-out ${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`;
@@ -170,7 +171,7 @@ const Index = () => {
           </div>
 
           <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-sm shadow-elegant ring-1 ring-accent/30">
-            <video
+            <SafeVideo
               src="/geulah-video.mp4"
               className="h-auto w-full"
               autoPlay
@@ -180,6 +181,7 @@ const Index = () => {
               controls
               preload="metadata"
               aria-label="Visions of the Geulah — prophecies brought to life"
+              fallbackMessage="The video is currently unavailable."
             />
           </div>
         </div>
