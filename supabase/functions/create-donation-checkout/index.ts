@@ -53,7 +53,11 @@ Deno.serve(async (req) => {
       if (!prices.data.length) throw new Error("Price not found");
       sessionPayload.line_items = [{ price: prices.data[0].id, quantity: 1 }];
       sessionPayload.subscription_data = {
-        metadata: { type: "donation", ...(donorName && { donor_name: donorName }) },
+        metadata: {
+          type: "donation",
+          ...(donorEmail && { donor_email: donorEmail }),
+          ...(donorName && { donor_name: donorName }),
+        },
       };
     } else {
       if (!amountInCents) throw new Error("amountInCents required for one-time donations");
