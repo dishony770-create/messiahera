@@ -79,11 +79,9 @@ const startHere = [
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
 ];
 
-const featured = [
-  { cat: "Geulah & Moshiach", title: "[PLACEHOLDER: Featured article title]", excerpt: "[PLACEHOLDER: A short, evocative summary of the article…]" },
-  { cat: "The Rebbe", title: "[PLACEHOLDER: Featured article title]", excerpt: "[PLACEHOLDER: A short, evocative summary of the article…]" },
-  { cat: "7 Noahide Laws", title: "[PLACEHOLDER: Featured article title]", excerpt: "[PLACEHOLDER: A short, evocative summary of the article…]" },
-];
+import { getFeaturedArticles } from "@/data/articles";
+
+const featured = getFeaturedArticles(3);
 
 const Index = () => {
   const [openLaw, setOpenLaw] = useState<number | null>(null);
@@ -371,20 +369,27 @@ const Index = () => {
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {featured.map((a, i) => (
-            <article key={i} className="group">
-              <div className="aspect-[4/3] overflow-hidden bg-muted">
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/10 to-accent/10 font-serif text-sm italic text-muted-foreground">
-                  [PLACEHOLDER IMAGE]
+          {featured.map((a) => (
+            <Link key={a.id} to={`/articles/${a.id}`} className="group block">
+              <article>
+                <div className="aspect-[4/3] overflow-hidden bg-muted">
+                  <img
+                    src={a.image}
+                    alt={a.title}
+                    loading="lazy"
+                    width={1024}
+                    height={768}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-              </div>
-              <p className="mt-4 text-xs uppercase tracking-widest text-accent">{a.cat}</p>
-              <h3 className="mt-2 font-serif text-2xl leading-snug">{a.title}</h3>
-              <p className="mt-2 font-sans text-sm text-muted-foreground">{a.excerpt}</p>
-              <Link to="/articles" className="mt-4 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary group-hover:text-accent">
-                Read <ArrowRight className="h-4 w-4" />
-              </Link>
-            </article>
+                <p className="mt-4 text-xs uppercase tracking-widest text-accent">{a.category}</p>
+                <h3 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">{a.title}</h3>
+                <p className="mt-2 font-sans text-sm text-muted-foreground">{a.excerpt}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary group-hover:text-accent">
+                  Read <ArrowRight className="h-4 w-4" />
+                </span>
+              </article>
+            </Link>
           ))}
         </div>
 

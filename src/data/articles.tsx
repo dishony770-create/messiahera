@@ -9,6 +9,10 @@ export type Article = {
   body: string[];
   image: string;
   date: string;
+  /** ISO date the article was published — used for "new this week" sorting. */
+  publishedAt: string;
+  /** Lifetime view count — used to surface most-viewed articles. */
+  views: number;
 };
 
 export const articles: Article[] = [
@@ -20,6 +24,8 @@ export const articles: Article[] = [
       "A real-life encounter with a delivery worker reveals where happiness truly begins — and how a single good deed can change a life forever.",
     image: lawBelief,
     date: "Story · Seven Noahide Laws",
+    publishedAt: "2026-05-08",
+    views: 1240,
     body: [
       "A logical question arises: is happiness material or spiritual? Closer to human understanding, it is material. No one can deny the fact of feeling happiness when something pleasant is done for us. But if it is a feeling, then it is spiritual!",
       "And the most important part of these questions, as yet unanswered: where is the source of this feeling? How does one maintain spirituality within materiality? Is it possible to have it constantly and without limits?",
@@ -46,6 +52,8 @@ export const articles: Article[] = [
       "On the future revelation of the Almighty's unity — and why it transforms not only what we know, but how we experience every moment of life.",
     image: lawBelief,
     date: "Essay · Rebbe's Teachings",
+    publishedAt: "2026-03-22",
+    views: 3580,
     body: [
       '"...to call upon the Name of the L-rd," and it is said, "On that day the L-rd shall be One, and His Name One."',
       'At first glance, this prophecy is astonishing: can it be that only during the time of the Redemption "the L-rd shall be One, and His Name One"? After all, one of the foundations of our faith is the knowledge that the Creator is one and unique! The explanation is very simple: of course, even now the Almighty is One; the question is merely who believes in this!',
@@ -65,6 +73,8 @@ export const articles: Article[] = [
       "An ancient Jewish vision is unfolding right now. The signs of Moshiach and the Redemption — through the lens of a rapidly changing world.",
     image: topicMoshiach,
     date: "Essay · Moshiach & Redemption",
+    publishedAt: "2026-01-15",
+    views: 5210,
     body: [
       "**THE WORLD IS CHANGING FAST.** Science and technology are evolving at mind boggling speed. In the world of ideas, the age of reason is giving way to new age spirituality, and the outlook of science is shifting from hard-nosed materialism to higher notions of reality that include the existence of G-d and the significance of man.",
       "In the past, earth as a global village was an eccentric's dream. Now it's an undisputed fact, as video, telecommunications and the Internet intimately connect people and communities across the world.",
@@ -131,4 +141,19 @@ export const renderInline = (text: string): React.ReactNode[] => {
   }
   if (last < text.length) parts.push(text.slice(last));
   return parts;
+};
+
+/**
+ * Returns articles sorted with this-week's posts first (newest first),
+ * followed by the rest ordered by view count (most viewed first).
+ */
+export const getFeaturedArticles = (limit = 3, now: Date = new Date()): Article[] => {
+  const weekAgo = now.getTime() - 7 * 24 * 60 * 60 * 1000;
+  const fresh = articles
+    .filter((a) => new Date(a.publishedAt).getTime() >= weekAgo)
+    .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
+  const rest = articles
+    .filter((a) => new Date(a.publishedAt).getTime() < weekAgo)
+    .sort((a, b) => b.views - a.views);
+  return [...fresh, ...rest].slice(0, limit);
 };
