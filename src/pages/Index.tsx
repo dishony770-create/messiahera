@@ -79,14 +79,13 @@ const startHere = [
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
 ];
 
-import { getFeaturedArticles } from "@/data/articles";
-
-const featured = getFeaturedArticles(3);
+import { useFeaturedArticles } from "@/hooks/use-article-views";
 
 const Index = () => {
   const [openLaw, setOpenLaw] = useState<number | null>(null);
   const [blueprintExpanded, setBlueprintExpanded] = useState(false);
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
+  const { featured } = useFeaturedArticles(3);
 
   // Smooth scroll-reveal for the welcome → yechi → video → blueprint flow
   const welcomeReveal = useReveal<HTMLElement>();
