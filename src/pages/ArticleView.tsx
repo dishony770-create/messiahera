@@ -40,6 +40,11 @@ const ArticleView = () => {
           description: article.excerpt,
           image: article.image,
           articleSection: article.category,
+          datePublished: article.publishedAt,
+          dateModified: article.publishedAt,
+          author: { "@type": "Organization", name: "Geulah — The Redemption" },
+          publisher: { "@type": "Organization", name: "Geulah — The Redemption", logo: { "@type": "ImageObject", url: "/og-image.jpg" } },
+          mainEntityOfPage: `/articles/${article.id}`,
           inLanguage: "en-US",
         }}
       />
