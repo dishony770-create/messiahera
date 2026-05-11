@@ -78,6 +78,12 @@ const Index = () => {
   const [blueprintExpanded, setBlueprintExpanded] = useState(false);
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
 
+  // Smooth scroll-reveal for the welcome → yechi → video → blueprint flow
+  const welcomeReveal = useReveal<HTMLElement>();
+  const yechiReveal = useReveal<HTMLElement>();
+  const videoReveal = useReveal<HTMLElement>();
+  const blueprintReveal = useReveal<HTMLElement>();
+
   // Start Here carousel
   const [startIdx, setStartIdx] = useState(0);
   const [paused, setPaused] = useState(false);
