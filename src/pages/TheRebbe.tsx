@@ -71,6 +71,22 @@ const sections: { title: string; paragraphs: string[] }[] = [
 const TheRebbe = () => {
   return (
     <Layout>
+      <Seo
+        title="The Rebbe — King Moshiach"
+        description="The life, vision, and global leadership of the Lubavitcher Rebbe, Rabbi Menachem M. Schneerson — the leader of our generation and his call for the Redemption."
+        image={rebbePortrait}
+        type="profile"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Rabbi Menachem Mendel Schneerson",
+          alternateName: "The Lubavitcher Rebbe",
+          birthDate: "1902-04-18",
+          birthPlace: "Nikolaev, Ukraine",
+          jobTitle: "Seventh Rebbe of Chabad-Lubavitch",
+          image: rebbePortrait,
+        }}
+      />
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">The Leader of Our Generation</p>
