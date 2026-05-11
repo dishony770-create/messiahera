@@ -19,15 +19,14 @@ type SeoProps = {
 const SITE_NAME = "Geulah — The Redemption";
 const DEFAULT_IMAGE = "/og-image.jpg";
 
-const setMeta = (selector: string, attr: string, value: string) => {
-  let el = document.head.querySelector<HTMLMetaElement>(selector);
+const setMeta = (key: "name" | "property", keyValue: string, content: string) => {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${key}="${keyValue}"]`);
   if (!el) {
     el = document.createElement("meta");
-    const [key, val] = selector.replace(/[\[\]"]/g, "").split("=");
-    el.setAttribute(key, val);
+    el.setAttribute(key, keyValue);
     document.head.appendChild(el);
   }
-  el.setAttribute(attr, value);
+  el.setAttribute("content", content);
 };
 
 const setLink = (rel: string, href: string) => {
