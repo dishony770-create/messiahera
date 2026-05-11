@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -11,7 +11,7 @@ import Articles from "./pages/Articles.tsx";
 import Donate from "./pages/Donate.tsx";
 import About from "./pages/About.tsx";
 import Moshiach from "./pages/Moshiach.tsx";
-import Geulah from "./pages/Geulah.tsx";
+
 import SevenSeventy from "./pages/SevenSeventy.tsx";
 import Article from "./pages/Article.tsx";
 import ArticleView from "./pages/ArticleView.tsx";
@@ -34,7 +34,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/the-rebbe" element={<TheRebbe />} />
           <Route path="/moshiach" element={<Moshiach />} />
-          <Route path="/geulah" element={<Geulah />} />
+          <Route path="/geulah" element={<Navigate to="/moshiach" replace />} />
           <Route path="/770" element={<SevenSeventy />} />
           <Route path="/seven-laws" element={<SevenLaws />} />
           <Route path="/seven-laws/expanded" element={<NoahideLawsExpanded />} />
