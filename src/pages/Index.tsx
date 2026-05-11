@@ -14,6 +14,16 @@ import { SafeVideo } from "@/components/SafeVideo";
 const revealCls = (on: boolean) =>
   `transition-all duration-1000 ease-out ${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`;
 
+const noahideLawSlugs = [
+  "belief-in-god",
+  "respect-god",
+  "respect-life",
+  "respect-property",
+  "respect-family",
+  "respect-creatures",
+  "judicial-system",
+];
+
 const noahideLaws = [
   {
     num: "1",
@@ -244,13 +254,25 @@ const Index = () => {
       <Dialog open={openLaw !== null} onOpenChange={(o) => !o && setOpenLaw(null)}>
         <DialogContent className="max-w-2xl">
           {active && (
-            <DialogHeader>
-              <p className="font-serif text-4xl text-accent">{active.num}</p>
-              <DialogTitle className="font-serif text-3xl text-primary">{active.title}</DialogTitle>
-              <DialogDescription className="pt-4 font-serif text-base leading-relaxed text-foreground/80">
-                {active.full}
-              </DialogDescription>
-            </DialogHeader>
+            <>
+              <DialogHeader>
+                <p className="font-serif text-4xl text-accent">{active.num}</p>
+                <DialogTitle className="font-serif text-3xl text-primary">{active.title}</DialogTitle>
+                <DialogDescription className="pt-4 font-serif text-base leading-relaxed text-foreground/80">
+                  {active.full}
+                </DialogDescription>
+              </DialogHeader>
+              <div className="mt-6 flex justify-end">
+                <Link
+                  to={`/seven-laws/expanded#${noahideLawSlugs[openLaw!]}`}
+                  onClick={() => setOpenLaw(null)}
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-accent hover:text-accent/80"
+                >
+                  Read full
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </>
           )}
         </DialogContent>
       </Dialog>

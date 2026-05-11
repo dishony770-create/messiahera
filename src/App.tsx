@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import TheRebbe from "./pages/TheRebbe.tsx";
 import SevenLaws from "./pages/SevenLaws.tsx";
+import NoahideLawsExpanded from "./pages/NoahideLawsExpanded.tsx";
 import Articles from "./pages/Articles.tsx";
 import Donate from "./pages/Donate.tsx";
 import About from "./pages/About.tsx";
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/geulah" element={<Geulah />} />
           <Route path="/770" element={<SevenSeventy />} />
           <Route path="/seven-laws" element={<SevenLaws />} />
+          <Route path="/seven-laws/expanded" element={<NoahideLawsExpanded />} />
           <Route path="/articles" element={<Articles />} />
           <Route path="/articles/:topic/:id" element={<Article />} />
           <Route path="/donate" element={<Donate />} />
