@@ -52,6 +52,8 @@ export const articles: Article[] = [
       "On the future revelation of the Almighty's unity — and why it transforms not only what we know, but how we experience every moment of life.",
     image: lawBelief,
     date: "Essay · Rebbe's Teachings",
+    publishedAt: "2026-03-22",
+    views: 3580,
     body: [
       '"...to call upon the Name of the L-rd," and it is said, "On that day the L-rd shall be One, and His Name One."',
       'At first glance, this prophecy is astonishing: can it be that only during the time of the Redemption "the L-rd shall be One, and His Name One"? After all, one of the foundations of our faith is the knowledge that the Creator is one and unique! The explanation is very simple: of course, even now the Almighty is One; the question is merely who believes in this!',
