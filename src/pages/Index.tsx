@@ -10,9 +10,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import heroImg from "@/assets/hero-rebbe.jpg";
 import { useReveal } from "@/hooks/use-reveal";
 
-const revealCls = (on: boolean, delay = 0) =>
-  `transition-all duration-1000 ease-out ${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}` +
-  (delay ? ` [transition-delay:${delay}ms]` : "");
+const revealCls = (on: boolean) =>
+  `transition-all duration-1000 ease-out ${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`;
 
 const noahideLaws = [
   {
