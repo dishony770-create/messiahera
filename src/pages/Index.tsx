@@ -171,7 +171,7 @@ const Index = () => {
           </div>
 
           <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-sm shadow-elegant ring-1 ring-accent/30">
-            <video
+            <SafeVideo
               src="/geulah-video.mp4"
               className="h-auto w-full"
               autoPlay
@@ -181,6 +181,7 @@ const Index = () => {
               controls
               preload="metadata"
               aria-label="Visions of the Geulah — prophecies brought to life"
+              fallbackMessage="The video is currently unavailable."
             />
           </div>
         </div>
