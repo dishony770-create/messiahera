@@ -175,6 +175,7 @@ const Index = () => {
               src="/geulah-video.mp4"
               className="h-auto w-full"
               autoPlay
+              muted
               loop
               playsInline
               controls
