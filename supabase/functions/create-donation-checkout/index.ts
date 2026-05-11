@@ -42,6 +42,7 @@ Deno.serve(async (req) => {
       ...(donorEmail && { customer_email: donorEmail }),
       metadata: {
         type: "donation",
+        ...(donorEmail && { donor_email: donorEmail }),
         ...(donorName && { donor_name: donorName }),
       },
     };
