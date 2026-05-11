@@ -73,6 +73,8 @@ export const articles: Article[] = [
       "An ancient Jewish vision is unfolding right now. The signs of Moshiach and the Redemption — through the lens of a rapidly changing world.",
     image: topicMoshiach,
     date: "Essay · Moshiach & Redemption",
+    publishedAt: "2026-01-15",
+    views: 5210,
     body: [
       "**THE WORLD IS CHANGING FAST.** Science and technology are evolving at mind boggling speed. In the world of ideas, the age of reason is giving way to new age spirituality, and the outlook of science is shifting from hard-nosed materialism to higher notions of reality that include the existence of G-d and the significance of man.",
       "In the past, earth as a global village was an eccentric's dream. Now it's an undisputed fact, as video, telecommunications and the Internet intimately connect people and communities across the world.",
