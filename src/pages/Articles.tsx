@@ -4,6 +4,7 @@ import { Seo } from "@/components/Seo";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import lawBelief from "@/assets/law-1-belief.jpg";
+import topicMoshiach from "@/assets/topic-moshiach.jpg";
 
 const categories = [
   "All",
