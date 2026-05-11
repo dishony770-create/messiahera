@@ -1,6 +1,10 @@
 import lawBelief from "@/assets/law-1-belief.jpg";
 import topicMoshiach from "@/assets/topic-moshiach.jpg";
 import sourceOfHappiness from "@/assets/article-source-of-happiness.jpg";
+import scienceVsTorah from "@/assets/article-science-vs-torah.jpg";
+import scienceAndMoshiach from "@/assets/article-science-moshiach.jpg";
+import oneNameOne from "@/assets/article-one-name-one.jpg";
+import evolvingUniverse from "@/assets/article-evolving-universe.jpg";
 
 export type Article = {
   id: string;
@@ -23,7 +27,7 @@ export const articles: Article[] = [
     title: "Does Science Contradict the Torah?",
     excerpt:
       "Why the apparent conflicts between Torah and science dissolve under closer examination — and what the Rebbe taught about the true relationship between the two.",
-    image: topicMoshiach,
+    image: scienceVsTorah,
     date: "Essay · Rebbe's Teachings",
     publishedAt: "2026-05-11",
     views: 0,
@@ -42,7 +46,7 @@ export const articles: Article[] = [
     title: "Science and the Coming of Moshiach",
     excerpt:
       "How the Zohar's prophecy of 'springs of wisdom from below' unfolds through modern science — three pathways by which technology prepares the world for the Messianic Era.",
-    image: topicMoshiach,
+    image: scienceAndMoshiach,
     date: "Essay · Moshiach & Redemption",
     publishedAt: "2026-05-11",
     views: 0,
@@ -102,7 +106,7 @@ export const articles: Article[] = [
     title: 'The L-rd Shall Be One, and His Name One',
     excerpt:
       "On the future revelation of the Almighty's unity — and why it transforms not only what we know, but how we experience every moment of life.",
-    image: lawBelief,
+    image: oneNameOne,
     date: "Essay · Rebbe's Teachings",
     publishedAt: "2026-03-22",
     views: 3580,
@@ -123,7 +127,7 @@ export const articles: Article[] = [
     title: "Our Evolving Universe",
     excerpt:
       "An ancient Jewish vision is unfolding right now. The signs of Moshiach and the Redemption — through the lens of a rapidly changing world.",
-    image: topicMoshiach,
+    image: evolvingUniverse,
     date: "Essay · Moshiach & Redemption",
     publishedAt: "2026-01-15",
     views: 5210,
