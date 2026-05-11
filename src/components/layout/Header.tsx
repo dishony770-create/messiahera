@@ -6,8 +6,7 @@ import { Button } from "@/components/ui/button";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/the-rebbe", label: "The Rebbe" },
-  { to: "/moshiach", label: "Moshiach" },
-  { to: "/geulah", label: "Geulah" },
+  { to: "/moshiach", label: "Moshiach & Geulah" },
   { to: "/770", label: "770" },
   { to: "/seven-laws", label: "7 Noahide Laws" },
   { to: "/articles", label: "Articles" },
