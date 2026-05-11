@@ -46,6 +46,11 @@ export const Footer = () => {
         </div>
 
         <div className="gold-divider mt-12" />
+        <p className="mt-8 text-center font-serif text-base italic leading-relaxed text-accent md:text-lg">
+          Long live our Master, our Teacher and our Rebbe,
+          <br />
+          the King Messiah, forever
+        </p>
         <p className="mt-6 text-center font-sans text-xs uppercase tracking-[0.3em] text-primary-foreground/60">
           © {new Date().getFullYear()} · [PLACEHOLDER: Organization name] · All rights reserved
         </p>
