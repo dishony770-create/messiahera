@@ -91,19 +91,24 @@ export const noahideLawsExpanded: NoahideLawExpanded[] = [
   {
     num: "4",
     slug: "respect-property",
-    title: "Respect the Property of Others",
+    title: "Respect for Others' Rights and Property",
     subtitle: "Do Not Steal",
     shortNav: "Do Not Steal",
     sections: [
       {
-        heading: "Note",
+        heading: "The Core Principle",
         body:
-          "Expanded text for this law was not yet provided. The summary below is the placeholder used elsewhere on the site.",
+          "G-d has granted each person ownership over his money and possessions, and no one is permitted to take them away from him. This includes also the prohibition to withhold payment, and the prohibition to kidnap a person, young or old.",
       },
       {
-        heading: "Summary",
+        heading: "Practical Implementation",
         body:
-          "Noahides are commanded not to steal, cheat, or take anything without permission. This law applies to both individuals and societies. It forms the basis of trust and fairness in human interaction and ensures that everyone's rights and property are respected.",
+          "A strict prohibition of stealing, robbing, or taking another person's possessions by force, fraud, or any other illegal way. Sensitivity to another person's money and property inspires us also to do acts of charity and kindness.",
+      },
+      {
+        heading: "A Slightly Deeper Look",
+        body:
+          "Since our sustenance comes from G-d, we should seek to earn it honestly and with dignity, and not through false means. To violate the property of others through robbery or deceit is a fundamental attack on their humanity. This breeds anarchy and plunges mankind into the depths of selfishness and cruelty.\n\nIt was for this sin, above all, that the Flood was brought upon the world.",
       },
     ],
   },
