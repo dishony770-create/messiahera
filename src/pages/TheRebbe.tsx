@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
+import { Seo } from "@/components/Seo";
 import rebbePortrait from "@/assets/rebbe-portrait.jpg";
 
 const sections: { title: string; paragraphs: string[] }[] = [
