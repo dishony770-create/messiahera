@@ -4,10 +4,12 @@ import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { articles, renderInline } from "@/data/articles";
+import { useTrackArticleView } from "@/hooks/use-article-views";
 
 const ArticleView = () => {
   const { id = "" } = useParams();
   const article = articles.find((a) => a.id === id);
+  useTrackArticleView(article?.id);
 
   if (!article) {
     return (
