@@ -10,7 +10,7 @@ export const Footer = () => {
           <div className="md:col-span-2">
             <h3 className="font-serif text-2xl">Geulah</h3>
             <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-primary-foreground/75">
-              [PLACEHOLDER: A short, elegant tagline about the mission of the site — to share the message of the Geulah and the Seven Noahide Laws with all humanity.]
+              Preparing humanity for a new era of peace, purpose, and Divine unity
             </p>
           </div>
 
