@@ -121,6 +121,18 @@ const Index = () => {
 
   return (
     <Layout>
+      <Seo
+        title="The Redemption Has Begun"
+        description="A dignified guide to the Geulah, the Rebbe King Moshiach, and the Seven Noahide Laws given to all humanity. Essays, stories, and weekly inspiration for seekers in the United States and beyond."
+        canonicalPath="/"
+        image={heroImg}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Geulah — The Redemption",
+          inLanguage: "en-US",
+        }}
+      />
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
