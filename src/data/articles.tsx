@@ -24,6 +24,8 @@ export const articles: Article[] = [
       "A real-life encounter with a delivery worker reveals where happiness truly begins — and how a single good deed can change a life forever.",
     image: lawBelief,
     date: "Story · Seven Noahide Laws",
+    publishedAt: "2026-05-08",
+    views: 1240,
     body: [
       "A logical question arises: is happiness material or spiritual? Closer to human understanding, it is material. No one can deny the fact of feeling happiness when something pleasant is done for us. But if it is a feeling, then it is spiritual!",
       "And the most important part of these questions, as yet unanswered: where is the source of this feeling? How does one maintain spirituality within materiality? Is it possible to have it constantly and without limits?",
