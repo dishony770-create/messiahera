@@ -14,13 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      article_views: {
+        Row: {
+          article_id: string
+          updated_at: string
+          views: number
+        }
+        Insert: {
+          article_id: string
+          updated_at?: string
+          views?: number
+        }
+        Update: {
+          article_id?: string
+          updated_at?: string
+          views?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      increment_article_view: { Args: { _article_id: string }; Returns: number }
     }
     Enums: {
       [_ in never]: never
