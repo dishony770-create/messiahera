@@ -9,6 +9,10 @@ export type Article = {
   body: string[];
   image: string;
   date: string;
+  /** ISO date the article was published — used for "new this week" sorting. */
+  publishedAt: string;
+  /** Lifetime view count — used to surface most-viewed articles. */
+  views: number;
 };
 
 export const articles: Article[] = [
