@@ -178,7 +178,7 @@ const Index = () => {
               controls
               preload="metadata"
               poster=""
-              aria-label="Visions of the Geulah — prophecies brought to life with narration"
+              aria-label="Visions of the Geulah — prophecies brought to life with gentle ambient sounds and music"
             />
           </div>
         </div>
