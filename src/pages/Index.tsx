@@ -140,7 +140,7 @@ const Index = () => {
             <span className="text-accent text-lg" aria-hidden>✦</span>
             <p className="text-center font-serif text-base italic leading-relaxed text-accent md:text-xl">
               Long live our Master, our Teacher and our Rebbe,<br />
-              the King Messiah, forever and ever
+              the King Messiah, forever
             </p>
             <span className="text-accent text-lg" aria-hidden>✦</span>
             <span className="h-px flex-1 bg-gradient-to-l from-transparent to-accent" />
