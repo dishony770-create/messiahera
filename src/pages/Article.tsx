@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
+import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { getArticle } from "@/data/topics";
@@ -11,6 +12,7 @@ const Article = () => {
   if (!found) {
     return (
       <Layout>
+        <Seo title="Article not found" description="The article you're looking for could not be found." noindex />
         <section className="container py-32 text-center">
           <h1 className="font-serif text-4xl">Article not found</h1>
           <Link to="/" className="mt-6 inline-block text-accent underline">
@@ -25,6 +27,21 @@ const Article = () => {
 
   return (
     <Layout>
+      <Seo
+        title={article.title}
+        description={article.excerpt}
+        image={article.image}
+        type="article"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: article.title,
+          description: article.excerpt,
+          image: article.image,
+          articleSection: topic.title,
+          inLanguage: "en-US",
+        }}
+      />
       <article className="container py-16 md:py-24">
         <div className="mx-auto max-w-3xl">
           <Button variant="ghost" asChild className="mb-8 -ml-3">

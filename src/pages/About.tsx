@@ -1,8 +1,14 @@
 import { Layout } from "@/components/layout/Layout";
+import { Seo } from "@/components/Seo";
 
 const About = () => {
   return (
     <Layout>
+      <Seo
+        title="About — Our Mission"
+        description="Who we are and why this site exists: a dignified guide to the Geulah, the Rebbe King Moshiach, and the Seven Noahide Laws — offered to all humanity."
+        canonicalPath="/about"
+      />
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">Our Mission</p>

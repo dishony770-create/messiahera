@@ -28,7 +28,7 @@ export const Header = () => {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {nav.map((n) => (
             <NavLink
               key={n.to}
@@ -49,17 +49,20 @@ export const Header = () => {
         </nav>
 
         <button
-          className="md:hidden"
-          aria-label="Toggle menu"
+          type="button"
+          className="rounded-sm p-2 text-foreground/80 transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background md:hidden"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
           onClick={() => setOpen((s) => !s)}
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background md:hidden">
-          <nav className="container flex flex-col py-4">
+        <div id="mobile-nav" className="border-t border-border bg-background md:hidden">
+          <nav aria-label="Mobile" className="container flex flex-col py-4">
             {nav.map((n) => (
               <NavLink
                 key={n.to}

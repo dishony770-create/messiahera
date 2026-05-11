@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
+import { Seo } from "@/components/Seo";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import lawBelief from "@/assets/law-1-belief.jpg";
@@ -71,6 +72,17 @@ const Articles = () => {
 
   return (
     <Layout>
+      <Seo
+        title="Articles — Read &amp; Reflect"
+        description="Essays, stories, and weekly inspiration on the Geulah, the Rebbe King Moshiach, the Seven Noahide Laws, and the Rebbe's teachings."
+        canonicalPath="/articles"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Articles — Read & Reflect",
+          inLanguage: "en-US",
+        }}
+      />
       <section className="container py-20 md:py-28">
         <div className="text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">The Library</p>

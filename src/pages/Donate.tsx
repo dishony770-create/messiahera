@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
+import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,6 +16,11 @@ const Donate = () => {
 
   return (
     <Layout>
+      <Seo
+        title="Donate — Light a Candle"
+        description="Support the spreading of the Rebbe's message of Geulah and the Seven Noahide Laws. Every contribution brings the Redemption closer."
+        canonicalPath="/donate"
+      />
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-2xl text-center">
           <Heart className="mx-auto h-10 w-10 text-burgundy" strokeWidth={1.25} />
