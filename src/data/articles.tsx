@@ -1,5 +1,6 @@
 import lawBelief from "@/assets/law-1-belief.jpg";
 import topicMoshiach from "@/assets/topic-moshiach.jpg";
+import sourceOfHappiness from "@/assets/article-source-of-happiness.jpg";
 
 export type Article = {
   id: string;
@@ -73,7 +74,7 @@ export const articles: Article[] = [
     title: "The Source of Happiness",
     excerpt:
       "A real-life encounter with a delivery worker reveals where happiness truly begins — and how a single good deed can change a life forever.",
-    image: lawBelief,
+    image: sourceOfHappiness,
     date: "Story · Seven Noahide Laws",
     publishedAt: "2026-05-08",
     views: 1240,
