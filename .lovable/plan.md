@@ -1,66 +1,65 @@
-# תוכנית: דף תרומות מאובטח – שלב אחר שלב
+## מטרה
 
-המטרה: לקבל תרומות חד-פעמיות וחודשיות בצורה מאובטחת, ללא אחסון פרטי כרטיס אשראי באתר, עם קבלות ומעקב בסיסי.
+לתעד באופן אמין כל תרומה (חד-פעמית או חודשית) בתוך מסד הנתונים ע"י Stripe Webhook, ולהוסיף דשבורד אדמין שמציג סיכומים והיסטוריה.
 
-## ארכיטקטורה (קצרה)
+## מה ייבנה
 
-```text
-משתמש → דף /donate → Edge Function (create-checkout)
-                          ↓
-                        Stripe Checkout (מאובטח, PCI)
-                          ↓
-                  Webhook → DB (טבלת donations)
-                          ↓
-                    דף /donate/success
-```
+### 1. מסד נתונים — טבלת `donations`
 
-כל פרטי התשלום מוקלדים בעמוד של Stripe – האתר שלנו לא נוגע במספרי כרטיס. זה הסטנדרט המאובטח ביותר.
+עמודות עיקריות:
+- `stripe_session_id` / `stripe_subscription_id` / `stripe_invoice_id` — מזהי Stripe
+- `donor_email`, `donor_name`
+- `amount` (יחידה ראשית, למשל ₪/$), `currency`, `mode` (`one_time` / `monthly`)
+- `status` (`succeeded`, `failed`, `refunded`, …)
+- `environment` (`sandbox` / `live`)
+- `metadata` (jsonb) + `created_at`
 
-## שלבים
+הגנת RLS:
+- אורחים — אין גישה.
+- אדמינים בלבד — קריאה (דרך הפונקציה `has_role` הקיימת).
+- כתיבה רק דרך `service_role` בתוך ה-Webhook.
 
-### שלב 1 – הפעלת Lovable Cloud
-תשתית בק-אנד (DB, Edge Functions, Secrets) – חובה לתשלומים. אאשר איתך לפני ההפעלה.
+אינדקסים על `created_at`, `donor_email`, `environment`.
 
-### שלב 2 – הפעלת Stripe Payments המובנה של Lovable
-ללא צורך בחשבון Stripe מראש או במפתחות API. נקבל סביבת test מיידית לבדיקות, ואחר כך תאשר את החשבון ל-live.
+### 2. Edge Function: `payments-webhook`
 
-### שלב 3 – יצירת מוצרי תרומה
-- תרומה חד-פעמית בסכום חופשי (custom amount)
-- סכומים מוגדרים מראש: $18 / $36 / $72 / $180
-- אופציה לתרומה חודשית חוזרת
+- מקבל POST מ-Stripe עם `?env=sandbox` או `?env=live`.
+- מאמת חתימה דרך `verifyWebhook` הקיים ב-`_shared/stripe.ts`.
+- מטפל באירועים:
+  - `checkout.session.completed` — תרומה חד-פעמית הצליחה ⇒ INSERT.
+  - `invoice.payment_succeeded` — חיוב חודשי מוצלח (גם הראשון וגם חוזרים) ⇒ INSERT.
+  - `invoice.payment_failed` — תיעוד כישלון.
+  - `charge.refunded` — עדכון סטטוס ל-`refunded`.
+- אידמפוטנטיות: `upsert` לפי `stripe_invoice_id` / `stripe_session_id` כדי שמשלוחים חוזרים לא יכפילו רשומות.
+- מחזיר 200 גם לאירועים לא מטופלים.
 
-### שלב 4 – טבלת donations ב-DB
-שמירת רשומה לכל תרומה: סכום, מטבע, סטטוס, אימייל תורם, תאריך, session_id.
-RLS: רק admin יכול לקרוא; insert רק מה-webhook (service role).
+הערה: ה-Webhook כבר רשום אוטומטית ע"י Lovable Cloud ומוכוון ל-`payments-webhook` עם `PAYMENTS_SANDBOX_WEBHOOK_SECRET` קיים.
 
-### שלב 5 – דף /donate
-- בחירת סכום + סוג (חד-פעמי/חודשי)
-- שדה אימייל
-- כפתור "Donate Securely" → קורא ל-Edge Function שיוצר Checkout Session ומפנה ל-Stripe
-- אזורי trust: "Secured by Stripe", "256-bit SSL", הסבר על ניכוי מס (אם רלוונטי)
-- נגישות מלאה + SEO תואם לשאר האתר
+### 3. עדכון `create-donation-checkout`
 
-### שלב 6 – Edge Functions
-- `create-donation-checkout` – יוצר Checkout Session (CORS, ולידציית zod על סכום ואימייל)
-- `stripe-webhook` – מאמת חתימה, רושם תרומה ב-DB
-- `verify-donation` – מאפשר לדף ההצלחה לאמת שהתשלום עבר
+הוספת שדות ל-metadata של ה-session ושל ה-subscription כדי שה-Webhook יוכל לתייג כראוי:
+- `type: "donation"` (כבר קיים)
+- `donor_email`, `donor_name` (כדי לא להסתמך רק על Stripe Customer)
 
-### שלב 7 – דפי /donate/success ו-/donate/cancel
-אישור ויזואלי, הודעה שקבלה תישלח באימייל.
+### 4. דשבורד אדמין — `/admin/donations`
 
-### שלב 8 – בדיקות במצב test
-כרטיסי בדיקה של Stripe (4242…). נוודא: תשלום מוצלח, נכשל, חודשי, webhook נרשם, רשומה ב-DB.
+עמוד חדש מאחורי הרשאת admin (כמו `/admin` הקיים):
+- כרטיסי סיכום: סה"כ תרומות (₪ ו-$ בנפרד), מספר תורמים ייחודיים, ממוצע, תרומות החודש.
+- טבלת תרומות אחרונות (תאריך, תורם, סכום, מטבע, סוג, סטטוס, סביבה).
+- סינון לפי טווח תאריכים, סביבה, סוג (חד-פעמי/חודשי).
+- כפתור הורדת CSV.
 
-### שלב 9 – מעבר ל-live
-אימות חשבון Stripe ב-onboarding שלהם.
+קישור מ-`/admin` הקיים ל-`/admin/donations`.
 
-## אבטחה (מובנה בתוכנית)
-- אין אחסון כרטיסי אשראי – הכל ב-Stripe (PCI-DSS Level 1)
-- Webhook עם אימות חתימה
-- ולידציית קלט עם zod (סכום מינ'/מקס', אימייל תקין)
-- RLS על טבלת donations
-- Secrets (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET) ב-Cloud, לא בקוד
-- HTTPS בלבד, CORS מוגדר נכון
+## פרטים טכניים
 
-## מה אני צריך ממך עכשיו
-אישור להתחיל **שלב 1: הפעלת Lovable Cloud**. אחרי שהיא פעילה, אריץ בדיקת התאמה ונמשיך ל-Stripe.
+- ה-Webhook לא מצריך עדכון `supabase/config.toml` (משתמש ב-`verify_jwt = false` כברירת מחדל של Lovable).
+- כל הסכומים נשמרים ביחידה הראשית (Stripe מחזיר ב-cents/agorot — נמיר עם בדיקת מטבעות אפס-עשרוניות).
+- ה-`environment` מועבר דרך ה-query string ב-URL של ה-Webhook ונשמר בכל רשומה.
+- בדיקה: לאחר deploy, אפעיל את ה-Webhook ידנית עם payload לדוגמה דרך `curl_edge_functions` ואוודא שנוצרה רשומה.
+
+## מה לא כלול בשלב הזה
+
+- שליחת קבלות במייל לתורמים (אפשר להוסיף בנפרד עם Resend).
+- ניהול ביטול מנויי תרומה דרך הדשבורד (כרגע רק תצוגה).
+- מעבר ל-live payments (זה צעד נפרד שהזכרתי קודם).

@@ -113,6 +113,9 @@ const Admin = () => {
           </div>
           <div className="flex gap-2">
             <Button asChild variant="outline">
+              <Link to="/admin/donations">Donations</Link>
+            </Button>
+            <Button asChild variant="outline">
               <Link to="/articles">View Articles</Link>
             </Button>
             <Button onClick={signOut} variant="outline">
