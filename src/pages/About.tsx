@@ -5,21 +5,48 @@ const About = () => {
   return (
     <Layout>
       <Seo
-        title="About — Our Mission"
-        description="Who we are and why this site exists: a dignified guide to the Geulah, the Rebbe King Moshiach, and the Seven Noahide Laws — offered to all humanity."
+        title="About Us — A Vision for a Perfected World"
+        description="Our mission is to share the universal message of the Redemption (Geulah) and the Seven Noahide Laws with every person on Earth, inspired by the vision of the Lubavitcher Rebbe."
         canonicalPath="/about"
       />
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">Our Mission</p>
-          <h1 className="mt-4 font-serif text-5xl md:text-6xl">About</h1>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">About Us</p>
+          <h1 className="mt-4 font-serif text-5xl md:text-6xl">A Vision for a Perfected World</h1>
           <div className="gold-divider mx-auto mt-8 w-32" />
         </div>
 
-        <div className="mx-auto mt-12 max-w-2xl space-y-6 font-serif text-lg leading-relaxed text-foreground/85">
-          <p>[PLACEHOLDER: Who is behind this site, why it exists, and the spirit in which it is offered to all humanity.]</p>
-          <p>[PLACEHOLDER: A second paragraph about the vision and values that guide the work.]</p>
-          <p>[PLACEHOLDER: How to get in touch.]</p>
+        <div className="mx-auto mt-12 max-w-2xl space-y-10 font-serif text-lg leading-relaxed text-foreground/85">
+          <div>
+            <h2 className="font-serif text-3xl text-burgundy">Our Mission</h2>
+            <p className="mt-4">
+              Our mission is to share the universal message of the Redemption (Geulah) and the Seven Noahide Laws with every person on Earth. We believe, as the Lubavitcher Rebbe taught, that the world is on the threshold of a new era—an era of peace, wisdom, and Divine awareness. Through education and practical action, we aim to prepare humanity to welcome the King Messiah.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-3xl text-burgundy">The Prophet of Our Generation</h2>
+            <p className="mt-4">
+              At the heart of our work is the vision of the Lubavitcher Rebbe, Rabbi Menachem M. Schneerson. The Rebbe, the foremost Jewish leader and prophet of our time, dedicated his life to reaching every soul, Jewish and non-Jewish alike. He taught us that our generation is the last generation of exile and the first generation of Redemption. His "Childhood Vision" of a world without war or suffering is becoming a reality before our eyes.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-3xl text-burgundy">What We Believe</h2>
+            <p className="mt-4">
+              We believe that the world is a "balance scale," and every single person has the power to tip it toward good. G-d gave humanity a divine blueprint for morality: the Seven Noahide Laws. By observing these laws, every individual becomes a partner in creation, helping to transform the world into a home for the Divine.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-3xl text-burgundy">Join the Journey</h2>
+            <p className="mt-4">
+              This site is a resource for those seeking meaning, purpose, and a connection to the unfolding Redemption. Whether you are here to learn about the Seven Noahide Laws, discover the Rebbe's teachings, or take upon yourself a new act of kindness—you are a vital part of this global transformation.
+            </p>
+            <p className="mt-6 text-center font-serif text-xl italic text-burgundy">
+              The time is now. One good deed will change the world forever.
+            </p>
+          </div>
         </div>
       </section>
     </Layout>
