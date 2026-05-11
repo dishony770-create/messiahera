@@ -79,11 +79,9 @@ const startHere = [
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
 ];
 
-const featured = [
-  { cat: "Geulah & Moshiach", title: "[PLACEHOLDER: Featured article title]", excerpt: "[PLACEHOLDER: A short, evocative summary of the article…]" },
-  { cat: "The Rebbe", title: "[PLACEHOLDER: Featured article title]", excerpt: "[PLACEHOLDER: A short, evocative summary of the article…]" },
-  { cat: "7 Noahide Laws", title: "[PLACEHOLDER: Featured article title]", excerpt: "[PLACEHOLDER: A short, evocative summary of the article…]" },
-];
+import { getFeaturedArticles } from "@/data/articles";
+
+const featured = getFeaturedArticles(3);
 
 const Index = () => {
   const [openLaw, setOpenLaw] = useState<number | null>(null);
