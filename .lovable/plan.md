@@ -1,36 +1,31 @@
-## Why you don't see them
+## Generate 5 Jewish, modest, dignified article images
 
-The topic pages (`/moshiach`, `/geulah`, `/770`, `/seven-laws`) use `TopicPage.tsx`, which currently renders **only** the hero (eyebrow, title, subtitle, intro). It does not render any list of articles — not the topic's own `articles` array (in `src/data/topics.ts`) and not articles from the Library (`src/data/articles.tsx`).
+Create 5 new AI images, all in the same cohesive editorial style — dark cinematic backgrounds, gold and burgundy palette, warm light, painterly cinematic atmosphere, **strictly modest and respectful Jewish religious aesthetic**.
 
-The Library articles only appear on `/articles` and in the "From the Library" section on the home page.
+### Modesty & style guardrails (applied to every image)
 
-## Plan: surface Library articles inside each topic page
+- No human figures with visible faces; if people appear, show them from behind, in silhouette, or as distant figures
+- All people fully clothed in modest, traditional attire (long sleeves, head coverings, dark suits/long dresses) — never modern casual or revealing clothing
+- No women shown alone; if female figures appear, only modest silhouettes from a distance
+- No imagery of G-d, angels, or any divine depiction
+- No mixed-dancing, no bright commercial colors, no cartoonish style
+- Reverent, contemplative, museum-quality painterly photography — never flashy
+- 16:9 aspect ratio, 1600×896 px, saved as JPG to `src/assets/`
 
-Add an "Articles" section at the bottom of `TopicPage.tsx` that pulls relevant articles from the Library and renders them with the same card style used on `/articles`.
+### The 5 images
 
-### Topic → Library category mapping
+| # | Article | Concept |
+|---|---|---|
+| 1 | **The L-rd Shall Be One, and His Name One** | An open Torah scroll on a vintage wooden bimah, golden light falling on the Hebrew letters, deep dark background, soft candle glow nearby. No people. |
+| 2 | **Our Evolving Universe** | The Old City of Jerusalem at dawn — Temple Mount and the Western Wall area in golden light, soft starfield/cosmos fading above into the sky. No people, contemplative scale. |
+| 3 | **Moshiach Comes for All** | An ancient stone path leading toward the gates of the Old City of Jerusalem at first light. A few small distant silhouettes of modestly-dressed figures (men in long coats and hats) walking together toward the gates, viewed from behind. |
+| 4 | **Science and the Coming of Moshiach** | Still life: an antique brass telescope and an open holy Hebrew book side by side on a dark wooden desk, warm candlelight, gold dust particles in the air. No people. |
+| 5 | **Does Science Contradict the Torah?** | An antique brass balance scale on a dark wooden surface — one pan holds an open Hebrew sefer, the other holds vintage scientific instruments (compass, hourglass, parchment with diagrams). The scale is perfectly balanced, golden lighting. No people. |
 
-| Topic page    | Library categories shown                  |
-|---------------|-------------------------------------------|
-| `/moshiach`   | `Geulah & Moshiach`                       |
-| `/geulah`     | `Geulah & Moshiach`                       |
-| `/770`        | `Rebbe's Teachings`, `Geulah & Moshiach`  |
-| `/seven-laws` | `7 Noahide Laws`                          |
+### After generation
 
-(The mapping is defined per topic slug, so it's easy to tweak.)
+- Import each new image in `src/data/articles.tsx`
+- Replace the `image:` field of each of the 5 articles
+- Keep the existing image for `The Source of Happiness` (already updated)
 
-### Sorting & limit
-
-Sorted using the same logic as the home page: this-week's articles first (newest first), then the rest by view count. Show up to 6 cards with a "View all articles" link to `/articles` filtered by the relevant category.
-
-### Section design
-
-- Heading: "Articles on {Topic Title}" with the existing eyebrow/serif styling and a gold divider.
-- Responsive grid: 1 col on mobile, 2 on md, 3 on lg — matches `/articles`.
-- Each card links to `/articles/:id` (existing route).
-- If no articles match, the section is hidden.
-
-### Files touched
-
-- `src/components/TopicPage.tsx` — add the new section + helper that filters & sorts articles by category list.
-- No data changes; the existing per-topic `articles` array in `topics.ts` stays as-is (used for the SEO/intro structure only).
+No layout, component, or routing changes — data-only.
