@@ -142,3 +142,18 @@ export const renderInline = (text: string): React.ReactNode[] => {
   if (last < text.length) parts.push(text.slice(last));
   return parts;
 };
+
+/**
+ * Returns articles sorted with this-week's posts first (newest first),
+ * followed by the rest ordered by view count (most viewed first).
+ */
+export const getFeaturedArticles = (limit = 3, now: Date = new Date()): Article[] => {
+  const weekAgo = now.getTime() - 7 * 24 * 60 * 60 * 1000;
+  const fresh = articles
+    .filter((a) => new Date(a.publishedAt).getTime() >= weekAgo)
+    .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
+  const rest = articles
+    .filter((a) => new Date(a.publishedAt).getTime() < weekAgo)
+    .sort((a, b) => b.views - a.views);
+  return [...fresh, ...rest].slice(0, limit);
+};
