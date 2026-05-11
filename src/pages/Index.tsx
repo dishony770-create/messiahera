@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Sunrise, Star, 
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 
 import { Layout } from "@/components/layout/Layout";
+import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
