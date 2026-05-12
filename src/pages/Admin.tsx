@@ -111,7 +111,10 @@ const Admin = () => {
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
             <h1 className="mt-2 font-serif text-4xl md:text-5xl">Article Views</h1>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <Link to="/admin/articles">Articles</Link>
+            </Button>
             <Button asChild variant="outline">
               <Link to="/admin/donations">Donations</Link>
             </Button>
