@@ -141,17 +141,7 @@ const Index = () => {
           />
         </div>
 
-        {/* Floating sparkles */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-[5]">
-          <span className="sparkle-dot" style={{ top: "18%", left: "12%", animationDelay: "0s" }} />
-          <span className="sparkle-dot" style={{ top: "28%", left: "82%", animationDelay: "0.6s" }} />
-          <span className="sparkle-dot" style={{ top: "44%", left: "20%", animationDelay: "1.2s" }} />
-          <span className="sparkle-dot" style={{ top: "60%", left: "88%", animationDelay: "1.8s" }} />
-          <span className="sparkle-dot" style={{ top: "72%", left: "34%", animationDelay: "0.4s" }} />
-          <span className="sparkle-dot" style={{ top: "36%", left: "62%", animationDelay: "2.4s" }} />
-          <span className="sparkle-dot" style={{ top: "82%", left: "70%", animationDelay: "1.4s" }} />
-          <span className="sparkle-dot" style={{ top: "14%", left: "48%", animationDelay: "2.0s" }} />
-        </div>
+
 
         <div className="container flex min-h-[100vh] flex-col items-center justify-end pb-8 text-center text-primary-foreground md:pb-12">
           <h1 className="max-w-4xl animate-bloom-in font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
