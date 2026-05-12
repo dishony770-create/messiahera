@@ -93,6 +93,7 @@ export const articles: Article[] = [
     date: "Essay · Moshiach & Redemption",
     publishedAt: "2026-05-11",
     views: 0,
+    topicSlug: "moshiach",
     body: [
       "G-d created the world 5,786 years ago. But the world was never meant to remain as it was at the moment of creation — forever unchanged.",
       'The **Zohar** — the foundational text of Jewish mysticism — writes that in the year 5,600 of the Jewish calendar (1840 CE), *"the gates of wisdom from above and the springs of wisdom from below will open,"* and the world will begin its preparation for the Seventh Millennium.',
@@ -125,6 +126,7 @@ export const articles: Article[] = [
     date: "Story · Seven Noahide Laws",
     publishedAt: "2026-05-08",
     views: 1240,
+    topicSlug: "seven-laws",
     body: [
       "A logical question arises: is happiness material or spiritual? Closer to human understanding, it is material. No one can deny the fact of feeling happiness when something pleasant is done for us. But if it is a feeling, then it is spiritual!",
       "And the most important part of these questions, as yet unanswered: where is the source of this feeling? How does one maintain spirituality within materiality? Is it possible to have it constantly and without limits?",
@@ -174,6 +176,7 @@ export const articles: Article[] = [
     date: "Essay · Moshiach & Redemption",
     publishedAt: "2026-01-15",
     views: 5210,
+    topicSlug: "moshiach",
     body: [
       "**THE WORLD IS CHANGING FAST.** Science and technology are evolving at mind boggling speed. In the world of ideas, the age of reason is giving way to new age spirituality, and the outlook of science is shifting from hard-nosed materialism to higher notions of reality that include the existence of G-d and the significance of man.",
       "In the past, earth as a global village was an eccentric's dream. Now it's an undisputed fact, as video, telecommunications and the Internet intimately connect people and communities across the world.",
