@@ -166,27 +166,6 @@ The Seventh Millennium — in Jewish thought, history spans 7,000 years; the sev
 
 Pirkei Avot — "Ethics of the Fathers," a tractate of the Mishnah containing moral and spiritual teachings`,
       },
-      {
-        id: "who",
-        title: "Who is Moshiach?",
-        excerpt: "A descendant of King David, anointed to lead the world to the perfection promised by the prophets.",
-        body: "Moshiach (literally, 'the Anointed One') is a human leader, a descendant of King David through his son Solomon. He will be a master of Torah, a tzaddik, and a king who restores the Davidic dynasty. He will gather the Jewish people from exile, rebuild the Holy Temple in Jerusalem, and usher in an era when the entire world recognizes the One G-d.",
-        image: topicMoshiach,
-      },
-      {
-        id: "signs",
-        title: "Signs of His Coming",
-        excerpt: "The prophets describe a generation in which the world is ready for revelation.",
-        body: "Our sages taught that in the generation of Moshiach's coming, the world will undergo profound change — both in spiritual longing and in material abundance. Knowledge will spread, technology will connect humanity, and a deep yearning for meaning will rise. The Rebbe taught that we are that generation, and that the work of Moshiach has already begun.",
-        image: topicMoshiach,
-      },
-      {
-        id: "role",
-        title: "Our Role",
-        excerpt: "Each good deed brings the Redemption closer.",
-        body: "The Rambam writes that one should always view the world as evenly balanced — and that a single mitzvah can tip the scales for the entire world. Every act of kindness, every moment of Torah study, every encounter with another human being is an opportunity to reveal the inner light of creation and to hasten the complete and final Redemption.",
-        image: topicMoshiach,
-      },
     ],
   },
   geulah: {
@@ -197,29 +176,7 @@ Pirkei Avot — "Ethics of the Fathers," a tractate of the Mishnah containing mo
     heroImage: topicGeulah,
     intro:
       "The Geulah — the final Redemption — is the era the prophets have foretold for thousands of years. A time when war ends, suffering ceases, and the world is filled with the knowledge of G-d as the waters cover the sea. It is not a distant dream, but the destination toward which all of history has been moving.",
-    articles: [
-      {
-        id: "vision",
-        title: "The Prophetic Vision",
-        excerpt: "Swords beaten into plowshares, the wolf dwelling with the lamb, the earth filled with knowledge.",
-        body: "Isaiah, Jeremiah, and the other prophets paint a luminous picture of the world to come: an age of universal peace, where nations no longer learn war, where every person sits in safety beneath their vine and fig tree, and where the deepest mysteries of Torah are revealed to all. The Geulah is the unveiling of the world as it was always meant to be.",
-        image: topicGeulah,
-      },
-      {
-        id: "now",
-        title: "The Time is Now",
-        excerpt: "The Rebbe declared that we have entered the days of Moshiach — and the work of refinement is complete.",
-        body: "On the 28th of Nissan 5751, the Rebbe stated clearly that the time of the Redemption has arrived, and that all that remains is to open our eyes and welcome it. The Rebbe called on every Jew, and every righteous person of the nations, to live with the awareness of the Geulah — to study its laws, to speak of it, and to act upon it.",
-        image: topicGeulah,
-      },
-      {
-        id: "live",
-        title: "Living Geulah",
-        excerpt: "How to bring the light of the Redemption into daily life.",
-        body: "Living Geulah means greeting each day with hope, treating every person as a partner in revealing G-dliness, learning the deeper teachings of Chassidut, and acting with kindness even when the world feels dark. The light of Moshiach is not only in the future — it is already shining, waiting to be received.",
-        image: topicGeulah,
-      },
-    ],
+    articles: [],
   },
   "seven-laws": {
     slug: "seven-laws",
@@ -229,29 +186,7 @@ Pirkei Avot — "Ethics of the Fathers," a tractate of the Mishnah containing mo
     heroImage: lawHero,
     intro:
       "In 1991, the Lubavitcher Rebbe, Rabbi Menachem M. Schneerson, King Messiah — the preeminent prophet and Jewish leader of our generation — proclaimed that we are entering the Messianic Era. He taught that every good deed done now will reveal infinite good and untold blessings. By observing these seven living principles, you participate in the creation of a new world; a world without war, injustice, or suffering — restoring the world to its original state of perfection.",
-    articles: [
-      {
-        id: "blueprint",
-        title: "A Blueprint for a Perfected World",
-        excerpt: "How the Seven Laws form the moral foundation upon which the Messianic Era is built.",
-        body: "The Seven Noahide Laws are not merely prohibitions — they are the architecture of a redeemed world. Given by G-d to Noah after the Flood and reaffirmed at Sinai through Moses, they constitute the universal Torah for all of humanity. The Rebbe taught that the spreading of these laws among the nations is one of the central tasks of our generation, preparing the world for the revelation of Moshiach.",
-        image: law1,
-      },
-      {
-        id: "rebbe-call",
-        title: "The Rebbe's Global Call",
-        excerpt: "From a small synagogue in Brooklyn, a message that reached presidents, kings, and millions of ordinary people.",
-        body: "Beginning in the 1980s, the Rebbe launched an unprecedented international campaign urging Jews everywhere to teach the Seven Noahide Laws to the nations. He met with heads of state, encouraged ambassadors and educators, and inspired Chabad emissaries on every continent to make these universal principles known. Today, communities of Noahides — non-Jews who have embraced these laws — flourish across the world.",
-        image: law2,
-      },
-      {
-        id: "every-deed",
-        title: "Every Deed Counts",
-        excerpt: "A single mitzvah can tip the scales of the entire world toward Redemption.",
-        body: "The Rambam writes that one should always view the world as evenly balanced between merit and the opposite — and that a single good deed can tip the scales for all of humanity. In the Rebbe's vision, every act of kindness, every word of truth, and every commitment to one of the Seven Laws is an actual brick in the building of a world ready for Moshiach.",
-        image: law3,
-      },
-    ],
+    articles: [],
   },
 };
 
