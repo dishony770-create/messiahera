@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import type { TopicArticle } from "@/data/topics";
+import { usePublishedArticles } from "@/hooks/use-published-articles";
+import { useMemo } from "react";
 
 export type { TopicArticle };
 
@@ -15,7 +17,35 @@ type Props = {
   topicSlug: string;
 };
 
+type Card = { id: string; href: string; title: string; excerpt: string; image: string; date?: string };
+
 export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles, topicSlug }: Props) => {
+  const { articles: cms } = usePublishedArticles();
+  const cards = useMemo<Card[]>(() => {
+    const cmsCards: Card[] = cms
+      .filter((a) => a.topic_slug === topicSlug)
+      .map((a) => ({
+        id: a.slug,
+        href: `/articles/${a.slug}`,
+        title: a.title,
+        excerpt: a.excerpt,
+        image: a.image_url || "/placeholder.svg",
+        date: a.display_date || undefined,
+      }));
+    const seen = new Set(cmsCards.map((c) => c.id));
+    const seedCards: Card[] = articles
+      .filter((a) => !seen.has(a.id))
+      .map((a) => ({
+        id: a.id,
+        href: `/articles/${topicSlug}/${a.id}`,
+        title: a.title,
+        excerpt: a.excerpt,
+        image: a.image,
+        date: a.date,
+      }));
+    return [...cmsCards, ...seedCards];
+  }, [cms, articles, topicSlug]);
+
   return (
     <Layout>
       <Seo
@@ -46,13 +76,13 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
         </div>
       </section>
 
-      {articles.length > 0 && (
+      {cards.length > 0 && (
         <section className="container pb-24">
           <div className="mt-4 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((a, i) => (
+            {cards.map((a, i) => (
               <Link
                 key={a.id}
-                to={`/articles/${topicSlug}/${a.id}`}
+                to={a.href}
                 className="group block hover-lift"
                 data-reveal
                 style={{ transitionDelay: `${Math.min(i * 80, 400)}ms` }}

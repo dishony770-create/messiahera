@@ -1,0 +1,340 @@
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { Layout } from "@/components/layout/Layout";
+import { Seo } from "@/components/Seo";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
+import { toast } from "@/hooks/use-toast";
+import {
+  ARTICLE_CATEGORIES,
+  STATUS_LABELS,
+  TOPIC_OPTIONS,
+  slugify,
+  type CmsArticle,
+  type CmsArticleStatus,
+} from "@/lib/cms-articles";
+import { Markdown } from "@/components/Markdown";
+
+const empty: Partial<CmsArticle> = {
+  slug: "",
+  title: "",
+  excerpt: "",
+  body: "",
+  category: ARTICLE_CATEGORIES[0],
+  topic_slug: null,
+  image_url: null,
+  display_date: "",
+  status: "draft",
+};
+
+const AdminArticleEdit = () => {
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const isNew = !id || id === "new";
+  const { user, isAdmin, loading } = useAuth();
+  const [form, setForm] = useState<Partial<CmsArticle>>(empty);
+  const [slugTouched, setSlugTouched] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+  const [imageMode, setImageMode] = useState<"url" | "upload">("url");
+
+  useEffect(() => {
+    if (loading) return;
+    if (!user) {
+      navigate("/auth");
+      return;
+    }
+    if (!isAdmin) return;
+    if (!isNew && id) {
+      supabase
+        .from("cms_articles")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle()
+        .then(({ data, error }) => {
+          if (error) {
+            toast({ title: "Failed to load", description: error.message, variant: "destructive" });
+            return;
+          }
+          if (data) {
+            setForm(data as CmsArticle);
+            setSlugTouched(true);
+          }
+        });
+    }
+  }, [loading, user, isAdmin, id, isNew, navigate]);
+
+  const update = <K extends keyof CmsArticle>(key: K, value: CmsArticle[K] | null) => {
+    setForm((f) => ({ ...f, [key]: value }));
+  };
+
+  const onTitleChange = (v: string) => {
+    update("title", v);
+    if (!slugTouched) update("slug", slugify(v));
+  };
+
+  const onUploadImage = async (file: File) => {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ title: "Image too large", description: "Max 5MB.", variant: "destructive" });
+      return;
+    }
+    setUploading(true);
+    const ext = file.name.split(".").pop() || "jpg";
+    const path = `${user!.id}/${Date.now()}.${ext}`;
+    const { error } = await supabase.storage.from("article-images").upload(path, file, {
+      cacheControl: "3600",
+      upsert: false,
+      contentType: file.type,
+    });
+    if (error) {
+      setUploading(false);
+      toast({ title: "Upload failed", description: error.message, variant: "destructive" });
+      return;
+    }
+    const { data } = supabase.storage.from("article-images").getPublicUrl(path);
+    update("image_url", data.publicUrl);
+    setUploading(false);
+    toast({ title: "Image uploaded" });
+  };
+
+  const save = async (e: FormEvent, nextStatus?: CmsArticleStatus) => {
+    e.preventDefault();
+    if (!form.title?.trim() || !form.slug?.trim()) {
+      toast({ title: "Title and slug are required", variant: "destructive" });
+      return;
+    }
+    setSaving(true);
+    const status: CmsArticleStatus = nextStatus ?? (form.status as CmsArticleStatus) ?? "draft";
+    const payload = {
+      slug: form.slug!.trim(),
+      title: form.title!.trim(),
+      excerpt: form.excerpt?.trim() || "",
+      body: form.body || "",
+      category: form.category || ARTICLE_CATEGORIES[0],
+      topic_slug: form.topic_slug?.trim() ? form.topic_slug.trim() : null,
+      image_url: form.image_url?.trim() ? form.image_url.trim() : null,
+      display_date: form.display_date?.trim() || null,
+      status,
+      author_id: user!.id,
+    };
+    const res = isNew
+      ? await supabase.from("cms_articles").insert(payload).select("id").maybeSingle()
+      : await supabase.from("cms_articles").update(payload).eq("id", id!).select("id").maybeSingle();
+    setSaving(false);
+    if (res.error) {
+      toast({ title: "Save failed", description: res.error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "Saved", description: STATUS_LABELS[status] });
+    navigate("/admin/articles");
+  };
+
+  if (loading) return <Layout><section className="container py-32 text-center text-sm">Loading…</section></Layout>;
+  if (!user) return null;
+  if (!isAdmin) {
+    return (
+      <Layout>
+        <section className="container py-24 text-center">
+          <h1 className="font-serif text-4xl">Access denied</h1>
+        </section>
+      </Layout>
+    );
+  }
+
+  return (
+    <Layout>
+      <Seo title={isNew ? "New article" : "Edit article"} description="Article editor" noindex />
+      <section className="container py-12">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
+            <h1 className="mt-2 font-serif text-4xl">{isNew ? "New article" : "Edit article"}</h1>
+          </div>
+          <Button asChild variant="outline">
+            <Link to="/admin/articles">Back</Link>
+          </Button>
+        </div>
+
+        <form onSubmit={(e) => save(e)} className="mt-10 grid gap-6 lg:grid-cols-[1fr_320px]">
+          <div className="space-y-5">
+            <div>
+              <Label htmlFor="title">Title</Label>
+              <Input id="title" value={form.title ?? ""} onChange={(e) => onTitleChange(e.target.value)} required maxLength={300} />
+            </div>
+            <div>
+              <Label htmlFor="slug">Slug (URL)</Label>
+              <Input
+                id="slug"
+                value={form.slug ?? ""}
+                onChange={(e) => {
+                  setSlugTouched(true);
+                  update("slug", slugify(e.target.value));
+                }}
+                required
+                maxLength={200}
+              />
+              <p className="mt-1 text-xs text-muted-foreground">/articles/{form.slug || "your-slug"}</p>
+            </div>
+            <div>
+              <Label htmlFor="excerpt">Excerpt</Label>
+              <Textarea
+                id="excerpt"
+                value={form.excerpt ?? ""}
+                onChange={(e) => update("excerpt", e.target.value)}
+                rows={3}
+                maxLength={1000}
+              />
+            </div>
+            <div>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="body">Body (Markdown)</Label>
+                <button
+                  type="button"
+                  onClick={() => setShowPreview((v) => !v)}
+                  className="text-xs uppercase tracking-widest text-accent hover:underline"
+                >
+                  {showPreview ? "Hide preview" : "Show preview"}
+                </button>
+              </div>
+              <Textarea
+                id="body"
+                value={form.body ?? ""}
+                onChange={(e) => update("body", e.target.value)}
+                rows={20}
+                className="font-mono text-sm"
+                placeholder="Use blank lines between paragraphs.&#10;**bold**, *italic*, # heading, ## subheading"
+              />
+              <p className="mt-1 text-xs text-muted-foreground">
+                Supports paragraphs (blank line between), **bold**, *italic*, and # / ## headings.
+              </p>
+              {showPreview && (
+                <div className="mt-4 rounded-md border border-border bg-card p-6">
+                  <div className="space-y-4 font-serif text-base leading-relaxed text-foreground/85">
+                    <Markdown source={form.body || "_(empty)_"} />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <aside className="space-y-5">
+            <div className="rounded-md border border-border p-4">
+              <p className="text-xs uppercase tracking-widest text-muted-foreground">Status</p>
+              <p className="mt-2 font-serif text-lg">{STATUS_LABELS[(form.status as CmsArticleStatus) ?? "draft"]}</p>
+              <div className="mt-4 flex flex-col gap-2">
+                <Button type="submit" disabled={saving}>
+                  {saving ? "Saving…" : "Save draft"}
+                </Button>
+                <Button type="button" variant="outline" disabled={saving} onClick={(e) => save(e as unknown as FormEvent, "pending")}>
+                  Save & submit for approval
+                </Button>
+                <Button
+                  type="button"
+                  variant="default"
+                  className="bg-burgundy text-burgundy-foreground hover:bg-burgundy/90"
+                  disabled={saving}
+                  onClick={(e) => save(e as unknown as FormEvent, "published")}
+                >
+                  Save & publish
+                </Button>
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="category">Category</Label>
+              <select
+                id="category"
+                value={form.category ?? ARTICLE_CATEGORIES[0]}
+                onChange={(e) => update("category", e.target.value)}
+                className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                {ARTICLE_CATEGORIES.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <Label htmlFor="topic">Topic page</Label>
+              <select
+                id="topic"
+                value={form.topic_slug ?? ""}
+                onChange={(e) => update("topic_slug", e.target.value || null)}
+                className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                {TOPIC_OPTIONS.map((t) => (
+                  <option key={t.value} value={t.value}>{t.label}</option>
+                ))}
+              </select>
+              <p className="mt-1 text-xs text-muted-foreground">
+                If selected, the article appears on the topic page in addition to the library.
+              </p>
+            </div>
+
+            <div>
+              <Label htmlFor="display_date">Display date</Label>
+              <Input
+                id="display_date"
+                value={form.display_date ?? ""}
+                onChange={(e) => update("display_date", e.target.value)}
+                placeholder="e.g. Essay · Rebbe's Teachings"
+                maxLength={100}
+              />
+            </div>
+
+            <div>
+              <Label>Cover image</Label>
+              <div className="mt-2 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setImageMode("url")}
+                  className={`flex-1 rounded-sm border px-2 py-1 text-xs uppercase tracking-widest ${imageMode === "url" ? "border-accent text-accent" : "border-border text-muted-foreground"}`}
+                >
+                  URL
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setImageMode("upload")}
+                  className={`flex-1 rounded-sm border px-2 py-1 text-xs uppercase tracking-widest ${imageMode === "upload" ? "border-accent text-accent" : "border-border text-muted-foreground"}`}
+                >
+                  Upload
+                </button>
+              </div>
+              {imageMode === "url" ? (
+                <Input
+                  className="mt-2"
+                  value={form.image_url ?? ""}
+                  onChange={(e) => update("image_url", e.target.value)}
+                  placeholder="https://…"
+                />
+              ) : (
+                <Input
+                  type="file"
+                  accept="image/*"
+                  className="mt-2"
+                  disabled={uploading}
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) onUploadImage(f);
+                  }}
+                />
+              )}
+              {form.image_url && (
+                <img src={form.image_url} alt="Cover preview" className="mt-3 aspect-[4/3] w-full object-cover" />
+              )}
+              {uploading && <p className="mt-2 text-xs text-muted-foreground">Uploading…</p>}
+            </div>
+          </aside>
+        </form>
+      </section>
+    </Layout>
+  );
+};
+
+export default AdminArticleEdit;
