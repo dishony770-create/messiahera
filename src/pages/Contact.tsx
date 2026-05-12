@@ -78,78 +78,104 @@ const Contact = () => {
         }}
       />
 
-      <section className="container py-20 md:py-28">
-        <div className="mx-auto max-w-2xl text-center">
-          <Mail className="mx-auto h-10 w-10 text-burgundy" strokeWidth={1.25} />
-          <h1 className="mt-6 font-serif text-5xl md:text-6xl">Contact Us</h1>
-          <div className="gold-divider mx-auto mt-6 w-24" />
-          <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-            Questions, reflections, or a story to share — we'd love to hear from you.
-          </p>
-        </div>
+      <section className="relative overflow-hidden py-20 md:py-28">
+        {/* Decorative blurred blobs */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-[hsl(var(--gold-rich)/0.18)] blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[hsl(var(--burgundy-rich)/0.18)] blur-3xl"
+        />
 
-        <div className="mx-auto mt-12 max-w-xl">
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="space-y-5 rounded-sm border border-border bg-card p-8 shadow-elegant"
-            noValidate
-          >
-            <div>
-              <Label htmlFor="name" className="text-xs uppercase tracking-widest text-accent">
-                Name
-              </Label>
-              <Input id="name" autoComplete="name" {...register("name")} className="mt-2" />
-              {errors.name && (
-                <p className="mt-1 text-xs text-destructive">{errors.name.message}</p>
-              )}
-            </div>
+        <div className="container relative">
+          <div className="mx-auto max-w-2xl text-center" data-reveal>
+            <Mail className="mx-auto h-10 w-10 text-burgundy animate-float" strokeWidth={1.25} />
+            <h1 className="mt-6 font-serif text-5xl md:text-6xl">Contact Us</h1>
+            <div className="gold-divider-ornate mx-auto mt-6 w-48" />
+            <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
+              Questions, reflections, or a story to share — we'd love to hear from you.
+            </p>
+          </div>
 
-            <div>
-              <Label htmlFor="email" className="text-xs uppercase tracking-widest text-accent">
-                Email
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                autoComplete="email"
-                {...register("email")}
-                className="mt-2"
-              />
-              {errors.email && (
-                <p className="mt-1 text-xs text-destructive">{errors.email.message}</p>
-              )}
-            </div>
-
-            <div>
-              <Label htmlFor="subject" className="text-xs uppercase tracking-widest text-accent">
-                Subject
-              </Label>
-              <Input id="subject" {...register("subject")} className="mt-2" />
-              {errors.subject && (
-                <p className="mt-1 text-xs text-destructive">{errors.subject.message}</p>
-              )}
-            </div>
-
-            <div>
-              <Label htmlFor="message" className="text-xs uppercase tracking-widest text-accent">
-                Message
-              </Label>
-              <Textarea id="message" rows={6} {...register("message")} className="mt-2" />
-              {errors.message && (
-                <p className="mt-1 text-xs text-destructive">{errors.message.message}</p>
-              )}
-            </div>
-
-            <Button
-              type="submit"
-              size="lg"
-              disabled={submitting}
-              className="w-full bg-burgundy text-burgundy-foreground hover:bg-burgundy/90"
+          <div className="mx-auto mt-12 max-w-xl" data-reveal>
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="space-y-5 rounded-sm border border-border bg-card/95 p-8 shadow-elegant backdrop-blur-sm"
+              noValidate
             >
-              <Send className="mr-2 h-4 w-4" />
-              {submitting ? "Sending..." : "Send Message"}
-            </Button>
-          </form>
+              <div>
+                <Label htmlFor="name" className="text-xs uppercase tracking-widest text-accent">
+                  Name
+                </Label>
+                <Input
+                  id="name"
+                  autoComplete="name"
+                  {...register("name")}
+                  className="mt-2 transition-shadow focus-visible:shadow-glow-gold focus-visible:ring-[hsl(var(--gold-rich))]"
+                />
+                {errors.name && (
+                  <p className="mt-1 text-xs text-destructive">{errors.name.message}</p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="email" className="text-xs uppercase tracking-widest text-accent">
+                  Email
+                </Label>
+                <Input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  {...register("email")}
+                  className="mt-2 transition-shadow focus-visible:shadow-glow-gold focus-visible:ring-[hsl(var(--gold-rich))]"
+                />
+                {errors.email && (
+                  <p className="mt-1 text-xs text-destructive">{errors.email.message}</p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="subject" className="text-xs uppercase tracking-widest text-accent">
+                  Subject
+                </Label>
+                <Input
+                  id="subject"
+                  {...register("subject")}
+                  className="mt-2 transition-shadow focus-visible:shadow-glow-gold focus-visible:ring-[hsl(var(--gold-rich))]"
+                />
+                {errors.subject && (
+                  <p className="mt-1 text-xs text-destructive">{errors.subject.message}</p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="message" className="text-xs uppercase tracking-widest text-accent">
+                  Message
+                </Label>
+                <Textarea
+                  id="message"
+                  rows={6}
+                  {...register("message")}
+                  className="mt-2 transition-shadow focus-visible:shadow-glow-gold focus-visible:ring-[hsl(var(--gold-rich))]"
+                />
+                {errors.message && (
+                  <p className="mt-1 text-xs text-destructive">{errors.message.message}</p>
+                )}
+              </div>
+
+              <Button
+                type="submit"
+                size="lg"
+                disabled={submitting}
+                className="btn-royal w-full border-0 text-burgundy-foreground hover:text-burgundy-foreground"
+              >
+                <Send className="mr-2 h-4 w-4" />
+                {submitting ? "Sending..." : "Send Message"}
+              </Button>
+            </form>
+          </div>
         </div>
       </section>
     </Layout>

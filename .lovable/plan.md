@@ -1,55 +1,43 @@
-## עמוד יצירת קשר + תיקוני טקסט
+## הכיוון
 
-### תיקוני טקסט מהירים
-- `Footer.tsx`: החלפת `[PLACEHOLDER: Organization name]` → `moshiachlife.com`
-- `Index.tsx` (קלפי הניווט): החלפת `Begin` → `Read more`
+לוקחים את הפלטה הקלאסית הקיימת (בורדו עמוק + זהב עתיק על קלף שנהב) ומחיים אותה עם **זהב חי וזוהר** ו**בורדו עשיר יותר** — בלי לאבד את הטון המכובד של האתר. מוסיפים שכבת אינטראקציה עדינה ושובבה שמושכת עין על כל דף.
 
-### עמוד יצירת קשר `/contact`
+## טוקנים חדשים (index.css)
 
-**זרימה למשתמש:**
-1. לוחץ "Contact" בתפריט/פוטר → מגיע ל-`/contact`
-2. ממלא: Name, Email, Subject, Message
-3. שולח → רואה הודעת תודה
-4. מייל מגיע ל-`moshiachlifecontact@gmail.com` (Reply-To = השולח)
-5. הפנייה נשמרת ב-DB; ניתן לראות ב-`/admin/contacts`
+- **זהב חי** נוסף לצד הזהב העתיק: `--gold-rich`, `--gold-shine` (highlights), `--gold-deep` (לעומק).
+- **בורדו עשיר**: `--burgundy-rich` (חי יותר ל-CTA), `--burgundy-deep` (לרקעים).
+- גרדיאנטים חדשים: `--gradient-royal` (בורדו→זהב), `--gradient-shimmer` (לאפקט נצנוץ), `--gradient-radial-glow` (להילה ברקע).
+- צל זוהר: `--shadow-glow-gold`, `--shadow-glow-burgundy`.
+- קישוטים: `--pattern-stars` (SVG דק כרקע), `--ornament-divider`.
 
----
+## אנימציות חדשות (tailwind.config.ts)
 
-### פרטים טכניים
+`shimmer`, `float`, `glow-pulse`, `gradient-shift`, `wiggle`, `bloom-in`, `marquee-slow`. כולן עדינות (1.5-6 שניות), מכבדות `prefers-reduced-motion`.
 
-**1. Migration — טבלה `contact_submissions`**
-שדות: `id`, `name`, `email`, `subject`, `message`, `created_at`, `ip_address` (אופציונלי).
-RLS:
-- `INSERT` פתוח ל-`anon` ו-`authenticated` (כל מבקר יכול לשלוח)
-- `SELECT`/`DELETE` רק ל-admins דרך `has_role`
-- אין UPDATE
-- CHECK constraints: אורכי שדות (name ≤100, email ≤255, subject ≤200, message ≤5000)
+## גימיקים גלובליים (Header + Footer)
 
-**2. חיבור Gmail Connector** (`google_mail`) — שליחת המייל מחשבון Gmail מחובר. החשבון המחובר יהיה ה"שולח".
+- **לוגו**: hover עם נצנוץ זהב חולף (shimmer דרך mask).
+- **קישורי ניווט**: underline אנימטיבי בזהב חי + סקייל עדין בטקסט.
+- **CTA "Donate"**: רקע גרדיאנט זהב→בורדו שזז לאט, glow פועם בזהב.
+- **Footer**: divider קישוטי SVG (כוכבים/וי), אייקונים סוציאליים עם hover-bounce, רקע עם נצנוצים זעירים פזורים (CSS `radial-gradient`).
 
-**3. Edge Function `send-contact-email`**
-- `verify_jwt = false` (טופס ציבורי)
-- ולידציה עם Zod
-- Rate limit פשוט מבוסס DB: בדיקה שלא נשלחו >5 פניות מאותו אימייל ב-10 דקות
-- שמירת רשומה ב-`contact_submissions` (insert עם service role)
-- שליחה דרך Gmail API gateway:
-  - To: `moshiachlifecontact@gmail.com`
-  - Reply-To: אימייל השולח
-  - Subject: `[Geulah Contact] {subject}`
-  - גוף HTML מסוגנן + plain text fallback עם שם, אימייל, נושא, הודעה, timestamp
-- במקרה של כשלון בשליחה — עדיין מחזיר 200 ושומר ב-DB כדי לא לאבד את הפנייה (סטטוס נכתב ב-log)
+## דף הבית (Index)
 
-**4. עמוד `src/pages/Contact.tsx`** + route `/contact`
-- עיצוב תואם לאתר (font-serif, בורדו/זהב, gold-divider, shadow-elegant, אייקון Mail)
-- Seo + JSON-LD `ContactPage`
-- טופס עם react-hook-form + zod resolver
-- Toast הצלחה (Sonner) ואיפוס שדות; טיפול בשגיאות
-- `<Layout>` רגיל, רוחב מקסימלי `max-w-xl`
+- **Hero**: כוכבים זעירים זוהרים מרחפים מאחור (CSS-only, ~12 נקודות), כותרת עם `bloom-in` + underline זהב מתפתח, glow פועם סביב המעגל המרכזי.
+- **כרטיסי ניווט (Read more)**: hover מרים, גבול זהב מואר, "→" שמחליק ימינה, רקע מקבל גוון בורדו עדין.
+- **מובאות/ציטוטים**: גרשיים ענקיים זהב חי כקישוט רקע.
+- **רקעי סקשנים**: alternation עדין בין parchment, parchment+stars, ו-radial-glow מרכזי.
 
-**5. קישורים**
-- `Header`: הוספת "Contact" בתפריט הראשי (דסקטופ + מובייל)
-- `Footer`: הוספת "Contact" ב-Explore
-- `public/sitemap.xml`: הוספת `/contact`
+## עמודי תוכן (About, Moshiach, TheRebbe, SevenLaws, Articles, 770)
 
-**6. דף אדמין `src/pages/AdminContacts.tsx`** + route `/admin/contacts`
-- רשימת פניות (DESC by created_at) עם פרטים
+- **חוט מקשר**: `gold-divider` משודרג עם אורנמנט קטן באמצע (◆ זהב).
+- **scroll reveal**: כל בלוק תוכן (`<section>`, `<article>`) נכנס עם `fade-in` + slide קל. משתמשים ב-IntersectionObserver דרך hook קיים `use-reveal`.
+- **כותרות פרק**: drop cap זהב חי באות הראשונה של פסקה ראשונה (כמו ספר עתיק).
+- **רקע פרלקס**: שכבת רקע עם תנועה איטית מאוד ב-scroll (transform: translateY) — רק על hero של כל דף.
+- **כפתורי "Read more" / "Begin"**: הופכים ל-pill עם גרדיאנט זהב→בורדו ו-glow ב-hover.
+
+## טופס Contact ודף תודה
+
+- **רקע**: blob זהב-בורדו רך מאחורי הכרטיס (filter: blur).
+- **שדות**: focus state עם ring זהב חי + glow עדין, label שמרים את עצמו (floating).
+- **כפתור Send**: gradient-shift תמידי + פ

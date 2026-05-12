@@ -19,23 +19,23 @@ export const Header = () => {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
       <div className="container flex h-16 items-center justify-between md:h-20">
-        <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="font-serif text-2xl font-semibold tracking-wide text-primary md:text-3xl">
+        <Link to="/" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
+          <span className="shimmer-on-hover font-serif text-2xl font-semibold tracking-wide text-primary md:text-3xl">
             Geulah
           </span>
-          <span className="hidden text-xs uppercase tracking-[0.3em] text-accent md:inline">
+          <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich md:inline">
             · The Redemption
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
           {nav.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               end={n.to === "/"}
               className={({ isActive }) =>
-                `font-sans text-sm uppercase tracking-widest transition-colors hover:text-accent ${
+                `story-link font-sans text-sm uppercase tracking-widest transition-colors hover:text-accent ${
                   isActive ? "text-accent" : "text-foreground/80"
                 }`
               }
@@ -43,7 +43,10 @@ export const Header = () => {
               {n.label}
             </NavLink>
           ))}
-          <Button asChild variant="default" className="bg-burgundy text-burgundy-foreground hover:bg-burgundy/90">
+          <Button
+            asChild
+            className="btn-royal border-0 px-5 font-sans text-sm uppercase tracking-widest hover:text-burgundy-foreground"
+          >
             <Link to="/donate">Donate</Link>
           </Button>
         </nav>
@@ -78,7 +81,7 @@ export const Header = () => {
                 {n.label}
               </NavLink>
             ))}
-            <Button asChild className="mt-3 bg-burgundy text-burgundy-foreground hover:bg-burgundy/90">
+            <Button asChild className="btn-royal mt-3 border-0">
               <Link to="/donate" onClick={() => setOpen(false)}>Donate</Link>
             </Button>
           </nav>
