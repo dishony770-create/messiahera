@@ -24,6 +24,7 @@ import AdminArticleEdit from "./pages/AdminArticleEdit.tsx";
 import Contact from "./pages/Contact.tsx";
 import ContactThankYou from "./pages/ContactThankYou.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { PaymentTestModeBanner } from "./components/PaymentTestModeBanner";
 
 const queryClient = new QueryClient();
 
