@@ -57,28 +57,36 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
         }}
       />
       <section className="container py-20 md:py-28">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-3xl text-center" data-reveal>
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{eyebrow}</p>
-          <h1 className="mt-4 font-serif text-5xl md:text-7xl">{title}</h1>
+          <h1 className="mt-4 animate-bloom-in font-serif text-5xl md:text-7xl">{title}</h1>
           {subtitle && (
             <p className="mt-2 font-serif text-2xl italic text-burgundy">{subtitle}</p>
           )}
-          <div className="gold-divider mx-auto mt-8 w-32" />
-          <p className="mt-8 font-serif text-lg leading-relaxed text-foreground/80">{intro}</p>
+          <div className="gold-divider-ornate mx-auto mt-8 w-48" />
+          <p className="drop-cap mt-8 text-left font-serif text-lg leading-relaxed text-foreground/80 md:text-xl">
+            {intro}
+          </p>
         </div>
       </section>
 
       {topicArticles.length > 0 && (
         <section className="container pb-24">
-          <div className="text-center">
+          <div className="text-center" data-reveal>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">From the Library</p>
             <h2 className="mt-4 font-serif text-4xl md:text-5xl">Articles on {title}</h2>
-            <div className="gold-divider mx-auto mt-6 w-24" />
+            <div className="gold-divider-ornate mx-auto mt-6 w-32" />
           </div>
 
           <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-            {topicArticles.map((a) => (
-              <Link key={a.id} to={`/articles/${a.id}`} className="group block">
+            {topicArticles.map((a, i) => (
+              <Link
+                key={a.id}
+                to={`/articles/${a.id}`}
+                className="group block hover-lift"
+                data-reveal
+                style={{ transitionDelay: `${Math.min(i * 80, 400)}ms` }}
+              >
                 <article>
                   <div className="aspect-[4/3] overflow-hidden bg-muted">
                     <img
@@ -91,7 +99,7 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
                     />
                   </div>
                   <p className="mt-4 text-xs uppercase tracking-widest text-accent">{a.category}</p>
-                  <h3 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">
+                  <h3 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy-rich">
                     {a.title}
                   </h3>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
@@ -101,10 +109,10 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-12 text-center" data-reveal>
             <Link
               to="/articles"
-              className="inline-block border border-accent px-6 py-3 font-sans text-xs uppercase tracking-[0.3em] text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
+              className="btn-royal inline-flex items-center justify-center rounded-sm border-0 px-7 py-3 font-sans text-xs uppercase tracking-[0.3em] text-burgundy-foreground hover:text-burgundy-foreground"
             >
               View all articles
             </Link>
