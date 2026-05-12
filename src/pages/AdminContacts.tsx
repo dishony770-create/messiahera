@@ -112,11 +112,17 @@ const AdminContacts = () => {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h2 className="font-serif text-xl">{r.subject}</h2>
+                      <code
+                        className="inline-block rounded-sm border border-border bg-muted/40 px-2 py-0.5 font-mono text-[11px] tracking-widest text-muted-foreground"
+                        title={r.id}
+                      >
+                        {submissionRef(r.id)}
+                      </code>
+                      <h2 className="mt-2 font-serif text-xl">{r.subject}</h2>
                       <p className="mt-1 font-sans text-sm text-muted-foreground">
                         From <strong className="text-foreground">{r.name}</strong> ·{" "}
                         <a
-                          href={`mailto:${r.email}?subject=Re: ${encodeURIComponent(r.subject)}`}
+                          href={`mailto:${r.email}?subject=Re: [${submissionRef(r.id)}] ${encodeURIComponent(r.subject)}`}
                           className="text-accent hover:underline"
                         >
                           {r.email}
