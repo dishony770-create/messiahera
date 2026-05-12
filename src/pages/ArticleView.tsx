@@ -108,20 +108,33 @@ const ArticleView = () => {
         image={display.image}
         type="article"
         canonicalPath={`/articles/${display.slug}`}
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: display.title,
-          description: display.excerpt,
-          image: display.image,
-          articleSection: display.category,
-          datePublished: display.publishedAt,
-          dateModified: display.publishedAt,
-          author: { "@type": "Organization", name: "Geulah — The Redemption" },
-          publisher: { "@type": "Organization", name: "Geulah — The Redemption", logo: { "@type": "ImageObject", url: "/og-image.jpg" } },
-          mainEntityOfPage: `/articles/${display.slug}`,
-          inLanguage: "en-US",
-        }}
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: display.title,
+            description: display.excerpt,
+            image: display.image,
+            articleSection: display.category,
+            datePublished: display.publishedAt,
+            dateModified: display.publishedAt,
+            author: { "@type": "Organization", name: "Geulah — The Redemption" },
+            publisher: { "@type": "Organization", name: "Geulah — The Redemption", logo: { "@type": "ImageObject", url: "/og-image.jpg" } },
+            mainEntityOfPage: `/articles/${display.slug}`,
+            inLanguage: "en-US",
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+              ...(topic
+                ? [{ "@type": "ListItem", position: 2, name: topic.title, item: `/${topic.slug}` }]
+                : [{ "@type": "ListItem", position: 2, name: "Articles", item: "/articles" }]),
+              { "@type": "ListItem", position: 3, name: display.title, item: `/articles/${display.slug}` },
+            ],
+          },
+        ]}
       />
       <article className="container py-16 md:py-24">
         <div className="mx-auto max-w-3xl">
