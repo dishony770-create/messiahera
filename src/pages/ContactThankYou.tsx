@@ -1,17 +1,22 @@
+import { useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { CheckCircle2, Mail, ArrowLeft } from "lucide-react";
+import { CheckCircle2, Mail, ArrowLeft, Copy, Check } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
+import { submissionRef } from "@/lib/contact-ref";
+import { toast } from "sonner";
 
 type ThankYouState = {
   status?: "sent" | "saved";
   name?: string;
+  id?: string | null;
 };
 
 const ContactThankYou = () => {
   const location = useLocation();
   const state = (location.state ?? null) as ThankYouState | null;
+  const [copied, setCopied] = useState(false);
 
   // Block direct access — only reachable after a real submission
   if (!state || (state.status !== "sent" && state.status !== "saved")) {
@@ -24,6 +29,19 @@ const ContactThankYou = () => {
     typeof state.name === "string"
       ? state.name.replace(/[<>]/g, "").trim().slice(0, 100)
       : "";
+
+  const ref = submissionRef(state.id);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(ref);
+      setCopied(true);
+      toast.success("Reference copied");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Could not copy reference");
+    }
+  };
 
   return (
     <Layout>
@@ -59,7 +77,9 @@ const ContactThankYou = () => {
             aria-live="polite"
           >
             <p className="font-serif text-xl italic leading-relaxed text-foreground/90">
-              {safeName ? `${safeName}, your message has been received.` : "Your message has been received."}
+              {safeName
+                ? `${safeName}, your message has been received.`
+                : "Your message has been received."}
             </p>
 
             <div className="gold-divider mx-auto mt-6 w-12" />
@@ -72,9 +92,7 @@ const ContactThankYou = () => {
 
             <p
               className={`mt-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs uppercase tracking-widest ${
-                sent
-                  ? "bg-burgundy/10 text-burgundy"
-                  : "bg-accent/15 text-accent"
+                sent ? "bg-burgundy/10 text-burgundy" : "bg-accent/15 text-accent"
               }`}
             >
               <span
@@ -85,6 +103,35 @@ const ContactThankYou = () => {
               />
               {sent ? "Delivered" : "Saved"}
             </p>
+
+            {state.id && (
+              <div className="mt-8 border-t border-border/60 pt-6">
+                <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+                  Reference
+                </p>
+                <div className="mt-3 flex items-center justify-center gap-2">
+                  <code className="rounded-sm border border-border bg-muted/40 px-3 py-1.5 font-mono text-sm tracking-widest text-foreground">
+                    {ref}
+                  </code>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleCopy}
+                    aria-label="Copy reference"
+                  >
+                    {copied ? (
+                      <Check className="h-4 w-4" />
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )}
+                  </Button>
+                </div>
+                <p className="mt-3 font-sans text-xs text-muted-foreground">
+                  Quote this code if you contact us about this message.
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
