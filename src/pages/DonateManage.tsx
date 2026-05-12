@@ -1,0 +1,64 @@
+import { useState } from "react";
+import { Layout } from "@/components/layout/Layout";
+import { Seo } from "@/components/Seo";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { supabase } from "@/integrations/supabase/client";
+import { getStripeEnvironment } from "@/lib/stripe";
+import { toast } from "sonner";
+import { Settings } from "lucide-react";
+
+const DonateManage = () => {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("create-portal-session", {
+        body: {
+          email,
+          environment: getStripeEnvironment(),
+          returnUrl: `${window.location.origin}/donate/manage`,
+        },
+      });
+      if (error || !data?.url) {
+        throw new Error((error as any)?.message || "No recurring donation found for this email.");
+      }
+      window.location.href = data.url;
+    } catch (err: any) {
+      toast.error(err.message || "Could not open management page");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Layout>
+      <Seo title="Manage Your Donation" description="Update or cancel your monthly donation." canonicalPath="/donate/manage" noindex />
+      <section className="container py-20 md:py-28">
+        <div className="mx-auto max-w-md text-center">
+          <Settings className="mx-auto h-10 w-10 text-burgundy" strokeWidth={1.25} />
+          <h1 className="mt-6 font-serif text-4xl">Manage your donation</h1>
+          <div className="gold-divider mx-auto mt-6 w-24" />
+          <p className="mt-6 font-sans text-sm text-foreground/70">
+            Enter the email used at checkout. We'll send you to a secure page where you can update your card or cancel a monthly donation.
+          </p>
+          <form onSubmit={submit} className="mt-8 space-y-4 text-left">
+            <div>
+              <Label htmlFor="email">Email</Label>
+              <Input id="email" type="email" required maxLength={255} value={email} onChange={(e) => setEmail(e.target.value)} />
+            </div>
+            <Button type="submit" disabled={loading} size="lg" className="w-full bg-burgundy text-burgundy-foreground hover:bg-burgundy/90">
+              {loading ? "Looking up…" : "Continue to secure portal"}
+            </Button>
+          </form>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default DonateManage;
