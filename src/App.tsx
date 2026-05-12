@@ -20,6 +20,8 @@ import Auth from "./pages/Auth.tsx";
 import Admin from "./pages/Admin.tsx";
 import AdminDonations from "./pages/AdminDonations.tsx";
 import AdminContacts from "./pages/AdminContacts.tsx";
+import AdminArticles from "./pages/AdminArticles.tsx";
+import AdminArticleEdit from "./pages/AdminArticleEdit.tsx";
 import Contact from "./pages/Contact.tsx";
 import ContactThankYou from "./pages/ContactThankYou.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
