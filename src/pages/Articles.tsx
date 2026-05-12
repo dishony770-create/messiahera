@@ -1,13 +1,59 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { cn } from "@/lib/utils";
-import { articles, categories } from "@/data/articles";
+import { articles as staticArticles, categories } from "@/data/articles";
+import { usePublishedArticles } from "@/hooks/use-published-articles";
+
+type CardItem = {
+  id: string;
+  href: string;
+  title: string;
+  excerpt: string;
+  image: string;
+  category: string;
+  date: string;
+  publishedAt: string;
+  views: number;
+};
 
 const Articles = () => {
   const [active, setActive] = useState("All");
-  const filtered = active === "All" ? articles : articles.filter((a) => a.category === active);
+  const { articles: cmsArticles } = usePublishedArticles();
+
+  const all = useMemo<CardItem[]>(() => {
+    const cms: CardItem[] = cmsArticles.map((a) => ({
+      id: a.slug,
+      href: `/articles/${a.slug}`,
+      title: a.title,
+      excerpt: a.excerpt,
+      image: a.image_url || "/placeholder.svg",
+      category: a.category,
+      date: a.display_date || "",
+      publishedAt: a.published_at || a.created_at,
+      views: 0,
+    }));
+    const seen = new Set(cms.map((c) => c.id));
+    const seed: CardItem[] = staticArticles
+      .filter((a) => !seen.has(a.id))
+      .map((a) => ({
+        id: a.id,
+        href: `/articles/${a.id}`,
+        title: a.title,
+        excerpt: a.excerpt,
+        image: a.image,
+        category: a.category,
+        date: a.date,
+        publishedAt: a.publishedAt,
+        views: a.views,
+      }));
+    return [...cms, ...seed].sort(
+      (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
+    );
+  }, [cmsArticles]);
+
+  const filtered = active === "All" ? all : all.filter((a) => a.category === active);
 
   return (
     <Layout>
@@ -50,7 +96,7 @@ const Articles = () => {
           {filtered.map((a, i) => (
             <Link
               key={a.id}
-              to={`/articles/${a.id}`}
+              to={a.href}
               className="group block hover-lift"
               data-reveal
               style={{ transitionDelay: `${Math.min(i * 60, 480)}ms` }}
@@ -71,7 +117,9 @@ const Articles = () => {
                   {a.title}
                 </h2>
                 <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
-                <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{a.date}</p>
+                {a.date && (
+                  <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{a.date}</p>
+                )}
               </article>
             </Link>
           ))}
