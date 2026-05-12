@@ -5,6 +5,9 @@ import scienceVsTorah from "@/assets/article-science-vs-torah.jpg";
 import scienceAndMoshiach from "@/assets/article-science-moshiach.jpg";
 import oneNameOne from "@/assets/article-one-name-one.jpg";
 import evolvingUniverse from "@/assets/article-evolving-universe.jpg";
+import sevenSeventyHouse from "@/assets/770-house.jpg";
+
+export type TopicSlug = "770" | "moshiach" | "seven-laws";
 
 export type Article = {
   id: string;
@@ -18,6 +21,8 @@ export type Article = {
   publishedAt: string;
   /** Lifetime view count — used to surface most-viewed articles. */
   views: number;
+  /** Optional topic page this article also appears on. */
+  topicSlug?: TopicSlug;
 };
 
 export const articles: Article[] = [
