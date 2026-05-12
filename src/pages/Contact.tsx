@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -22,6 +23,7 @@ const ContactSchema = z.object({
 type ContactForm = z.infer<typeof ContactSchema>;
 
 const Contact = () => {
+  const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const {
     register,
@@ -40,14 +42,17 @@ const Contact = () => {
         body: values,
       });
       if (error) throw error;
-      if ((data as any)?.error) throw new Error((data as any).error);
+      const result = data as { success?: boolean; emailSent?: boolean; error?: string } | null;
+      if (result?.error) throw new Error(result.error);
 
-      toast.success("Thank you! Your message has been sent.", {
-        description: "We will get back to you as soon as possible.",
-      });
+      const status: "sent" | "saved" = result?.emailSent ? "sent" : "saved";
       reset();
-    } catch (e: any) {
-      const msg = e?.message || "Something went wrong. Please try again.";
+      navigate("/contact/thank-you", {
+        replace: true,
+        state: { status, name: values.name },
+      });
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : "Something went wrong. Please try again.";
       toast.error(msg);
     } finally {
       setSubmitting(false);

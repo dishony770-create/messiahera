@@ -21,6 +21,7 @@ import Admin from "./pages/Admin.tsx";
 import AdminDonations from "./pages/AdminDonations.tsx";
 import AdminContacts from "./pages/AdminContacts.tsx";
 import Contact from "./pages/Contact.tsx";
+import ContactThankYou from "./pages/ContactThankYou.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
@@ -46,6 +47,7 @@ const App = () => (
           <Route path="/donate" element={<Donate />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/contact/thank-you" element={<ContactThankYou />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/donations" element={<AdminDonations />} />
