@@ -23,6 +23,9 @@ import AdminArticles from "./pages/AdminArticles.tsx";
 import AdminArticleEdit from "./pages/AdminArticleEdit.tsx";
 import Contact from "./pages/Contact.tsx";
 import ContactThankYou from "./pages/ContactThankYou.tsx";
+import DonateThankYou from "./pages/DonateThankYou.tsx";
+import DonateManage from "./pages/DonateManage.tsx";
+import ResetPassword from "./pages/ResetPassword.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { PaymentTestModeBanner } from "./components/PaymentTestModeBanner";
 
