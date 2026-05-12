@@ -146,7 +146,7 @@ const ContactThankYou = () => {
             <Button
               asChild
               size="lg"
-              className="bg-burgundy text-burgundy-foreground hover:bg-burgundy/90"
+              className="btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground"
             >
               <Link to="/">
                 <ArrowLeft className="mr-2 h-4 w-4" />
@@ -156,6 +156,7 @@ const ContactThankYou = () => {
             <Button asChild variant="outline" size="lg">
               <Link to="/contact">Send another message</Link>
             </Button>
+          </div>
           </div>
         </div>
       </section>
