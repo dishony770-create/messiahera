@@ -1,11 +1,9 @@
-import { Link } from "react-router-dom";
+import { useMemo } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
-import type { TopicArticle } from "@/data/topics";
+import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
+import { articles as staticArticles, type TopicSlug } from "@/data/articles";
 import { usePublishedArticles } from "@/hooks/use-published-articles";
-import { useMemo } from "react";
-
-export type { TopicArticle };
 
 type Props = {
   eyebrow: string;
@@ -13,16 +11,14 @@ type Props = {
   subtitle?: string;
   intro: string;
   heroImage: string;
-  articles: TopicArticle[];
-  topicSlug: string;
+  topicSlug: TopicSlug;
 };
 
-type Card = { id: string; href: string; title: string; excerpt: string; image: string; date?: string };
-
-export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles, topicSlug }: Props) => {
+export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlug }: Props) => {
   const { articles: cms } = usePublishedArticles();
-  const cards = useMemo<Card[]>(() => {
-    const cmsCards: Card[] = cms
+
+  const cards = useMemo<ArticleCardData[]>(() => {
+    const cmsCards = cms
       .filter((a) => a.topic_slug === topicSlug)
       .map((a) => ({
         id: a.slug,
@@ -31,20 +27,24 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
         excerpt: a.excerpt,
         image: a.image_url || "/placeholder.svg",
         date: a.display_date || undefined,
+        publishedAt: a.published_at || a.created_at,
       }));
     const seen = new Set(cmsCards.map((c) => c.id));
-    const seedCards: Card[] = articles
-      .filter((a) => !seen.has(a.id))
+    const seedCards = staticArticles
+      .filter((a) => a.topicSlug === topicSlug && !seen.has(a.id))
       .map((a) => ({
         id: a.id,
-        href: `/articles/${topicSlug}/${a.id}`,
+        href: `/articles/${a.id}`,
         title: a.title,
         excerpt: a.excerpt,
         image: a.image,
         date: a.date,
+        publishedAt: a.publishedAt,
       }));
-    return [...cmsCards, ...seedCards];
-  }, [cms, articles, topicSlug]);
+    return [...cmsCards, ...seedCards].sort(
+      (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
+    );
+  }, [cms, topicSlug]);
 
   return (
     <Layout>
@@ -80,33 +80,7 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
         <section className="container pb-24">
           <div className="mt-4 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
             {cards.map((a, i) => (
-              <Link
-                key={a.id}
-                to={a.href}
-                className="group block hover-lift"
-                data-reveal
-                style={{ transitionDelay: `${Math.min(i * 80, 400)}ms` }}
-              >
-                <article>
-                  <div className="aspect-[4/3] overflow-hidden bg-muted">
-                    <img
-                      src={a.image}
-                      alt={a.title}
-                      loading="lazy"
-                      width={1024}
-                      height={768}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <h3 className="mt-4 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy-rich">
-                    {a.title}
-                  </h3>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
-                  {a.date && (
-                    <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{a.date}</p>
-                  )}
-                </article>
-              </Link>
+              <ArticleCard key={a.id} article={a} index={i} showCategory={false} />
             ))}
           </div>
         </section>
@@ -114,4 +88,3 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
     </Layout>
   );
 };
-

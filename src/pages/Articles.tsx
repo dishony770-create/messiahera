@@ -1,21 +1,14 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { cn } from "@/lib/utils";
 import { articles as staticArticles, categories } from "@/data/articles";
 import { usePublishedArticles } from "@/hooks/use-published-articles";
+import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
 
-type CardItem = {
-  id: string;
-  href: string;
-  title: string;
-  excerpt: string;
-  image: string;
+type CardItem = ArticleCardData & {
   category: string;
-  date: string;
   publishedAt: string;
-  views: number;
 };
 
 const Articles = () => {
@@ -32,7 +25,6 @@ const Articles = () => {
       category: a.category,
       date: a.display_date || "",
       publishedAt: a.published_at || a.created_at,
-      views: 0,
     }));
     const seen = new Set(cms.map((c) => c.id));
     const seed: CardItem[] = staticArticles
@@ -46,7 +38,6 @@ const Articles = () => {
         category: a.category,
         date: a.date,
         publishedAt: a.publishedAt,
-        views: a.views,
       }));
     return [...cms, ...seed].sort(
       (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
@@ -94,34 +85,7 @@ const Articles = () => {
 
         <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((a, i) => (
-            <Link
-              key={a.id}
-              to={a.href}
-              className="group block hover-lift"
-              data-reveal
-              style={{ transitionDelay: `${Math.min(i * 60, 480)}ms` }}
-            >
-              <article>
-                <div className="aspect-[4/3] overflow-hidden bg-muted">
-                  <img
-                    src={a.image}
-                    alt={a.title}
-                    loading="lazy"
-                    width={1024}
-                    height={768}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-4 text-xs uppercase tracking-widest text-accent">{a.category}</p>
-                <h2 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy-rich">
-                  {a.title}
-                </h2>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
-                {a.date && (
-                  <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{a.date}</p>
-                )}
-              </article>
-            </Link>
+            <ArticleCard key={a.id} article={a} index={i} />
           ))}
         </div>
       </section>

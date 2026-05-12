@@ -13,7 +13,6 @@ import About from "./pages/About.tsx";
 import Moshiach from "./pages/Moshiach.tsx";
 
 import SevenSeventy from "./pages/SevenSeventy.tsx";
-import Article from "./pages/Article.tsx";
 import ArticleView from "./pages/ArticleView.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Auth from "./pages/Auth.tsx";
@@ -45,7 +44,7 @@ const App = () => (
           <Route path="/seven-laws/expanded" element={<NoahideLawsExpanded />} />
           <Route path="/articles" element={<Articles />} />
           <Route path="/articles/:id" element={<ArticleView />} />
-          <Route path="/articles/:topic/:id" element={<Article />} />
+          <Route path="/articles/:topic/:id" element={<Navigate to="/articles" replace />} />
           <Route path="/donate" element={<Donate />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
