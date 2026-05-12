@@ -3,6 +3,9 @@ import topicMoshiach from "@/assets/topic-moshiach.jpg";
 import topicGeulah from "@/assets/topic-geulah.jpg";
 import lawHero from "@/assets/law-7-justice.jpg";
 import sevenSeventyHouse from "@/assets/770-house.jpg";
+import { articles as libraryArticles } from "@/data/articles";
+
+const sourceOfHappiness = libraryArticles.find((a) => a.id === "source-of-happiness")!;
 
 export type TopicArticle = {
   id: string;
@@ -181,7 +184,16 @@ Pirkei Avot — "Ethics of the Fathers," a tractate of the Mishnah containing mo
     heroImage: lawHero,
     intro:
       "In 1991, the Lubavitcher Rebbe, Rabbi Menachem M. Schneerson, King Messiah — the preeminent prophet and Jewish leader of our generation — proclaimed that we are entering the Messianic Era. He taught that every good deed done now will reveal infinite good and untold blessings. By observing these seven living principles, you participate in the creation of a new world; a world without war, injustice, or suffering — restoring the world to its original state of perfection.",
-    articles: [],
+    articles: [
+      {
+        id: sourceOfHappiness.id,
+        title: sourceOfHappiness.title,
+        excerpt: sourceOfHappiness.excerpt,
+        image: sourceOfHappiness.image,
+        date: sourceOfHappiness.date,
+        body: sourceOfHappiness.body.join("\n\n"),
+      },
+    ],
   },
 };
 
