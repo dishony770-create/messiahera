@@ -79,6 +79,28 @@ const Auth = () => {
           >
             {mode === "signup" ? "Already have an account? Sign in" : "Need an account? Sign up"}
           </button>
+          {mode === "signin" && (
+            <button
+              type="button"
+              onClick={async () => {
+                if (!email) {
+                  toast({ title: "Enter your email first", variant: "destructive" });
+                  return;
+                }
+                const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                  redirectTo: `${window.location.origin}/reset-password`,
+                });
+                if (error) {
+                  toast({ title: "Could not send reset email", description: error.message, variant: "destructive" });
+                } else {
+                  toast({ title: "Check your email", description: "We sent you a password reset link." });
+                }
+              }}
+              className="mt-2 w-full text-xs text-muted-foreground underline"
+            >
+              Forgot your password?
+            </button>
+          )}
         </div>
       </section>
     </Layout>

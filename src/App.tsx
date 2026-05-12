@@ -23,6 +23,9 @@ import AdminArticles from "./pages/AdminArticles.tsx";
 import AdminArticleEdit from "./pages/AdminArticleEdit.tsx";
 import Contact from "./pages/Contact.tsx";
 import ContactThankYou from "./pages/ContactThankYou.tsx";
+import DonateThankYou from "./pages/DonateThankYou.tsx";
+import DonateManage from "./pages/DonateManage.tsx";
+import ResetPassword from "./pages/ResetPassword.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { PaymentTestModeBanner } from "./components/PaymentTestModeBanner";
 
@@ -48,10 +51,13 @@ const App = () => (
           <Route path="/articles/:id" element={<ArticleView />} />
           <Route path="/articles/:topic/:id" element={<Navigate to="/articles" replace />} />
           <Route path="/donate" element={<Donate />} />
+          <Route path="/donate/thank-you" element={<DonateThankYou />} />
+          <Route path="/donate/manage" element={<DonateManage />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/contact/thank-you" element={<ContactThankYou />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/donations" element={<AdminDonations />} />
           <Route path="/admin/contacts" element={<AdminContacts />} />

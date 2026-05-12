@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -30,6 +31,8 @@ const PRESETS: Record<Currency, { display: number; priceId: string }[]> = {
 };
 
 const Donate = () => {
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
   const [currency, setCurrency] = useState<Currency>("ils");
   const [mode, setMode] = useState<Mode>("one_time");
   const [selectedIdx, setSelectedIdx] = useState<number | null>(1);
@@ -38,6 +41,14 @@ const Donate = () => {
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
+
+  // If Stripe redirects back with success, send the user to the dedicated thank-you page.
+  useEffect(() => {
+    if (params.get("status") === "success") {
+      const sid = params.get("session_id");
+      navigate(`/donate/thank-you${sid ? `?session_id=${sid}` : ""}`, { replace: true });
+    }
+  }, [params, navigate]);
 
   const symbol = currency === "ils" ? "₪" : "$";
   const presets = PRESETS[currency];
@@ -208,6 +219,11 @@ const Donate = () => {
             <div className="mt-4 flex items-center justify-center gap-2 text-center font-sans text-xs text-muted-foreground">
               <ShieldCheck className="h-4 w-4" />
               <span>Secure payment · Stripe · Credit cards, Apple Pay, Google Pay</span>
+            </div>
+            <div className="mt-3 text-center">
+              <Link to="/donate/manage" className="text-xs text-muted-foreground underline">
+                Manage or cancel a monthly donation
+              </Link>
             </div>
           </div>
         </div>
