@@ -220,6 +220,11 @@ const Donate = () => {
               <ShieldCheck className="h-4 w-4" />
               <span>Secure payment · Stripe · Credit cards, Apple Pay, Google Pay</span>
             </div>
+            <div className="mt-3 text-center">
+              <Link to="/donate/manage" className="text-xs text-muted-foreground underline">
+                Manage or cancel a monthly donation
+              </Link>
+            </div>
           </div>
         </div>
       </section>
