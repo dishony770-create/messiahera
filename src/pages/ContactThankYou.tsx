@@ -52,8 +52,16 @@ const ContactThankYou = () => {
         noindex
       />
 
-      <section className="container py-24 md:py-32">
-        <div className="mx-auto max-w-xl text-center">
+      <section className="relative overflow-hidden py-24 md:py-32">
+        {/* Sparkle/halo backdrop */}
+        <div aria-hidden className="bg-sparkle pointer-events-none absolute inset-0 opacity-70" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-0 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-[hsl(var(--gold-rich)/0.22)] blur-3xl"
+        />
+
+        <div className="container relative">
+          <div className="mx-auto max-w-xl text-center animate-bloom-in">
           {sent ? (
             <CheckCircle2
               className="mx-auto h-14 w-14 text-burgundy"
