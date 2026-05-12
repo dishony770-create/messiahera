@@ -31,6 +31,8 @@ const PRESETS: Record<Currency, { display: number; priceId: string }[]> = {
 };
 
 const Donate = () => {
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
   const [currency, setCurrency] = useState<Currency>("ils");
   const [mode, setMode] = useState<Mode>("one_time");
   const [selectedIdx, setSelectedIdx] = useState<number | null>(1);
@@ -39,6 +41,14 @@ const Donate = () => {
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
+
+  // If Stripe redirects back with success, send the user to the dedicated thank-you page.
+  useEffect(() => {
+    if (params.get("status") === "success") {
+      const sid = params.get("session_id");
+      navigate(`/donate/thank-you${sid ? `?session_id=${sid}` : ""}`, { replace: true });
+    }
+  }, [params, navigate]);
 
   const symbol = currency === "ils" ? "₪" : "$";
   const presets = PRESETS[currency];
