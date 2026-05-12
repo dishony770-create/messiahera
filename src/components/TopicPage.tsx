@@ -52,7 +52,7 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
             {articles.map((a, i) => (
               <Link
                 key={a.id}
-                to={`/topics/${topicSlug}/${a.id}`}
+                to={`/articles/${topicSlug}/${a.id}`}
                 className="group block hover-lift"
                 data-reveal
                 style={{ transitionDelay: `${Math.min(i * 80, 400)}ms` }}
