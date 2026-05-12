@@ -51,9 +51,6 @@ const App = () => (
           <Route path="/articles/:id" element={<ArticleView />} />
           <Route path="/articles/:topic/:id" element={<Navigate to="/articles" replace />} />
           <Route path="/donate" element={<Donate />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/donate" element={<Donate />} />
           <Route path="/donate/thank-you" element={<DonateThankYou />} />
           <Route path="/donate/manage" element={<DonateManage />} />
           <Route path="/about" element={<About />} />
