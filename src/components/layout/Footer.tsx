@@ -61,9 +61,9 @@ export const Footer = () => {
         </div>
 
         <div className="relative mt-12 flex items-center justify-center" aria-hidden>
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gold-rich to-transparent" />
+          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich))] to-transparent" />
           <span className="px-4 text-sm text-gold-shine">◆</span>
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gold-rich to-transparent" />
+          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich))] to-transparent" />
         </div>
         <p className="mt-8 text-center font-serif text-base italic leading-relaxed text-accent md:text-lg">
           Long live our Master, our Teacher and our Rebbe,
