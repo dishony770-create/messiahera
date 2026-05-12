@@ -1,31 +1,55 @@
-## Generate 5 Jewish, modest, dignified article images
+## עמוד יצירת קשר + תיקוני טקסט
 
-Create 5 new AI images, all in the same cohesive editorial style — dark cinematic backgrounds, gold and burgundy palette, warm light, painterly cinematic atmosphere, **strictly modest and respectful Jewish religious aesthetic**.
+### תיקוני טקסט מהירים
+- `Footer.tsx`: החלפת `[PLACEHOLDER: Organization name]` → `moshiachlife.com`
+- `Index.tsx` (קלפי הניווט): החלפת `Begin` → `Read more`
 
-### Modesty & style guardrails (applied to every image)
+### עמוד יצירת קשר `/contact`
 
-- No human figures with visible faces; if people appear, show them from behind, in silhouette, or as distant figures
-- All people fully clothed in modest, traditional attire (long sleeves, head coverings, dark suits/long dresses) — never modern casual or revealing clothing
-- No women shown alone; if female figures appear, only modest silhouettes from a distance
-- No imagery of G-d, angels, or any divine depiction
-- No mixed-dancing, no bright commercial colors, no cartoonish style
-- Reverent, contemplative, museum-quality painterly photography — never flashy
-- 16:9 aspect ratio, 1600×896 px, saved as JPG to `src/assets/`
+**זרימה למשתמש:**
+1. לוחץ "Contact" בתפריט/פוטר → מגיע ל-`/contact`
+2. ממלא: Name, Email, Subject, Message
+3. שולח → רואה הודעת תודה
+4. מייל מגיע ל-`moshiachlifecontact@gmail.com` (Reply-To = השולח)
+5. הפנייה נשמרת ב-DB; ניתן לראות ב-`/admin/contacts`
 
-### The 5 images
+---
 
-| # | Article | Concept |
-|---|---|---|
-| 1 | **The L-rd Shall Be One, and His Name One** | An open Torah scroll on a vintage wooden bimah, golden light falling on the Hebrew letters, deep dark background, soft candle glow nearby. No people. |
-| 2 | **Our Evolving Universe** | The Old City of Jerusalem at dawn — Temple Mount and the Western Wall area in golden light, soft starfield/cosmos fading above into the sky. No people, contemplative scale. |
-| 3 | **Moshiach Comes for All** | An ancient stone path leading toward the gates of the Old City of Jerusalem at first light. A few small distant silhouettes of modestly-dressed figures (men in long coats and hats) walking together toward the gates, viewed from behind. |
-| 4 | **Science and the Coming of Moshiach** | Still life: an antique brass telescope and an open holy Hebrew book side by side on a dark wooden desk, warm candlelight, gold dust particles in the air. No people. |
-| 5 | **Does Science Contradict the Torah?** | An antique brass balance scale on a dark wooden surface — one pan holds an open Hebrew sefer, the other holds vintage scientific instruments (compass, hourglass, parchment with diagrams). The scale is perfectly balanced, golden lighting. No people. |
+### פרטים טכניים
 
-### After generation
+**1. Migration — טבלה `contact_submissions`**
+שדות: `id`, `name`, `email`, `subject`, `message`, `created_at`, `ip_address` (אופציונלי).
+RLS:
+- `INSERT` פתוח ל-`anon` ו-`authenticated` (כל מבקר יכול לשלוח)
+- `SELECT`/`DELETE` רק ל-admins דרך `has_role`
+- אין UPDATE
+- CHECK constraints: אורכי שדות (name ≤100, email ≤255, subject ≤200, message ≤5000)
 
-- Import each new image in `src/data/articles.tsx`
-- Replace the `image:` field of each of the 5 articles
-- Keep the existing image for `The Source of Happiness` (already updated)
+**2. חיבור Gmail Connector** (`google_mail`) — שליחת המייל מחשבון Gmail מחובר. החשבון המחובר יהיה ה"שולח".
 
-No layout, component, or routing changes — data-only.
+**3. Edge Function `send-contact-email`**
+- `verify_jwt = false` (טופס ציבורי)
+- ולידציה עם Zod
+- Rate limit פשוט מבוסס DB: בדיקה שלא נשלחו >5 פניות מאותו אימייל ב-10 דקות
+- שמירת רשומה ב-`contact_submissions` (insert עם service role)
+- שליחה דרך Gmail API gateway:
+  - To: `moshiachlifecontact@gmail.com`
+  - Reply-To: אימייל השולח
+  - Subject: `[Geulah Contact] {subject}`
+  - גוף HTML מסוגנן + plain text fallback עם שם, אימייל, נושא, הודעה, timestamp
+- במקרה של כשלון בשליחה — עדיין מחזיר 200 ושומר ב-DB כדי לא לאבד את הפנייה (סטטוס נכתב ב-log)
+
+**4. עמוד `src/pages/Contact.tsx`** + route `/contact`
+- עיצוב תואם לאתר (font-serif, בורדו/זהב, gold-divider, shadow-elegant, אייקון Mail)
+- Seo + JSON-LD `ContactPage`
+- טופס עם react-hook-form + zod resolver
+- Toast הצלחה (Sonner) ואיפוס שדות; טיפול בשגיאות
+- `<Layout>` רגיל, רוחב מקסימלי `max-w-xl`
+
+**5. קישורים**
+- `Header`: הוספת "Contact" בתפריט הראשי (דסקטופ + מובייל)
+- `Footer`: הוספת "Contact" ב-Explore
+- `public/sitemap.xml`: הוספת `/contact`
+
+**6. דף אדמין `src/pages/AdminContacts.tsx`** + route `/admin/contacts`
+- רשימת פניות (DESC by created_at) עם פרטים
