@@ -52,15 +52,32 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlu
         title={subtitle ? `${title} — ${subtitle}` : title}
         description={intro}
         image={heroImage}
-        type="article"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: title,
-          description: intro,
-          image: heroImage,
-          inLanguage: "en-US",
-        }}
+        canonicalPath={`/${topicSlug}`}
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: subtitle ? `${title} — ${subtitle}` : title,
+            description: intro,
+            inLanguage: "en-US",
+            isPartOf: { "@type": "WebSite", name: "Geulah — The Redemption" },
+            hasPart: cards.map((c) => ({
+              "@type": "Article",
+              headline: c.title,
+              description: c.excerpt,
+              image: c.image,
+              url: c.href,
+            })),
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+              { "@type": "ListItem", position: 2, name: title, item: `/${topicSlug}` },
+            ],
+          },
+        ]}
       />
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-3xl text-center" data-reveal>
