@@ -21,6 +21,7 @@ import Admin from "./pages/Admin.tsx";
 import AdminDonations from "./pages/AdminDonations.tsx";
 import AdminContacts from "./pages/AdminContacts.tsx";
 import Contact from "./pages/Contact.tsx";
+import ContactThankYou from "./pages/ContactThankYou.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
