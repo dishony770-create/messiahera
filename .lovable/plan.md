@@ -1,43 +1,32 @@
-## הכיוון
+## What I checked
 
-לוקחים את הפלטה הקלאסית הקיימת (בורדו עמוק + זהב עתיק על קלף שנהב) ומחיים אותה עם **זהב חי וזוהר** ו**בורדו עשיר יותר** — בלי לאבד את הטון המכובד של האתר. מוסיפים שכבת אינטראקציה עדינה ושובבה שמושכת עין על כל דף.
+I went through the full chat history to figure out who authored each article currently in the site (`src/data/topics.ts` + `src/data/articles.tsx`).
 
-## טוקנים חדשים (index.css)
+### Articles you added (KEEP)
+- **770 → "Temple in Exile"** — you pasted the Rebbe's discourse on 770 [msg #81]
+- **Moshiach → "Science and the Coming of Moshiach"** — you pasted the full text [msg #261]
+- **Library (`articles.tsx`)** — all 5 entries:
+  - "Does Science Contradict the Torah?" (you pasted [msg #279])
+  - "Science and the Coming of Moshiach" (you pasted [msg #261])
+  - "The Source of Happiness" (link you provided [msg #229])
+  - "The L‑rd Shall Be One, and His Name One" (link you provided [msg #215])
+  - "Our Evolving Universe" (link you provided [msg #225])
 
-- **זהב חי** נוסף לצד הזהב העתיק: `--gold-rich`, `--gold-shine` (highlights), `--gold-deep` (לעומק).
-- **בורדו עשיר**: `--burgundy-rich` (חי יותר ל-CTA), `--burgundy-deep` (לרקעים).
-- גרדיאנטים חדשים: `--gradient-royal` (בורדו→זהב), `--gradient-shimmer` (לאפקט נצנוץ), `--gradient-radial-glow` (להילה ברקע).
-- צל זוהר: `--shadow-glow-gold`, `--shadow-glow-burgundy`.
-- קישוטים: `--pattern-stars` (SVG דק כרקע), `--ornament-divider`.
+### Articles I (the AI) wrote on my own (DELETE)
+These were never given to me — I generated the body text from scratch when scaffolding the topic pages:
 
-## אנימציות חדשות (tailwind.config.ts)
+In `src/data/topics.ts`:
+- **Moshiach**: `who` ("Who is Moshiach?"), `signs` ("Signs of His Coming"), `role` ("Our Role")
+- **Geulah**: `vision` ("The Prophetic Vision"), `now` ("The Time is Now"), `live` ("Living Geulah")
+- **Seven Laws**: `blueprint` ("A Blueprint for a Perfected World"), `rebbe-call` ("The Rebbe's Global Call"), `every-deed` ("Every Deed Counts")
 
-`shimmer`, `float`, `glow-pulse`, `gradient-shift`, `wiggle`, `bloom-in`, `marquee-slow`. כולן עדינות (1.5-6 שניות), מכבדות `prefers-reduced-motion`.
+## Plan
 
-## גימיקים גלובליים (Header + Footer)
+1. **Edit `src/data/topics.ts`** — remove the 9 AI‑written stub articles listed above from the `articles` arrays of the `moshiach`, `geulah`, and `seven-laws` topics. Leave the topic intros, hero images, and the user‑provided "Science and the Coming of Moshiach" article intact.
+2. **Don't touch `src/data/articles.tsx`** — every entry there came from you.
+3. **Don't touch `770`** — both remaining articles are yours, and you already removed the other two earlier.
+4. **No template/component changes** — `TopicPage.tsx` already renders an empty state when `articles` is empty, so the affected pages will just show the hero + intro until you add real articles.
 
-- **לוגו**: hover עם נצנוץ זהב חולף (shimmer דרך mask).
-- **קישורי ניווט**: underline אנימטיבי בזהב חי + סקייל עדין בטקסט.
-- **CTA "Donate"**: רקע גרדיאנט זהב→בורדו שזז לאט, glow פועם בזהב.
-- **Footer**: divider קישוטי SVG (כוכבים/וי), אייקונים סוציאליים עם hover-bounce, רקע עם נצנוצים זעירים פזורים (CSS `radial-gradient`).
+## Going forward
 
-## דף הבית (Index)
-
-- **Hero**: כוכבים זעירים זוהרים מרחפים מאחור (CSS-only, ~12 נקודות), כותרת עם `bloom-in` + underline זהב מתפתח, glow פועם סביב המעגל המרכזי.
-- **כרטיסי ניווט (Read more)**: hover מרים, גבול זהב מואר, "→" שמחליק ימינה, רקע מקבל גוון בורדו עדין.
-- **מובאות/ציטוטים**: גרשיים ענקיים זהב חי כקישוט רקע.
-- **רקעי סקשנים**: alternation עדין בין parchment, parchment+stars, ו-radial-glow מרכזי.
-
-## עמודי תוכן (About, Moshiach, TheRebbe, SevenLaws, Articles, 770)
-
-- **חוט מקשר**: `gold-divider` משודרג עם אורנמנט קטן באמצע (◆ זהב).
-- **scroll reveal**: כל בלוק תוכן (`<section>`, `<article>`) נכנס עם `fade-in` + slide קל. משתמשים ב-IntersectionObserver דרך hook קיים `use-reveal`.
-- **כותרות פרק**: drop cap זהב חי באות הראשונה של פסקה ראשונה (כמו ספר עתיק).
-- **רקע פרלקס**: שכבת רקע עם תנועה איטית מאוד ב-scroll (transform: translateY) — רק על hero של כל דף.
-- **כפתורי "Read more" / "Begin"**: הופכים ל-pill עם גרדיאנט זהב→בורדו ו-glow ב-hover.
-
-## טופס Contact ודף תודה
-
-- **רקע**: blob זהב-בורדו רך מאחורי הכרטיס (filter: blur).
-- **שדות**: focus state עם ring זהב חי + glow עדין, label שמרים את עצמו (floating).
-- **כפתור Send**: gradient-shift תמידי + פ
+I will not author article bodies on my own. If a topic page needs a new article, I'll wait for you to paste the text (or a source link) before adding anything.
