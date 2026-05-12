@@ -23,6 +23,7 @@ const ContactSchema = z.object({
 type ContactForm = z.infer<typeof ContactSchema>;
 
 const Contact = () => {
+  const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const {
     register,
