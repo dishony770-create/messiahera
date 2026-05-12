@@ -175,7 +175,7 @@ Deno.serve(async (req) => {
           from: `Geulah Contact Form <${TARGET_EMAIL}>`,
           to: TARGET_EMAIL,
           replyTo: `${name} <${email}>`,
-          subject: `[Geulah Contact] ${subject}`,
+          subject: `[Geulah Contact][MSG-${row!.id.replace(/-/g, "").slice(0, 8).toUpperCase()}] ${subject}`,
           html,
           text,
         });
