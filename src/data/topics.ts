@@ -95,13 +95,6 @@ In the merit of our good resolutions regarding the remaking of 770, "may the ple
 Translated by Rabbi Alexander Zushe Kohn. Special thanks to Adam Leventhal for inspiring this work.`,
       },
       {
-        id: "history",
-        title: "The House of the Rebbe",
-        excerpt: "From a quiet Brooklyn street to the spiritual capital of world Jewry.",
-        body: "Acquired in 1940 for the Sixth Lubavitcher Rebbe, Rabbi Yosef Yitzchak Schneersohn, 770 became the headquarters of Chabad after his arrival in America. Under the leadership of the Rebbe, Rabbi Menachem Mendel Schneerson, it grew into a beacon of Torah study, prayer, and outreach that touches every corner of the world.",
-        image: article770_2,
-      },
-      {
         id: "architecture",
         title: "Three Gables, One Vision",
         excerpt: "The distinctive Tudor facade has become the most recognizable Jewish building in the world.",
