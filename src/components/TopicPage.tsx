@@ -19,7 +19,7 @@ type Props = {
 const TOPIC_CATEGORY_MAP: Record<string, string[]> = {
   moshiach: ["Geulah & Moshiach"],
   geulah: ["Geulah & Moshiach"],
-  "770": ["Rebbe's Teachings", "Geulah & Moshiach"],
+  "770": ["Rebbe's Teachings"],
   "seven-laws": ["7 Noahide Laws"],
 };
 
