@@ -4,11 +4,22 @@ import { Button } from "@/components/ui/button";
 
 export const Footer = () => {
   return (
-    <footer className="mt-24 border-t border-border bg-primary text-primary-foreground">
-      <div className="container py-14">
+    <footer className="relative mt-24 overflow-hidden border-t border-border bg-primary text-primary-foreground">
+      {/* Decorative sparkle field */}
+      <div
+        aria-hidden
+        className="bg-sparkle pointer-events-none absolute inset-0 opacity-60"
+      />
+      {/* Soft gold halo at top */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-radial-glow"
+      />
+
+      <div className="container relative py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <h3 className="font-serif text-2xl">Geulah</h3>
+            <h3 className="shimmer-on-hover inline-block font-serif text-2xl text-gold-shine">Geulah</h3>
             <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-primary-foreground/75">
               Preparing humanity for a new era of peace, purpose, and Divine unity
             </p>
@@ -17,11 +28,11 @@ export const Footer = () => {
           <div>
             <h4 className="font-serif text-lg text-accent">Explore</h4>
             <ul className="mt-3 space-y-2 font-sans text-sm">
-              <li><Link to="/the-rebbe" className="hover:text-accent">The Rebbe</Link></li>
-              <li><Link to="/seven-laws" className="hover:text-accent">7 Noahide Laws</Link></li>
-              <li><Link to="/articles" className="hover:text-accent">Articles</Link></li>
-              <li><Link to="/contact" className="hover:text-accent">Contact</Link></li>
-              <li><Link to="/donate" className="hover:text-accent">Donate</Link></li>
+              <li><Link to="/the-rebbe" className="story-link hover:text-gold-shine">The Rebbe</Link></li>
+              <li><Link to="/seven-laws" className="story-link hover:text-gold-shine">7 Noahide Laws</Link></li>
+              <li><Link to="/articles" className="story-link hover:text-gold-shine">Articles</Link></li>
+              <li><Link to="/contact" className="story-link hover:text-gold-shine">Contact</Link></li>
+              <li><Link to="/donate" className="story-link hover:text-gold-shine">Donate</Link></li>
             </ul>
           </div>
 
@@ -37,16 +48,19 @@ export const Footer = () => {
               <Input
                 type="email"
                 placeholder="your@email.com"
-                className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/50"
+                className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/50 focus-visible:ring-gold-rich"
               />
-              <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">
+              <Button
+                type="submit"
+                className="btn-royal border-0 px-4 text-burgundy-foreground hover:text-burgundy-foreground"
+              >
                 Join
               </Button>
             </form>
           </div>
         </div>
 
-        <div className="gold-divider mt-12" />
+        <div className="gold-divider-ornate mt-12" style={{ background: "linear-gradient(90deg, transparent, hsl(var(--gold-rich)), transparent)" }} />
         <p className="mt-8 text-center font-serif text-base italic leading-relaxed text-accent md:text-lg">
           Long live our Master, our Teacher and our Rebbe,
           <br />
