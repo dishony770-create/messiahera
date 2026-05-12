@@ -1,0 +1,215 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Layout } from "@/components/layout/Layout";
+import { Seo } from "@/components/Seo";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
+import { toast } from "@/hooks/use-toast";
+import { STATUS_LABELS, type CmsArticle, type CmsArticleStatus } from "@/lib/cms-articles";
+import { cn } from "@/lib/utils";
+
+const STATUS_FILTERS: ("all" | CmsArticleStatus)[] = ["all", "draft", "pending", "published"];
+
+const AdminArticles = () => {
+  const navigate = useNavigate();
+  const { user, isAdmin, loading } = useAuth();
+  const [rows, setRows] = useState<CmsArticle[]>([]);
+  const [filter, setFilter] = useState<(typeof STATUS_FILTERS)[number]>("all");
+  const [busy, setBusy] = useState<string | null>(null);
+
+  const load = async () => {
+    const { data, error } = await supabase
+      .from("cms_articles")
+      .select("*")
+      .order("updated_at", { ascending: false });
+    if (error) {
+      toast({ title: "Failed to load", description: error.message, variant: "destructive" });
+      return;
+    }
+    setRows((data ?? []) as CmsArticle[]);
+  };
+
+  useEffect(() => {
+    if (loading) return;
+    if (!user) {
+      navigate("/auth");
+      return;
+    }
+    if (isAdmin) load();
+  }, [loading, user, isAdmin, navigate]);
+
+  const setStatus = async (id: string, status: CmsArticleStatus) => {
+    setBusy(id);
+    const patch: Partial<CmsArticle> = { status };
+    if (status === "published") patch.published_at = new Date().toISOString();
+    const { error } = await supabase.from("cms_articles").update(patch).eq("id", id);
+    setBusy(null);
+    if (error) {
+      toast({ title: "Update failed", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "Saved", description: STATUS_LABELS[status] });
+    load();
+  };
+
+  const remove = async (id: string, title: string) => {
+    if (!confirm(`Delete article "${title}"? This cannot be undone.`)) return;
+    setBusy(id);
+    const { error } = await supabase.from("cms_articles").delete().eq("id", id);
+    setBusy(null);
+    if (error) {
+      toast({ title: "Delete failed", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "Deleted" });
+    load();
+  };
+
+  if (loading) return <Layout><section className="container py-32 text-center text-sm">Loading…</section></Layout>;
+  if (!user) return null;
+  if (!isAdmin) {
+    return (
+      <Layout>
+        <Seo title="Admin" description="Admin" noindex />
+        <section className="container py-24 text-center">
+          <h1 className="font-serif text-4xl">Access denied</h1>
+        </section>
+      </Layout>
+    );
+  }
+
+  const visible = filter === "all" ? rows : rows.filter((r) => r.status === filter);
+
+  return (
+    <Layout>
+      <Seo title="Admin — Articles" description="Manage articles" noindex />
+      <section className="container py-16">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
+            <h1 className="mt-2 font-serif text-4xl md:text-5xl">Articles</h1>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild>
+              <Link to="/admin/articles/new">New article</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/admin">Back to admin</Link>
+            </Button>
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-2">
+          {STATUS_FILTERS.map((s) => (
+            <button
+              key={s}
+              onClick={() => setFilter(s)}
+              className={cn(
+                "rounded-sm border px-3 py-1.5 font-sans text-xs uppercase tracking-widest transition-all",
+                filter === s
+                  ? "border-burgundy bg-burgundy text-burgundy-foreground"
+                  : "border-border text-foreground/70 hover:border-accent hover:text-accent",
+              )}
+            >
+              {s === "all" ? "All" : STATUS_LABELS[s]}
+              {s !== "all" && (
+                <span className="ml-1.5 text-[10px] opacity-70">
+                  ({rows.filter((r) => r.status === s).length})
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-8 overflow-x-auto rounded-md border border-border">
+          <table className="w-full font-sans text-sm">
+            <thead className="bg-muted text-left text-xs uppercase tracking-widest text-muted-foreground">
+              <tr>
+                <th className="px-4 py-3">Title</th>
+                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">Topic / Category</th>
+                <th className="px-4 py-3">Updated</th>
+                <th className="px-4 py-3">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="px-4 py-12 text-center text-muted-foreground">
+                    No articles in this view.
+                  </td>
+                </tr>
+              )}
+              {visible.map((r) => (
+                <tr key={r.id} className="border-t border-border align-top">
+                  <td className="px-4 py-3">
+                    <Link to={`/admin/articles/${r.id}/edit`} className="font-serif text-base hover:text-accent">
+                      {r.title}
+                    </Link>
+                    <p className="font-mono text-[11px] text-muted-foreground">{r.slug}</p>
+                  </td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={cn(
+                        "inline-block rounded-sm px-2 py-1 text-[11px] uppercase tracking-widest",
+                        r.status === "published" && "bg-[hsl(var(--gold-rich))]/15 text-[hsl(var(--gold-deep))]",
+                        r.status === "pending" && "bg-burgundy/10 text-burgundy",
+                        r.status === "draft" && "bg-muted text-muted-foreground",
+                      )}
+                    >
+                      {STATUS_LABELS[r.status]}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-xs">
+                    <div>{r.topic_slug || "—"}</div>
+                    <div className="text-muted-foreground">{r.category}</div>
+                  </td>
+                  <td className="px-4 py-3 text-xs text-muted-foreground">
+                    {new Date(r.updated_at).toLocaleDateString()}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex flex-wrap gap-2">
+                      {r.status === "draft" && (
+                        <Button size="sm" variant="outline" disabled={busy === r.id} onClick={() => setStatus(r.id, "pending")}>
+                          Submit
+                        </Button>
+                      )}
+                      {r.status === "pending" && (
+                        <>
+                          <Button size="sm" disabled={busy === r.id} onClick={() => setStatus(r.id, "published")}>
+                            Approve & publish
+                          </Button>
+                          <Button size="sm" variant="outline" disabled={busy === r.id} onClick={() => setStatus(r.id, "draft")}>
+                            Send back
+                          </Button>
+                        </>
+                      )}
+                      {r.status === "published" && (
+                        <Button size="sm" variant="outline" disabled={busy === r.id} onClick={() => setStatus(r.id, "draft")}>
+                          Unpublish
+                        </Button>
+                      )}
+                      <Button size="sm" variant="ghost" asChild>
+                        <Link to={`/admin/articles/${r.id}/edit`}>Edit</Link>
+                      </Button>
+                      <Button size="sm" variant="ghost" disabled={busy === r.id} onClick={() => remove(r.id, r.title)} className="text-burgundy hover:text-burgundy">
+                        Delete
+                      </Button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="mt-6 font-sans text-xs text-muted-foreground">
+          Only <strong>Published</strong> articles appear on the public site.
+        </p>
+      </section>
+    </Layout>
+  );
+};
+
+export default AdminArticles;
