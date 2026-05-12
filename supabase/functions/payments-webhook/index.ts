@@ -125,6 +125,17 @@ async function handleChargeRefunded(charge: any, env: StripeEnv) {
     .eq("environment", env);
 }
 
+async function handleSubscriptionCanceled(subscription: any, env: StripeEnv) {
+  const subMeta = subscription.metadata ?? {};
+  if (subMeta.type !== "donation") return;
+  // Mark all invoices for this subscription as canceled (no future charges).
+  await getSupabase()
+    .from("donations")
+    .update({ status: "canceled", metadata: { ...subMeta, canceled_at: new Date().toISOString() } })
+    .eq("stripe_subscription_id", subscription.id)
+    .eq("environment", env);
+}
+
 async function handleEvent(event: { type: string; data: { object: any } }, env: StripeEnv) {
   switch (event.type) {
     case "checkout.session.completed":
@@ -139,6 +150,9 @@ async function handleEvent(event: { type: string; data: { object: any } }, env: 
       break;
     case "charge.refunded":
       await handleChargeRefunded(event.data.object, env);
+      break;
+    case "customer.subscription.deleted":
+      await handleSubscriptionCanceled(event.data.object, env);
       break;
     default:
       console.log("Unhandled event:", event.type);
