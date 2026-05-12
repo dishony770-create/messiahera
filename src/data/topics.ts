@@ -3,6 +3,9 @@ import topicMoshiach from "@/assets/topic-moshiach.jpg";
 import topicGeulah from "@/assets/topic-geulah.jpg";
 import lawHero from "@/assets/law-7-justice.jpg";
 import sevenSeventyHouse from "@/assets/770-house.jpg";
+import { articles as libraryArticles } from "@/data/articles";
+
+const sourceOfHappiness = libraryArticles.find((a) => a.id === "source-of-happiness")!;
 
 export type TopicArticle = {
   id: string;
