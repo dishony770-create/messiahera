@@ -20,6 +20,7 @@ export const Footer = () => {
               <li><Link to="/the-rebbe" className="hover:text-accent">The Rebbe</Link></li>
               <li><Link to="/seven-laws" className="hover:text-accent">7 Noahide Laws</Link></li>
               <li><Link to="/articles" className="hover:text-accent">Articles</Link></li>
+              <li><Link to="/contact" className="hover:text-accent">Contact</Link></li>
               <li><Link to="/donate" className="hover:text-accent">Donate</Link></li>
             </ul>
           </div>
@@ -52,7 +53,7 @@ export const Footer = () => {
           the King Messiah, forever
         </p>
         <p className="mt-6 text-center font-sans text-xs uppercase tracking-[0.3em] text-primary-foreground/60">
-          © {new Date().getFullYear()} · [PLACEHOLDER: Organization name] · All rights reserved
+          © {new Date().getFullYear()} · moshiachlife.com · All rights reserved
         </p>
       </div>
     </footer>
