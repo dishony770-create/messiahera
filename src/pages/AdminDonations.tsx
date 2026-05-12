@@ -143,6 +143,9 @@ const AdminDonations = () => {
             <Button asChild variant="outline">
               <Link to="/admin">Article views</Link>
             </Button>
+            <Button asChild variant="outline">
+              <Link to="/admin/contacts">Contacts</Link>
+            </Button>
             <Button onClick={exportCsv} variant="outline">
               Export CSV
             </Button>
