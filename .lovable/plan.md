@@ -1,32 +1,71 @@
-## What I checked
+## המטרה
 
-I went through the full chat history to figure out who authored each article currently in the site (`src/data/topics.ts` + `src/data/articles.tsx`).
+ליצור מקור-אמת אחד לכל הכתבות ("בנק כתבות"), כך שכל כתבה תופיע גם בספריית הכתבות (`/articles`) וגם, אם משויכת לקטגוריה (770 / Moshiach & Geulah / Seven Noahide Laws), בדף הקטגוריה — באותו עיצוב כרטיס ובאותו עיצוב דף-קריאה. אין עוד "כתבות נושא" נפרדות.
 
-### Articles you added (KEEP)
-- **770 → "Temple in Exile"** — you pasted the Rebbe's discourse on 770 [msg #81]
-- **Moshiach → "Science and the Coming of Moshiach"** — you pasted the full text [msg #261]
-- **Library (`articles.tsx`)** — all 5 entries:
-  - "Does Science Contradict the Torah?" (you pasted [msg #279])
-  - "Science and the Coming of Moshiach" (you pasted [msg #261])
-  - "The Source of Happiness" (link you provided [msg #229])
-  - "The L‑rd Shall Be One, and His Name One" (link you provided [msg #215])
-  - "Our Evolving Universe" (link you provided [msg #225])
+## הבעיות הקיימות
 
-### Articles I (the AI) wrote on my own (DELETE)
-These were never given to me — I generated the body text from scratch when scaffolding the topic pages:
+1. יש שני זרמים מקבילים של כתבות:
+   - "כתבות ספריה" ב־`src/data/articles.tsx` שמופיעות ב־`/articles` ובדף `/articles/:id` (קומפוננטת `ArticleView`).
+   - "כתבות נושא" ב־`src/data/topics.ts` שמופיעות בדפי הקטגוריה ובדף `/articles/:topic/:id` (קומפוננטת `Article`).
+2. אותה כתבה (למשל *Science and the Coming of Moshiach*) מוגדרת פעמיים בשני המקומות, ופותחת מסכים שונים בעיצובים שונים.
+3. דף Moshiach & Geulah מציג רק כתבה אחת, ודף Geulah ריק לגמרי, למרות שבספריה יש כתבות שמסומנות `Geulah & Moshiach`.
+4. כתבות חדשות שנוספות מה־CMS (`cms_articles`) נכנסות עם שיוך `topic_slug`, אבל הן לא משתלבות באותו אופן עם הכתבות הסטטיות, כך שהעיצוב והרשימה לא עקביים בין הדפים.
 
-In `src/data/topics.ts`:
-- **Moshiach**: `who` ("Who is Moshiach?"), `signs` ("Signs of His Coming"), `role` ("Our Role")
-- **Geulah**: `vision` ("The Prophetic Vision"), `now` ("The Time is Now"), `live` ("Living Geulah")
-- **Seven Laws**: `blueprint` ("A Blueprint for a Perfected World"), `rebbe-call` ("The Rebbe's Global Call"), `every-deed` ("Every Deed Counts")
+## הפתרון
 
-## Plan
+### 1. בנק כתבות מאוחד
 
-1. **Edit `src/data/topics.ts`** — remove the 9 AI‑written stub articles listed above from the `articles` arrays of the `moshiach`, `geulah`, and `seven-laws` topics. Leave the topic intros, hero images, and the user‑provided "Science and the Coming of Moshiach" article intact.
-2. **Don't touch `src/data/articles.tsx`** — every entry there came from you.
-3. **Don't touch `770`** — both remaining articles are yours, and you already removed the other two earlier.
-4. **No template/component changes** — `TopicPage.tsx` already renders an empty state when `articles` is empty, so the affected pages will just show the hero + intro until you add real articles.
+מקור-האמת הלוגי יהיה איחוד של:
+- כתבות סטטיות מ־`src/data/articles.tsx` (קיימות כיום).
+- כתבות CMS מ־`cms_articles` במצב `published` (מנוהלות דרך `/admin/articles`).
 
-## Going forward
+נוסיף לכל כתבה סטטית שדה אופציונלי `topicSlug` (`"770" | "moshiach" | "seven-laws"`) שמשייך אותה לדף קטגוריה. הכתבות הקיימות ימופו לפי הקטגוריה שלהן:
+- *Science and the Coming of Moshiach*, *Our Evolving Universe* → `moshiach`
+- *The Source of Happiness* → `seven-laws`
+- *Temple in Exile* (כיום רק ב־`topics.ts`) → יועבר ל־`articles.tsx` עם `topicSlug: "770"`
+- *Does Science Contradict the Torah?*, *The L-rd Shall Be One…* → ללא `topicSlug` (ספריה בלבד)
 
-I will not author article bodies on my own. If a topic page needs a new article, I'll wait for you to paste the text (or a source link) before adding anything.
+### 2. רכיב כרטיס משותף
+
+ניצור `ArticleCard` יחיד שבו ישתמשו גם `Articles.tsx` וגם `TopicPage.tsx`, כך שכל כרטיס נראה זהה בכל מקום.
+
+### 3. דף כתבה אחד בלבד
+
+- מסירים את המסלול `/articles/:topic/:id` ואת הקומפוננטה `Article.tsx`.
+- כל הקישורים (כולל מדפי קטגוריה) יפנו ל־`/articles/:slug`.
+- `ArticleView` ימשיך לתמוך גם בכתבה סטטית וגם בכתבת CMS — וזה הופך לעיצוב היחיד של דף קריאה.
+- בדף הקריאה כפתור "Back" יחזיר לדף הקטגוריה אם הגענו ממנה (לפי `topicSlug` של הכתבה), אחרת לספריה.
+
+### 4. דפי קטגוריה כ"חלון" אל הבנק
+
+`TopicPage` יציג את כל הכתבות מהבנק (סטטיות + CMS) שאצלן `topicSlug === <הסלאג של הדף>`, ממוין לפי תאריך פרסום יורד. הכותרת והאינטרו של הקטגוריה נשארים כפי שהם. אם אין כתבות, יוצג רק האינטרו (כמו היום).
+
+### 5. ניקוי
+
+- מוחקים את מערך `articles` בתוך `topics.ts` ואת `TopicArticle` (כי כל הכתבות עוברות לבנק).
+- מסירים את הקריאה `getArticle` ואת הימפורטים שכבר לא בשימוש.
+- מוחקים `src/pages/Article.tsx` ואת המסלול שלו ב־`App.tsx`.
+
+## פרטים טכניים
+
+קבצים שייגעו:
+
+```text
+src/data/articles.tsx        + שדה topicSlug, הוספת "Temple in Exile"
+src/data/topics.ts            – הסרת מערך articles והטיפוס TopicArticle
+src/components/TopicPage.tsx  – שואב מהבנק לפי topicSlug, משתמש ב-ArticleCard
+src/components/ArticleCard.tsx (חדש) – כרטיס משותף
+src/pages/Articles.tsx        – משתמש ב-ArticleCard
+src/pages/ArticleView.tsx     – Back חכם לפי topicSlug
+src/pages/Article.tsx         – נמחק
+src/App.tsx                   – הסרת המסלול /articles/:topic/:id
+src/hooks/use-published-articles.ts – ללא שינוי לוגי (כבר מחזיר topic_slug)
+```
+
+אין שינויי DB. CMS ממשיך לעבוד בדיוק כמו היום: עורך שמסמן `topic_slug` מקבל אוטומטית הופעה גם בספריה וגם בדף הקטגוריה.
+
+## מה לא משתנה
+
+- זרימת CMS (טיוטה → ממתין לאישור → פרסום) ודף הניהול.
+- העיצוב של דפי הקטגוריה עצמם (כותרת, אינטרו, hero).
+- מבנה ה־URL לכתבה: `/articles/:slug`.
