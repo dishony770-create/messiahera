@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import type { TopicArticle } from "@/data/topics";
+import { usePublishedArticles } from "@/hooks/use-published-articles";
+import { useMemo } from "react";
 
 export type { TopicArticle };
 
@@ -15,7 +17,35 @@ type Props = {
   topicSlug: string;
 };
 
+type Card = { id: string; href: string; title: string; excerpt: string; image: string; date?: string };
+
 export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles, topicSlug }: Props) => {
+  const { articles: cms } = usePublishedArticles();
+  const cards = useMemo<Card[]>(() => {
+    const cmsCards: Card[] = cms
+      .filter((a) => a.topic_slug === topicSlug)
+      .map((a) => ({
+        id: a.slug,
+        href: `/articles/${a.slug}`,
+        title: a.title,
+        excerpt: a.excerpt,
+        image: a.image_url || "/placeholder.svg",
+        date: a.display_date || undefined,
+      }));
+    const seen = new Set(cmsCards.map((c) => c.id));
+    const seedCards: Card[] = articles
+      .filter((a) => !seen.has(a.id))
+      .map((a) => ({
+        id: a.id,
+        href: `/articles/${topicSlug}/${a.id}`,
+        title: a.title,
+        excerpt: a.excerpt,
+        image: a.image,
+        date: a.date,
+      }));
+    return [...cmsCards, ...seedCards];
+  }, [cms, articles, topicSlug]);
+
   return (
     <Layout>
       <Seo
