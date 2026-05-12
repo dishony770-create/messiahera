@@ -11,7 +11,6 @@ const Moshiach = () => (
     subtitle={t.subtitle}
     heroImage={t.heroImage}
     intro={t.intro}
-    articles={t.articles}
   />
 );
 
