@@ -94,13 +94,6 @@ In the merit of our good resolutions regarding the remaking of 770, "may the ple
 
 Translated by Rabbi Alexander Zushe Kohn. Special thanks to Adam Leventhal for inspiring this work.`,
       },
-      {
-        id: "architecture",
-        title: "Three Gables, One Vision",
-        excerpt: "The distinctive Tudor facade has become the most recognizable Jewish building in the world.",
-        body: "770's red brick facade with its three triangular gables is replicated faithfully in dozens of Chabad institutions on every continent — from Melbourne to Milan, from Sao Paulo to Jerusalem. Each replica is a declaration: wherever you go in the world, the Rebbe's house — and his message — is with you.",
-        image: article770_3,
-      },
     ],
   },
   moshiach: {
