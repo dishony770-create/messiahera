@@ -11,6 +11,7 @@ const nav = [
   { to: "/seven-laws", label: "7 Noahide Laws" },
   { to: "/articles", label: "Articles" },
   { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ];
 
 export const Header = () => {

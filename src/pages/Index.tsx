@@ -328,7 +328,7 @@ const Index = () => {
                   <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
                   <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
                   <Link to={s.to} className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                    Begin <ArrowRight className="h-4 w-4" />
+                    Read more <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Card>
               ))}
