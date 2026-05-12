@@ -1,17 +1,56 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
-import { articles, renderInline } from "@/data/articles";
+import { articles } from "@/data/articles";
 import { useTrackArticleView } from "@/hooks/use-article-views";
+import { supabase } from "@/integrations/supabase/client";
+import type { CmsArticle } from "@/lib/cms-articles";
+import { Markdown } from "@/components/Markdown";
+import { renderInline } from "@/data/articles";
 
 const ArticleView = () => {
   const { id = "" } = useParams();
-  const article = articles.find((a) => a.id === id);
-  useTrackArticleView(article?.id);
+  const staticArticle = articles.find((a) => a.id === id);
+  const [cmsArticle, setCmsArticle] = useState<CmsArticle | null>(null);
+  const [loaded, setLoaded] = useState(false);
 
-  if (!article) {
+  useEffect(() => {
+    if (staticArticle) {
+      setLoaded(true);
+      return;
+    }
+    let active = true;
+    supabase
+      .from("cms_articles")
+      .select("*")
+      .eq("slug", id)
+      .eq("status", "published")
+      .maybeSingle()
+      .then(({ data }) => {
+        if (active) {
+          setCmsArticle((data as CmsArticle) ?? null);
+          setLoaded(true);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [id, staticArticle]);
+
+  useTrackArticleView(staticArticle?.id ?? cmsArticle?.slug);
+
+  if (!loaded) {
+    return (
+      <Layout>
+        <section className="container py-32 text-center text-sm text-muted-foreground">Loading…</section>
+      </Layout>
+    );
+  }
+
+  if (!staticArticle && !cmsArticle) {
     return (
       <Layout>
         <Seo title="Article not found" description="The article you're looking for could not be found." noindex />
@@ -25,26 +64,54 @@ const ArticleView = () => {
     );
   }
 
+  const display = staticArticle
+    ? {
+        title: staticArticle.title,
+        excerpt: staticArticle.excerpt,
+        image: staticArticle.image,
+        category: staticArticle.category,
+        date: staticArticle.date,
+        publishedAt: staticArticle.publishedAt,
+        slug: staticArticle.id,
+        renderBody: () => (
+          <>
+            {staticArticle.body.map((p, i) => (
+              <p key={i}>{renderInline(p)}</p>
+            ))}
+          </>
+        ),
+      }
+    : {
+        title: cmsArticle!.title,
+        excerpt: cmsArticle!.excerpt,
+        image: cmsArticle!.image_url || "/placeholder.svg",
+        category: cmsArticle!.category,
+        date: cmsArticle!.display_date || "",
+        publishedAt: cmsArticle!.published_at || cmsArticle!.created_at,
+        slug: cmsArticle!.slug,
+        renderBody: () => <Markdown source={cmsArticle!.body} />,
+      };
+
   return (
     <Layout>
       <Seo
-        title={article.title}
-        description={article.excerpt}
-        image={article.image}
+        title={display.title}
+        description={display.excerpt}
+        image={display.image}
         type="article"
-        canonicalPath={`/articles/${article.id}`}
+        canonicalPath={`/articles/${display.slug}`}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: article.title,
-          description: article.excerpt,
-          image: article.image,
-          articleSection: article.category,
-          datePublished: article.publishedAt,
-          dateModified: article.publishedAt,
+          headline: display.title,
+          description: display.excerpt,
+          image: display.image,
+          articleSection: display.category,
+          datePublished: display.publishedAt,
+          dateModified: display.publishedAt,
           author: { "@type": "Organization", name: "Geulah — The Redemption" },
           publisher: { "@type": "Organization", name: "Geulah — The Redemption", logo: { "@type": "ImageObject", url: "/og-image.jpg" } },
-          mainEntityOfPage: `/articles/${article.id}`,
+          mainEntityOfPage: `/articles/${display.slug}`,
           inLanguage: "en-US",
         }}
       />
@@ -57,18 +124,18 @@ const ArticleView = () => {
             </Link>
           </Button>
 
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">{article.category}</p>
-          <h1 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{article.title}</h1>
-          {article.date && (
-            <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{article.date}</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{display.category}</p>
+          <h1 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{display.title}</h1>
+          {display.date && (
+            <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{display.date}</p>
           )}
           <div className="gold-divider mt-6 w-24" />
         </div>
 
         <div className="mx-auto mt-10 max-w-4xl overflow-hidden shadow-elegant">
           <img
-            src={article.image}
-            alt={article.title}
+            src={display.image}
+            alt={display.title}
             width={1536}
             height={1024}
             className="h-full w-full object-cover"
@@ -76,9 +143,7 @@ const ArticleView = () => {
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl space-y-6 font-serif text-lg leading-relaxed text-foreground/85">
-          {article.body.map((p, i) => (
-            <p key={i}>{renderInline(p)}</p>
-          ))}
+          {display.renderBody()}
         </div>
 
         <div className="mx-auto mt-16 max-w-3xl text-center">
