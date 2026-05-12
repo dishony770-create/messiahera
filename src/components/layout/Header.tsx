@@ -81,7 +81,7 @@ export const Header = () => {
                 {n.label}
               </NavLink>
             ))}
-            <Button asChild className="mt-3 bg-burgundy text-burgundy-foreground hover:bg-burgundy/90">
+            <Button asChild className="btn-royal mt-3 border-0">
               <Link to="/donate" onClick={() => setOpen(false)}>Donate</Link>
             </Button>
           </nav>
