@@ -76,13 +76,13 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, articles
         </div>
       </section>
 
-      {articles.length > 0 && (
+      {cards.length > 0 && (
         <section className="container pb-24">
           <div className="mt-4 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((a, i) => (
+            {cards.map((a, i) => (
               <Link
                 key={a.id}
-                to={`/articles/${topicSlug}/${a.id}`}
+                to={a.href}
                 className="group block hover-lift"
                 data-reveal
                 style={{ transitionDelay: `${Math.min(i * 80, 400)}ms` }}
