@@ -23,13 +23,13 @@ const Articles = () => {
         }}
       />
       <section className="container py-20 md:py-28">
-        <div className="text-center">
+        <div className="text-center" data-reveal>
           <p className="text-xs uppercase tracking-[0.4em] text-accent">The Library</p>
-          <h1 className="mt-4 font-serif text-5xl md:text-7xl">Articles</h1>
-          <div className="gold-divider mx-auto mt-8 w-32" />
+          <h1 className="mt-4 animate-bloom-in font-serif text-5xl md:text-7xl">Articles</h1>
+          <div className="gold-divider-ornate mx-auto mt-8 w-48" />
         </div>
 
-        <div className="mt-12 flex flex-wrap justify-center gap-2">
+        <div className="mt-12 flex flex-wrap justify-center gap-2" data-reveal>
           {categories.map((c) => (
             <button
               key={c}
@@ -37,8 +37,8 @@ const Articles = () => {
               className={cn(
                 "rounded-sm border px-4 py-2 font-sans text-xs uppercase tracking-widest transition-all",
                 active === c
-                  ? "border-accent bg-accent text-accent-foreground"
-                  : "border-border bg-transparent text-foreground/70 hover:border-accent hover:text-accent",
+                  ? "btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground"
+                  : "border-border bg-transparent text-foreground/70 hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
               )}
             >
               {c}
@@ -47,8 +47,14 @@ const Articles = () => {
         </div>
 
         <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((a) => (
-            <Link key={a.id} to={`/articles/${a.id}`} className="group block">
+          {filtered.map((a, i) => (
+            <Link
+              key={a.id}
+              to={`/articles/${a.id}`}
+              className="group block hover-lift"
+              data-reveal
+              style={{ transitionDelay: `${Math.min(i * 60, 480)}ms` }}
+            >
               <article>
                 <div className="aspect-[4/3] overflow-hidden bg-muted">
                   <img
@@ -61,7 +67,7 @@ const Articles = () => {
                   />
                 </div>
                 <p className="mt-4 text-xs uppercase tracking-widest text-accent">{a.category}</p>
-                <h2 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">
+                <h2 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy-rich">
                   {a.title}
                 </h2>
                 <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
