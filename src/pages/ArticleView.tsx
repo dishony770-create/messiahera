@@ -10,6 +10,8 @@ import { supabase } from "@/integrations/supabase/client";
 import type { CmsArticle } from "@/lib/cms-articles";
 import { Markdown } from "@/components/Markdown";
 import { renderInline } from "@/data/articles";
+import { topics } from "@/data/topics";
+import type { TopicSlug } from "@/data/articles";
 
 const ArticleView = () => {
   const { id = "" } = useParams();
@@ -73,6 +75,7 @@ const ArticleView = () => {
         date: staticArticle.date,
         publishedAt: staticArticle.publishedAt,
         slug: staticArticle.id,
+        topicSlug: staticArticle.topicSlug,
         renderBody: () => (
           <>
             {staticArticle.body.map((p, i) => (
@@ -89,8 +92,13 @@ const ArticleView = () => {
         date: cmsArticle!.display_date || "",
         publishedAt: cmsArticle!.published_at || cmsArticle!.created_at,
         slug: cmsArticle!.slug,
+        topicSlug: (cmsArticle!.topic_slug as TopicSlug | null) ?? undefined,
         renderBody: () => <Markdown source={cmsArticle!.body} />,
       };
+
+  const topic = display.topicSlug ? topics[display.topicSlug] : undefined;
+  const backHref = topic ? `/${topic.slug}` : "/articles";
+  const backLabel = topic ? `Back to ${topic.title}` : "Back to Articles";
 
   return (
     <Layout>
@@ -118,9 +126,9 @@ const ArticleView = () => {
       <article className="container py-16 md:py-24">
         <div className="mx-auto max-w-3xl">
           <Button variant="ghost" asChild className="mb-8 -ml-3">
-            <Link to="/articles">
+            <Link to={backHref}>
               <ArrowLeft className="mr-1 h-4 w-4" />
-              Back to Articles
+              {backLabel}
             </Link>
           </Button>
 
@@ -148,9 +156,9 @@ const ArticleView = () => {
 
         <div className="mx-auto mt-16 max-w-3xl text-center">
           <Button asChild variant="outline">
-            <Link to="/articles">
+            <Link to={backHref}>
               <ArrowLeft className="mr-1 h-4 w-4" />
-              Back to Articles
+              {backLabel}
             </Link>
           </Button>
         </div>
