@@ -42,14 +42,19 @@ const Contact = () => {
         body: values,
       });
       if (error) throw error;
-      const result = data as { success?: boolean; emailSent?: boolean; error?: string } | null;
+      const result = data as {
+        success?: boolean;
+        emailSent?: boolean;
+        id?: string;
+        error?: string;
+      } | null;
       if (result?.error) throw new Error(result.error);
 
       const status: "sent" | "saved" = result?.emailSent ? "sent" : "saved";
       reset();
       navigate("/contact/thank-you", {
         replace: true,
-        state: { status, name: values.name },
+        state: { status, name: values.name, id: result?.id ?? null },
       });
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : "Something went wrong. Please try again.";
