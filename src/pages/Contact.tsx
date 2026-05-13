@@ -68,12 +68,12 @@ const Contact = () => {
     <Layout>
       <Seo
         title="Contact Us — Get in Touch"
-        description="Reach out with questions, feedback, or to share your story. We'd love to hear from you on the journey toward the Geulah."
+        description="Reach out with questions, feedback, or to share your story. We'd love to hear from you on the journey toward the EraOfRedemption."
         canonicalPath="/contact"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "Contact — Geulah",
+          name: "Contact — EraOfRedemption",
           inLanguage: "en-US",
         }}
       />

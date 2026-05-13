@@ -6,7 +6,7 @@ const About = () => {
     <Layout>
       <Seo
         title="About Us — A Vision for a Perfected World"
-        description="Our mission is to share the universal message of the Redemption (Geulah) and the Seven Noahide Laws with every person on Earth, inspired by the vision of the Lubavitcher Rebbe."
+        description="Our mission is to share the universal message of the Redemption (EraOfRedemption) and the Seven Noahide Laws with every person on Earth, inspired by the vision of the Lubavitcher Rebbe."
         canonicalPath="/about"
       />
       <section className="container py-20 md:py-28">
@@ -21,7 +21,7 @@ const About = () => {
             <h2 className="font-serif text-3xl text-burgundy">Our Mission</h2>
             <div className="gold-divider mt-3 w-16" />
             <p className="drop-cap mt-4">
-              Our mission is to share the universal message of the Redemption (Geulah) and the Seven Noahide Laws with every person on Earth. We believe, as the Lubavitcher Rebbe taught, that the world is on the threshold of a new era—an era of peace, wisdom, and Divine awareness. Through education and practical action, we aim to prepare humanity to welcome the King Messiah.
+              Our mission is to share the universal message of the Redemption (EraOfRedemption) and the Seven Noahide Laws with every person on Earth. We believe, as the Lubavitcher Rebbe taught, that the world is on the threshold of a new era—an era of peace, wisdom, and Divine awareness. Through education and practical action, we aim to prepare humanity to welcome the King Messiah.
             </p>
           </div>
 

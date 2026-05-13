@@ -85,7 +85,7 @@ export const articles: Article[] = [
   },
   {
     id: "science-and-moshiach",
-    category: "Geulah & Moshiach",
+    category: "EraOfRedemption & Moshiach",
     title: "Science and the Coming of Moshiach",
     excerpt:
       "How the Zohar's prophecy of 'springs of wisdom from below' unfolds through modern science — three pathways by which technology prepares the world for the Messianic Era.",
@@ -168,7 +168,7 @@ export const articles: Article[] = [
   },
   {
     id: "our-evolving-universe",
-    category: "Geulah & Moshiach",
+    category: "EraOfRedemption & Moshiach",
     title: "Our Evolving Universe",
     excerpt:
       "An ancient Jewish vision is unfolding right now. The signs of Moshiach and the Redemption — through the lens of a rapidly changing world.",
@@ -184,7 +184,7 @@ export const articles: Article[] = [
       "Of course, progress is not seen everywhere. Although human rights are flourishing in a great number of countries, some aspects of societies are failing. People are increasingly alienated from their neighbors, their families, and even themselves. Events can seem out of control, even senseless, with random acts of violence and terrorism permeating society to an unprecedented degree.",
       "The world has never changed so significantly with such speed, but where is it headed? And how do we fit in? Or do we?",
       "Most cultures have a view to the future, a concept of the destiny of humanity and the world. What's fascinating is the ancient Jewish vision is unfolding right now.",
-      "For the Jew who studies the teachings of the written and oral Torah, which together comprise the tradition from Sinai, the vision of the far future has always been Moshiach and Geulah. This is the Messianic Redemption of the Jewish people and the nations of the world in an everlasting era of material and spiritual well being, through a singular redeemer.",
+      "For the Jew who studies the teachings of the written and oral Torah, which together comprise the tradition from Sinai, the vision of the far future has always been Moshiach and EraOfRedemption. This is the Messianic Redemption of the Jewish people and the nations of the world in an everlasting era of material and spiritual well being, through a singular redeemer.",
       'Now that the predictions of this future vision have started to come into focus, many are having trouble reconciling this faith with reality. The modern, rational and "realistic" mind starts to question: Are we to take this utopian projection seriously? Even if true, are we to believe that it\'s happening now?',
       'But what if it really is happening now? For some this is a pretty big "if." Nonetheless even a skeptic would admit some possibility that optimism is the realistic outlook for today and tomorrow. After all, good and evil are two sides of one moral coin. If one man could start a world war to the detriment of mankind, might one man also be able to redeem mankind through championing world peace?',
       "New outlooks have arisen before in human history and they typically meet with resistance, especially at first. Before we consider the contours of things to come, let's remember the evolution of attitudes regarding the shape of the world we are standing on now.",
@@ -215,7 +215,7 @@ export const articles: Article[] = [
 
 export const categories = [
   "All",
-  "Geulah & Moshiach",
+  "EraOfRedemption & Moshiach",
   "7 Noahide Laws",
   "Rebbe's Teachings",
   "Current Events",

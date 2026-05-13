@@ -17,7 +17,7 @@ const DonateThankYou = () => {
           <h1 className="mt-6 font-serif text-5xl">Thank You</h1>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-            Your donation is a partnership in spreading the message of Geulah and the Seven Noahide Laws.
+            Your donation is a partnership in spreading the message of EraOfRedemption and the Seven Noahide Laws.
             <br />May the merit of this mitzvah hasten the Complete Redemption.
           </p>
           {sessionId && (
