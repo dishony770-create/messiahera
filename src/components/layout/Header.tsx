@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/the-rebbe", label: "The Rebbe" },
-  { to: "/moshiach", label: "Moshiach & Geulah" },
+  { to: "/moshiach", label: "Moshiach & EraOfRedemption" },
   { to: "/770", label: "770" },
   { to: "/seven-laws", label: "7 Noahide Laws" },
   { to: "/articles", label: "Articles" },
@@ -21,7 +21,7 @@ export const Header = () => {
       <div className="container flex h-16 items-center justify-between md:h-20">
         <Link to="/" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
           <span className="shimmer-on-hover font-serif text-2xl font-semibold tracking-wide text-primary md:text-3xl">
-            Geulah
+            EraOfRedemption
           </span>
           <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich md:inline">
             · The Redemption

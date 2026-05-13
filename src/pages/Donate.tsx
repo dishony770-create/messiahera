@@ -106,7 +106,7 @@ const Donate = () => {
     <Layout>
       <Seo
         title="Donate — Light a Candle"
-        description="Support the spreading of the message of Geulah and the Seven Noahide Laws. Every donation brings the Complete Redemption closer."
+        description="Support the spreading of the message of EraOfRedemption and the Seven Noahide Laws. Every donation brings the Complete Redemption closer."
         canonicalPath="/donate"
       />
       <PaymentTestModeBanner />
@@ -116,7 +116,7 @@ const Donate = () => {
           <h1 className="mt-6 font-serif text-5xl md:text-6xl">Donate</h1>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-            Join the sacred mission of spreading the message of Geulah and the Seven Noahide Laws to all of humanity.
+            Join the sacred mission of spreading the message of EraOfRedemption and the Seven Noahide Laws to all of humanity.
           </p>
         </div>
 
