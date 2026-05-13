@@ -19,7 +19,7 @@ type Submission = {
 
 const AdminContacts = () => {
   const navigate = useNavigate();
-  const { user, isAdmin, loading } = useAuth();
+  const { user, isAdmin, emailVerified, loading } = useAuth();
   const [rows, setRows] = useState<Submission[]>([]);
   const [fetching, setFetching] = useState(false);
 

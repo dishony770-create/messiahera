@@ -13,7 +13,7 @@ const STATUS_FILTERS: ("all" | CmsArticleStatus)[] = ["all", "draft", "pending",
 
 const AdminArticles = () => {
   const navigate = useNavigate();
-  const { user, isAdmin, loading } = useAuth();
+  const { user, isAdmin, emailVerified, loading } = useAuth();
   const [rows, setRows] = useState<CmsArticle[]>([]);
   const [filter, setFilter] = useState<(typeof STATUS_FILTERS)[number]>("all");
   const [busy, setBusy] = useState<string | null>(null);
