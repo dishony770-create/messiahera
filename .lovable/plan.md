@@ -1,31 +1,43 @@
-## הוספת אגרות קודש לאתר
+## Goal
 
-### 1. עמוד חדש `/igrot-kodesh`
-קובץ חדש: `src/pages/IgrotKodesh.tsx`
-- Hero עם כותרת "Igrot Kodesh — Letters of Holiness"
-- הסבר על המנהג: מה זה אגרות קודש, איך הרבי ענה לאלפי אנשים דרך מכתבים, ואיך גם היום שואלים את הרבי שאלות ומקבלים תשובה דרך פתיחה אקראית של ספרי האגרות
-- שלבים מוצעים: 1) הכן עצמך 2) כתוב מכתב לרבי 3) הכנס לתוך ספר האגרות 4) קרא את התשובה
-- כפתור CTA בולט "Write to the Rebbe →" שמפנה ל-`https://www.igrot.com/english/` (target=_blank, rel=noopener)
-- קומפוננטות `Seo` עם title/description/JSON-LD
-- שימוש בעיצוב הקיים (gold-divider, btn-royal, font-serif, data-reveal)
+- Brand / site name = **MOSHIACHLIFE** (matches the domain `moshiachlife.com`).
+- Replace every accidental concatenation **"EraOfRedemption"** with the correct phrase **"Era of Redemption"** (used as a concept, not as the brand).
 
-### 2. רישום הראוט
-קובץ: `src/App.tsx`
-- הוספת `<Route path="/igrot-kodesh" element={<IgrotKodesh />} />`
+## What to change
 
-### 3. ניווט
-קובץ: `src/components/layout/Header.tsx`
-- הוספת פריט ניווט "Igrot Kodesh" אחרי "770"
+### 1. Brand → MOSHIACHLIFE
+Anywhere the site name / brand currently says "EraOfRedemption":
 
-קובץ: `src/components/layout/Footer.tsx`
-- הוספת קישור "Igrot Kodesh" ברשימת Explore
+- `index.html` — `<title>`, meta description, og/twitter title + description, og:site_name, JSON-LD Organization + WebSite `name`. New title: `MOSHIACHLIFE — The King Is Ready. Is The World Ready?`
+- `src/components/Seo.tsx` — `SITE_NAME = "MOSHIACHLIFE"` (used as the `| MOSHIACHLIFE` suffix on every page).
+- `src/components/layout/Header.tsx` — wordmark text.
+- `src/components/layout/Footer.tsx` — footer brand heading + tagline. Footer copyright stays `moshiachlife.com`.
 
-### 4. סקשן בעמוד הבית
-קובץ: `src/pages/Index.tsx`
-- הוספת סקשן חדש (אחרי סקשן רלוונטי קיים — לבחון מיקום מתאים מול ה-flow): כותרת קצרה + פסקת הסבר תמציתית + שני כפתורים: "Learn More" → `/igrot-kodesh`, "Write to the Rebbe" → `https://www.igrot.com/english/`
+### 2. Concept text → "Era of Redemption"
+Every other occurrence of `EraOfRedemption` (where it's used as a concept, not a brand) becomes `Era of Redemption`. Files touched:
 
-### פרטים טכניים
-- הקישור החיצוני: `https://www.igrot.com/english/` עם `target="_blank"` ו-`rel="noopener noreferrer"`
-- אין שינויים ב-backend/DB — קישור חיצוני בלבד
-- שימוש בטוקנים סמנטיים מ-`index.css` בלבד (text-accent, btn-royal, font-serif, gold-divider וכד')
-- SEO: title <60 תווים, description <160 תווים, H1 יחיד, JSON-LD מסוג WebPage
+- `src/components/TopicPage.tsx`
+- `src/data/topics.ts` (e.g. "Moshiach & Era of Redemption", "Visions of the Era of Redemption")
+- `src/data/articles.tsx`
+- `src/lib/cms-articles.ts`
+- `src/pages/About.tsx` (About copy + SEO description)
+- `src/pages/ArticleView.tsx`
+- `src/pages/Articles.tsx`
+- `src/pages/Contact.tsx`
+- `src/pages/Donate.tsx`
+- `src/pages/DonateThankYou.tsx`
+- `src/pages/IgrotKodesh.tsx`
+- `src/pages/Index.tsx`
+- Header nav label "Moshiach & EraOfRedemption" → "Moshiach & Era of Redemption" in `src/components/layout/Header.tsx`.
+
+### 3. Disambiguation rule
+- If the string is the **site name / wordmark / `og:site_name` / JSON-LD `name` / Seo `SITE_NAME`** → `MOSHIACHLIFE`.
+- Everywhere else (body copy, page titles, descriptions, topic titles, article copy) → `Era of Redemption`.
+
+## Verification
+- Run `grep -rn "EraOfRedemption" src public index.html` after edits — must return 0 matches.
+- Spot-check Home, About, Donate, Igrot Kodesh, Header, Footer in preview to confirm wordmark says MOSHIACHLIFE and body copy reads "Era of Redemption".
+
+## Out of scope
+- Footer copyright (already correct: `moshiachlife.com`).
+- Sitemap, routes, images, Stripe/live-mode, RLS — unchanged.
