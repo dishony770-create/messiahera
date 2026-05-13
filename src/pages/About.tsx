@@ -21,7 +21,7 @@ const About = () => {
             <h2 className="font-serif text-3xl text-burgundy">Our Mission</h2>
             <div className="gold-divider mt-3 w-16" />
             <p className="drop-cap mt-4">
-              Our mission is to share the universal message of the Redemption (EraOfRedemption) and the Seven Noahide Laws with every person on Earth. We believe, as the Lubavitcher Rebbe taught, that the world is on the threshold of a new era—an era of peace, wisdom, and Divine awareness. Through education and practical action, we aim to prepare humanity to welcome the King Messiah.
+              Our mission is to share the universal message of the Redemption (Geulah) and the Seven Noahide Laws with every person on Earth. We believe, as the Lubavitcher Rebbe, the King Messiah, teaches, that the world is on the threshold of a new era—an era of peace, wisdom, and Divine awareness. Through education and practical action, we aim to prepare humanity to welcome the King Messiah.
             </p>
           </div>
 
@@ -29,7 +29,7 @@ const About = () => {
             <h2 className="font-serif text-3xl text-burgundy">The Prophet of Our Generation</h2>
             <div className="gold-divider mt-3 w-16" />
             <p className="mt-4">
-              At the heart of our work is the vision of the Lubavitcher Rebbe, Rabbi Menachem M. Schneerson. The Rebbe, the foremost Jewish leader and prophet of our time, dedicated his life to reaching every soul, Jewish and non-Jewish alike. He taught us that our generation is the last generation of exile and the first generation of Redemption. His "Childhood Vision" of a world without war or suffering is becoming a reality before our eyes.
+              At the heart of our work is the vision of the Lubavitcher Rebbe, the King Messiah, Rabbi Menachem M. Schneerson. The Rebbe, the foremost Jewish leader and prophet of our time, dedicates his life to reaching every soul, Jewish and non-Jewish alike. He prophesies that our generation is the last generation of exile and the first generation of Redemption. His "Childhood Vision" of a world without war or suffering is becoming a reality before our eyes.
             </p>
           </div>
 
