@@ -214,7 +214,7 @@ const Index = () => {
           </h2>
           <div className="gold-divider mx-auto my-6 w-24" />
           <p className={`font-serif text-lg leading-relaxed text-foreground/80 md:text-xl ${blueprintExpanded ? "" : "line-clamp-2"}`}>
-            Just as the unsettling events of our time have shaken the world, we must recognize that every positive action possesses the power to reveal immense blessing and transform our reality for the better. This is why G-d gave the Seven Noahide Laws — the absolute moral foundation for all mankind.
+            As the turbulent events of our time shake the world, we must recognize that every positive action has the power to bring immense blessing and change our world for the better. This is why G-d gave the Seven Noahide Laws — the absolute moral foundation for all mankind.
           </p>
           <button
             type="button"
