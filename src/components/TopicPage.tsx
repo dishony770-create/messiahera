@@ -60,7 +60,7 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlu
             name: subtitle ? `${title} — ${subtitle}` : title,
             description: intro,
             inLanguage: "en-US",
-            isPartOf: { "@type": "WebSite", name: "EraOfRedemption — The Redemption" },
+            isPartOf: { "@type": "WebSite", name: "EraOfRedemption" },
             hasPart: cards.map((c) => ({
               "@type": "Article",
               headline: c.title,
