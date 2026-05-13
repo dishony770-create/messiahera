@@ -1,6 +1,6 @@
 import topic770 from "@/assets/topic-770.jpg";
 import topicMoshiach from "@/assets/topic-moshiach.jpg";
-import topicEra of Redemption from "@/assets/topic-geulah.jpg";
+import topicGeulah from "@/assets/topic-geulah.jpg";
 import lawHero from "@/assets/law-7-justice.jpg";
 import type { TopicSlug } from "@/data/articles";
 
@@ -46,4 +46,4 @@ export const topics: Record<TopicSlug, Topic> = {
 export const getTopic = (slug: TopicSlug): Topic | undefined => topics[slug];
 
 // Kept for backwards-compatibility with any imports — geulah redirects to moshiach.
-export const geulahImage = topicEra of Redemption;
+export const geulahImage = topicGeulah;
