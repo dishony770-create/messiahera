@@ -23,7 +23,7 @@ export const useAuth = () => {
             .eq("user_id", s.user.id)
             .eq("role", "admin")
             .maybeSingle();
-          setIsAdmin(!!data);
+          setIsAdmin(!!data && !!s.user.email_confirmed_at);
         }, 0);
       } else {
         setIsAdmin(false);
