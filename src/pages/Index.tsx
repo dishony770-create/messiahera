@@ -72,7 +72,7 @@ const noahideLaws = [
 
 const startHere = [
   { icon: Crown, title: "Who is the Rebbe", desc: "The leader of our generation, the prophet of the Redemption.", to: "/the-rebbe" },
-  { icon: Star, title: "Moshiach & EraOfRedemption", desc: "The anointed king and the dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/moshiach" },
+  { icon: Star, title: "Moshiach & Era of Redemption", desc: "The anointed king and the dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/moshiach" },
   { icon: Scroll, title: "The 7 Noahide Laws", desc: "The Divine moral foundation given to all of humanity.", to: "/seven-laws" },
   { icon: SevenSeventyIcon, title: "770", desc: "The Rebbe's house — the spiritual capital of world Jewry.", to: "/770" },
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
@@ -119,13 +119,13 @@ const Index = () => {
     <Layout>
       <Seo
         title="The King Is Ready. Is The World Ready?"
-        description="A dignified guide to the EraOfRedemption, the Rebbe King Moshiach, and the Seven Noahide Laws given to all humanity. Essays, stories, and weekly inspiration for seekers in the United States and beyond."
+        description="A dignified guide to the Era of Redemption, the Rebbe King Moshiach, and the Seven Noahide Laws given to all humanity. Essays, stories, and weekly inspiration for seekers in the United States and beyond."
         canonicalPath="/"
         image={heroImg}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "EraOfRedemption",
+          name: "MOSHIACHLIFE",
           inLanguage: "en-US",
         }}
       />
@@ -177,11 +177,11 @@ const Index = () => {
         </div>
       </section>
 
-      {/* EraOfRedemption Prophecies Video */}
+      {/* Era of Redemption Prophecies Video */}
       <section ref={videoReveal.ref} className={`bg-gradient-parchment py-16 md:py-24 ${revealCls(videoReveal.revealed)}`}>
         <div className="container">
           <div className="mx-auto max-w-5xl text-center">
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Visions of the EraOfRedemption</p>
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">Visions of the Era of Redemption</p>
             <h2 className="mt-3 font-serif text-3xl md:text-4xl">
               Bible prophecies will come to life
             </h2>
@@ -198,7 +198,7 @@ const Index = () => {
               playsInline
               controls
               preload="metadata"
-              aria-label="Visions of the EraOfRedemption — prophecies brought to life"
+              aria-label="Visions of the Era of Redemption — prophecies brought to life"
               fallbackMessage="The video is currently unavailable."
             />
           </div>
