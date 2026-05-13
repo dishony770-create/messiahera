@@ -55,6 +55,7 @@ export const ShareButtons = ({ title, path }: Props) => {
   const onCopy = async () => {
     try {
       await navigator.clipboard.writeText(url);
+      trackShare("copy_link", url, title);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -77,6 +78,7 @@ export const ShareButtons = ({ title, path }: Props) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Share on ${l.name}`}
+              onClick={() => trackShare(l.name.toLowerCase(), url, title)}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/80 text-foreground/75 transition-all hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))] hover:shadow-glow-gold"
             >
               <Icon className="h-4 w-4" />
