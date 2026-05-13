@@ -13,6 +13,7 @@ import About from "./pages/About.tsx";
 import Moshiach from "./pages/Moshiach.tsx";
 
 import SevenSeventy from "./pages/SevenSeventy.tsx";
+import IgrotKodesh from "./pages/IgrotKodesh.tsx";
 import ArticleView from "./pages/ArticleView.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Auth from "./pages/Auth.tsx";
