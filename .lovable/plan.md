@@ -1,21 +1,20 @@
-## מה לשנות
+## ביצוע
 
-בדף הבית (`src/pages/Index.tsx`), הסקציה שמכילה את הכותרת **"Welcome, the King Messiah"** (שורות 154–165) עטופה ב-hook `useReveal` + מחלקת `revealCls` שגורמת לתוכן להופיע עם fade-in והזזה כלפי מעלה כשגוללים אליו.
+### 1. אבטחה — סימון 3 ממצאים כ־Ignore
+שלוש אזהרות `SECURITY DEFINER` הן תקינות בעיצוב:
+- `has_role` — חייבת להיות `SECURITY DEFINER` כדי ש־RLS תעבוד.
+- `increment_article_view` — אמורה להיות פתוחה (כל מבקר סופר צפייה).
+- `set_article_views` — בודקת `has_role('admin')` בתוך הפונקציה עצמה.
 
-הבקשה: לבטל את האפקט הזה כך שהטקסט יופיע מיד, ללא אנימציה.
+ייעשה: סימון שלושתן כ־Ignore עם הסבר + עדכון security memory.
 
-## הביצוע
+### 2. Auth — הפעלת אישור מייל + HIBP
+קריאה ל־`configure_auth` עם `auto_confirm_email: false` ו־`password_hibp_enabled: true`.
 
-ב-`src/pages/Index.tsx`:
+### 3. Stripe Live
+הסקריט הקיים משתמש ב־**seamless Stripe integration** של Lovable (יש `STRIPE_SANDBOX_API_KEY` ו־`PAYMENTS_SANDBOX_WEBHOOK_SECRET`). מעבר ל־Live הוא תהליך 5 שלבים שמתבצע ב־Stripe עצמו דרך לוח הבקרה של Lovable Payments — לא משהו שאני יכול לבצע אוטומטית. לאחר השלמתו, המפתחות `STRIPE_LIVE_API_KEY` ו־`PAYMENTS_LIVE_WEBHOOK_SECRET` ייווצרו אוטומטית.
 
-1. להסיר את `ref={welcomeReveal.ref}` ואת `${revealCls(welcomeReveal.revealed)}` מה-section בשורה 154, ולהשאיר רק את מחלקות ה-padding:
-   ```tsx
-   <section className="container py-20 md:py-28">
-   ```
+ייעשה: הצגת כפתור פתיחת לוח הבקרה של Payments עם הוראות 5 השלבים (Claim → Activate → Install → Live keys → Readiness).
 
-2. למחוק את השורה `const welcomeReveal = useReveal<HTMLElement>();` (שורה 90) שכבר לא בשימוש.
-
-## מה לא משתנה
-
-- שאר אנימציות ה-reveal בדף (yechi, video, blueprint) נשארות כפי שהן.
-- הטקסט עצמו והעיצוב (טיפוגרפיה, צבעים, divider) לא משתנים.
+### 4. Admin role
+טבלת `user_roles` ריקה — אין כרגע משתמש admin. אחרי ה־Publish, יש להירשם דרך `/auth` ואז להריץ עליי בקשה "תהפוך אותי לאדמין" (א

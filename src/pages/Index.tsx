@@ -86,7 +86,8 @@ const Index = () => {
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
   const { featured } = useFeaturedArticles(3);
 
-  // Smooth scroll-reveal for the yechi → video → blueprint flow
+  // Smooth scroll-reveal for the welcome → yechi → video → blueprint flow
+  const welcomeReveal = useReveal<HTMLElement>();
   const yechiReveal = useReveal<HTMLElement>();
   const videoReveal = useReveal<HTMLElement>();
   const blueprintReveal = useReveal<HTMLElement>();
@@ -150,7 +151,7 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="container py-20 md:py-28">
+      <section ref={welcomeReveal.ref} className={`container py-20 md:py-28 ${revealCls(welcomeReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">THE TIDINGS OF REDEMPTION</p>
           <div className="gold-divider mx-auto my-6 w-32" />
