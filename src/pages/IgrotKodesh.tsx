@@ -58,7 +58,7 @@ const IgrotKodesh = () => {
             <Mail className="mx-auto h-10 w-10 text-burgundy animate-float" strokeWidth={1.25} />
             <h1 className="mt-6 font-serif text-5xl md:text-6xl">Igrot Kodesh</h1>
             <p className="mt-3 font-sans text-xs uppercase tracking-[0.4em] text-accent">
-              Letters of Holiness
+              Letter from the Rebbe
             </p>
             <div className="gold-divider-ornate mx-auto mt-6 w-48" />
             <p className="mt-8 font-serif text-lg italic leading-relaxed text-foreground/85 md:text-xl">

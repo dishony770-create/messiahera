@@ -8,7 +8,7 @@ const nav = [
   { to: "/the-rebbe", label: "The Rebbe" },
   { to: "/moshiach", label: "Moshiach & Era of Redemption" },
   { to: "/770", label: "770" },
-  { to: "/igrot-kodesh", label: "Igrot Kodesh" },
+  { to: "/igrot-kodesh", label: "Letter from the Rebbe" },
   { to: "/seven-laws", label: "7 Noahide Laws" },
   { to: "/articles", label: "Articles" },
   { to: "/about", label: "About" },
