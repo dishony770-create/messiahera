@@ -1,4 +1,4 @@
-import { ExternalLink, Mail, BookOpen, PenLine, Sparkles } from "lucide-react";
+import { ExternalLink, Mail, BookOpen, PenLine, Sparkles, UserCheck } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -9,12 +9,12 @@ const steps = [
   {
     icon: Sparkles,
     title: "Prepare Yourself",
-    desc: "Take a moment of quiet reflection. Give a coin to charity (tzedakah) and set your heart toward the Rebbe.",
+    desc: "Take a moment of quiet reflection. Give a coin to charity (tzedakah) and set your heart toward The Rebbe King Moshiach.",
   },
   {
     icon: PenLine,
     title: "Write Your Letter",
-    desc: "Address the Rebbe directly. Share what's on your heart — a question, a struggle, a request for blessing.",
+    desc: "Address The Rebbe King Moshiach directly. Share what's on your heart — a question, a struggle, a request for blessing.",
   },
   {
     icon: BookOpen,
@@ -24,7 +24,7 @@ const steps = [
   {
     icon: Mail,
     title: "Read the Reply",
-    desc: "Read the page where your letter was placed. Within the Rebbe's words to another, you will find your answer.",
+    desc: "Read the page where your letter was placed. Within The Rebbe King Moshiach's words to another, you will find your answer.",
   },
 ];
 
@@ -32,13 +32,13 @@ const IgrotKodesh = () => {
   return (
     <Layout>
       <Seo
-        title="Igrot Kodesh — Write to the Rebbe | Era of Redemption"
-        description="Discover Igrot Kodesh, the Rebbe's holy letters. Learn how to write to the Rebbe and receive an answer through this living spiritual practice."
+        title="Igrot Kodesh — Write to The Rebbe King Moshiach | Era of Redemption"
+        description="Discover Igrot Kodesh, the holy letters of The Rebbe King Moshiach. Learn how to write and receive an answer through this living spiritual practice."
         canonicalPath="/igrot-kodesh"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "Igrot Kodesh — Write to the Rebbe",
+          name: "Igrot Kodesh — Write to The Rebbe King Moshiach",
           inLanguage: "en-US",
         }}
       />
@@ -58,19 +58,19 @@ const IgrotKodesh = () => {
             <Mail className="mx-auto h-10 w-10 text-burgundy animate-float" strokeWidth={1.25} />
             <h1 className="mt-6 font-serif text-5xl md:text-6xl">Igrot Kodesh</h1>
             <p className="mt-3 font-sans text-xs uppercase tracking-[0.4em] text-accent">
-              Letter from the Rebbe
+              Letter from The Rebbe King Moshiach
             </p>
             <div className="gold-divider-ornate mx-auto mt-6 w-48" />
             <p className="mt-8 font-serif text-lg italic leading-relaxed text-foreground/85 md:text-xl">
-              Throughout his leadership, the Lubavitcher Rebbe answered hundreds of thousands of
-              letters — guiding souls across the world with clarity, love, and Divine wisdom.
-              These letters were collected into the volumes known as <em>Igrot Kodesh</em>.
+              Throughout his leadership, The Lubavitcher Rebbe King Moshiach answered hundreds of
+              thousands of letters — guiding souls across the world with clarity, love, and Divine
+              wisdom. These letters were collected into the volumes known as <em>Igrot Kodesh</em>.
             </p>
             <p className="mt-6 font-sans text-base leading-relaxed text-foreground/80">
-              Today, this living connection continues. By writing to the Rebbe and opening these
-              holy volumes, countless people around the world receive guidance, blessing, and
-              answers to their deepest questions — a tangible expression of the Rebbe's eternal
-              presence and care for every Jew and every human being.
+              Today, this living connection continues. By writing to The Rebbe King Moshiach and
+              opening these holy volumes, countless people around the world receive guidance,
+              blessing, and answers to their deepest questions — a tangible expression of The
+              Rebbe King Moshiach's eternal presence and care for every Jew and every human being.
             </p>
           </div>
         </div>
@@ -80,7 +80,7 @@ const IgrotKodesh = () => {
         <div className="container">
           <div className="mx-auto max-w-2xl text-center" data-reveal>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">How It Works</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">Writing to the Rebbe</h2>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">Writing to The Rebbe King Moshiach</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
@@ -105,16 +105,39 @@ const IgrotKodesh = () => {
               );
             })}
           </div>
+
+          <div
+            data-reveal
+            className="mx-auto mt-12 max-w-3xl rounded-sm border border-border bg-card/95 p-8 shadow-elegant backdrop-blur-sm"
+          >
+            <div className="flex items-start gap-4">
+              <UserCheck className="mt-1 h-7 w-7 flex-shrink-0 text-accent" strokeWidth={1.5} />
+              <div>
+                <h3 className="font-serif text-2xl">How to Sign Your Letter</h3>
+                <p className="mt-3 font-sans text-sm leading-relaxed text-foreground/80">
+                  Everyone should sign with their <strong>full name</strong>:
+                </p>
+                <ul className="mt-3 space-y-2 font-sans text-sm leading-relaxed text-foreground/80">
+                  <li>
+                    <strong>Jews:</strong> full name and the full name of your mother.
+                  </li>
+                  <li>
+                    <strong>Non-Jews:</strong> full name and the full name of your father.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-2xl text-center" data-reveal>
-          <h2 className="font-serif text-4xl md:text-5xl">Write to the Rebbe Now</h2>
+          <h2 className="font-serif text-4xl md:text-5xl">Write to The Rebbe King Moshiach Now</h2>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
             Submit your letter through the official Igrot Kodesh portal. Your message will be
-            placed within the Rebbe's holy letters and opened with prayer.
+            placed within The Rebbe King Moshiach's holy letters and opened with prayer.
           </p>
           <Button
             asChild
@@ -122,7 +145,7 @@ const IgrotKodesh = () => {
             className="btn-royal mt-10 border-0 text-burgundy-foreground hover:text-burgundy-foreground"
           >
             <a href={EXTERNAL_URL} target="_blank" rel="noopener noreferrer">
-              Write to the Rebbe
+              Write to The Rebbe King Moshiach
               <ExternalLink className="ml-2 h-4 w-4" />
             </a>
           </Button>
