@@ -208,7 +208,7 @@ const Index = () => {
       {/* Divine Blueprint intro */}
       <section ref={blueprintReveal.ref} className={`container pb-4 pt-20 md:pb-8 md:pt-28 ${revealCls(blueprintReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">A Divine Blueprint</p>
+          
           <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
             A Divine Blueprint for<br />Global Transformation
           </h2>
