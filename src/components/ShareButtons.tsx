@@ -1,5 +1,16 @@
 import { Facebook, Send, MessageCircle, Link2, Check } from "lucide-react";
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+const trackShare = (channel: string, url: string, title: string) => {
+  void supabase.from("share_events").insert({
+    channel,
+    url,
+    title,
+    referrer: typeof document !== "undefined" ? document.referrer || null : null,
+    user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
+  });
+};
 
 type Props = {
   title: string;
