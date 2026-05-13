@@ -1,6 +1,6 @@
 import topic770 from "@/assets/topic-770.jpg";
 import topicMoshiach from "@/assets/topic-moshiach.jpg";
-import topicEraOfRedemption from "@/assets/topic-geulah.jpg";
+import topicEra of Redemption from "@/assets/topic-geulah.jpg";
 import lawHero from "@/assets/law-7-justice.jpg";
 import type { TopicSlug } from "@/data/articles";
 
@@ -26,11 +26,11 @@ export const topics: Record<TopicSlug, Topic> = {
   moshiach: {
     slug: "moshiach",
     eyebrow: "The Anointed King & The Redemption",
-    title: "Moshiach & EraOfRedemption",
+    title: "Moshiach & Era of Redemption",
     subtitle: "The Redeemer and the Dawn of a Perfected World",
     heroImage: topicMoshiach,
     intro:
-      "Moshiach is the righteous king from the House of David who ushers in the EraOfRedemption — the final Redemption foretold by the prophets. An era of peace, wisdom, and the universal recognition of the One Creator, when 'the earth shall be filled with the knowledge of G-d as the waters cover the sea.' Belief in his coming, and in the perfected world he reveals, is one of the foundations of Jewish faith and a beacon of hope for all of humanity.",
+      "Moshiach is the righteous king from the House of David who ushers in the Era of Redemption — the final Redemption foretold by the prophets. An era of peace, wisdom, and the universal recognition of the One Creator, when 'the earth shall be filled with the knowledge of G-d as the waters cover the sea.' Belief in his coming, and in the perfected world he reveals, is one of the foundations of Jewish faith and a beacon of hope for all of humanity.",
   },
   "seven-laws": {
     slug: "seven-laws",
@@ -46,4 +46,4 @@ export const topics: Record<TopicSlug, Topic> = {
 export const getTopic = (slug: TopicSlug): Topic | undefined => topics[slug];
 
 // Kept for backwards-compatibility with any imports — geulah redirects to moshiach.
-export const geulahImage = topicEraOfRedemption;
+export const geulahImage = topicEra of Redemption;

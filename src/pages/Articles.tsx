@@ -50,7 +50,7 @@ const Articles = () => {
     <Layout>
       <Seo
         title="Articles — Read &amp; Reflect"
-        description="Essays, stories, and weekly inspiration on the EraOfRedemption, the Rebbe King Moshiach, the Seven Noahide Laws, and the Rebbe's teachings."
+        description="Essays, stories, and weekly inspiration on the Era of Redemption, the Rebbe King Moshiach, the Seven Noahide Laws, and the Rebbe's teachings."
         canonicalPath="/articles"
         jsonLd={{
           "@context": "https://schema.org",

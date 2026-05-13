@@ -32,7 +32,7 @@ const IgrotKodesh = () => {
   return (
     <Layout>
       <Seo
-        title="Igrot Kodesh — Write to the Rebbe | EraOfRedemption"
+        title="Igrot Kodesh — Write to the Rebbe | Era of Redemption"
         description="Discover Igrot Kodesh, the Rebbe's holy letters. Learn how to write to the Rebbe and receive an answer through this living spiritual practice."
         canonicalPath="/igrot-kodesh"
         jsonLd={{
