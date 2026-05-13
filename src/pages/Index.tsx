@@ -118,7 +118,7 @@ const Index = () => {
   return (
     <Layout>
       <Seo
-        title="Welcome Moshiach"
+        title="The King Is Ready. Is The World Ready?"
         description="A dignified guide to the EraOfRedemption, the Rebbe King Moshiach, and the Seven Noahide Laws given to all humanity. Essays, stories, and weekly inspiration for seekers in the United States and beyond."
         canonicalPath="/"
         image={heroImg}
@@ -145,7 +145,7 @@ const Index = () => {
 
         <div className="container flex min-h-[100vh] flex-col items-center justify-end pb-8 text-center text-primary-foreground md:pb-12">
           <h1 className="max-w-4xl animate-bloom-in font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
-            Welcome<br />Moshiach
+            The King Is Ready.<br />Is The World Ready?
           </h1>
           <div className="mx-auto mt-8 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent" style={{ animationDelay: "0.6s" }} />
         </div>
