@@ -30,6 +30,7 @@ export const Footer = () => {
             <ul className="mt-3 space-y-2 font-sans text-sm">
               <li><Link to="/the-rebbe" className="story-link hover:text-gold-shine">The Rebbe</Link></li>
               <li><Link to="/seven-laws" className="story-link hover:text-gold-shine">7 Noahide Laws</Link></li>
+              <li><Link to="/igrot-kodesh" className="story-link hover:text-gold-shine">Igrot Kodesh</Link></li>
               <li><Link to="/articles" className="story-link hover:text-gold-shine">Articles</Link></li>
               <li><Link to="/contact" className="story-link hover:text-gold-shine">Contact</Link></li>
               <li><Link to="/donate" className="story-link hover:text-gold-shine">Donate</Link></li>
