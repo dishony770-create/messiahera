@@ -400,7 +400,7 @@ const Index = () => {
       {/* Igrot Kodesh */}
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">Letters of Holiness</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">Letter from the Rebbe</p>
           <h2 className="mt-3 font-serif text-4xl md:text-5xl">Write to the Rebbe — Igrot Kodesh</h2>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
