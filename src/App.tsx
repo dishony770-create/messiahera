@@ -46,6 +46,7 @@ const App = () => (
           <Route path="/moshiach" element={<Moshiach />} />
           <Route path="/geulah" element={<Navigate to="/moshiach" replace />} />
           <Route path="/770" element={<SevenSeventy />} />
+          <Route path="/igrot-kodesh" element={<IgrotKodesh />} />
           <Route path="/seven-laws" element={<SevenLaws />} />
           <Route path="/seven-laws/expanded" element={<NoahideLawsExpanded />} />
           <Route path="/articles" element={<Articles />} />
