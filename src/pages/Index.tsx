@@ -155,9 +155,6 @@ const Index = () => {
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">THE TIDINGS OF REDEMPTION</p>
           <div className="gold-divider mx-auto my-6 w-32" />
-          <h2 className="font-serif text-4xl leading-tight md:text-5xl">
-            <br />
-          </h2>
           <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/80 md:text-2xl">
             Moshiach (the "Anointed One") is the visionary leader who restores the Davidic Dynasty in our modern era. He is guiding humanity toward a new age—a world liberated from conflict, illness, and want. In this era, all nations will thrive in a climate of peace, unity, and divine purpose.
           </p>
