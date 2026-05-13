@@ -16,7 +16,7 @@ type SeoProps = {
   noindex?: boolean;
 };
 
-const SITE_NAME = "EraOfRedemption — The Redemption";
+const SITE_NAME = "EraOfRedemption";
 const DEFAULT_IMAGE = "/og-image.jpg";
 
 const setMeta = (key: "name" | "property", keyValue: string, content: string) => {

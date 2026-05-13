@@ -125,7 +125,7 @@ const Index = () => {
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "EraOfRedemption — The Redemption",
+          name: "EraOfRedemption",
           inLanguage: "en-US",
         }}
       />
