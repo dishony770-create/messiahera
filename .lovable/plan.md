@@ -1,43 +1,27 @@
-## Goal
+## Changes to `src/pages/IgrotKodesh.tsx`
 
-- Brand / site name = **MOSHIACHLIFE** (matches the domain `moshiachlife.com`).
-- Replace every accidental concatenation **"EraOfRedemption"** with the correct phrase **"Era of Redemption"** (used as a concept, not as the brand).
+**1. Replace "the Rebbe" → "The Rebbe King Moshiach" throughout the page**
 
-## What to change
+Specific replacements:
+- Hero subtitle: "Letter from the Rebbe" → "Letter from The Rebbe King Moshiach"
+- Hero paragraph: "the Lubavitcher Rebbe answered..." → "The Lubavitcher Rebbe King Moshiach answered..."
+- Hero closing: "the Rebbe's eternal presence" → "The Rebbe King Moshiach's eternal presence"
+- Steps section heading: "Writing to the Rebbe" → "Writing to The Rebbe King Moshiach"
+- Step 1 desc: "set your heart toward the Rebbe" → "...toward The Rebbe King Moshiach"
+- Step 2 desc: "Address the Rebbe directly" → "Address The Rebbe King Moshiach directly"
+- Step 4 desc: "the Rebbe's words" → "The Rebbe King Moshiach's words"
+- CTA heading: "Write to the Rebbe Now" → "Write to The Rebbe King Moshiach Now"
+- CTA paragraph: "the Rebbe's holy letters" → "The Rebbe King Moshiach's holy letters"
+- CTA button label: "Write to the Rebbe" → "Write to The Rebbe King Moshiach"
+- SEO title/description: same substitutions
 
-### 1. Brand → MOSHIACHLIFE
-Anywhere the site name / brand currently says "EraOfRedemption":
+**2. Add a name-format instruction to the "How It Works" steps**
 
-- `index.html` — `<title>`, meta description, og/twitter title + description, og:site_name, JSON-LD Organization + WebSite `name`. New title: `MOSHIACHLIFE — The King Is Ready. Is The World Ready?`
-- `src/components/Seo.tsx` — `SITE_NAME = "MOSHIACHLIFE"` (used as the `| MOSHIACHLIFE` suffix on every page).
-- `src/components/layout/Header.tsx` — wordmark text.
-- `src/components/layout/Footer.tsx` — footer brand heading + tagline. Footer copyright stays `moshiachlife.com`.
+Everyone should sign with their full name:
+- **Jews:** full name + mother's name
+- **Non-Jews:** full name + father's name
 
-### 2. Concept text → "Era of Redemption"
-Every other occurrence of `EraOfRedemption` (where it's used as a concept, not a brand) becomes `Era of Redemption`. Files touched:
-
-- `src/components/TopicPage.tsx`
-- `src/data/topics.ts` (e.g. "Moshiach & Era of Redemption", "Visions of the Era of Redemption")
-- `src/data/articles.tsx`
-- `src/lib/cms-articles.ts`
-- `src/pages/About.tsx` (About copy + SEO description)
-- `src/pages/ArticleView.tsx`
-- `src/pages/Articles.tsx`
-- `src/pages/Contact.tsx`
-- `src/pages/Donate.tsx`
-- `src/pages/DonateThankYou.tsx`
-- `src/pages/IgrotKodesh.tsx`
-- `src/pages/Index.tsx`
-- Header nav label "Moshiach & EraOfRedemption" → "Moshiach & Era of Redemption" in `src/components/layout/Header.tsx`.
-
-### 3. Disambiguation rule
-- If the string is the **site name / wordmark / `og:site_name` / JSON-LD `name` / Seo `SITE_NAME`** → `MOSHIACHLIFE`.
-- Everywhere else (body copy, page titles, descriptions, topic titles, article copy) → `Era of Redemption`.
-
-## Verification
-- Run `grep -rn "EraOfRedemption" src public index.html` after edits — must return 0 matches.
-- Spot-check Home, About, Donate, Igrot Kodesh, Header, Footer in preview to confirm wordmark says MOSHIACHLIFE and body copy reads "Era of Redemption".
+Add this as a centered highlighted note card below the 4 steps grid, styled with the existing `border-border bg-card/95 shadow-elegant` treatment so it stands out as guidance.
 
 ## Out of scope
-- Footer copyright (already correct: `moshiachlife.com`).
-- Sitemap, routes, images, Stripe/live-mode, RLS — unchanged.
+No other pages, no nav labels, no backend changes.
