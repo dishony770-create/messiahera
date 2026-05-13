@@ -35,7 +35,7 @@ const AdminArticleEdit = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const isNew = !id || id === "new";
-  const { user, isAdmin, loading } = useAuth();
+  const { user, isAdmin, emailVerified, loading } = useAuth();
   const [form, setForm] = useState<Partial<CmsArticle>>(empty);
   const [slugTouched, setSlugTouched] = useState(false);
   const [saving, setSaving] = useState(false);

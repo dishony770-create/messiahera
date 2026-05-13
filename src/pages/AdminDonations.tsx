@@ -31,7 +31,7 @@ const formatAmount = (amount: number, currency: string) =>
 
 const AdminDonations = () => {
   const navigate = useNavigate();
-  const { user, isAdmin, loading } = useAuth();
+  const { user, isAdmin, emailVerified, loading } = useAuth();
   const [rows, setRows] = useState<Donation[]>([]);
   const [envFilter, setEnvFilter] = useState<"all" | "sandbox" | "live">("all");
   const [modeFilter, setModeFilter] = useState<"all" | "one_time" | "monthly">("all");
