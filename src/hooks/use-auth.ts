@@ -33,6 +33,7 @@ export const useAuth = () => {
     supabase.auth.getSession().then(async ({ data }) => {
       setSession(data.session);
       setUser(data.session?.user ?? null);
+      setEmailVerified(!!data.session?.user?.email_confirmed_at);
       if (data.session?.user) {
         const { data: r } = await supabase
           .from("user_roles")
@@ -48,5 +49,5 @@ export const useAuth = () => {
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  return { session, user, isAdmin, loading };
+  return { session, user, isAdmin, emailVerified, loading };
 };
