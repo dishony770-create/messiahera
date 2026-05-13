@@ -167,6 +167,36 @@ export type Database = {
         }
         Relationships: []
       }
+      share_events: {
+        Row: {
+          channel: string
+          created_at: string
+          id: string
+          referrer: string | null
+          title: string | null
+          url: string
+          user_agent: string | null
+        }
+        Insert: {
+          channel: string
+          created_at?: string
+          id?: string
+          referrer?: string | null
+          title?: string | null
+          url: string
+          user_agent?: string | null
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          id?: string
+          referrer?: string | null
+          title?: string | null
+          url?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
