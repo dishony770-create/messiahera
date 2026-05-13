@@ -397,6 +397,30 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Igrot Kodesh */}
+      <section className="container py-20 md:py-28">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">Letters of Holiness</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">Write to the Rebbe — Igrot Kodesh</h2>
+          <div className="gold-divider mx-auto mt-6 w-24" />
+          <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
+            For decades, the Rebbe answered hundreds of thousands of letters. Today, this living
+            connection continues through the holy volumes of <em>Igrot Kodesh</em> — write your
+            letter, place it within the pages, and receive the Rebbe's guidance and blessing.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+              <Link to="/igrot-kodesh">Learn More</Link>
+            </Button>
+            <Button asChild size="lg" className="btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground">
+              <a href="https://www.igrot.com/english/" target="_blank" rel="noopener noreferrer">
+                Write to the Rebbe
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* Donation strip */}
       <section className="bg-primary py-20 text-primary-foreground">
         <div className="container text-center">
