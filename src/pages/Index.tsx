@@ -183,7 +183,7 @@ const Index = () => {
           <div className="mx-auto max-w-5xl text-center">
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Visions of the Geulah</p>
             <h2 className="mt-3 font-serif text-3xl md:text-4xl">
-              The Prophecies, Brought to Life
+              Bible prophecies will come to life
             </h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
