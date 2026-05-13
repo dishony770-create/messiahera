@@ -9,6 +9,7 @@ import { useTrackArticleView } from "@/hooks/use-article-views";
 import { supabase } from "@/integrations/supabase/client";
 import type { CmsArticle } from "@/lib/cms-articles";
 import { Markdown } from "@/components/Markdown";
+import { ShareButtons } from "@/components/ShareButtons";
 import { renderInline } from "@/data/articles";
 import { topics } from "@/data/topics";
 import type { TopicSlug } from "@/data/articles";
@@ -167,7 +168,11 @@ const ArticleView = () => {
           {display.renderBody()}
         </div>
 
-        <div className="mx-auto mt-16 max-w-3xl text-center">
+        <div className="mx-auto mt-12 flex max-w-3xl justify-center">
+          <ShareButtons title={display.title} path={`/articles/${display.slug}`} />
+        </div>
+
+        <div className="mx-auto mt-12 max-w-3xl text-center">
           <Button asChild variant="outline">
             <Link to={backHref}>
               <ArrowLeft className="mr-1 h-4 w-4" />
