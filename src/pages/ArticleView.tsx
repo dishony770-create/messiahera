@@ -9,6 +9,7 @@ import { useTrackArticleView } from "@/hooks/use-article-views";
 import { supabase } from "@/integrations/supabase/client";
 import type { CmsArticle } from "@/lib/cms-articles";
 import { Markdown } from "@/components/Markdown";
+import { ShareButtons } from "@/components/ShareButtons";
 import { renderInline } from "@/data/articles";
 import { topics } from "@/data/topics";
 import type { TopicSlug } from "@/data/articles";
