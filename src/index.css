@@ -275,7 +275,7 @@
   .shimmer-on-hover {
     position: relative;
     display: inline-block;
-    padding-right: 0.08em;
+    padding-right: 0.4em;
     overflow: hidden;
   }
   .shimmer-on-hover::after {
