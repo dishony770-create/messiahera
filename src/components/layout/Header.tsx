@@ -24,29 +24,29 @@ export const Header = () => {
           <span className="shimmer-on-hover font-serif text-2xl font-semibold tracking-wide text-primary md:text-3xl">
             MOSHIACHLIFE
           </span>
-          <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich md:inline">
+          <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich xl:inline">
             · The Redemption
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
           {nav.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               end={n.to === "/"}
               className={({ isActive }) =>
-                `story-link font-sans text-sm uppercase tracking-widest transition-colors hover:text-accent ${
+                `story-link whitespace-nowrap font-sans text-sm uppercase tracking-widest transition-colors hover:text-accent ${
                   isActive ? "text-accent" : "text-foreground/80"
                 }`
               }
             >
-              {n.label}
+              {n.shortLabel}
             </NavLink>
           ))}
           <Button
             asChild
-            className="btn-royal border-0 px-5 font-sans text-sm uppercase tracking-widest hover:text-burgundy-foreground"
+            className="btn-royal border-0 px-4 font-sans text-sm uppercase tracking-widest hover:text-burgundy-foreground"
           >
             <Link to="/donate">Donate</Link>
           </Button>
@@ -54,7 +54,7 @@ export const Header = () => {
 
         <button
           type="button"
-          className="rounded-sm p-2 text-foreground/80 transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background md:hidden"
+          className="rounded-sm p-2 text-foreground/80 transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:hidden"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
