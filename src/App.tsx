@@ -30,6 +30,8 @@ import ResetPassword from "./pages/ResetPassword.tsx";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { PaymentTestModeBanner } from "./components/PaymentTestModeBanner";
+import { NewsletterPopup } from "./components/NewsletterPopup";
+import AdminNewsletter from "./pages/AdminNewsletter.tsx";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +43,7 @@ const App = () => (
       <BrowserRouter>
         <PaymentTestModeBanner />
         <ScrollToTop />
+        <NewsletterPopup />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/the-rebbe" element={<TheRebbe />} />
@@ -68,6 +71,7 @@ const App = () => (
           <Route path="/admin/articles" element={<AdminArticles />} />
           <Route path="/admin/articles/new" element={<AdminArticleEdit />} />
           <Route path="/admin/articles/:id/edit" element={<AdminArticleEdit />} />
+          <Route path="/admin/newsletter" element={<AdminNewsletter />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

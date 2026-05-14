@@ -10,7 +10,11 @@ export interface TemplateEntry {
 }
 
 import { template as contactConfirmation } from './contact-confirmation.tsx'
+import { template as newsletterWelcome } from './newsletter-welcome.tsx'
+import { template as newsletterWeeklyDigest } from './newsletter-weekly-digest.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'contact-confirmation': contactConfirmation,
+  'newsletter-welcome': newsletterWelcome,
+  'newsletter-weekly-digest': newsletterWeeklyDigest,
 }
