@@ -65,7 +65,7 @@ export const ShareButtons = ({ title, path }: Props) => {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="font-sans text-xs uppercase tracking-[0.3em] text-foreground/60">
+      <span className="font-sans text-xs uppercase tracking-[0.3em] text-muted-foreground">
         Share
       </span>
       <div className="flex items-center gap-2">
