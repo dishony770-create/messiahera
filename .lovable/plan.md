@@ -1,37 +1,51 @@
-## הבעיה
 
-בצילום המסך נראה שב-Desktop פריטי הניווט בכותרת העליונה (THE REBBE, MOSHIACH & ERA OF REDEMPTION, LETTER FROM THE REBBE, 7 NOAHIDE LAWS) נשברים לשתי שורות. הסיבה:
+## Automated SEO Check After Publish
 
-1. ה-Header מציג 9 פריטי ניווט + לוגו + תגית "· THE REDEMPTION" + כפתור Donate — צפוף מדי לרוחב טיפוסי של לפטופ.
-2. ה-breakpoint למצב מובייל הוא `md` (768px), אז בין ~768px ל-~1280px הניווט המלא מנסה להיכנס בכוח ונשבר.
-3. כמה תוויות ארוכות במיוחד ("MOSHIACH & ERA OF REDEMPTION", "LETTER FROM THE REBBE", "7 NOAHIDE LAWS") עוטפות לשתי שורות בתוך כל פריט.
+Add an automatic SEO validator that runs as part of the build (and therefore every publish), failing the build if critical SEO data is missing.
 
-## הפתרון המוצע
+### What it checks
 
-עריכה ממוקדת ב-`src/components/layout/Header.tsx` בלבד (ללא שינוי לוגיקה):
+For `index.html` (sitewide baseline):
+- `<title>` exists, length 10–60 chars, not the default Lovable title
+- `<meta name="description">` exists, length 50–160 chars
+- `<link rel="canonical">` present
+- Open Graph: `og:title`, `og:description`, `og:type`, `og:image`, `og:url`, `og:site_name`
+- Twitter: `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`
+- `<html lang="...">` set
+- At least one JSON-LD `<script type="application/ld+json">`
+- `<meta name="viewport">` present
 
-### 1. למנוע שבירת שורה בתוך פריט ניווט
-להוסיף `whitespace-nowrap` לקלאס של כל `NavLink` בדסקטופ, כך שכל תווית תישאר בשורה אחת.
+For each route component that renders `<Seo />` (scan `src/pages/**/*.tsx`):
+- Verify `<Seo>` is used (warn for any page route without it, except `NotFound`/utility pages already marked `noindex`)
+- Verify required props `title` and `description` are passed
+- Verify `title` ≤ 60 chars and `description` ≤ 160 chars when statically analyzable
 
-### 2. לקצר תוויות ארוכות בדסקטופ
-- `Moshiach & Era of Redemption` → `Moshiach`
-- `Letter from the Rebbe` → `Letter from Rebbe` (או `Igrot Kodesh`)
-- `7 Noahide Laws` נשאר.
-התוויות הארוכות יוצגו עדיין במלואן בתפריט המובייל.
+For `public/sitemap.xml`:
+- File exists, valid XML, has at least one `<url>`, all URLs use the canonical domain
 
-### 3. לדחות את מעבר הדסקטופ ל-`lg` במקום `md`
-שינוי `hidden md:flex` ל-`hidden lg:flex` בניווט הדסקטופ, ובהתאם `md:hidden` בכפתור ההמבורגר → `lg:hidden`. כך בטאבלט/לפטופ צר יוצג תפריט המבורגר במקום ניווט שבור.
+For `public/robots.txt`:
+- File exists, contains a `Sitemap:` line pointing at the canonical domain
 
-### 4. להסתיר את התגית "· THE REDEMPTION" עד `xl`
-שינוי `md:inline` ל-`xl:inline` בתגית הצמודה ללוגו, כדי לפנות עוד מקום בלפטופ.
+### How it runs
 
-### 5. צמצום מרווחים
-`gap-7` → `gap-5` בניווט הדסקטופ ו-`px-5` → `px-4` בכפתור Donate, להפחתת לחץ אופקי.
+- New script: `scripts/seo-check.ts` — pure Node, no browser, parses HTML/TSX with regex + lightweight checks (no extra deps).
+- Wire it into `package.json`:
+  - `"seo:check": "bunx tsx scripts/seo-check.ts"`
+  - Append to `prebuild` so every Lovable publish runs it: `prebuild` becomes `bunx tsx scripts/generate-sitemap.ts && bunx tsx scripts/seo-check.ts`
+- Exit code: `1` on errors (blocks publish), `0` with warnings printed for soft issues.
+- Output: clear grouped report — `✓ pass`, `⚠ warn`, `✗ fail` per check, with file:line where relevant.
 
-## קבצים שישתנו
+### Optional (off by default)
 
-- `src/components/layout/Header.tsx` — שינויי קלאסים ותוויות בלבד.
+- A `--report` flag writes `/tmp/seo-report.json` for debugging.
+- A small allowlist at top of the script for pages intentionally missing SEO (e.g. `Auth`, `Admin*`, `ResetPassword`, `*ThankYou`, `NotFound`).
 
-## שאלה אחת לפני יישום
+### Files to add/modify
 
-האם להשאיר `Letter from Rebbe` או להחליף ל-`Igrot Kodesh` (השם המקורי, יותר קצר ויותר מדויק)?
+- Add: `scripts/seo-check.ts`
+- Edit: `package.json` (append to `prebuild`, add `seo:check` script)
+
+### Out of scope
+
+- No runtime browser checks, no Lighthouse, no external network calls (build must stay offline-safe).
+- No changes to existing SEO content — this only validates.
