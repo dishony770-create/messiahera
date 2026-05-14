@@ -27,6 +27,7 @@ import ContactThankYou from "./pages/ContactThankYou.tsx";
 import DonateThankYou from "./pages/DonateThankYou.tsx";
 import DonateManage from "./pages/DonateManage.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
+import Unsubscribe from "./pages/Unsubscribe.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { PaymentTestModeBanner } from "./components/PaymentTestModeBanner";
 
@@ -60,6 +61,7 @@ const App = () => (
           <Route path="/contact/thank-you" element={<ContactThankYou />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/unsubscribe" element={<Unsubscribe />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/donations" element={<AdminDonations />} />
           <Route path="/admin/contacts" element={<AdminContacts />} />
