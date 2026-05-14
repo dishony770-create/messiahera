@@ -149,7 +149,7 @@ const ArticleView = () => {
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{display.category}</p>
           <h1 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{display.title}</h1>
           {display.date && (
-            <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{display.date}</p>
+            <p className="mt-3 font-sans text-xs uppercase tracking-widest text-muted-foreground">{display.date}</p>
           )}
           <div className="gold-divider mt-6 w-24" />
         </div>

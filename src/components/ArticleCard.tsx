@@ -42,7 +42,7 @@ export const ArticleCard = ({ article: a, index = 0, showCategory = true }: Prop
       </h2>
       <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
       {a.date && (
-        <p className="mt-3 font-sans text-xs uppercase tracking-widest text-foreground/50">{a.date}</p>
+        <p className="mt-3 font-sans text-xs uppercase tracking-widest text-muted-foreground">{a.date}</p>
       )}
     </article>
   </Link>
