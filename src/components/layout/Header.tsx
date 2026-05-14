@@ -4,15 +4,15 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/the-rebbe", label: "The Rebbe" },
-  { to: "/moshiach", label: "Moshiach & Era of Redemption" },
-  { to: "/770", label: "770" },
-  { to: "/igrot-kodesh", label: "Letter from the Rebbe" },
-  { to: "/seven-laws", label: "7 Noahide Laws" },
-  { to: "/articles", label: "Articles" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", shortLabel: "Home" },
+  { to: "/the-rebbe", label: "The Rebbe", shortLabel: "The Rebbe" },
+  { to: "/moshiach", label: "Moshiach & Era of Redemption", shortLabel: "Moshiach" },
+  { to: "/770", label: "770", shortLabel: "770" },
+  { to: "/igrot-kodesh", label: "Letter from the Rebbe", shortLabel: "Igrot Kodesh" },
+  { to: "/seven-laws", label: "7 Noahide Laws", shortLabel: "7 Noahide Laws" },
+  { to: "/articles", label: "Articles", shortLabel: "Articles" },
+  { to: "/about", label: "About", shortLabel: "About" },
+  { to: "/contact", label: "Contact", shortLabel: "Contact" },
 ];
 
 export const Header = () => {
@@ -24,29 +24,29 @@ export const Header = () => {
           <span className="shimmer-on-hover font-serif text-2xl font-semibold tracking-wide text-primary md:text-3xl">
             MOSHIACHLIFE
           </span>
-          <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich md:inline">
+          <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich xl:inline">
             · The Redemption
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
           {nav.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               end={n.to === "/"}
               className={({ isActive }) =>
-                `story-link font-sans text-sm uppercase tracking-widest transition-colors hover:text-accent ${
+                `story-link whitespace-nowrap font-sans text-sm uppercase tracking-widest transition-colors hover:text-accent ${
                   isActive ? "text-accent" : "text-foreground/80"
                 }`
               }
             >
-              {n.label}
+              {n.shortLabel}
             </NavLink>
           ))}
           <Button
             asChild
-            className="btn-royal border-0 px-5 font-sans text-sm uppercase tracking-widest hover:text-burgundy-foreground"
+            className="btn-royal border-0 px-4 font-sans text-sm uppercase tracking-widest hover:text-burgundy-foreground"
           >
             <Link to="/donate">Donate</Link>
           </Button>
@@ -54,7 +54,7 @@ export const Header = () => {
 
         <button
           type="button"
-          className="rounded-sm p-2 text-foreground/80 transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background md:hidden"
+          className="rounded-sm p-2 text-foreground/80 transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:hidden"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -65,7 +65,7 @@ export const Header = () => {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-border bg-background md:hidden">
+        <div id="mobile-nav" className="border-t border-border bg-background lg:hidden">
           <nav aria-label="Mobile" className="container flex flex-col py-4">
             {nav.map((n) => (
               <NavLink

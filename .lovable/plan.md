@@ -1,31 +1,37 @@
-## Add New Article: "The Extension of Moses in Every Generation"
+## הבעיה
 
-Publish a new article in the CMS with the Rebbe photo (uploaded) as the cover image.
+בצילום המסך נראה שב-Desktop פריטי הניווט בכותרת העליונה (THE REBBE, MOSHIACH & ERA OF REDEMPTION, LETTER FROM THE REBBE, 7 NOAHIDE LAWS) נשברים לשתי שורות. הסיבה:
 
-### Steps
+1. ה-Header מציג 9 פריטי ניווט + לוגו + תגית "· THE REDEMPTION" + כפתור Donate — צפוף מדי לרוחב טיפוסי של לפטופ.
+2. ה-breakpoint למצב מובייל הוא `md` (768px), אז בין ~768px ל-~1280px הניווט המלא מנסה להיכנס בכוח ונשבר.
+3. כמה תוויות ארוכות במיוחד ("MOSHIACH & ERA OF REDEMPTION", "LETTER FROM THE REBBE", "7 NOAHIDE LAWS") עוטפות לשתי שורות בתוך כל פריט.
 
-1. **Save cover image**
-   - Copy `user-uploads://ImageToStl.com_goy_05.jpg` to `public/articles/extension-of-moses-cover.jpg` so it has a stable public URL for the article record.
+## הפתרון המוצע
 
-2. **Insert the article into the database** (`cms_articles` table) with:
-   - **slug:** `extension-of-moses-in-every-generation`
-   - **title:** `The Concept of "The Extension of Moses in Every Generation"`
-   - **category:** `Era of Redemption & Moshiach`
-   - **topic_slug:** `moshiach` (so it also appears on the Moshiach topic page)
-   - **excerpt:** Short 1–2 sentence summary about Itpashtuta de-Moshe and how it culminates in The Rebbe King Moshiach.
-   - **image_url:** `/articles/extension-of-moses-cover.jpg`
-   - **body:** Full article text provided, formatted as Markdown (headings, paragraphs, emphasis preserved). Author credit line at the end: *"This article was written by Rabbi Tomer Rotem of the Spanish-speaking Bnei Noach community."*
-   - **status:** `published`
-   - **published_at / display_date:** today's date.
-   - **author_id:** null (CMS-imported).
+עריכה ממוקדת ב-`src/components/layout/Header.tsx` בלבד (ללא שינוי לוגיקה):
 
-3. **Verification**
-   - After insert, confirm the article shows up on `/articles` and at `/articles/extension-of-moses-in-every-generation`.
-   - Confirm the cover image renders.
+### 1. למנוע שבירת שורה בתוך פריט ניווט
+להוסיף `whitespace-nowrap` לקלאס של כל `NavLink` בדסקטופ, כך שכל תווית תישאר בשורה אחת.
 
-### Notes / consistency with prior memory
-- Per your standing rule, every reference to "the Rebbe" in the article body will be rendered as **"The Rebbe King Moshiach"** to match the rest of the site (e.g., the line about "the Lubavitcher Rebbe, Rabbi Menachem Mendel Schneerson appeared" will be adjusted accordingly).
-- No code/UI changes — Articles list and ArticleView already render CMS articles, so the new entry will appear automatically.
+### 2. לקצר תוויות ארוכות בדסקטופ
+- `Moshiach & Era of Redemption` → `Moshiach`
+- `Letter from the Rebbe` → `Letter from Rebbe` (או `Igrot Kodesh`)
+- `7 Noahide Laws` נשאר.
+התוויות הארוכות יוצגו עדיין במלואן בתפריט המובייל.
 
-### Open question
-- Do you want me to also feature this article on the homepage, or just publish it under Articles + the Moshiach topic page?
+### 3. לדחות את מעבר הדסקטופ ל-`lg` במקום `md`
+שינוי `hidden md:flex` ל-`hidden lg:flex` בניווט הדסקטופ, ובהתאם `md:hidden` בכפתור ההמבורגר → `lg:hidden`. כך בטאבלט/לפטופ צר יוצג תפריט המבורגר במקום ניווט שבור.
+
+### 4. להסתיר את התגית "· THE REDEMPTION" עד `xl`
+שינוי `md:inline` ל-`xl:inline` בתגית הצמודה ללוגו, כדי לפנות עוד מקום בלפטופ.
+
+### 5. צמצום מרווחים
+`gap-7` → `gap-5` בניווט הדסקטופ ו-`px-5` → `px-4` בכפתור Donate, להפחתת לחץ אופקי.
+
+## קבצים שישתנו
+
+- `src/components/layout/Header.tsx` — שינויי קלאסים ותוויות בלבד.
+
+## שאלה אחת לפני יישום
+
+האם להשאיר `Letter from Rebbe` או להחליף ל-`Igrot Kodesh` (השם המקורי, יותר קצר ויותר מדויק)?
