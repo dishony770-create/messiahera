@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
 
 export const Footer = () => {
   return (
@@ -42,22 +41,9 @@ export const Footer = () => {
             <p className="mt-3 font-sans text-xs text-primary-foreground/70">
               Weekly inspiration delivered to your inbox.
             </p>
-            <form
-              className="mt-3 flex gap-2"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <Input
-                type="email"
-                placeholder="your@email.com"
-                className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/50 focus-visible:ring-gold-rich"
-              />
-              <Button
-                type="submit"
-                className="btn-royal border-0 px-4 text-burgundy-foreground hover:text-burgundy-foreground"
-              >
-                Join
-              </Button>
-            </form>
+            <div className="mt-3">
+              <NewsletterSignup variant="footer" />
+            </div>
           </div>
         </div>
 
