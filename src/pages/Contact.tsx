@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import { submissionRef } from "@/lib/contact-ref";
 import { toast } from "sonner";
 
 const ContactSchema = z.object({
@@ -51,6 +52,29 @@ const Contact = () => {
       if (result?.error) throw new Error(result.error);
 
       const status: "sent" | "saved" = result?.emailSent ? "sent" : "saved";
+
+      // Fire-and-forget confirmation email to the submitter (transactional).
+      // Failures here must not block the success flow.
+      if (result?.id) {
+        supabase.functions
+          .invoke("send-transactional-email", {
+            body: {
+              templateName: "contact-confirmation",
+              recipientEmail: values.email,
+              idempotencyKey: `contact-confirm-${result.id}`,
+              templateData: {
+                name: values.name,
+                subject: values.subject,
+                message: values.message,
+                reference: submissionRef(result.id),
+              },
+            },
+          })
+          .catch((err) => {
+            console.warn("contact-confirmation send failed:", err);
+          });
+      }
+
       reset();
       navigate("/contact/thank-you", {
         replace: true,
