@@ -65,7 +65,7 @@ export const Header = () => {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-border bg-background md:hidden">
+        <div id="mobile-nav" className="border-t border-border bg-background lg:hidden">
           <nav aria-label="Mobile" className="container flex flex-col py-4">
             {nav.map((n) => (
               <NavLink
