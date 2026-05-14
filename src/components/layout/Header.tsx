@@ -29,7 +29,7 @@ export const Header = () => {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-5 xl:flex">
+        <nav aria-label="Primary" className="ml-6 hidden items-center gap-5 xl:flex">
           {nav.map((n) => (
             <NavLink
               key={n.to}
