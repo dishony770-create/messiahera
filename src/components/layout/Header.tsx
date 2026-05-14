@@ -24,19 +24,19 @@ export const Header = () => {
           <span className="shimmer-on-hover font-serif text-2xl font-semibold tracking-wide text-primary md:text-3xl">
             MOSHIACHLIFE
           </span>
-          <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich xl:inline">
+          <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich 2xl:inline">
             · The Redemption
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
+        <nav aria-label="Primary" className="ml-4 hidden items-center gap-3 xl:flex 2xl:ml-6 2xl:gap-5">
           {nav.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               end={n.to === "/"}
               className={({ isActive }) =>
-                `story-link whitespace-nowrap font-sans text-sm uppercase tracking-widest transition-colors hover:text-accent ${
+                `story-link whitespace-nowrap font-sans text-xs uppercase tracking-wider transition-colors hover:text-accent 2xl:text-sm 2xl:tracking-widest ${
                   isActive ? "text-accent" : "text-foreground/80"
                 }`
               }
@@ -46,7 +46,7 @@ export const Header = () => {
           ))}
           <Button
             asChild
-            className="btn-royal border-0 px-4 font-sans text-sm uppercase tracking-widest hover:text-burgundy-foreground"
+            className="btn-royal border-0 px-3 font-sans text-xs uppercase tracking-wider hover:text-burgundy-foreground 2xl:px-4 2xl:text-sm 2xl:tracking-widest"
           >
             <Link to="/donate">Donate</Link>
           </Button>
@@ -54,7 +54,7 @@ export const Header = () => {
 
         <button
           type="button"
-          className="rounded-sm p-2 text-foreground/80 transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:hidden"
+          className="rounded-sm p-2 text-foreground/80 transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:hidden"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -65,7 +65,7 @@ export const Header = () => {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-border bg-background lg:hidden">
+        <div id="mobile-nav" className="border-t border-border bg-background xl:hidden">
           <nav aria-label="Mobile" className="container flex flex-col py-4">
             {nav.map((n) => (
               <NavLink
