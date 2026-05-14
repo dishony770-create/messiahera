@@ -65,8 +65,11 @@ export const Header = () => {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-border bg-background xl:hidden">
-          <nav aria-label="Mobile" className="container flex flex-col py-4">
+        <div
+          id="mobile-nav"
+          className="border-t border-border bg-background/95 shadow-lg backdrop-blur xl:hidden"
+        >
+          <nav aria-label="Mobile" className="container flex flex-col py-3">
             {nav.map((n) => (
               <NavLink
                 key={n.to}
@@ -74,16 +77,21 @@ export const Header = () => {
                 end={n.to === "/"}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `py-3 font-sans text-sm uppercase tracking-widest ${
-                    isActive ? "text-accent" : "text-foreground/80"
+                  `block rounded-sm border-b border-border/40 px-2 py-3.5 font-sans text-base uppercase tracking-widest transition-colors last:border-b-0 hover:bg-accent/5 hover:text-accent ${
+                    isActive ? "text-accent" : "text-foreground/85"
                   }`
                 }
               >
                 {n.label}
               </NavLink>
             ))}
-            <Button asChild className="btn-royal mt-3 border-0">
-              <Link to="/donate" onClick={() => setOpen(false)}>Donate</Link>
+            <Button
+              asChild
+              className="btn-royal mt-4 h-12 border-0 text-base uppercase tracking-widest hover:text-burgundy-foreground"
+            >
+              <Link to="/donate" onClick={() => setOpen(false)}>
+                Donate
+              </Link>
             </Button>
           </nav>
         </div>
