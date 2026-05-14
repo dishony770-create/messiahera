@@ -4,15 +4,15 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/the-rebbe", label: "The Rebbe" },
-  { to: "/moshiach", label: "Moshiach & Era of Redemption" },
-  { to: "/770", label: "770" },
-  { to: "/igrot-kodesh", label: "Letter from the Rebbe" },
-  { to: "/seven-laws", label: "7 Noahide Laws" },
-  { to: "/articles", label: "Articles" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", shortLabel: "Home" },
+  { to: "/the-rebbe", label: "The Rebbe", shortLabel: "The Rebbe" },
+  { to: "/moshiach", label: "Moshiach & Era of Redemption", shortLabel: "Moshiach" },
+  { to: "/770", label: "770", shortLabel: "770" },
+  { to: "/igrot-kodesh", label: "Letter from the Rebbe", shortLabel: "Igrot Kodesh" },
+  { to: "/seven-laws", label: "7 Noahide Laws", shortLabel: "7 Noahide Laws" },
+  { to: "/articles", label: "Articles", shortLabel: "Articles" },
+  { to: "/about", label: "About", shortLabel: "About" },
+  { to: "/contact", label: "Contact", shortLabel: "Contact" },
 ];
 
 export const Header = () => {
