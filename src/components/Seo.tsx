@@ -51,8 +51,10 @@ export const Seo = ({
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const fullTitle =
-      title.length > 60 ? title.slice(0, 57) + "…" : title;
+    // Final document.title is `${title} | ${SITE_NAME}` (suffix = " | MOSHIACHLIFE" = 15 chars).
+    // Cap so the full title stays ≤ 60 chars.
+    const MAX = 60 - (SITE_NAME.length + 3);
+    const fullTitle = title.length > MAX ? title.slice(0, MAX - 1) + "…" : title;
     document.title = `${fullTitle} | ${SITE_NAME}`;
 
     const desc = description.length > 158 ? description.slice(0, 155) + "…" : description;
