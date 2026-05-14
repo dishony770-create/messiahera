@@ -29,14 +29,14 @@ export const Header = () => {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="ml-6 hidden items-center gap-5 xl:flex">
+        <nav aria-label="Primary" className="ml-4 hidden items-center gap-3 xl:flex 2xl:ml-6 2xl:gap-5">
           {nav.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               end={n.to === "/"}
               className={({ isActive }) =>
-                `story-link whitespace-nowrap font-sans text-sm uppercase tracking-widest transition-colors hover:text-accent ${
+                `story-link whitespace-nowrap font-sans text-xs uppercase tracking-wider transition-colors hover:text-accent 2xl:text-sm 2xl:tracking-widest ${
                   isActive ? "text-accent" : "text-foreground/80"
                 }`
               }
@@ -46,7 +46,7 @@ export const Header = () => {
           ))}
           <Button
             asChild
-            className="btn-royal border-0 px-4 font-sans text-sm uppercase tracking-widest hover:text-burgundy-foreground"
+            className="btn-royal border-0 px-3 font-sans text-xs uppercase tracking-wider hover:text-burgundy-foreground 2xl:px-4 2xl:text-sm 2xl:tracking-widest"
           >
             <Link to="/donate">Donate</Link>
           </Button>
