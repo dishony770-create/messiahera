@@ -1,25 +1,59 @@
-## Change
+# WhatsApp Business עם בוט AI
 
-On mobile only, make the homepage Rebbe hero a bit shorter and crop more from the top so the framing sits tighter to the Rebbe's hat at the top while still showing his raised right hand (shalom) in the bottom portion. Desktop framing stays as is.
+ממשיכים מהבחירות שלך: **Twilio**, **AI חכם (Gemini)**, **טבלה + השתלטות ידנית**, **כפתור צף בכל הדפים**.
 
-## Where
+## זרימה
 
-`src/pages/Index.tsx` — the Hero `<section>` (around lines 132-153). Two tiny class changes only:
+```text
+מבקר → כפתור צף → wa.me/<מספר>?text=שלום
+                                ↓
+                Twilio webhook → whatsapp-webhook
+                                ↓
+                  status='bot'  → Gemini → תשובה → Twilio API → המבקר
+                  status='human' → רק שמירה + unread++
+                                ↓
+                         אדמין רואה ב-/admin/whatsapp (realtime)
+```
 
-1. The wrapper `flex min-h-[100vh] ...` → reduce mobile height. Use `min-h-[78vh] md:min-h-screen` so mobile is ~22% shorter and desktop stays full-viewport.
-2. The `<img className="h-full w-full object-cover">` → add a mobile-specific object-position that pulls the focal point upward, then resets on desktop:
-   `className="h-full w-full object-cover object-[center_28%] md:object-center"`.
+## מה נבנה
 
-`28%` shifts the visible window upward so the top of the frame meets the Rebbe's hat without cropping his raised right hand at the bottom. Headline overlay (`pb-8 / md:pb-12`) is unchanged so it still sits at the bottom.
+### 1. בסיס נתונים (מיגרציה אחת)
+- `wa_conversations`: `wa_phone`, `display_name`, `status` ('bot'|'human'|'closed'), `last_message_at`, `unread_count`
+- `wa_messages`: `conversation_id`, `direction` ('in'|'out'), `sender` ('user'|'bot'|'admin'), `body`, `twilio_sid`
+- RLS: רק admins (דרך `has_role`) רואים/כותבים
+- Realtime מופעל על שתי הטבלאות
 
-## Files touched
+### 2. Edge Functions
+- **`whatsapp-webhook`** (ציבורי, `verify_jwt=false`) — מאמת חתימת Twilio (`X-Twilio-Signature` עם `TWILIO_AUTH_TOKEN`), מוצא/יוצר שיחה, שומר הודעה. אם `status='bot'`: טוען 20 הודעות אחרונות, קורא ל-`google/gemini-3-flash-preview` דרך Lovable AI Gateway עם prompt דו-לשוני של MOSHIACHLIFE, שולח חזרה דרך Twilio
+- **`whatsapp-send`** (admin only) — שליחה ידנית מהאדמין
+- **`whatsapp-set-mode`** (admin only) — מעבר bot/human/closed
 
-- `src/pages/Index.tsx` — only the two className strings above.
+### 3. Frontend
+- **`WhatsAppWidget.tsx`** — כפתור צף ירוק בפינה ימנית-תחתית בכל הדפים. לחיצה פותחת `wa.me/<מספר>?text=...` עם הודעת פתיחה
+- **`AdminWhatsApp.tsx`** ב-`/admin/whatsapp` — תיבת דואר נכנס: רשימת שיחות משמאל, הודעות מימין, תיבת תגובה, switch Bot/Human/Closed, realtime
 
-No image regeneration, no other components.
+### 4. הוספה לראוטים ולתפריט אדמין
 
-## Verification
+## מה צריך ממך אחרי הקוד
 
-- 571px viewport (current preview): hero ~665px tall instead of full screen, top of image lands near the Rebbe's hat, raised right hand fully visible above the headline.
-- ≥768px: hero unchanged (full-viewport, centered crop).
-- If the crop is slightly off after the change, nudge `object-[center_28%]` to `25%`–`32%` until the hat sits at the very top edge.
+1. **חיבור Twilio** — אקרא ל-`standard_connectors--connect` עם `twilio` (אתה תבחר/תיצור חשבון)
+2. **שני secrets**:
+   - `TWILIO_AUTH_TOKEN` — לאימות חתימת ה-webhook (מ-Twilio Console)
+   - `TWILIO_WHATSAPP_FROM` — המספר השולח עם prefix `whatsapp:` (למשל `whatsapp:+14155238886` ל-sandbox)
+3. **מספר העסק** — לכפתור הצף (אותו מספר בלי prefix, למשל `14155238886`)
+4. **הגדרת webhook ב-Twilio**: ב-WhatsApp sandbox/sender → "When a message comes in" → URL של `whatsapp-webhook`
+
+## הערות חשובות
+
+- מתחילים ב-**Twilio Sandbox** (חינמי, צריך הצטרפות בקוד `join <word>`). למעבר לפרודקשן צריך מספר WhatsApp מאושר ע"י Meta — תהליך של כמה ימים
+- הבוט יענה רק על שאלות כלליות (7 מצוות, הרבי, גאולה, 770, תרומות). לעולם לא ימציא פסיקות הלכתיות
+- אם Lovable AI מחזיר 429/402 → שמירה כ"לא נענה" ושליחת הודעת fallback למשתמש
+
+## אימות
+
+1. שולחים הודעה מהטלפון לסנדבוקס → רואים שורה ב-`wa_conversations`
+2. הבוט עונה תוך ~3 שניות, ההודעה מופיעה באדמין בזמן אמת
+3. מעבירים ל-Human → תגובה מהאדמין מגיעה לוואטסאפ
+4. הכפתור הצף נראה בכל הדפים ופותח שיחה עם טקסט מוכן
+
+מאשר ואני מתחיל?
