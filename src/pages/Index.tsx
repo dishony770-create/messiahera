@@ -162,18 +162,22 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Yechi proclamation divider */}
+      {/* Join Community CTA */}
       <section ref={yechiReveal.ref} className={`bg-primary py-12 text-primary-foreground md:py-16 ${revealCls(yechiReveal.revealed)}`}>
         <div className="container">
-          <div className="mx-auto flex max-w-4xl items-center gap-4 md:gap-6">
-            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-accent" />
-            <span className="text-accent text-lg" aria-hidden>✦</span>
-            <p className="text-center font-serif text-base italic leading-relaxed text-accent md:text-xl">
-              Long live our Master, our Teacher and our Rebbe,<br />
-              the King Messiah, forever
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+            <p className="font-serif text-lg italic leading-relaxed text-accent md:text-xl">
+              Take your place among the Children of Noah
             </p>
-            <span className="text-accent text-lg" aria-hidden>✦</span>
-            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-accent" />
+            <Button
+              asChild
+              className="btn-royal h-12 border-0 px-8 text-sm uppercase tracking-[0.25em] hover:text-burgundy-foreground md:text-base"
+            >
+              <Link to="/community/join">
+                Join the 7 Noahide Community
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
