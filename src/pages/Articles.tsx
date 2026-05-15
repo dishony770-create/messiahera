@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { articles as staticArticles, categories } from "@/data/articles";
 import { usePublishedArticles } from "@/hooks/use-published-articles";
 import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
+import { ArticleListCard } from "@/components/ArticleListCard";
 
 type CardItem = ArticleCardData & {
   category: string;
@@ -83,7 +84,20 @@ const Articles = () => {
           ))}
         </div>
 
-        <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        {/* Mobile: featured first + compact list. Desktop: grid */}
+        <div className="mt-14 md:hidden">
+          {filtered.length > 0 && (
+            <>
+              <ArticleCard article={filtered[0]} index={0} />
+              <div className="mt-8 space-y-4">
+                {filtered.slice(1).map((a, i) => (
+                  <ArticleListCard key={a.id} article={a} index={i + 1} />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        <div className="mt-14 hidden gap-10 md:grid md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((a, i) => (
             <ArticleCard key={a.id} article={a} index={i} />
           ))}
