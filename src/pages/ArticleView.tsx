@@ -79,9 +79,32 @@ const ArticleView = () => {
         topicSlug: staticArticle.topicSlug,
         renderBody: () => (
           <>
-            {staticArticle.body.map((p, i) => (
-              <p key={i}>{renderInline(p)}</p>
-            ))}
+            {staticArticle.body.map((p, i) => {
+              const m = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(p.trim());
+              if (m) {
+                const src = staticArticle.images?.[m[2]];
+                if (src) {
+                  return (
+                    <figure key={i} className="not-prose -mx-4 my-10 overflow-hidden shadow-elegant md:mx-0">
+                      <img
+                        src={src}
+                        alt={m[1]}
+                        loading="lazy"
+                        width={1600}
+                        height={1000}
+                        className="h-full w-full object-cover"
+                      />
+                      {m[1] && (
+                        <figcaption className="mt-3 text-center font-sans text-xs uppercase tracking-widest text-muted-foreground">
+                          {m[1]}
+                        </figcaption>
+                      )}
+                    </figure>
+                  );
+                }
+              }
+              return <p key={i}>{renderInline(p)}</p>;
+            })}
           </>
         ),
       }
