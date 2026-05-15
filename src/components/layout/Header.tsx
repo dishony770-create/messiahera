@@ -27,9 +27,15 @@ export const Header = () => {
     <Collapsible asChild open={open} onOpenChange={setOpen}>
       <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
         <div className="container flex h-16 items-center justify-between md:h-20">
-          <Link to="/" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
-            <span className="shimmer-on-hover font-serif text-2xl font-semibold tracking-wide text-primary md:text-3xl">
-              MOSHIACHLIFE
+          <Link to="/" className="group flex items-baseline gap-1.5" onClick={() => setOpen(false)} aria-label="MoshiachLife — home">
+            <span className="shimmer-on-hover font-serif text-2xl font-semibold uppercase tracking-[0.18em] text-primary md:text-3xl">
+              Moshiach
+            </span>
+            <span
+              className="-ml-0.5 bg-gradient-to-br from-[hsl(var(--gold-rich))] via-[hsl(var(--gold-rich))] to-[hsl(var(--burgundy))] bg-clip-text text-4xl leading-[0.7] text-transparent transition-transform duration-500 group-hover:-rotate-3 md:text-5xl"
+              style={{ fontFamily: "'Italianno', 'Pinyon Script', cursive" }}
+            >
+              life
             </span>
             <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich 2xl:inline">
               · The Redemption
