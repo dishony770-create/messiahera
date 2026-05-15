@@ -6,6 +6,10 @@ import scienceAndMoshiach from "@/assets/article-science-moshiach.jpg";
 import oneNameOne from "@/assets/article-one-name-one.jpg";
 import evolvingUniverse from "@/assets/article-evolving-universe.jpg";
 import sevenSeventyHouse from "@/assets/770-house.jpg";
+import happinessFamily from "@/assets/article-happiness-family.jpg";
+import happinessCrypto from "@/assets/article-happiness-crypto.jpg";
+import happinessLandfill from "@/assets/article-happiness-landfill.jpg";
+import happinessScreens from "@/assets/article-happiness-screens.jpg";
 
 export type TopicSlug = "770" | "moshiach" | "seven-laws";
 
