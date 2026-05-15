@@ -13,6 +13,7 @@
 
 import { writeFileSync, readFileSync } from "fs";
 import { resolve } from "path";
+import ts from "typescript";
 
 const BASE_URL = "https://moshiachlife.com";
 
