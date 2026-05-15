@@ -56,6 +56,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://moshiachlife.com/community/join</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://moshiachlife.com/articles/temple-in-exile</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
