@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
   await admin.from("wa_messages").insert({
     conversation_id, direction: "out", sender: "admin", body, twilio_sid: data.sid,
   });
-  await admin.from("wa_conversations").update({ last_message_at: new Date().toISOString(), unread_count: 0 }).eq("id", conversation_id);
+  await admin.from("wa_conversations").update({ last_message_at: new Date().toISOString(), unread_count: 0, status: "human" }).eq("id", conversation_id);
 
   return new Response(JSON.stringify({ success: true, sid: data.sid }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
 });
