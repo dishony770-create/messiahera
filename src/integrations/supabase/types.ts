@@ -90,6 +90,7 @@ export type Database = {
           city: string | null
           country: string | null
           created_at: string
+          download_token: string
           email: string
           father_name: string
           full_name: string
@@ -106,6 +107,7 @@ export type Database = {
           city?: string | null
           country?: string | null
           created_at?: string
+          download_token?: string
           email: string
           father_name: string
           full_name: string
@@ -122,6 +124,7 @@ export type Database = {
           city?: string | null
           country?: string | null
           created_at?: string
+          download_token?: string
           email?: string
           father_name?: string
           full_name?: string

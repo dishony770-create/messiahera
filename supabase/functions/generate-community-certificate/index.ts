@@ -3,6 +3,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { PDFDocument, StandardFonts, rgb } from 'npm:pdf-lib@1.17.1'
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const TOKEN_RE = /^[0-9a-f]{32,128}$/i
 
 const DECLARATION = `I accept before Almighty God and the Rabbinical Court of the Bnei Noach Community, which represents Him, the Seven Commandments of the Children of Noah. I renounce every form of idolatry and commit myself to striving each day to improve my observance of God's laws, as an expression of both my material and spiritual growth. I also believe in the coming of the true Moshiach according to the Holy Torah, and I accept upon myself the kingship of the Lubavitcher Rebbe as King Moshiach.`
 
@@ -16,13 +17,25 @@ const COMMANDMENTS = [
   'To establish systems of justice',
 ]
 
+// Constant-time string comparison to prevent timing attacks on the download token.
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false
+  let diff = 0
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return diff === 0
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
   const url = new URL(req.url)
   const id = url.searchParams.get('id') ?? ''
+  const token = url.searchParams.get('token') ?? ''
   if (!UUID_RE.test(id)) {
     return new Response('Invalid certificate id', { status: 400, headers: corsHeaders })
+  }
+  if (!TOKEN_RE.test(token)) {
+    return new Response('Missing or invalid download token', { status: 401, headers: corsHeaders })
   }
 
   const supabase = createClient(
@@ -32,12 +45,16 @@ Deno.serve(async (req) => {
 
   const { data: member, error } = await supabase
     .from('community_members')
-    .select('full_name, father_name, certificate_number, accepted_at, signature_data_url')
+    .select('full_name, father_name, certificate_number, accepted_at, signature_data_url, download_token')
     .eq('id', id)
     .maybeSingle()
 
   if (error || !member) {
     return new Response('Certificate not found', { status: 404, headers: corsHeaders })
+  }
+
+  if (!safeEqual(member.download_token ?? '', token)) {
+    return new Response('Invalid download token', { status: 401, headers: corsHeaders })
   }
 
   // Build PDF

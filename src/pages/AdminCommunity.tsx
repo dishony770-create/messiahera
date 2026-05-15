@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -20,34 +21,51 @@ type Member = {
   certificate_number: string;
   accepted_at: string;
   signature_data_url: string;
+  download_token: string;
 };
 
 const AdminCommunity = () => {
   const navigate = useNavigate();
+  const { user, isAdmin, loading: authLoading } = useAuth();
   const [loading, setLoading] = useState(true);
   const [members, setMembers] = useState<Member[]>([]);
   const [search, setSearch] = useState("");
   const supaUrl = import.meta.env.VITE_SUPABASE_URL;
 
   useEffect(() => {
+    if (authLoading) return;
+    if (!user) {
+      navigate("/auth");
+      return;
+    }
+    if (!isAdmin) {
+      setLoading(false);
+      return;
+    }
     (async () => {
-      const { data: session } = await supabase.auth.getSession();
-      if (!session.session) {
-        navigate("/auth");
-        return;
-      }
       const { data, error } = await supabase
         .from("community_members")
-        .select("id, full_name, father_name, email, country, city, phone, certificate_number, accepted_at, signature_data_url")
+        .select("id, full_name, father_name, email, country, city, phone, certificate_number, accepted_at, signature_data_url, download_token")
         .order("created_at", { ascending: false });
       if (error) {
         setLoading(false);
         return;
       }
-      setMembers(data ?? []);
+      setMembers((data ?? []) as Member[]);
       setLoading(false);
     })();
-  }, [navigate]);
+  }, [authLoading, user, isAdmin, navigate]);
+
+  if (!authLoading && user && !isAdmin) {
+    return (
+      <Layout>
+        <article dir="rtl" className="container mx-auto max-w-3xl px-4 py-20 text-center">
+          <h1 className="font-serif text-2xl text-primary">אין הרשאה</h1>
+          <p className="mt-3 text-sm text-muted-foreground">דף זה מיועד למנהלים בלבד.</p>
+        </article>
+      </Layout>
+    );
+  }
 
   const filtered = members.filter((m) => {
     if (!search) return true;
@@ -133,7 +151,7 @@ const AdminCommunity = () => {
                     <TableCell className="text-xs">{new Date(m.accepted_at).toLocaleDateString("he-IL")}</TableCell>
                     <TableCell>
                       <a
-                        href={`${supaUrl}/functions/v1/generate-community-certificate?id=${m.id}`}
+                        href={`${supaUrl}/functions/v1/generate-community-certificate?id=${m.id}&token=${m.download_token}`}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-1 text-xs text-accent hover:underline"
