@@ -165,14 +165,70 @@ function generateSitemap(entries: SitemapEntry[]) {
   ].join("\n");
 }
 
-// Parse `<Route path="…" …>` declarations from src/App.tsx so the
-// sitemap stays in sync with the actual router config.
+// Parse `<Route path="…" …>` declarations from src/App.tsx via the
+// TypeScript AST so the sitemap stays in sync with the actual router
+// config — and isn't fooled by JSX formatting (multi-line attrs,
+// expression containers, comments, etc.).
 function parseAppRoutes(): string[] {
   const src = readFileSync(resolve("src/App.tsx"), "utf8");
-  const re = /<Route\s+[^>]*\bpath=["']([^"']+)["']/g;
+  const sf = ts.createSourceFile(
+    "App.tsx",
+    src,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
   const out: string[] = [];
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(src)) !== null) out.push(m[1]);
+
+  const tagName = (node: ts.JsxOpeningLikeElement): string => {
+    const n = node.tagName;
+    if (ts.isIdentifier(n)) return n.text;
+    if (ts.isPropertyAccessExpression(n)) return n.name.text; // <Routes.Route …>
+    return "";
+  };
+
+  const literalValue = (
+    init: ts.JsxAttribute["initializer"],
+  ): string | null => {
+    if (!init) return null;
+    if (ts.isStringLiteral(init)) return init.text;
+    if (ts.isJsxExpression(init) && init.expression) {
+      const e = init.expression;
+      if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e))
+        return e.text;
+    }
+    return null;
+  };
+
+  const visit = (node: ts.Node) => {
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      if (tagName(node) === "Route") {
+        for (const attr of node.attributes.properties) {
+          if (
+            ts.isJsxAttribute(attr) &&
+            ts.isIdentifier(attr.name) &&
+            attr.name.text === "path"
+          ) {
+            const v = literalValue(attr.initializer);
+            if (v !== null) {
+              out.push(v);
+            } else {
+              const { line } = sf.getLineAndCharacterOfPosition(
+                attr.getStart(sf),
+              );
+              console.warn(
+                `sitemap: <Route path={…}> with non-literal value at src/App.tsx:${line + 1} — skipped`,
+              );
+            }
+            break;
+          }
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+
+  visit(sf);
   return out;
 }
 
