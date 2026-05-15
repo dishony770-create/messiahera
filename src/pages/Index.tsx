@@ -163,15 +163,12 @@ const Index = () => {
       </section>
 
       {/* Join Community CTA */}
-      <section ref={yechiReveal.ref} className={`bg-primary py-12 text-primary-foreground md:py-16 ${revealCls(yechiReveal.revealed)}`}>
+      <section ref={yechiReveal.ref} className={`py-10 md:py-12 ${revealCls(yechiReveal.revealed)}`}>
         <div className="container">
-          <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
-            <p className="font-serif text-lg italic leading-relaxed text-accent md:text-xl">
-              Take your place among the Children of Noah
-            </p>
+          <div className="mx-auto flex max-w-4xl justify-center">
             <Button
               asChild
-              className="btn-royal h-12 border-0 px-8 text-sm uppercase tracking-[0.25em] hover:text-burgundy-foreground md:text-base"
+              className="h-11 rounded-full bg-primary px-6 text-sm uppercase tracking-[0.2em] text-primary-foreground hover:bg-primary/90 md:text-base"
             >
               <Link to="/community/join">
                 Join the 7 Noahide Community
