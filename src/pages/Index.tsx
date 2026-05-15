@@ -144,8 +144,8 @@ const Index = () => {
 
 
 
-        <div className="container flex min-h-[78vh] flex-col items-center justify-end pb-8 text-center text-primary-foreground md:min-h-screen md:pb-12">
-          <h1 className="max-w-4xl animate-bloom-in font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
+        <div className="container flex min-h-[68vh] flex-col items-center justify-end pb-10 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-12">
+          <h1 className="max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
             The King Is Ready.<br />Is The World Ready?
           </h1>
           <div className="mx-auto mt-8 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent" style={{ animationDelay: "0.6s" }} />
@@ -243,12 +243,12 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
+          <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:mt-12 md:gap-6 md:grid-cols-2">
             {noahideLaws.map((l, i) => (
               <button key={l.num} onClick={() => setOpenLaw(i)} className="group text-left">
-                <Card className="border-border bg-card p-8 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant">
-                  <div className="flex items-start gap-5">
-                    <span className="font-serif text-5xl text-accent">{l.num}</span>
+                <Card className="border-border bg-card p-6 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant md:p-8">
+                  <div className="flex items-start gap-4 md:gap-5">
+                    <span className="font-serif text-4xl text-accent md:text-5xl">{l.num}</span>
                     <div className="flex-1">
                       <h3 className="font-serif text-2xl text-primary">{l.title}</h3>
                       <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
@@ -344,17 +344,17 @@ const Index = () => {
                 type="button"
                 onClick={retreat}
                 aria-label="Show previous card"
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground md:h-12 md:w-12"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
               </button>
               <button
                 type="button"
                 onClick={advance}
                 aria-label="Show next card"
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground md:h-12 md:w-12"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
               </button>
             </div>
           </div>

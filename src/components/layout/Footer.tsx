@@ -3,7 +3,7 @@ import { NewsletterSignup } from "@/components/NewsletterSignup";
 
 export const Footer = () => {
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-border bg-primary text-primary-foreground">
+    <footer className="relative overflow-hidden border-t border-border bg-primary text-primary-foreground">
       {/* Decorative sparkle field */}
       <div
         aria-hidden

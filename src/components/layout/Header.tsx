@@ -27,12 +27,12 @@ export const Header = () => {
     <Collapsible asChild open={open} onOpenChange={setOpen}>
       <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
         <div className="container flex h-16 items-center justify-between md:h-20">
-          <Link to="/" className="group flex items-baseline gap-1.5" onClick={() => setOpen(false)} aria-label="MoshiachLife — home">
-            <span className="shimmer-on-hover font-serif text-2xl font-semibold uppercase tracking-[0.18em] text-primary md:text-3xl">
+          <Link to="/" className="group flex items-baseline gap-1" onClick={() => setOpen(false)} aria-label="MoshiachLife — home">
+            <span className="shimmer-on-hover font-serif text-xl font-semibold uppercase tracking-[0.16em] text-primary md:text-3xl md:tracking-[0.18em]">
               Moshiach
             </span>
             <span
-              className="-ml-0.5 bg-gradient-to-br from-[hsl(var(--gold-rich))] via-[hsl(var(--gold-rich))] to-[hsl(var(--burgundy))] bg-clip-text text-4xl leading-[0.7] text-transparent transition-transform duration-500 group-hover:-rotate-3 md:text-5xl"
+              className="-ml-0.5 bg-gradient-to-br from-[hsl(var(--gold-rich))] via-[hsl(var(--gold-rich))] to-[hsl(var(--burgundy))] bg-clip-text text-3xl leading-[0.85] text-transparent transition-transform duration-500 group-hover:-rotate-3 md:text-5xl md:leading-[0.7]"
               style={{ fontFamily: "'Italianno', 'Pinyon Script', cursive" }}
             >
               life
