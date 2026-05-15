@@ -93,7 +93,7 @@ const CommunityJoin = () => {
       <Seo
         title="הצטרפות לקהילת בני נח | MoshiachLife"
         description="הצהרה רשמית והרשמה לקהילת בני נח – שבע מצוות בני נח, חתימה דיגיטלית ותעודת חבר."
-        path="/community/join"
+        canonicalPath="/community/join"
       />
       <article dir="rtl" className="container mx-auto max-w-3xl px-4 py-12">
         <header className="mb-10 text-center">
