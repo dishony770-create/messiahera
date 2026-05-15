@@ -1,8 +1,17 @@
 // Runs before `vite dev` and `vite build` (predev/prebuild hooks).
 // Writes public/sitemap.xml combining static routes, hand-authored
 // articles, and any published CMS articles from Supabase.
+//
+// Self-checks (fail the build if any of these regress):
+//  1. Every <Route> in src/App.tsx that isn't explicitly excluded must
+//     either appear in `staticEntries` (static path) or have a
+//     registered dynamic source that produced ≥1 entry.
+//  2. No path in `staticEntries` may point at a route that no longer
+//     exists in src/App.tsx (catches "ghost" / archived pages).
+//  3. No path may be excluded *and* listed in entries (catches stale
+//     EXCLUDED_PATHS entries after a route was deleted).
 
-import { writeFileSync } from "fs";
+import { writeFileSync, readFileSync } from "fs";
 import { resolve } from "path";
 
 const BASE_URL = "https://moshiachlife.com";
@@ -27,9 +36,7 @@ interface SitemapEntry {
   priority?: string;
 }
 
-// Static, indexable routes (mirrors src/App.tsx). Excludes /auth, /admin/*,
-// /reset-password, /donate/thank-you, /contact/thank-you, /donate/manage,
-// the /geulah → /moshiach redirect, and the * catch-all.
+// Static, indexable routes (mirrors src/App.tsx).
 const staticEntries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/the-rebbe", changefreq: "monthly", priority: "0.9" },
@@ -45,6 +52,29 @@ const staticEntries: SitemapEntry[] = [
   { path: "/community/join", changefreq: "monthly", priority: "0.7" },
 ];
 
+// Routes intentionally not indexed. Each entry documents *why* so future
+// edits don't quietly drop a public page or keep a stale exclusion.
+const EXCLUDED_PATHS: Record<string, string> = {
+  "/geulah": "redirects to /moshiach",
+  "/articles/:topic/:id": "legacy URL, redirects to /articles",
+  "/donate/thank-you": "post-action confirmation, no value to crawlers",
+  "/donate/manage": "auth-gated billing portal",
+  "/contact/thank-you": "post-action confirmation",
+  "/auth": "auth flow",
+  "/reset-password": "auth flow",
+  "/unsubscribe": "transactional, token-bound",
+  "/admin": "admin",
+  "/admin/donations": "admin",
+  "/admin/contacts": "admin",
+  "/admin/articles": "admin",
+  "/admin/articles/new": "admin",
+  "/admin/articles/:id/edit": "admin",
+  "/admin/newsletter": "admin",
+  "/admin/community": "admin",
+  "/admin/whatsapp": "admin",
+  "*": "404 catch-all",
+};
+
 // Hand-authored articles in src/data/articles.tsx. Kept in sync manually
 // because that module imports image assets that Node can't resolve.
 const staticArticleSlugs = [
@@ -55,6 +85,16 @@ const staticArticleSlugs = [
   "belief-one-name-one",
   "our-evolving-universe",
 ];
+
+// Registered dynamic-route sources. Each entry:
+//   pattern  — exact `path` as it appears in <Route path="…">
+//   resolve  — async fn returning the concrete sitemap entries
+// Self-check (1) requires every non-excluded dynamic route in App.tsx
+// to have a matching pattern here.
+type DynamicSource = {
+  pattern: string;
+  resolve: () => Promise<SitemapEntry[]>;
+};
 
 async function fetchCmsArticles(): Promise<{ slug: string; updated_at: string }[]> {
   try {
@@ -78,6 +118,31 @@ async function fetchCmsArticles(): Promise<{ slug: string; updated_at: string }[
   }
 }
 
+const dynamicSources: DynamicSource[] = [
+  {
+    pattern: "/articles/:id",
+    resolve: async () => {
+      const cms = await fetchCmsArticles();
+      const seen = new Set<string>(staticArticleSlugs);
+      return [
+        ...staticArticleSlugs.map((slug) => ({
+          path: `/articles/${slug}`,
+          changefreq: "monthly" as const,
+          priority: "0.7",
+        })),
+        ...cms
+          .filter((a) => a.slug && !seen.has(a.slug))
+          .map((a) => ({
+            path: `/articles/${a.slug}`,
+            lastmod: a.updated_at?.slice(0, 10),
+            changefreq: "monthly" as const,
+            priority: "0.7",
+          })),
+      ];
+    },
+  },
+];
+
 function generateSitemap(entries: SitemapEntry[]) {
   const urls = entries.map((e) =>
     [
@@ -100,29 +165,113 @@ function generateSitemap(entries: SitemapEntry[]) {
   ].join("\n");
 }
 
+// Parse `<Route path="…" …>` declarations from src/App.tsx so the
+// sitemap stays in sync with the actual router config.
+function parseAppRoutes(): string[] {
+  const src = readFileSync(resolve("src/App.tsx"), "utf8");
+  const re = /<Route\s+[^>]*\bpath=["']([^"']+)["']/g;
+  const out: string[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(src)) !== null) out.push(m[1]);
+  return out;
+}
+
+const isDynamic = (p: string) => p.includes(":") || p === "*";
+
+function runSelfChecks(
+  appRoutes: string[],
+  finalEntries: SitemapEntry[],
+  dynamicCounts: Record<string, number>,
+) {
+  const errors: string[] = [];
+  const appRouteSet = new Set(appRoutes);
+  const staticPaths = new Set(staticEntries.map((e) => e.path));
+  const dynamicPatterns = new Set(dynamicSources.map((s) => s.pattern));
+
+  // 1. Every non-excluded route in App.tsx must be covered.
+  for (const route of appRoutes) {
+    if (route in EXCLUDED_PATHS) continue;
+    if (isDynamic(route)) {
+      if (!dynamicPatterns.has(route)) {
+        errors.push(
+          `dynamic route "${route}" exists in src/App.tsx but has no registered source in dynamicSources[]`,
+        );
+      } else if ((dynamicCounts[route] ?? 0) === 0) {
+        errors.push(
+          `dynamic route "${route}" produced 0 entries — verify the data source returns real rows`,
+        );
+      }
+    } else if (!staticPaths.has(route)) {
+      errors.push(
+        `static route "${route}" exists in src/App.tsx but is missing from staticEntries (or add to EXCLUDED_PATHS with a reason)`,
+      );
+    }
+  }
+
+  // 2. Stale staticEntries pointing at routes that no longer exist.
+  for (const path of staticPaths) {
+    if (!appRouteSet.has(path)) {
+      errors.push(
+        `staticEntries contains "${path}" but no matching <Route> in src/App.tsx (page archived?) — remove it`,
+      );
+    }
+  }
+
+  // 3. Stale EXCLUDED_PATHS entries.
+  for (const path of Object.keys(EXCLUDED_PATHS)) {
+    if (!appRouteSet.has(path)) {
+      errors.push(
+        `EXCLUDED_PATHS contains "${path}" but no matching <Route> in src/App.tsx — remove it`,
+      );
+    }
+  }
+
+  // 4. Stale dynamicSources patterns.
+  for (const pattern of dynamicPatterns) {
+    if (!appRouteSet.has(pattern)) {
+      errors.push(
+        `dynamicSources contains pattern "${pattern}" but no matching <Route> in src/App.tsx — remove it`,
+      );
+    }
+  }
+
+  // 5. Sanity: no excluded path accidentally rendered into the sitemap.
+  for (const e of finalEntries) {
+    if (e.path in EXCLUDED_PATHS) {
+      errors.push(`sitemap entry "${e.path}" is also in EXCLUDED_PATHS — remove the exclusion or the entry`);
+    }
+  }
+
+  if (errors.length) {
+    console.error("\nsitemap: self-check failed:");
+    for (const e of errors) console.error(`  ✗ ${e}`);
+    console.error("");
+    process.exit(1);
+  }
+}
+
 async function main() {
-  const cmsArticles = await fetchCmsArticles();
-  const seen = new Set<string>(staticArticleSlugs);
+  const dynamicCounts: Record<string, number> = {};
+  const dynamicEntries: SitemapEntry[] = [];
+  for (const src of dynamicSources) {
+    const entries = await src.resolve();
+    dynamicCounts[src.pattern] = entries.length;
+    dynamicEntries.push(...entries);
+  }
 
-  const articleEntries: SitemapEntry[] = [
-    ...staticArticleSlugs.map((slug) => ({
-      path: `/articles/${slug}`,
-      changefreq: "monthly" as const,
-      priority: "0.7",
-    })),
-    ...cmsArticles
-      .filter((a) => a.slug && !seen.has(a.slug))
-      .map((a) => ({
-        path: `/articles/${a.slug}`,
-        lastmod: a.updated_at?.slice(0, 10),
-        changefreq: "monthly" as const,
-        priority: "0.7",
-      })),
-  ];
+  const all = [...staticEntries, ...dynamicEntries];
 
-  const all = [...staticEntries, ...articleEntries];
+  const appRoutes = parseAppRoutes();
+  runSelfChecks(appRoutes, all, dynamicCounts);
+
   writeFileSync(resolve("public/sitemap.xml"), generateSitemap(all));
-  console.log(`sitemap.xml written (${all.length} entries, ${cmsArticles.length} from CMS)`);
+
+  const dynSummary = Object.entries(dynamicCounts)
+    .map(([p, n]) => `${p}=${n}`)
+    .join(", ");
+  console.log(
+    `sitemap.xml written (${all.length} entries; dynamic: ${dynSummary || "none"})`,
+  );
 }
 
 main();
