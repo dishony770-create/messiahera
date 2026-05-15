@@ -1,78 +1,38 @@
-## תוכנית: השלמת חיבור Twilio WhatsApp
+# שיפורים למובייל — עמוד הבית
 
-### שלב 1 — Secrets (קודם)
-הוספת שני secrets חסרים:
-- `TWILIO_WHATSAPP_FROM` — `whatsapp:+14155238886` (מספר ה-Sandbox של Twilio)
-- `TWILIO_AUTH_TOKEN` — לאימות חתימת בקשות נכנסות
+## בעיות שזוהו (viewport 376px)
 
-לאחר מכן אתה מגדיר ב-Twilio Console:
-- Sandbox webhook URL: `https://yeuwdmtqzxvporrlcxnu.supabase.co/functions/v1/whatsapp-webhook`
-- Method: POST
+### 1. גלילה אופקית לא רצויה (קריטי)
+יש סקרול-בר אופקי בתחתית כל מסך — סימן שאלמנט כלשהו חורג מרוחב המסך. גורם לחוויה "שבורה", במיוחד כשמשתמשים מנסים לגלול אנכית ובטעות גוררים את הדף הצידה. צריך לאתר את האלמנט החורג (כנראה וידאו hero, גריד מאמרים, או padding של container) ולתקן עם `overflow-x: hidden` על ה-`body`/wrapper + תיקון השורש.
 
-### שלב 2 — Realtime על הטבלאות
-Migration קצר:
-```sql
-ALTER PUBLICATION supabase_realtime ADD TABLE wa_conversations, wa_messages;
-ALTER TABLE wa_conversations REPLICA IDENTITY FULL;
-ALTER TABLE wa_messages REPLICA IDENTITY FULL;
-```
+### 2. הלוגו "Moshiach life" — יישור baseline
+ה-"life" בכתב יד יושב נמוך מדי ביחס ל-"MOSHIACH". במובייל זה בולט כי הכל קטן. צריך להוריד מעט את ה-`text-4xl` ולתקן את ה-`leading` כדי שה-baselines יתיישרו.
 
-### שלב 3 — ממשק אדמין `/admin/whatsapp`
+### 3. ה-Sandbox banner תופס שורה כפולה
+הבאנר הכתום למעלה לוקח 60-70px במובייל ודוחף את ה-hero למטה. רק בפיתוח אבל שווה לקצר/להפוך לקומפקטי במובייל.
 
-**Layout:** WhatsApp-style — רשימת שיחות בצד, חלון שיחה בצד השני.
+### 4. Hero — טקסט מאוד למטה
+"The King Is Ready" מופיע רק אחרי כמעט מסך שלם של תמונה. במובייל עדיף שהכותרת תהיה גבוהה יותר (סביב 60% מהגובה ולא 75%) כדי שתיראה מיד.
 
-**רשימת שיחות (שמאל):**
-- שם/מספר, תצוגת הודעה אחרונה, זמן, badge unread
-- סדר לפי `last_message_at` יורד
-- סימון ויזואלי למצב bot vs human
+### 5. ה-section "View All Articles" — פוטר עם רצועה ריקה
+בין כפתור "View All Articles" לפוטר הכחול יש פס פרגמנט בז' ריק וגדול (כ-200px). נראה כמו padding מיותר או section ריק.
 
-**חלון שיחה (מרכז/ימין):**
-- bubbles ירוק/לבן לפי direction (in/out)
-- הודעות bot מסומנות אחרת מהודעות admin
-- שדה reply + כפתור שליחה → קורא ל-`whatsapp-send` edge function
-- מתג Bot ↔ Human בראש החלון (מעדכן `wa_conversations.status`)
-- כשהאדמין כותב הודעה ראשונה — מצב עובר אוטומטית ל-`human`
-- ברגע שנפתחת שיחה — מאפס `unread_count` ל-0
+### 6. כפתורי Carousel arrows גדולים מדי
+החיצים העגולים מתחת ל-cards של "The Seven Noahide Laws" גדולים מאוד (56px) ביחס למובייל. אפשר להקטין ל-40px.
 
-**Realtime:**
-- הירשמות ל-`postgres_changes` על `wa_messages` ו-`wa_conversations`
-- הודעות חדשות מופיעות מיד, רשימת שיחות מתעדכנת אוטומטית
+### 7. Cards של 7 חוקים — מרווחים
+ה-cards לוקחים את כל הרוחב עם מעט נשימה בצדדים. אפשר להוסיף מעט gap בין cards, ופחות padding פנימי כדי לא לבזבז שטח.
 
-### שלב 4 — קישור מהאדמין הראשי
-הוספת קישור "WhatsApp" ב-`Admin.tsx` (ליד Donations/Contacts/וכו') + ב-route ב-`App.tsx`.
+## מה לבצע
 
-### שלב 5 — תיקון בוט: העברה אוטומטית ל-human במצבים רגישים
-עדכון `whatsapp-webhook/index.ts`:
-- אם הבוט מזהה שאלה הלכתית/בקשת נציג → מחזיר תשובה קצרה + מעדכן `status = 'human'` + מסמן unread
-- שימוש ב-AI SDK structured output (Zod schema) במקום פרסור ידני, כדי לקבל `{reply, escalate: bool}`
+1. **לאתר ולתקן את ה-overflow האופקי** (בדיקה ב-DevTools איזה אלמנט גורם לזה — סביר ש-`<video>` ב-hero או `container`)
+2. **לתקן יישור הלוגו** ב-`Header.tsx` (התאמת `text-4xl`/`leading`)
+3. **לקצר את ה-hero** במובייל — להעלות את הכותרת
+4. **למחוק את ה-padding/section הריק** מעל הפוטר
+5. **להקטין כפתורי carousel** במובייל
+6. **להקטין מעט באנר ה-Sandbox** במובייל
 
-### פרטים טכניים
+## הערה
+לא נדרש שינוי לוגיקה/באקאנד — הכל CSS/Tailwind ב-Header, Index, ובקומפוננטות section.
 
-**קבצים חדשים:**
-- `src/pages/AdminWhatsApp.tsx` — דף האדמין
-- `src/components/admin/WaConversationList.tsx`
-- `src/components/admin/WaChatWindow.tsx`
-- `supabase/migrations/<timestamp>_wa_realtime.sql`
-
-**קבצים קיימים שמשתנים:**
-- `src/App.tsx` — route חדש `/admin/whatsapp`
-- `src/pages/Admin.tsx` — קישור חדש
-- `supabase/functions/whatsapp-webhook/index.ts` — escalation logic
-
-**אבטחה:**
-- כל הקריאות מהממשק לעדכון status / שליחת הודעות עוברות דרך RLS (admin only) או דרך `whatsapp-send` שכבר בודקת role
-- Auth Token יוודא שכל webhook באמת מ-Twilio
-
-### מה לא נכלל בתוכנית הזו (אפשר אחר כך)
-- Rate limiting על `whatsapp-send`
-- מעבר ל-WhatsApp Business production number (כרגע Sandbox בלבד)
-- שליחת תבניות (templates) ל-24h+
-- העלאת מדיה (תמונות/PDF)
-- חיפוש בשיחות / סינון לפי סטטוס
-
-### זרימה מלאה לבדיקה אחרי build
-1. הוספת secrets
-2. הגדרת webhook ב-Twilio
-3. הצטרפות ל-Sandbox מהטלפון (`join <sandbox-name>`)
-4. שליחת הודעה — אמורה להגיע ל-`/admin/whatsapp` ולקבל מענה אוטומטי מהבוט
-5. לחיצה על "Take over" באדמין — שליחת תגובה ידנית מתקבלת בטלפון
+רוצה שאתחיל מהכל ביחד, או רק מהבעיה הקריטית (overflow אופקי) קודם?
