@@ -23,6 +23,8 @@ export type Article = {
   views: number;
   /** Optional topic page this article also appears on. */
   topicSlug?: TopicSlug;
+  /** Optional inline-image lookup. Body entries of the form `![alt](key)` resolve here. */
+  images?: Record<string, string>;
 };
 
 export const articles: Article[] = [
