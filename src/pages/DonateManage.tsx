@@ -57,17 +57,26 @@ const DonateManage = () => {
           <h1 className="mt-6 font-serif text-4xl">Manage your donation</h1>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-sans text-sm text-foreground/70">
-            Enter the email used at checkout. We'll send you to a secure page where you can update your card or cancel a monthly donation.
+            For your security, please sign in with the email you used at checkout. We'll then take you to a secure page where you can update your card or cancel a monthly donation.
           </p>
-          <form onSubmit={submit} className="mt-8 space-y-4 text-left">
-            <div>
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" required maxLength={255} value={email} onChange={(e) => setEmail(e.target.value)} />
+          {!authLoading && !user ? (
+            <div className="mt-8 space-y-3 text-center">
+              <Button asChild size="lg" className="w-full bg-burgundy text-burgundy-foreground hover:bg-burgundy/90">
+                <Link to="/auth?redirect=/donate/manage">Sign in to continue</Link>
+              </Button>
+              <p className="text-xs text-foreground/60">Use the same email address as your donation.</p>
             </div>
-            <Button type="submit" disabled={loading} size="lg" className="w-full bg-burgundy text-burgundy-foreground hover:bg-burgundy/90">
-              {loading ? "Looking up…" : "Continue to secure portal"}
-            </Button>
-          </form>
+          ) : (
+            <form onSubmit={submit} className="mt-8 space-y-4 text-left">
+              <div>
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" type="email" required maxLength={255} value={email} onChange={(e) => setEmail(e.target.value)} />
+              </div>
+              <Button type="submit" disabled={loading || authLoading} size="lg" className="w-full bg-burgundy text-burgundy-foreground hover:bg-burgundy/90">
+                {loading ? "Looking up…" : "Continue to secure portal"}
+              </Button>
+            </form>
+          )}
         </div>
       </section>
     </Layout>
