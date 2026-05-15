@@ -44,25 +44,36 @@ async function sendWhatsApp(to: string, body: string): Promise<string | null> {
   return data.sid ?? null;
 }
 
-async function aiReply(history: { role: string; content: string }[]): Promise<string> {
+async function aiReply(history: { role: string; content: string }[]): Promise<{ reply: string; escalate: boolean }> {
   const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-  if (!LOVABLE_API_KEY) return "תודה על הפנייה! ניצור איתך קשר בקרוב.";
+  const fallback = { reply: "תודה על הפנייה! ניצור איתך קשר בקרוב.", escalate: true };
+  if (!LOVABLE_API_KEY) return fallback;
   const res = await fetch(AI_URL, {
     method: "POST",
     headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       model: "google/gemini-2.5-flash",
-      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT + `\n\nהשב תמיד ב-JSON תקני בפורמט: {"reply": "...", "escalate": true|false}. סמן escalate=true אם השואל ביקש נציג, או אם השאלה הלכתית/אישית/רגישה/מעבר לידע שלך.` },
+        ...history,
+      ],
     }),
   });
-  if (res.status === 429) return "אנחנו עמוסים כרגע — נציג יחזור אליך בהקדם 🙏";
-  if (res.status === 402) return "תודה על הפנייה! נציג יחזור אליך בקרוב.";
+  if (res.status === 429) return { reply: "אנחנו עמוסים כרגע — נציג יחזור אליך בהקדם 🙏", escalate: true };
+  if (res.status === 402) return { reply: "תודה על הפנייה! נציג יחזור אליך בקרוב.", escalate: true };
   if (!res.ok) {
     console.error("AI failed", res.status, await res.text());
-    return "תודה על ההודעה! ניצור איתך קשר בקרוב.";
+    return fallback;
   }
   const data = await res.json();
-  return data.choices?.[0]?.message?.content?.trim() || "תודה על ההודעה!";
+  const raw = data.choices?.[0]?.message?.content?.trim() || "";
+  try {
+    const parsed = JSON.parse(raw);
+    return { reply: String(parsed.reply || "תודה על ההודעה!").slice(0, 1500), escalate: Boolean(parsed.escalate) };
+  } catch {
+    return { reply: raw || fallback.reply, escalate: false };
+  }
 }
 
 Deno.serve(async (req) => {
