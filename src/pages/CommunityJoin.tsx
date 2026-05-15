@@ -18,14 +18,14 @@ import { toast } from "sonner";
 import { Loader2, ScrollText } from "lucide-react";
 
 const schema = z.object({
-  fullName: z.string().trim().min(2, "שם קצר מדי").max(150),
-  fatherName: z.string().trim().min(2, "שם אב חסר").max(150),
-  email: z.string().trim().email("כתובת אימייל לא תקינה").max(255),
+  fullName: z.string().trim().min(2, "Name is too short").max(150),
+  fatherName: z.string().trim().min(2, "Father's name is required").max(150),
+  email: z.string().trim().email("Invalid email address").max(255),
   country: z.string().trim().max(100).optional().or(z.literal("")),
   city: z.string().trim().max(100).optional().or(z.literal("")),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
   acceptDeclaration: z.literal(true, {
-    errorMap: () => ({ message: "יש לאשר את ההצהרה" }),
+    errorMap: () => ({ message: "You must accept the declaration" }),
   }),
 });
 
@@ -57,7 +57,7 @@ const CommunityJoin = () => {
 
   const onSubmit = async (values: FormValues) => {
     if (!sigRef.current || sigRef.current.isEmpty()) {
-      toast.error("נא לחתום בתוך תיבת החתימה");
+      toast.error("Please sign inside the signature box");
       return;
     }
     setSubmitting(true);
@@ -75,14 +75,14 @@ const CommunityJoin = () => {
         },
       });
       if (error || (data as any)?.error) {
-        const msg = (data as any)?.error || error?.message || "שגיאה בהרשמה";
+        const msg = (data as any)?.error || error?.message || "Registration failed";
         toast.error(msg);
         return;
       }
-      toast.success("הצטרפת לקהילה! התעודה נשלחה למייל שלך.", { duration: 5000 });
+      toast.success("Welcome to the community! Your certificate has been sent to your email.", { duration: 5000 });
       setTimeout(() => navigate("/donate?from=community-join"), 1800);
     } catch (e) {
-      toast.error("שגיאה בלתי צפויה");
+      toast.error("An unexpected error occurred");
     } finally {
       setSubmitting(false);
     }
@@ -91,18 +91,18 @@ const CommunityJoin = () => {
   return (
     <Layout>
       <Seo
-        title="הצטרפות לקהילת בני נח | MoshiachLife"
-        description="הצהרה רשמית והרשמה לקהילת בני נח – שבע מצוות בני נח, חתימה דיגיטלית ותעודת חבר."
+        title="Join the Bnei Noach Community | MoshiachLife"
+        description="Formal declaration and registration for the Bnei Noach Community — accept the Seven Noahide Commandments, sign digitally, and receive your membership certificate."
         canonicalPath="/community/join"
       />
-      <article dir="rtl" className="container mx-auto max-w-3xl px-4 py-12">
+      <article className="container mx-auto max-w-3xl px-4 py-12">
         <header className="mb-10 text-center">
           <ScrollText className="mx-auto mb-4 h-10 w-10 text-accent" />
           <h1 className="font-serif text-4xl font-semibold tracking-tight text-primary md:text-5xl">
-            הצטרפות לקהילת בני נח
+            Join the Bnei Noach Community
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-            קבל עליך את שבע מצוות בני נח, חתום דיגיטלית, וקבל תעודה רשמית למייל.
+            Accept upon yourself the Seven Noahide Commandments, sign digitally, and receive an official membership certificate by email.
           </p>
           <div className="mt-6 flex justify-center">
             <CommunityMembersCounter refreshKey={submitting ? 0 : 1} />
@@ -110,10 +110,7 @@ const CommunityJoin = () => {
         </header>
 
         {/* Declaration */}
-        <section
-          dir="ltr"
-          className="mb-10 rounded-lg border border-accent/30 bg-card/40 p-6 text-left shadow-inner md:p-8"
-        >
+        <section className="mb-10 rounded-lg border border-accent/30 bg-card/40 p-6 text-left shadow-inner md:p-8">
           <h2 className="font-serif text-2xl font-semibold text-primary">
             Declaration Before Heaven
           </h2>
@@ -139,43 +136,43 @@ const CommunityJoin = () => {
             <div className="grid gap-4 md:grid-cols-2">
               <FormField control={form.control} name="fullName" render={({ field }) => (
                 <FormItem>
-                  <FormLabel>שם מלא *</FormLabel>
+                  <FormLabel>Full name *</FormLabel>
                   <FormControl><Input {...field} maxLength={150} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               <FormField control={form.control} name="fatherName" render={({ field }) => (
                 <FormItem>
-                  <FormLabel>שם האב המלא *</FormLabel>
+                  <FormLabel>Father's full name *</FormLabel>
                   <FormControl><Input {...field} maxLength={150} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               <FormField control={form.control} name="email" render={({ field }) => (
                 <FormItem className="md:col-span-2">
-                  <FormLabel>אימייל *</FormLabel>
-                  <FormControl><Input type="email" dir="ltr" {...field} maxLength={255} /></FormControl>
+                  <FormLabel>Email *</FormLabel>
+                  <FormControl><Input type="email" {...field} maxLength={255} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               <FormField control={form.control} name="country" render={({ field }) => (
                 <FormItem>
-                  <FormLabel>מדינה</FormLabel>
+                  <FormLabel>Country</FormLabel>
                   <FormControl><Input {...field} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               <FormField control={form.control} name="city" render={({ field }) => (
                 <FormItem>
-                  <FormLabel>עיר</FormLabel>
+                  <FormLabel>City</FormLabel>
                   <FormControl><Input {...field} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               <FormField control={form.control} name="phone" render={({ field }) => (
                 <FormItem className="md:col-span-2">
-                  <FormLabel>טלפון</FormLabel>
-                  <FormControl><Input type="tel" dir="ltr" {...field} /></FormControl>
+                  <FormLabel>Phone</FormLabel>
+                  <FormControl><Input type="tel" {...field} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
@@ -192,7 +189,7 @@ const CommunityJoin = () => {
                 </FormControl>
                 <div className="space-y-1 leading-snug">
                   <FormLabel className="cursor-pointer font-medium text-foreground">
-                    אני מאשר/ת את כל ההצהרה לעיל ומקבל/ת עלי את שבע מצוות בני נח
+                    I confirm the entire declaration above and accept upon myself the Seven Noahide Commandments
                   </FormLabel>
                   <FormMessage />
                 </div>
@@ -200,7 +197,7 @@ const CommunityJoin = () => {
             )} />
 
             <div>
-              <FormLabel className="mb-2 block">חתימה דיגיטלית *</FormLabel>
+              <FormLabel className="mb-2 block">Digital signature *</FormLabel>
               <SignaturePad ref={sigRef} onChange={() => setSigTouched((n) => n + 1)} />
             </div>
 
@@ -210,11 +207,11 @@ const CommunityJoin = () => {
               className="btn-royal h-12 w-full text-base uppercase tracking-widest hover:text-burgundy-foreground"
             >
               {submitting ? (
-                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> שולח…</>
-              ) : "אני מצטרף/ת לקהילה"}
+                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Submitting…</>
+              ) : "I am joining the community"}
             </Button>
             <p className="text-center text-xs text-muted-foreground">
-              לאחר ההרשמה תועבר לעמוד התרומות. תעודת חבר תישלח למייל שלך.
+              After registration you'll be redirected to the donations page. Your membership certificate will be emailed to you.
             </p>
             <span className="sr-only" aria-hidden>{sigTouched}</span>
           </form>

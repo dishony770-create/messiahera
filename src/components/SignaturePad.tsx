@@ -36,7 +36,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: () => vo
           />
         </div>
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>חתום כאן באמצעות העכבר או האצבע</span>
+          <span>Sign here using your mouse or finger</span>
           <Button
             type="button"
             variant="ghost"
@@ -46,7 +46,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: () => vo
               onChange?.();
             }}
           >
-            <Eraser className="mr-1 h-3.5 w-3.5" /> נקה
+            <Eraser className="mr-1 h-3.5 w-3.5" /> Clear
           </Button>
         </div>
       </div>

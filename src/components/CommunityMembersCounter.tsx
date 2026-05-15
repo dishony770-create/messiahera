@@ -19,7 +19,7 @@ export const CommunityMembersCounter = ({ refreshKey = 0 }: { refreshKey?: numbe
   return (
     <div className="inline-flex items-center gap-3 rounded-full border border-accent/40 bg-card/60 px-5 py-2 backdrop-blur">
       <Users className="h-4 w-4 text-accent" />
-      <span className="font-sans text-xs uppercase tracking-widest text-muted-foreground">חברי הקהילה</span>
+      <span className="font-sans text-xs uppercase tracking-widest text-muted-foreground">Community members</span>
       <span className="font-serif text-2xl font-semibold tabular-nums text-accent">
         {count === null ? "…" : count.toLocaleString()}
       </span>
