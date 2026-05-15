@@ -76,6 +76,7 @@ const App = () => (
           <Route path="/admin/articles/:id/edit" element={<AdminArticleEdit />} />
           <Route path="/admin/newsletter" element={<AdminNewsletter />} />
           <Route path="/admin/community" element={<AdminCommunity />} />
+          <Route path="/admin/whatsapp" element={<AdminWhatsApp />} />
           <Route path="/community/join" element={<CommunityJoin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
