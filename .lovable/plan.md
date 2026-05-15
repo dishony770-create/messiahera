@@ -1,29 +1,25 @@
 ## Change
 
-Make in-body article images smaller and better integrated with the surrounding text instead of full-width banners.
+On mobile only, make the homepage Rebbe hero a bit shorter and crop more from the top so the framing sits tighter to the Rebbe's hat at the top while still showing his raised right hand (shalom) in the bottom portion. Desktop framing stays as is.
 
 ## Where
 
-`src/pages/ArticleView.tsx` — the `<figure>` block inside the static article `renderBody` (the part that handles `![alt](key)` markers).
+`src/pages/Index.tsx` — the Hero `<section>` (around lines 132-153). Two tiny class changes only:
 
-## What changes
+1. The wrapper `flex min-h-[100vh] ...` → reduce mobile height. Use `min-h-[78vh] md:min-h-screen` so mobile is ~22% shorter and desktop stays full-viewport.
+2. The `<img className="h-full w-full object-cover">` → add a mobile-specific object-position that pulls the focal point upward, then resets on desktop:
+   `className="h-full w-full object-cover object-[center_28%] md:object-center"`.
 
-Replace the current full-bleed `<figure>` with a constrained, text-integrated layout:
-
-- **Mobile (≤ md):** centered, max-width ~`22rem` (≈ 360px), rounded corners, modest shadow, `my-8` vertical rhythm, small italic caption below in muted text. Image keeps natural aspect ratio (no forced crop on small screens).
-- **Desktop (≥ md):** float right with `md:float-right md:ml-8 md:mb-4 md:w-72 lg:w-80`, so paragraphs wrap around it like an editorial pull-image. First and last image in the article instead use a centered `mx-auto md:w-2/3` block (no float) for visual rhythm — alternation handled by the paragraph index.
-- Remove the `-mx-4` bleed and `shadow-elegant` heavy shadow; use a subtler `shadow-md` and a thin gold-tinted border (`border border-[hsl(var(--gold-rich)/0.25)]`) to match the site's editorial feel.
-- Caption: smaller (`text-[11px]`), italic serif, `text-muted-foreground`, max-width matches the image.
-- Add a `clear-both` wrapper at the end of the body so floats don't bleed into the share buttons.
+`28%` shifts the visible window upward so the top of the frame meets the Rebbe's hat without cropping his raised right hand at the bottom. Headline overlay (`pb-8 / md:pb-12`) is unchanged so it still sits at the bottom.
 
 ## Files touched
 
-- `src/pages/ArticleView.tsx` — only the figure markup inside the static `renderBody` map and a `<div className="clear-both" />` after the map.
+- `src/pages/Index.tsx` — only the two className strings above.
 
-No other files, no asset regeneration, no data changes.
+No image regeneration, no other components.
 
 ## Verification
 
-- 571px mobile viewport: images sit centered, ~320–360px wide, clearly smaller than full text column, captions readable.
-- Desktop ≥ 768px: middle images float right with text wrapping; first/last image centered at ~⅔ width.
-- No layout overflow into share buttons (clear-both confirmed).
+- 571px viewport (current preview): hero ~665px tall instead of full screen, top of image lands near the Rebbe's hat, raised right hand fully visible above the headline.
+- ≥768px: hero unchanged (full-viewport, centered crop).
+- If the crop is slightly off after the change, nudge `object-[center_28%]` to `25%`–`32%` until the hat sits at the very top edge.
