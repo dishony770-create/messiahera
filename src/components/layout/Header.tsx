@@ -15,6 +15,7 @@ const nav = [
   { to: "/770", label: "770", shortLabel: "770" },
   { to: "/igrot-kodesh", label: "Letter from the Rebbe", shortLabel: "Igrot Kodesh" },
   { to: "/seven-laws", label: "7 Noahide Laws", shortLabel: "7 Noahide Laws" },
+  { to: "/community/join", label: "Join Community", shortLabel: "Join" },
   { to: "/articles", label: "Articles", shortLabel: "Articles" },
   { to: "/about", label: "About", shortLabel: "About" },
   { to: "/contact", label: "Contact", shortLabel: "Contact" },

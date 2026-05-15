@@ -83,6 +83,57 @@ export type Database = {
         }
         Relationships: []
       }
+      community_members: {
+        Row: {
+          accepted_at: string
+          certificate_number: string
+          city: string | null
+          country: string | null
+          created_at: string
+          email: string
+          father_name: string
+          full_name: string
+          id: string
+          ip_address: string | null
+          phone: string | null
+          signature_data_url: string
+          updated_at: string
+          user_agent: string | null
+        }
+        Insert: {
+          accepted_at?: string
+          certificate_number?: string
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          email: string
+          father_name: string
+          full_name: string
+          id?: string
+          ip_address?: string | null
+          phone?: string | null
+          signature_data_url: string
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Update: {
+          accepted_at?: string
+          certificate_number?: string
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          email?: string
+          father_name?: string
+          full_name?: string
+          id?: string
+          ip_address?: string | null
+          phone?: string | null
+          signature_data_url?: string
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       contact_submissions: {
         Row: {
           created_at: string
@@ -372,6 +423,7 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      get_community_members_count: { Args: never; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
