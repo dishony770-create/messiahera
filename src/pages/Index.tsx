@@ -371,7 +371,7 @@ const Index = () => {
           {featured.map((a) => (
             <Link key={a.id} to={`/articles/${a.id}`} className="group block">
               <article>
-                <div className="aspect-[4/3] overflow-hidden bg-muted">
+                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted shadow-md ring-1 ring-black/5 transition-shadow duration-300 group-hover:shadow-lg">
                   <img
                     src={a.image}
                     alt={a.title}
