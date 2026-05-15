@@ -91,9 +91,24 @@ const CommunityJoin = () => {
   return (
     <Layout>
       <Seo
-        title="Join the Bnei Noach Community | MoshiachLife"
-        description="Formal declaration and registration for the Bnei Noach Community — accept the Seven Noahide Commandments, sign digitally, and receive your membership certificate."
+        title="Join the Bnei Noach Community"
+        description="Sign the Seven Noahide Commandments declaration, add your digital signature, and receive an official Bnei Noach membership certificate by email."
         canonicalPath="/community/join"
+        type="website"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Join the Bnei Noach Community",
+          description:
+            "Official registration page for the Bnei Noach Community: accept the Seven Noahide Commandments, sign digitally, and receive a membership certificate.",
+          url: "https://moshiachlife.com/community/join",
+          inLanguage: "en",
+          isPartOf: {
+            "@type": "WebSite",
+            name: "MOSHIACHLIFE",
+            url: "https://moshiachlife.com",
+          },
+        }}
       />
       <article className="container mx-auto max-w-3xl px-4 py-12">
         <header className="mb-10 text-center">
