@@ -42,6 +42,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/about", changefreq: "yearly", priority: "0.5" },
   { path: "/contact", changefreq: "yearly", priority: "0.6" },
   { path: "/donate", changefreq: "yearly", priority: "0.6" },
+  { path: "/community/join", changefreq: "monthly", priority: "0.7" },
 ];
 
 // Hand-authored articles in src/data/articles.tsx. Kept in sync manually
