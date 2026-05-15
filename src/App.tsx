@@ -34,6 +34,7 @@ import { NewsletterPopup } from "./components/NewsletterPopup";
 import AdminNewsletter from "./pages/AdminNewsletter.tsx";
 import CommunityJoin from "./pages/CommunityJoin.tsx";
 import AdminCommunity from "./pages/AdminCommunity.tsx";
+import AdminWhatsApp from "./pages/AdminWhatsApp.tsx";
 
 const queryClient = new QueryClient();
 
@@ -75,6 +76,7 @@ const App = () => (
           <Route path="/admin/articles/:id/edit" element={<AdminArticleEdit />} />
           <Route path="/admin/newsletter" element={<AdminNewsletter />} />
           <Route path="/admin/community" element={<AdminCommunity />} />
+          <Route path="/admin/whatsapp" element={<AdminWhatsApp />} />
           <Route path="/community/join" element={<CommunityJoin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,0 +1,2 @@
+ALTER TABLE public.wa_conversations REPLICA IDENTITY FULL;
+ALTER TABLE public.wa_messages REPLICA IDENTITY FULL;
