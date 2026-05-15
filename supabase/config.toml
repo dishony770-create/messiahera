@@ -35,3 +35,6 @@ verify_jwt = false
 
 [functions.generate-community-certificate]
 verify_jwt = false
+
+[functions.whatsapp-webhook]
+verify_jwt = false
