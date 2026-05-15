@@ -139,12 +139,17 @@ Deno.serve(async (req) => {
         role: m.sender === "user" ? "user" : "assistant",
         content: m.body,
       }));
-      const reply = await aiReply(ordered);
+      const { reply, escalate } = await aiReply(ordered);
       const sid = await sendWhatsApp(fromRaw, reply);
       await supabase.from("wa_messages").insert({
         conversation_id: conv.id, direction: "out", sender: "bot", body: reply, twilio_sid: sid,
       });
-      await supabase.from("wa_conversations").update({ last_message_at: new Date().toISOString() }).eq("id", conv.id);
+      const updates: Record<string, unknown> = { last_message_at: new Date().toISOString() };
+      if (escalate) {
+        updates.status = "human";
+        updates.unread_count = (conv.unread_count || 0) + 1;
+      }
+      await supabase.from("wa_conversations").update(updates).eq("id", conv.id);
     }
 
     return new Response("<Response/>", { status: 200, headers: { ...corsHeaders, "Content-Type": "text/xml" } });
