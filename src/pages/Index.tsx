@@ -135,7 +135,7 @@ const Index = () => {
           <img
             src={heroImg}
             alt="A dignified candlelit portrait evoking the Rebbe"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-[center_28%] md:object-center"
             width={1920}
             height={1080}
             fetchPriority="high"
@@ -144,7 +144,7 @@ const Index = () => {
 
 
 
-        <div className="container flex min-h-[100vh] flex-col items-center justify-end pb-8 text-center text-primary-foreground md:pb-12">
+        <div className="container flex min-h-[78vh] flex-col items-center justify-end pb-8 text-center text-primary-foreground md:min-h-screen md:pb-12">
           <h1 className="max-w-4xl animate-bloom-in font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
             The King Is Ready.<br />Is The World Ready?
           </h1>
