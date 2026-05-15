@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { articles as staticArticles, categories } from "@/data/articles";
 import { usePublishedArticles } from "@/hooks/use-published-articles";
 import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
+import { ArticleListCard } from "@/components/ArticleListCard";
 
 type CardItem = ArticleCardData & {
   category: string;
