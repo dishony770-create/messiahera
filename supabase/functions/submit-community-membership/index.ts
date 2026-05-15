@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
         ip_address: ip,
         user_agent: ua,
       })
-      .select('id, certificate_number')
+      .select('id, certificate_number, download_token')
       .single()
 
     if (error) {
@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
     }
 
     const baseUrl = Deno.env.get('SUPABASE_URL')!
-    const certificateUrl = `${baseUrl}/functions/v1/generate-community-certificate?id=${inserted.id}`
+    const certificateUrl = `${baseUrl}/functions/v1/generate-community-certificate?id=${inserted.id}&token=${inserted.download_token}`
 
     if (!suppressed) {
       // Trigger transactional email (fire and forget)
