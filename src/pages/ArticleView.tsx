@@ -77,36 +77,54 @@ const ArticleView = () => {
         publishedAt: staticArticle.publishedAt,
         slug: staticArticle.id,
         topicSlug: staticArticle.topicSlug,
-        renderBody: () => (
-          <>
-            {staticArticle.body.map((p, i) => {
-              const m = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(p.trim());
-              if (m) {
-                const src = staticArticle.images?.[m[2]];
-                if (src) {
-                  return (
-                    <figure key={i} className="not-prose -mx-4 my-10 overflow-hidden shadow-elegant md:mx-0">
-                      <img
-                        src={src}
-                        alt={m[1]}
-                        loading="lazy"
-                        width={1600}
-                        height={1000}
-                        className="h-full w-full object-cover"
-                      />
-                      {m[1] && (
-                        <figcaption className="mt-3 text-center font-sans text-xs uppercase tracking-widest text-muted-foreground">
-                          {m[1]}
-                        </figcaption>
-                      )}
-                    </figure>
-                  );
+        renderBody: () => {
+          const imageRe = /^!\[([^\]]*)\]\(([^)]+)\)$/;
+          const imageIdxs = staticArticle.body
+            .map((p, i) => (imageRe.test(p.trim()) ? i : -1))
+            .filter((i) => i >= 0);
+          const firstImg = imageIdxs[0];
+          const lastImg = imageIdxs[imageIdxs.length - 1];
+          let imgSeen = -1;
+          return (
+            <>
+              {staticArticle.body.map((p, i) => {
+                const m = imageRe.exec(p.trim());
+                if (m) {
+                  const src = staticArticle.images?.[m[2]];
+                  if (src) {
+                    imgSeen++;
+                    const isAnchor = i === firstImg || i === lastImg;
+                    const floatSide = imgSeen % 2 === 0 ? "md:float-right md:ml-8" : "md:float-left md:mr-8";
+                    const wrapperClass = isAnchor
+                      ? "my-8 mx-auto w-full max-w-sm md:max-w-md"
+                      : `my-6 mx-auto w-full max-w-sm md:max-w-none md:w-72 lg:w-80 md:my-2 md:mb-4 ${floatSide}`;
+                    return (
+                      <figure key={i} className={`not-prose ${wrapperClass}`}>
+                        <div className="overflow-hidden rounded-sm border border-[hsl(var(--gold-rich)/0.25)] shadow-md">
+                          <img
+                            src={src}
+                            alt={m[1]}
+                            loading="lazy"
+                            width={1600}
+                            height={1000}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        {m[1] && (
+                          <figcaption className="mt-2 text-center font-serif text-[11px] italic leading-snug text-muted-foreground">
+                            {m[1]}
+                          </figcaption>
+                        )}
+                      </figure>
+                    );
+                  }
                 }
-              }
-              return <p key={i}>{renderInline(p)}</p>;
-            })}
-          </>
-        ),
+                return <p key={i}>{renderInline(p)}</p>;
+              })}
+              <div className="clear-both" />
+            </>
+          );
+        },
       }
     : {
         title: cmsArticle!.title,
