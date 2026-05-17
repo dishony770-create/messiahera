@@ -249,7 +249,7 @@ export const articles: Article[] = [
       "**To find an answer in this fast-moving, hyper-connected, endlessly confusing era — you have to lift your eyes from the screen.**",
       "There is a real light that leads the way. Not the artificial glow of pixels and screens. There are timeless truths about what genuine happiness actually looks like — unfiltered, unedited, and beyond the reach of any retouching tool.",
       "Real happiness. The kind that warms and expands the heart. That brings simple joy and quiet satisfaction to the soul. That truly fulfills — body and spirit alike.",
-      "![A modest, joyful family gathered around the Shabbat table at sunset](family)",
+      "![​](family)",
       "The Rebbe King Messiah teaches that authentic Jewish fulfillment is found in building a home and a family, in raising children rooted in faith in G-d and His commandments, in giving to others, and in cultivating a positive, supportive community. The modern world insists that happiness comes from chasing money, career, fame, and — now more than ever — gaining followers at any cost, forcing yourself into the spotlight with heavy filters and near-fictional versions of your own life.",
       "But the data tells a different story. Mental health statistics paint a troubling picture: rising rates of depression and anxiety, a growing dependence on medication to manage stress, and these trends hitting teenagers and young adults the hardest. Some countries have even appointed a dedicated Minister of Loneliness — because the crisis, while not new, has exploded in the digital age, with screens pulling us further and further apart from one another.",
       "**The remedy, though, is simple — or so the Rebbe King Messiah teaches.**",
