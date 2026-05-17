@@ -15,7 +15,7 @@ import {
 import type { TemplateEntry } from './registry.ts'
 
 const SITE_NAME = 'MOSHIACHLIFE'
-const SITE_URL = 'https://moshiachlife.com'
+const SITE_URL = 'https://messiahera.com'
 
 interface DigestArticle {
   title: string
@@ -62,7 +62,7 @@ const NewsletterWeeklyDigestEmail = ({ articles = [] }: DigestProps) => (
         <Text style={footer}>
           Visit{' '}
           <Link href={SITE_URL} style={footerLink}>
-            moshiachlife.com
+            messiahera.com
           </Link>{' '}
           for more.
           <br />
@@ -89,12 +89,12 @@ export const template = {
       {
         title: 'The Rebbe on the imminent Redemption',
         excerpt: 'A short reflection on the signs of our times.',
-        url: 'https://moshiachlife.com/articles/sample',
+        url: 'https://messiahera.com/articles/sample',
       },
       {
         title: '770 Eastern Parkway — the heart of the world',
         excerpt: 'Why this address is the focal point of Jewish life today.',
-        url: 'https://moshiachlife.com/articles/sample-2',
+        url: 'https://messiahera.com/articles/sample-2',
       },
     ],
   },

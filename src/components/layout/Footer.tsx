@@ -58,7 +58,7 @@ export const Footer = () => {
           the King Messiah, forever
         </p>
         <p className="mt-6 text-center font-sans text-xs uppercase tracking-[0.3em] text-primary-foreground/60">
-          © {new Date().getFullYear()} · moshiachlife.com · All rights reserved
+          © {new Date().getFullYear()} · messiahera.com · All rights reserved
         </p>
       </div>
     </footer>

@@ -1,38 +1,37 @@
-# שיפורים למובייל — עמוד הבית
+## Update root domain to messiahera.com
 
-## בעיות שזוהו (viewport 376px)
+Replace `moshiachlife.com` with `messiahera.com` across the codebase so SEO, sitemap, share links, and email templates point at the new root domain.
 
-### 1. גלילה אופקית לא רצויה (קריטי)
-יש סקרול-בר אופקי בתחתית כל מסך — סימן שאלמנט כלשהו חורג מרוחב המסך. גורם לחוויה "שבורה", במיוחד כשמשתמשים מנסים לגלול אנכית ובטעות גוררים את הדף הצידה. צריך לאתר את האלמנט החורג (כנראה וידאו hero, גריד מאמרים, או padding של container) ולתקן עם `overflow-x: hidden` על ה-`body`/wrapper + תיקון השורש.
+### Files to update
 
-### 2. הלוגו "Moshiach life" — יישור baseline
-ה-"life" בכתב יד יושב נמוך מדי ביחס ל-"MOSHIACH". במובייל זה בולט כי הכל קטן. צריך להוריד מעט את ה-`text-4xl` ולתקן את ה-`leading` כדי שה-baselines יתיישרו.
+**SEO / metadata**
+- `index.html` — `<link rel="canonical">`, `og:url`, JSON-LD `@id`/`url` (currently relative, fine), and any `moshiachlife.com` strings.
+- `public/sitemap.xml` — replace every `<loc>` host with `https://messiahera.com`.
+- `scripts/generate-sitemap.ts` — update `BASE_URL`.
+- `scripts/seo-check.ts` — update hardcoded base URL.
 
-### 3. ה-Sandbox banner תופס שורה כפולה
-הבאנר הכתום למעלה לוקח 60-70px במובייל ודוחף את ה-hero למטה. רק בפיתוח אבל שווה לקצר/להפוך לקומפקטי במובייל.
+**Frontend**
+- `src/components/layout/Footer.tsx` — copyright line `moshiachlife.com` → `messiahera.com`.
+- `src/pages/CommunityJoin.tsx` — any references (likely certificate/share URL).
 
-### 4. Hero — טקסט מאוד למטה
-"The King Is Ready" מופיע רק אחרי כמעט מסך שלם של תמונה. במובייל עדיף שהכותרת תהיה גבוהה יותר (סביב 60% מהגובה ולא 75%) כדי שתיראה מיד.
+**Edge functions / emails**
+- `supabase/functions/_shared/transactional-email-templates/newsletter-weekly-digest.tsx`
+- `supabase/functions/generate-community-certificate/index.ts`
+- `supabase/functions/send-contact-email/index.ts`
+- `supabase/functions/send-transactional-email/index.ts`
+- `supabase/functions/send-weekly-newsletter/index.ts`
 
-### 5. ה-section "View All Articles" — פוטר עם רצועה ריקה
-בין כפתור "View All Articles" לפוטר הכחול יש פס פרגמנט בז' ריק וגדול (כ-200px). נראה כמו padding מיותר או section ריק.
+Replace every `moshiachlife.com` URL with `messiahera.com`. **Email "from" addresses** (e.g. `noreply@moshiachlife.com`) will only be changed if the user confirms the email sending domain is also being switched — otherwise leaving the verified sender domain as-is.
 
-### 6. כפתורי Carousel arrows גדולים מדי
-החיצים העגולים מתחת ל-cards של "The Seven Noahide Laws" גדולים מאוד (56px) ביחס למובייל. אפשר להקטין ל-40px.
+### Things outside the code that you must do manually
 
-### 7. Cards של 7 חוקים — מרווחים
-ה-cards לוקחים את כל הרוחב עם מעט נשימה בצדדים. אפשר להוסיף מעט gap בין cards, ופחות padding פנימי כדי לא לבזבז שטח.
+1. **Lovable → Project Settings → Domains** — connect `messiahera.com` (and `www.messiahera.com`) and set it as Primary. DNS A records → `185.158.133.1`, plus the `_lovable` TXT record.
+2. **Republish** the project so the frontend changes go live.
+3. **Google Search Console** — add `messiahera.com` as a new property and resubmit `https://messiahera.com/sitemap.xml`. Keep the old property until traffic migrates.
+4. **301 redirect** from `moshiachlife.com` → `messiahera.com` at the DNS/registrar side if you want to preserve SEO from the old domain (keep the old domain connected in Lovable too, or set up a redirect at your registrar).
+5. **Email sending domain** — if you also want emails to be sent `from @messiahera.com`, verify the new domain in Lovable Cloud → Emails (DNS DKIM/SPF/DMARC records). Tell me and I'll switch the `from` addresses in the edge functions after the domain is verified.
 
-## מה לבצע
+### Questions before I run it
 
-1. **לאתר ולתקן את ה-overflow האופקי** (בדיקה ב-DevTools איזה אלמנט גורם לזה — סביר ש-`<video>` ב-hero או `container`)
-2. **לתקן יישור הלוגו** ב-`Header.tsx` (התאמת `text-4xl`/`leading`)
-3. **לקצר את ה-hero** במובייל — להעלות את הכותרת
-4. **למחוק את ה-padding/section הריק** מעל הפוטר
-5. **להקטין כפתורי carousel** במובייל
-6. **להקטין מעט באנר ה-Sandbox** במובייל
-
-## הערה
-לא נדרש שינוי לוגיקה/באקאנד — הכל CSS/Tailwind ב-Header, Index, ובקומפוננטות section.
-
-רוצה שאתחיל מהכל ביחד, או רק מהבעיה הקריטית (overflow אופקי) קודם?
+- Should email `from` addresses also switch to `@messiahera.com`, or keep `@moshiachlife.com` for now?
+- Keep the old `moshiachlife.com` connected (for 301 redirect) or fully drop it?

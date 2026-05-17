@@ -15,7 +15,7 @@ import { writeFileSync, readFileSync } from "fs";
 import { resolve } from "path";
 import ts from "typescript";
 
-const BASE_URL = "https://moshiachlife.com";
+const BASE_URL = "https://messiahera.com";
 
 const SUPABASE_URL =
   process.env.VITE_SUPABASE_URL ?? "https://yeuwdmtqzxvporrlcxnu.supabase.co";

@@ -101,12 +101,12 @@ const CommunityJoin = () => {
           name: "Join the Bnei Noach Community",
           description:
             "Official registration page for the Bnei Noach Community: accept the Seven Noahide Commandments, sign digitally, and receive a membership certificate.",
-          url: "https://moshiachlife.com/community/join",
+          url: "https://messiahera.com/community/join",
           inLanguage: "en",
           isPartOf: {
             "@type": "WebSite",
             name: "MOSHIACHLIFE",
-            url: "https://moshiachlife.com",
+            url: "https://messiahera.com",
           },
         }}
       />
