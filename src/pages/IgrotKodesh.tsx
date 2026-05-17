@@ -149,7 +149,7 @@ const IgrotKodesh = () => {
             </a>
           </Button>
           <p className="mt-4 font-sans text-xs uppercase tracking-widest text-muted-foreground">
-            Opens igrot.com in a new tab
+            {" "}
           </p>
         </div>
       </section>
