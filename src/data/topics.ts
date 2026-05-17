@@ -38,8 +38,7 @@ export const topics: Record<TopicSlug, Topic> = {
     title: "The Seven Noahide Laws",
     subtitle: "A Divine Blueprint for All Mankind",
     heroImage: lawHero,
-    intro:
-      "In 1991, the Lubavitcher Rebbe, Rabbi Menachem M. Schneerson, King Messiah — the preeminent prophet and Jewish leader of our generation — proclaimed that we are entering the Messianic Era. He taught that every good deed done now will reveal infinite good and untold blessings. By observing these seven living principles, you participate in the creation of a new world; a world without war, injustice, or suffering — restoring the world to its original state of perfection.",
+    intro: "",
   },
 };
 
