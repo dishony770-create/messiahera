@@ -235,9 +235,6 @@ const Index = () => {
             <p className="text-xs uppercase tracking-[0.4em] text-accent">For All Humanity</p>
             <h2 className="mt-3 font-serif text-4xl md:text-5xl">The Seven Noahide Laws</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
-            <p className="mt-6 font-serif text-lg italic text-foreground/75">
-              "​"
-            </p>
           </div>
 
           <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:mt-12 md:gap-6 md:grid-cols-2">
