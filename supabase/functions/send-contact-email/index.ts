@@ -82,27 +82,31 @@ Deno.serve(async (req) => {
 
     let emailSent = false;
     try {
-      const { error: sendErr } = await admin.functions.invoke(
-        "send-transactional-email",
-        {
-          body: {
-            templateName: "contact-admin-notification",
-            recipientEmail: ADMIN_RECIPIENT,
-            idempotencyKey: `contact-admin-${row!.id}`,
-            replyTo: `${name} <${email}>`,
-            templateData: {
-              name,
-              email,
-              subject,
-              message,
-              reference,
-              submittedAt,
-            },
-          },
+      const resp = await fetch(`${SUPABASE_URL}/functions/v1/send-transactional-email`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${SERVICE_ROLE}`,
+          "apikey": SERVICE_ROLE,
         },
-      );
-      if (sendErr) {
-        console.error("Admin notification failed:", sendErr);
+        body: JSON.stringify({
+          templateName: "contact-admin-notification",
+          recipientEmail: ADMIN_RECIPIENT,
+          idempotencyKey: `contact-admin-${row!.id}`,
+          replyTo: `${name} <${email}>`,
+          templateData: {
+            name,
+            email,
+            subject,
+            message,
+            reference,
+            submittedAt,
+          },
+        }),
+      });
+      if (!resp.ok) {
+        const text = await resp.text();
+        console.error("Admin notification failed:", resp.status, text);
       } else {
         emailSent = true;
       }
