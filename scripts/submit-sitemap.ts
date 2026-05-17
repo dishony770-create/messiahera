@@ -14,6 +14,7 @@ import { execSync } from "node:child_process";
 
 const SITE_URL = "https://messiahera.com/";
 const SITEMAP_URL = "https://messiahera.com/sitemap.xml";
+const EXPECTED_TOKEN = "-eEtvlN10h1oZncVMvanoPRd8ByFvkjH9D9Z1tOAFnM";
 
 const GATEWAY = "https://connector-gateway.lovable.dev/google_search_console";
 
