@@ -20,7 +20,7 @@ export type CmsArticle = {
 };
 
 export const ARTICLE_CATEGORIES = [
-  "Era of Redemption & Messiah",
+  "Messiah & Redemption",
   "7 Noahide Laws",
   "Rebbe's Teachings",
   "Current Events",
