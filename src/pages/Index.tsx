@@ -144,7 +144,7 @@ const Index = () => {
 
 
 
-        <div className="container flex min-h-[68vh] flex-col items-center justify-end pb-10 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-12">
+        <div className="container min-h-[68vh] flex-col pb-10 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-12 flex items-center justify-end">
           <h1 className="max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)] text-yellow-400 px-0 py-0 mx-0 my-0 border-slate-50 border-none">
             The King Is Ready.<br />Is The World Ready?
           </h1>
