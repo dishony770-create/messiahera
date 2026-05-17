@@ -136,8 +136,7 @@ const IgrotKodesh = () => {
           <h2 className="font-serif text-4xl md:text-5xl">Write to The Rebbe King Messiah Now</h2>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-            Submit your letter through the official Igrot Kodesh portal. Your message will be
-            placed within The Rebbe King Messiah's holy letters and opened with prayer.
+            To write to the Rebbe through Igros Kodesh, you can visit your nearest Chabad House or access the official website here:
           </p>
           <Button
             asChild
