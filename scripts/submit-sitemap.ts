@@ -43,12 +43,52 @@ async function gsc(path: string, init: RequestInit = {}) {
   return { ok: res.ok, status: res.status, body: text };
 }
 
+async function verifyMetaTagLive() {
+  console.log(`→ Checking google-site-verification meta tag on ${SITE_URL} …`);
+  let html: string;
+  try {
+    const res = await fetch(SITE_URL, {
+      headers: { "User-Agent": "Lovable-SitemapBot/1.0" },
+      redirect: "follow",
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} fetching ${SITE_URL}`);
+    }
+    html = await res.text();
+  } catch (err) {
+    console.error(`  ✗ could not fetch ${SITE_URL}: ${(err as Error).message}`);
+    process.exit(1);
+  }
+
+  const match = html.match(
+    /<meta[^>]+name=["']google-site-verification["'][^>]+content=["']([^"']+)["']/i,
+  );
+  if (!match) {
+    console.error(
+      `  ✗ google-site-verification meta tag NOT found in live HTML.\n` +
+        `    Publish the site so index.html ships before submitting to GSC.`,
+    );
+    process.exit(1);
+  }
+  if (match[1] !== EXPECTED_TOKEN) {
+    console.error(
+      `  ✗ google-site-verification token mismatch.\n` +
+        `    expected: ${EXPECTED_TOKEN}\n` +
+        `    live:     ${match[1]}\n` +
+        `    Re-publish so the latest index.html is live.`,
+    );
+    process.exit(1);
+  }
+  console.log("  ✓ meta tag present and matches expected token");
+}
+
 async function main() {
   // 1. Regenerate the sitemap on disk
   console.log("→ Regenerating public/sitemap.xml …");
   execSync("bunx tsx scripts/generate-sitemap.ts", { stdio: "inherit" });
 
-  // 2. Make sure the site is registered in Search Console
+  // 2. Verify the verification meta tag is live BEFORE talking to GSC
+  await verifyMetaTagLive();
   const encodedSite = encodeURIComponent(SITE_URL);
   console.log(`→ Ensuring ${SITE_URL} is registered in Search Console …`);
   const add = await gsc(`/webmasters/v3/sites/${encodedSite}`, {
