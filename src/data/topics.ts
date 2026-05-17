@@ -26,7 +26,7 @@ export const topics: Record<TopicSlug, Topic> = {
   moshiach: {
     slug: "moshiach",
     eyebrow: "The Anointed King & The Redemption",
-    title: "Messiah & Redemption",
+    title: "Redemption & Messiah",
     subtitle: "The Redeemer and the Dawn of a Perfected World",
     heroImage: topicMoshiach,
     intro:
