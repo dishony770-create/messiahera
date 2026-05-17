@@ -3,6 +3,7 @@ import topicMoshiach from "@/assets/topic-moshiach.jpg";
 import sourceOfHappiness from "@/assets/article-source-of-happiness.jpg";
 import scienceVsTorah from "@/assets/article-science-vs-torah.jpg";
 import scienceAndMoshiach from "@/assets/article-science-moshiach.jpg";
+import scienceMoshiachLaptop from "@/assets/article-science-moshiach-laptop.jpg";
 import oneNameOne from "@/assets/article-one-name-one.jpg";
 import evolvingUniverse from "@/assets/article-evolving-universe.jpg";
 import sevenSeventyHouse from "@/assets/770-house.jpg";
