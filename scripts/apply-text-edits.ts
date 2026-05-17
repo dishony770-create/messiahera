@@ -28,25 +28,24 @@ if (fs.existsSync(headerPath)) {
   console.log('Updated Header.tsx "life" -> "era"');
 }
 
-const filesToProcess = [
-  'index.html',
-  'src/components/layout/Header.tsx',
-  'src/components/layout/Footer.tsx',
-  'src/data/articles.tsx',
-  'src/data/topics.ts',
-  'src/pages/Moshiach.tsx',
-  'src/pages/TheRebbe.tsx',
-  'src/pages/Index.tsx',
-  'src/pages/Articles.tsx',
-  'src/pages/CommunityJoin.tsx',
-  'public/llms.txt',
-  'public/sitemap.xml',
-  'supabase/functions/_shared/transactional-email-templates/community-membership-certificate.tsx',
-  'supabase/functions/_shared/transactional-email-templates/contact-confirmation.tsx',
-  'supabase/functions/_shared/transactional-email-templates/newsletter-weekly-digest.tsx',
-  'supabase/functions/_shared/transactional-email-templates/newsletter-welcome.tsx',
-  'supabase/functions/generate-community-certificate/index.ts',
-];
+function getAllFiles(dir: string, fileList: string[] = []): string[] {
+  const files = fs.readdirSync(dir);
+  files.forEach((file) => {
+    const filePath = path.join(dir, file);
+    if (fs.statSync(filePath).isDirectory()) {
+      if (file !== 'node_modules' && file !== '.git' && file !== 'dist') {
+        getAllFiles(filePath, fileList);
+      }
+    } else {
+      if (/\.(tsx|ts|html|xml|txt|md)$/.test(file)) {
+        fileList.push(filePath);
+      }
+    }
+  });
+  return fileList;
+}
+
+const filesToProcess = getAllFiles(process.cwd());
 
 for (const file of filesToProcess) {
   if (fs.existsSync(file)) {
