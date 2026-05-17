@@ -26,11 +26,11 @@ export const topics: Record<TopicSlug, Topic> = {
   moshiach: {
     slug: "moshiach",
     eyebrow: "The Anointed King & The Redemption",
-    title: "Moshiach & Era of Redemption",
+    title: "Messiah & Redemption",
     subtitle: "The Redeemer and the Dawn of a Perfected World",
     heroImage: topicMoshiach,
     intro:
-      "Moshiach is the righteous king from the House of David who ushers in the Era of Redemption — the final Redemption foretold by the prophets. An era of peace, wisdom, and the universal recognition of the One Creator, when 'the earth shall be filled with the knowledge of G-d as the waters cover the sea.' Belief in his coming, and in the perfected world he reveals, is one of the foundations of Jewish faith and a beacon of hope for all of humanity.",
+      "Messiah is the righteous king from the House of David who ushers in the Era of Redemption — the final Redemption foretold by the prophets. An era of peace, wisdom, and the universal recognition of the One Creator, when 'the earth shall be filled with the knowledge of G-d as the waters cover the sea.' Belief in his coming, and in the perfected world he reveals, is one of the foundations of Jewish faith and a beacon of hope for all of humanity.",
   },
   "seven-laws": {
     slug: "seven-laws",

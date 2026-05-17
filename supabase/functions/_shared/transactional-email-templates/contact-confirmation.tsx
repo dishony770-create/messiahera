@@ -12,7 +12,7 @@ import {
 } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'MOSHIACHLIFE'
+const SITE_NAME = 'MESSIAHERA'
 
 interface ContactConfirmationProps {
   name?: string
@@ -85,12 +85,12 @@ const ContactConfirmationEmail = ({
 
 export const template = {
   component: ContactConfirmationEmail,
-  subject: 'We received your message — MOSHIACHLIFE',
+  subject: 'We received your message — MESSIAHERA',
   displayName: 'Contact form confirmation',
   previewData: {
     name: 'David',
     subject: 'A question about the Rebbe',
-    message: 'I would love to learn more about the teachings on Moshiach.',
+    message: 'I would love to learn more about the teachings on Messiah.',
     reference: 'MSG-A1B2C3D4',
   },
 } satisfies TemplateEntry

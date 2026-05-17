@@ -12,7 +12,7 @@ import {
 } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'MOSHIACHLIFE'
+const SITE_NAME = 'MESSIAHERA'
 
 const NewsletterWelcomeEmail = () => (
   <Html lang="en" dir="ltr">
@@ -52,7 +52,7 @@ const NewsletterWelcomeEmail = () => (
 
 export const template = {
   component: NewsletterWelcomeEmail,
-  subject: 'Welcome to MOSHIACHLIFE — your weekly inspiration awaits',
+  subject: 'Welcome to MESSIAHERA — your weekly inspiration awaits',
   displayName: 'Newsletter welcome',
   previewData: {},
 } satisfies TemplateEntry
