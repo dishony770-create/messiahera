@@ -195,7 +195,7 @@ const ArticleView = () => {
           <div className="gold-divider mt-6 w-24" />
         </div>
 
-        <div className="mx-auto mt-10 max-w-4xl overflow-hidden shadow-elegant">
+        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl shadow-elegant">
           <img
             src={display.image}
             alt={display.title}
