@@ -87,9 +87,11 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlu
             <p className="mt-2 font-serif text-2xl italic text-burgundy">{subtitle}</p>
           )}
           <div className="gold-divider-ornate mx-auto mt-8 w-48" />
-          <p className="drop-cap mt-8 text-left font-serif text-lg leading-relaxed text-foreground/80 md:text-xl">
-            {intro}
-          </p>
+          {intro && (
+            <p className="drop-cap mt-8 text-left font-serif text-lg leading-relaxed text-foreground/80 md:text-xl">
+              {intro}
+            </p>
+          )}
         </div>
       </section>
 
