@@ -101,6 +101,7 @@ export const articles: Article[] = [
     publishedAt: "2026-05-11",
     views: 0,
     topicSlug: "moshiach",
+    images: { laptop: scienceMoshiachLaptop },
     body: [
       "G-d created the world 5,786 years ago. But the world was never meant to remain as it was at the moment of creation — forever unchanged.",
       'The **Zohar** — the foundational text of Jewish mysticism — writes that in the year 5,600 of the Jewish calendar (1840 CE), *"the gates of wisdom from above and the springs of wisdom from below will open,"* and the world will begin its preparation for the Seventh Millennium.',
