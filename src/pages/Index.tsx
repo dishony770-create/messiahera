@@ -236,7 +236,7 @@ const Index = () => {
             <h2 className="mt-3 font-serif text-4xl md:text-5xl">The Seven Noahide Laws</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
             <p className="mt-6 font-serif text-lg italic text-foreground/75">
-              Click any commandment to read more.
+              "​"
             </p>
           </div>
 
