@@ -123,6 +123,11 @@
     @apply font-serif tracking-tight;
   }
 
+  /* Default: all content images get rounded corners. Add class `no-round` to opt out. */
+  img:not(.no-round) {
+    border-radius: 0.75rem;
+  }
+
   /* Respect motion preferences globally */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
