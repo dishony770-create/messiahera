@@ -2,15 +2,15 @@ import fs from 'fs';
 import path from 'path';
 
 const replacements = [
-  // 3. Moshiach & Era of Redemption -> Messiah & Redemption
-  { search: /Moshiach & Era of Redemption/g, replace: "Messiah & Redemption" },
-  { search: /MOSHIACH & ERA OF REDEMPTION/g, replace: "MESSIAH & REDEMPTION" },
+  // 3. Messiah & Redemption -> Messiah & Redemption
+  { search: /Messiah & Redemption/g, replace: "Messiah & Redemption" },
+  { search: /MESSIAH & REDEMPTION/g, replace: "MESSIAH & REDEMPTION" },
 
-  // 1. Moshiach -> Messiah
-  // (We use word boundaries for the general word, but handle MOSHIACHLIFE specially)
-  { search: /MOSHIACHLIFE/g, replace: "MESSIAHERA" },
-  { search: /MoshiachLife/g, replace: "MessiahEra" },
-  { search: /moshiachlife/g, replace: "messiahera" },
+  // 1. Messiah -> Messiah
+  // (We use word boundaries for the general word, but handle MESSIAHERA specially)
+  { search: /MESSIAHERA/g, replace: "MESSIAHERA" },
+  { search: /MessiahEra/g, replace: "MessiahEra" },
+  { search: /messiahera/g, replace: "messiahera" },
   { search: /\bMoshiach\b/g, replace: "Messiah" },
   { search: /\bMOSHIACH\b/g, replace: "MESSIAH" },
 

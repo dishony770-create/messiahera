@@ -70,7 +70,7 @@ const Unsubscribe = () => {
   return (
     <Layout>
       <Seo
-        title="Unsubscribe — MOSHIACHLIFE"
+        title="Unsubscribe — MESSIAHERA"
         description="Manage your email preferences."
         canonicalPath="/unsubscribe"
         noindex
@@ -94,8 +94,8 @@ const Unsubscribe = () => {
                 <div className="gold-divider mx-auto mt-5 w-20" />
                 <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
                   {state.email
-                    ? `You're about to unsubscribe ${state.email} from emails sent by MOSHIACHLIFE.`
-                    : "You're about to unsubscribe from emails sent by MOSHIACHLIFE."}
+                    ? `You're about to unsubscribe ${state.email} from emails sent by MESSIAHERA.`
+                    : "You're about to unsubscribe from emails sent by MESSIAHERA."}
                 </p>
                 <Button
                   size="lg"

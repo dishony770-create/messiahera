@@ -10,7 +10,7 @@ import NoahideLawsExpanded from "./pages/NoahideLawsExpanded.tsx";
 import Articles from "./pages/Articles.tsx";
 import Donate from "./pages/Donate.tsx";
 import About from "./pages/About.tsx";
-import Moshiach from "./pages/Moshiach.tsx";
+import Messiah from "./pages/Messiah.tsx";
 
 import SevenSeventy from "./pages/SevenSeventy.tsx";
 import IgrotKodesh from "./pages/IgrotKodesh.tsx";
@@ -50,7 +50,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/the-rebbe" element={<TheRebbe />} />
-          <Route path="/moshiach" element={<Moshiach />} />
+          <Route path="/moshiach" element={<Messiah />} />
           <Route path="/geulah" element={<Navigate to="/moshiach" replace />} />
           <Route path="/770" element={<SevenSeventy />} />
           <Route path="/igrot-kodesh" element={<IgrotKodesh />} />

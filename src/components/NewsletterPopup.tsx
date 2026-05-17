@@ -48,7 +48,7 @@ export const NewsletterPopup = () => {
         <DialogHeader>
           <div className="mb-2 text-center">
             <span className="font-sans text-xs uppercase tracking-[0.4em] text-burgundy-deep">
-              MOSHIACHLIFE
+              MESSIAHERA
             </span>
             <div
               className="mx-auto mt-2 h-px w-16 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich))] to-transparent"

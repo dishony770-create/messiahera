@@ -16,7 +16,7 @@ type SeoProps = {
   noindex?: boolean;
 };
 
-const SITE_NAME = "MOSHIACHLIFE";
+const SITE_NAME = "MESSIAHERA";
 const DEFAULT_IMAGE = "/og-image.jpg";
 
 const setMeta = (key: "name" | "property", keyValue: string, content: string) => {
@@ -51,7 +51,7 @@ export const Seo = ({
   const { pathname } = useLocation();
 
   useEffect(() => {
-    // Final document.title is `${title} | ${SITE_NAME}` (suffix = " | MOSHIACHLIFE" = 15 chars).
+    // Final document.title is `${title} | ${SITE_NAME}` (suffix = " | MESSIAHERA" = 15 chars).
     // Cap so the full title stays ≤ 60 chars.
     const MAX = 60 - (SITE_NAME.length + 3);
     const fullTitle = title.length > MAX ? title.slice(0, MAX - 1) + "…" : title;

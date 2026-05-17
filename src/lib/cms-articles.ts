@@ -20,7 +20,7 @@ export type CmsArticle = {
 };
 
 export const ARTICLE_CATEGORIES = [
-  "Era of Redemption & Moshiach",
+  "Era of Redemption & Messiah",
   "7 Noahide Laws",
   "Rebbe's Teachings",
   "Current Events",
@@ -31,7 +31,7 @@ export const ARTICLE_CATEGORIES = [
 export const TOPIC_OPTIONS: { value: string; label: string }[] = [
   { value: "", label: "— Library only —" },
   { value: "770", label: "770" },
-  { value: "moshiach", label: "Moshiach & Era of Redemption" },
+  { value: "moshiach", label: "Messiah & Redemption" },
   { value: "seven-laws", label: "Seven Noahide Laws" },
 ];
 

@@ -9,12 +9,12 @@ const steps = [
   {
     icon: Sparkles,
     title: "Prepare Yourself",
-    desc: "Take a moment of quiet reflection. Give a coin to charity (tzedakah) and set your heart toward The Rebbe King Moshiach.",
+    desc: "Take a moment of quiet reflection. Give a coin to charity (tzedakah) and set your heart toward The Rebbe King Messiah.",
   },
   {
     icon: PenLine,
     title: "Write Your Letter",
-    desc: "Address The Rebbe King Moshiach directly. Share what's on your heart — a question, a struggle, a request for blessing.",
+    desc: "Address The Rebbe King Messiah directly. Share what's on your heart — a question, a struggle, a request for blessing.",
   },
   {
     icon: BookOpen,
@@ -24,7 +24,7 @@ const steps = [
   {
     icon: Mail,
     title: "Read the Reply",
-    desc: "Read the page where your letter was placed. Within The Rebbe King Moshiach's words to another, you will find your answer.",
+    desc: "Read the page where your letter was placed. Within The Rebbe King Messiah's words to another, you will find your answer.",
   },
 ];
 
@@ -32,13 +32,13 @@ const IgrotKodesh = () => {
   return (
     <Layout>
       <Seo
-        title="Igrot Kodesh — Write to The Rebbe King Moshiach | Era of Redemption"
-        description="Discover Igrot Kodesh, the holy letters of The Rebbe King Moshiach. Learn how to write and receive an answer through this living spiritual practice."
+        title="Igrot Kodesh — Write to The Rebbe King Messiah | Era of Redemption"
+        description="Discover Igrot Kodesh, the holy letters of The Rebbe King Messiah. Learn how to write and receive an answer through this living spiritual practice."
         canonicalPath="/igrot-kodesh"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "Igrot Kodesh — Write to The Rebbe King Moshiach",
+          name: "Igrot Kodesh — Write to The Rebbe King Messiah",
           inLanguage: "en-US",
         }}
       />
@@ -58,19 +58,19 @@ const IgrotKodesh = () => {
             <Mail className="mx-auto h-10 w-10 text-burgundy animate-float" strokeWidth={1.25} />
             <h1 className="mt-6 font-serif text-5xl md:text-6xl">Igrot Kodesh</h1>
             <p className="mt-3 font-sans text-xs uppercase tracking-[0.4em] text-accent">
-              Letter from The Rebbe King Moshiach
+              Letter from The Rebbe King Messiah
             </p>
             <div className="gold-divider-ornate mx-auto mt-6 w-48" />
             <p className="mt-8 font-serif text-lg italic leading-relaxed text-foreground/85 md:text-xl">
-              Throughout his leadership, The Lubavitcher Rebbe King Moshiach answered hundreds of
+              Throughout his leadership, The Lubavitcher Rebbe King Messiah answered hundreds of
               thousands of letters — guiding souls across the world with clarity, love, and Divine
               wisdom. These letters were collected into the volumes known as <em>Igrot Kodesh</em>.
             </p>
             <p className="mt-6 font-sans text-base leading-relaxed text-foreground/80">
-              Today, this living connection continues. By writing to The Rebbe King Moshiach and
+              Today, this living connection continues. By writing to The Rebbe King Messiah and
               opening these holy volumes, countless people around the world receive guidance,
               blessing, and answers to their deepest questions — a tangible expression of The
-              Rebbe King Moshiach's eternal presence and care for every Jew and every human being.
+              Rebbe King Messiah's eternal presence and care for every Jew and every human being.
             </p>
           </div>
         </div>
@@ -80,7 +80,7 @@ const IgrotKodesh = () => {
         <div className="container">
           <div className="mx-auto max-w-2xl text-center" data-reveal>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">How It Works</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">Writing to The Rebbe King Moshiach</h2>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">Writing to The Rebbe King Messiah</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
@@ -133,11 +133,11 @@ const IgrotKodesh = () => {
 
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-2xl text-center" data-reveal>
-          <h2 className="font-serif text-4xl md:text-5xl">Write to The Rebbe King Moshiach Now</h2>
+          <h2 className="font-serif text-4xl md:text-5xl">Write to The Rebbe King Messiah Now</h2>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
             Submit your letter through the official Igrot Kodesh portal. Your message will be
-            placed within The Rebbe King Moshiach's holy letters and opened with prayer.
+            placed within The Rebbe King Messiah's holy letters and opened with prayer.
           </p>
           <Button
             asChild
@@ -145,7 +145,7 @@ const IgrotKodesh = () => {
             className="btn-royal mt-10 border-0 text-burgundy-foreground hover:text-burgundy-foreground"
           >
             <a href={EXTERNAL_URL} target="_blank" rel="noopener noreferrer">
-              Write to The Rebbe King Moshiach
+              Write to The Rebbe King Messiah
               <ExternalLink className="ml-2 h-4 w-4" />
             </a>
           </Button>
