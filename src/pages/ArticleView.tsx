@@ -110,7 +110,7 @@ const ArticleView = () => {
                             className="h-full w-full object-cover"
                           />
                         </div>
-                        {m[1] && (
+                        {m[1] && m[1].replace(/[\u200B-\u200D\uFEFF\s]/g, '').length > 0 && (
                           <figcaption className="mt-2 text-center font-serif text-[11px] italic leading-snug text-muted-foreground">
                             {m[1]}
                           </figcaption>
