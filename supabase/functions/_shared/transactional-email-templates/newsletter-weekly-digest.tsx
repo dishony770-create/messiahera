@@ -14,7 +14,7 @@ import {
 } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'MOSHIACHLIFE'
+const SITE_NAME = 'MESSIAHERA'
 const SITE_URL = 'https://messiahera.com'
 
 interface DigestArticle {
@@ -80,8 +80,8 @@ export const template = {
   subject: (data: Record<string, any>) => {
     const count = Array.isArray(data?.articles) ? data.articles.length : 0
     return count > 0
-      ? `${count} new article${count === 1 ? '' : 's'} this week — MOSHIACHLIFE`
-      : 'This week from MOSHIACHLIFE'
+      ? `${count} new article${count === 1 ? '' : 's'} this week — MESSIAHERA`
+      : 'This week from MESSIAHERA'
   },
   displayName: 'Weekly digest',
   previewData: {

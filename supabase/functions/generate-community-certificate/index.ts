@@ -5,7 +5,7 @@ import { PDFDocument, StandardFonts, rgb } from 'npm:pdf-lib@1.17.1'
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const TOKEN_RE = /^[0-9a-f]{32,128}$/i
 
-const DECLARATION = `I accept before Almighty God and the Rabbinical Court of the Bnei Noach Community, which represents Him, the Seven Commandments of the Children of Noah. I renounce every form of idolatry and commit myself to striving each day to improve my observance of God's laws, as an expression of both my material and spiritual growth. I also believe in the coming of the true Moshiach according to the Holy Torah, and I accept upon myself the kingship of the Lubavitcher Rebbe as King Moshiach.`
+const DECLARATION = `I accept before Almighty God and the Rabbinical Court of the Bnei Noach Community, which represents Him, the Seven Commandments of the Children of Noah. I renounce every form of idolatry and commit myself to striving each day to improve my observance of God's laws, as an expression of both my material and spiritual growth. I also believe in the coming of the true Messiah according to the Holy Torah, and I accept upon myself the kingship of the Lubavitcher Rebbe as King Messiah.`
 
 const COMMANDMENTS = [
   'Not to worship idols',
@@ -122,7 +122,7 @@ Deno.serve(async (req) => {
   const dw = helvR.widthOfTextAtSize(dateLabel, 10)
   page.drawText(dateLabel, { x: width - 60 - dw, y: 60, size: 10, font: helvR, color: ink })
 
-  drawCentered(page, 'MoshiachLife · messiahera.com', width, 40, helvI, 9, gold)
+  drawCentered(page, 'MessiahEra · messiahera.com', width, 40, helvI, 9, gold)
 
   const bytes = await pdf.save()
 

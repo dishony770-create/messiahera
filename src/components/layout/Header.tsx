@@ -11,7 +11,7 @@ import {
 const nav = [
   { to: "/", label: "Home", shortLabel: "Home" },
   { to: "/the-rebbe", label: "The Rebbe", shortLabel: "The Rebbe" },
-  { to: "/moshiach", label: "Moshiach & Era of Redemption", shortLabel: "Moshiach" },
+  { to: "/moshiach", label: "Messiah & Redemption", shortLabel: "Messiah" },
   { to: "/770", label: "770", shortLabel: "770" },
   { to: "/igrot-kodesh", label: "Letter from the Rebbe", shortLabel: "Igrot Kodesh" },
   { to: "/seven-laws", label: "7 Noahide Laws", shortLabel: "7 Noahide Laws" },
@@ -27,16 +27,14 @@ export const Header = () => {
     <Collapsible asChild open={open} onOpenChange={setOpen}>
       <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
         <div className="container flex h-16 items-center justify-between md:h-20">
-          <Link to="/" className="group flex items-baseline gap-1" onClick={() => setOpen(false)} aria-label="MoshiachLife — home">
+          <Link to="/" className="group flex items-baseline gap-1" onClick={() => setOpen(false)} aria-label="MessiahEra — home">
             <span className="shimmer-on-hover font-serif text-xl font-semibold uppercase tracking-[0.16em] text-primary md:text-3xl md:tracking-[0.18em]">
-              Moshiach
+              Messiah
             </span>
             <span
               className="-ml-0.5 bg-gradient-to-br from-[hsl(var(--gold-rich))] via-[hsl(var(--gold-rich))] to-[hsl(var(--burgundy))] bg-clip-text text-3xl leading-[0.85] text-transparent transition-transform duration-500 group-hover:-rotate-3 md:text-5xl md:leading-[0.7]"
               style={{ fontFamily: "'Italianno', 'Pinyon Script', cursive" }}
-            >
-              life
-            </span>
+            >era</span>
             <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich 2xl:inline">
               · The Redemption
             </span>

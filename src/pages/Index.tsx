@@ -72,7 +72,7 @@ const noahideLaws = [
 
 const startHere = [
   { icon: Crown, title: "Who is the Rebbe", desc: "The leader of our generation, the prophet of the Redemption.", to: "/the-rebbe" },
-  { icon: Star, title: "Moshiach & Era of Redemption", desc: "The anointed king and the dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/moshiach" },
+  { icon: Star, title: "Messiah & Redemption", desc: "The anointed king and the dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/moshiach" },
   { icon: Scroll, title: "The 7 Noahide Laws", desc: "The Divine moral foundation given to all of humanity.", to: "/seven-laws" },
   { icon: SevenSeventyIcon, title: "770", desc: "The Rebbe's house — the spiritual capital of world Jewry.", to: "/770" },
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
@@ -119,13 +119,13 @@ const Index = () => {
     <Layout>
       <Seo
         title="The King Is Ready. Is The World Ready?"
-        description="A dignified guide to the Era of Redemption, the Rebbe King Moshiach, and the Seven Noahide Laws given to all humanity. Essays, stories, and weekly inspiration for seekers in the United States and beyond."
+        description="A dignified guide to the Era of Redemption, the Rebbe King Messiah, and the Seven Noahide Laws given to all humanity. Essays, stories, and weekly inspiration for seekers in the United States and beyond."
         canonicalPath="/"
         image={heroImg}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "MOSHIACHLIFE",
+          name: "MESSIAHERA",
           inLanguage: "en-US",
         }}
       />
@@ -157,7 +157,7 @@ const Index = () => {
           <p className="text-xs uppercase tracking-[0.4em] text-accent">THE TIDINGS OF REDEMPTION</p>
           <div className="gold-divider mx-auto my-6 w-32" />
           <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/80 md:text-2xl">
-            Moshiach (the "Anointed One") is the visionary leader who restores the Davidic Dynasty in our modern era. He is guiding humanity toward a new age—a world liberated from conflict, illness, and want. In this era, all nations will thrive in a climate of peace, unity, and divine purpose.
+            Messiah (the "Anointed One") is the visionary leader who restores the Davidic Dynasty in our modern era. He is guiding humanity toward a new age—a world liberated from conflict, illness, and want. In this era, all nations will thrive in a climate of peace, unity, and divine purpose.
           </p>
         </div>
       </section>
@@ -429,7 +429,7 @@ const Index = () => {
           <p className="text-xs uppercase tracking-[0.4em] text-accent">Support the Mission</p>
           <h2 className="mt-3 font-serif text-4xl md:text-5xl">Light a Candle in the Darkness</h2>
           <p className="mx-auto mt-6 max-w-2xl font-serif text-lg italic text-primary-foreground/85">
-            Your generosity fuels the global effort to share the message of Moshiach and the Seven Noahide Laws. Every contribution is a brick in the building of a perfected world. Together, we can tip the balance and usher in the era of eternal peace.
+            Your generosity fuels the global effort to share the message of Messiah and the Seven Noahide Laws. Every contribution is a brick in the building of a perfected world. Together, we can tip the balance and usher in the era of eternal peace.
           </p>
           <Button asChild size="lg" className="mt-10 bg-accent text-accent-foreground hover:bg-accent/90">
             <Link to="/donate">Make a Donation</Link>

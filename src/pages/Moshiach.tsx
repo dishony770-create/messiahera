@@ -3,7 +3,7 @@ import { topics } from "@/data/topics";
 
 const t = topics.moshiach;
 
-const Moshiach = () => (
+const Messiah = () => (
   <TopicPage
     topicSlug={t.slug}
     eyebrow={t.eyebrow}
@@ -14,4 +14,4 @@ const Moshiach = () => (
   />
 );
 
-export default Moshiach;
+export default Messiah;

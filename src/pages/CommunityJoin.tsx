@@ -105,7 +105,7 @@ const CommunityJoin = () => {
           inLanguage: "en",
           isPartOf: {
             "@type": "WebSite",
-            name: "MOSHIACHLIFE",
+            name: "MESSIAHERA",
             url: "https://messiahera.com",
           },
         }}
@@ -134,8 +134,8 @@ const CommunityJoin = () => {
             which represents Him, the Seven Commandments of the Children of Noah. I renounce
             every form of idolatry and commit myself to striving each day to improve my
             observance of God’s laws, as an expression of both my material and spiritual growth.
-            I also believe in the coming of the true Moshiach according to the Holy Torah, and
-            I accept upon myself the kingship of the Lubavitcher Rebbe as King Moshiach.
+            I also believe in the coming of the true Messiah according to the Holy Torah, and
+            I accept upon myself the kingship of the Lubavitcher Rebbe as King Messiah.
           </p>
           <p className="mt-4 leading-relaxed text-foreground/90">
             I have learned and acknowledge the Seven Universal Commandments given by God to
