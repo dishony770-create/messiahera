@@ -88,6 +88,30 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Admin notification (always send, independent of recipient suppression)
+    try {
+      await supabase.functions.invoke('send-transactional-email', {
+        body: {
+          templateName: 'community-admin-notification',
+          recipientEmail: 'connect@messiahera.com',
+          idempotencyKey: `community-admin-${inserted.id}`,
+          replyTo: `${fullName} <${email}>`,
+          templateData: {
+            fullName,
+            fatherName,
+            email,
+            country: body.country?.trim() || null,
+            city: body.city?.trim() || null,
+            phone: body.phone?.trim() || null,
+            certificateNumber: inserted.certificate_number,
+            submittedAt: new Date().toUTCString(),
+          },
+        },
+      })
+    } catch (e) {
+      console.error('admin notification failed', e)
+    }
+
     const { data: countData } = await supabase.rpc('get_community_members_count')
 
     return j({

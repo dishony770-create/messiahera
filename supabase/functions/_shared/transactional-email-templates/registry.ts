@@ -14,6 +14,7 @@ import { template as contactAdminNotification } from './contact-admin-notificati
 import { template as newsletterWelcome } from './newsletter-welcome.tsx'
 import { template as newsletterWeeklyDigest } from './newsletter-weekly-digest.tsx'
 import { template as communityMembershipCertificate } from './community-membership-certificate.tsx'
+import { template as communityAdminNotification } from './community-admin-notification.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'contact-confirmation': contactConfirmation,
@@ -21,4 +22,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'newsletter-welcome': newsletterWelcome,
   'newsletter-weekly-digest': newsletterWeeklyDigest,
   'community-membership-certificate': communityMembershipCertificate,
+  'community-admin-notification': communityAdminNotification,
 }
