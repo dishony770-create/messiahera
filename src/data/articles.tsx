@@ -3,6 +3,7 @@ import topicMoshiach from "@/assets/topic-moshiach.jpg";
 import sourceOfHappiness from "@/assets/article-source-of-happiness.jpg";
 import scienceVsTorah from "@/assets/article-science-vs-torah.jpg";
 import scienceAndMoshiach from "@/assets/article-science-moshiach.jpg";
+import scienceMoshiachLaptop from "@/assets/article-science-moshiach-laptop.jpg";
 import oneNameOne from "@/assets/article-one-name-one.jpg";
 import evolvingUniverse from "@/assets/article-evolving-universe.jpg";
 import sevenSeventyHouse from "@/assets/770-house.jpg";
@@ -100,6 +101,7 @@ export const articles: Article[] = [
     publishedAt: "2026-05-11",
     views: 0,
     topicSlug: "moshiach",
+    images: { laptop: scienceMoshiachLaptop },
     body: [
       "G-d created the world 5,786 years ago. But the world was never meant to remain as it was at the moment of creation — forever unchanged.",
       'The **Zohar** — the foundational text of Jewish mysticism — writes that in the year 5,600 of the Jewish calendar (1840 CE), *"the gates of wisdom from above and the springs of wisdom from below will open,"* and the world will begin its preparation for the Seventh Millennium.',
@@ -110,7 +112,8 @@ export const articles: Article[] = [
       "But what specific role does scientific progress play in preparing the world for Messiah?",
       "The Lubavitcher Rebbe, King Messiah, identifies three pathways:",
       "**First Pathway — Technology as a Vehicle for Spreading Divine Knowledge**",
-      'Modern technology makes it possible to spread awareness of G-d to every corner of the world. Radio waves and television signals penetrate everywhere — filling even empty, uninhabited spaces with content. When those same waves carry knowledge of G-d, they literally fulfill the prophetic vision: *"the earth shall be filled with the knowledge of G-d."*',
+'Modern technology makes it possible to spread awareness of G-d to every corner of the world. Radio waves and television signals penetrate everywhere — filling even empty, uninhabited spaces with content. When those same waves carry knowledge of G-d, they literally fulfill the prophetic vision: *"the earth shall be filled with the knowledge of G-d."*',
+      "![Technology bringing the message of Moshiach to every home](laptop)",
       'As the prophet Isaiah declared regarding the Messianic Era: *"And all flesh shall see together that the mouth of G-d has spoken"* — meaning the Divine presence itself will become visible to all.',
       "**Second Pathway — Technology as a Tool for Understanding Divine Concepts**",
       "Modern science helps us grasp spiritual concepts that might otherwise remain purely abstract.",
