@@ -1,0 +1,1 @@
+UPDATE public.cms_articles SET category = 'Redemption & Messiah' WHERE category IN ('Era of Redemption & Moshiach', 'Messiah & Redemption');
