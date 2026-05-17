@@ -10,7 +10,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from "fs";
 import { resolve, join, relative } from "path";
 
 const ROOT = process.cwd();
-const CANONICAL_HOST = "moshiachlife.com";
+const CANONICAL_HOST = "messiahera.com";
 
 type Level = "pass" | "warn" | "fail";
 type Result = { level: Level; check: string; detail?: string; where?: string };

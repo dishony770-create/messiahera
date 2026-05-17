@@ -122,7 +122,7 @@ Deno.serve(async (req) => {
   const dw = helvR.widthOfTextAtSize(dateLabel, 10)
   page.drawText(dateLabel, { x: width - 60 - dw, y: 60, size: 10, font: helvR, color: ink })
 
-  drawCentered(page, 'MoshiachLife · moshiachlife.com', width, 40, helvI, 9, gold)
+  drawCentered(page, 'MoshiachLife · messiahera.com', width, 40, helvI, 9, gold)
 
   const bytes = await pdf.save()
 
