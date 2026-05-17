@@ -11,7 +11,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
         Skip to main content
       </a>
       <Header />
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="flex-1 pt-16 focus:outline-none md:pt-20">
         {children}
       </main>
       <Footer />
