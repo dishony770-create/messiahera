@@ -25,7 +25,7 @@ export const Header = () => {
   const [open, setOpen] = useState(false);
   return (
     <Collapsible asChild open={open} onOpenChange={setOpen}>
-      <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
         <div className="container flex h-16 items-center justify-between md:h-20">
           <Link to="/" className="group flex items-baseline gap-1" onClick={() => setOpen(false)} aria-label="MessiahEra — home">
             <span className="shimmer-on-hover font-serif text-xl font-semibold uppercase tracking-[0.16em] text-primary md:text-3xl md:tracking-[0.18em]">
