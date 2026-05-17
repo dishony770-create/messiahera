@@ -17,6 +17,11 @@ const steps = [
     desc: "Address The Rebbe King Messiah directly. Share what's on your heart — a question, a struggle, a request for blessing.",
   },
   {
+    icon: UserCheck,
+    title: "Sign Your Letter",
+    desc: "Everyone should sign with their full name. Jews: full name and the full name of your mother. Non-Jews: full name and the full name of your father.",
+  },
+  {
     icon: BookOpen,
     title: "Open the Igrot",
     desc: "Place your letter inside one of the volumes of Igrot Kodesh and open at random — trusting in Divine Providence.",
@@ -106,28 +111,6 @@ const IgrotKodesh = () => {
             })}
           </div>
 
-          <div
-            data-reveal
-            className="mx-auto mt-12 max-w-3xl rounded-sm border border-border bg-card/95 p-8 shadow-elegant backdrop-blur-sm"
-          >
-            <div className="flex items-start gap-4">
-              <UserCheck className="mt-1 h-7 w-7 flex-shrink-0 text-accent" strokeWidth={1.5} />
-              <div>
-                <h3 className="font-serif text-2xl">How to Sign Your Letter</h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-foreground/80">
-                  Everyone should sign with their <strong>full name</strong>:
-                </p>
-                <ul className="mt-3 space-y-2 font-sans text-sm leading-relaxed text-foreground/80">
-                  <li>
-                    <strong>Jews:</strong> full name and the full name of your mother.
-                  </li>
-                  <li>
-                    <strong>Non-Jews:</strong> full name and the full name of your father.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
