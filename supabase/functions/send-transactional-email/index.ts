@@ -73,6 +73,7 @@ Deno.serve(async (req) => {
   let idempotencyKey: string
   let messageId: string
   let templateData: Record<string, any> = {}
+  let replyTo: string | undefined
   try {
     const body = await req.json()
     templateName = body.templateName || body.template_name
@@ -81,6 +82,10 @@ Deno.serve(async (req) => {
     idempotencyKey = body.idempotencyKey || body.idempotency_key || messageId
     if (body.templateData && typeof body.templateData === 'object') {
       templateData = body.templateData
+    }
+    const rawReplyTo = body.replyTo || body.reply_to
+    if (typeof rawReplyTo === 'string' && rawReplyTo.trim().length > 0) {
+      replyTo = rawReplyTo.trim()
     }
   } catch {
     return new Response(
