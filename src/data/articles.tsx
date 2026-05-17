@@ -235,7 +235,7 @@ export const articles: Article[] = [
     },
     body: [
       "What would you do with $245 million? That's probably the question Stefan Thomas asks himself day and night. His fortune is right there — and yet further out of reach than ever before.",
-      "![A trader staring at a falling Bitcoin chart in the dark](crypto)",
+      "![​](crypto)",
       "Two attempts left. That's all the German programmer, now living in San Francisco, has to crack the password to the digital vault holding his fortune. Hundreds of millions of dollars, locked away and untouchable.",
       "Eight out of ten attempts are gone. Thomas has been trying to unlock his digital wallet — home to Bitcoin worth $245 million — and each failed guess brings him closer to permanent lockout. He wrote the password on a piece of paper over a decade ago, lost the paper, and has since dedicated his life to solving a puzzle that keeps defeating him. The money is legally his. He can't touch a single cent of it.",
       "And he's not alone.",
