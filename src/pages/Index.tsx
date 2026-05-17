@@ -135,7 +135,7 @@ const Index = () => {
           <img
             src={heroImg}
             alt="A dignified candlelit portrait evoking the Rebbe"
-            className="h-full w-full object-cover object-[center_28%] md:object-center"
+            className="no-round h-full w-full object-cover object-[center_28%] md:object-center"
             width={1920}
             height={1080}
             fetchPriority="high"
