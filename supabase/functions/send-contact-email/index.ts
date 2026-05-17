@@ -8,7 +8,7 @@ const corsHeaders = {
 };
 
 const GMAIL_GATEWAY = "https://connector-gateway.lovable.dev/google_mail/gmail/v1";
-const TARGET_EMAIL = "messiaheracontact@gmail.com";
+const TARGET_EMAIL = "connect@messiahera.com";
 
 const BodySchema = z.object({
   name: z.string().trim().min(1).max(100),
