@@ -242,7 +242,7 @@ export const articles: Article[] = [
       "![​](landfill)",
       "James Howells once offered the city of Newport roughly $65 million if they'd let him dig through the municipal landfill searching for a hard drive he accidentally threw out years ago. On that drive: the details of a digital wallet containing 7,500 Bitcoin, currently worth over $260 million. Gone in a moment of distraction. His life since has been one long, grinding frustration.",
       "**In the digital age, the gap between the happiness we're sold — through photos, videos, posts, and stories — and reality has never been wider.**",
-      "![A young person alone at night, face lit by the cold blue glow of a phone screen](screens)",
+      "![​](screens)",
       "Not long ago, a well-known celebrity couple made headlines. For years they broadcast a glowing, picture-perfect relationship: endless smiles, lavish vacations, exotic family getaways, an almost blinding display of abundance. And yet, behind the scenes, divorce papers were quietly taking shape. While they kept performing \"everything's great\" for their followers, their marriage was quietly collapsing, their home falling apart, and their young children being pulled between two worlds.",
       "So it turns out that great wealth, material possessions, and a picture-perfect relationship are, in the end, just an illusion — behind which lies real unhappiness, lasting frustration, loneliness, and heartbreak.",
       "Which raises the question: *Where is genuine happiness found?*",
