@@ -72,7 +72,7 @@ const noahideLaws = [
 
 const startHere = [
   { icon: Crown, title: "Who is the Rebbe", desc: "The leader of our generation, the prophet of the Redemption.", to: "/the-rebbe" },
-  { icon: Star, title: "Messiah & Redemption", desc: "The anointed king and the dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/moshiach" },
+  { icon: Star, title: "Redemption & Messiah", desc: "The anointed king and the dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/moshiach" },
   { icon: Scroll, title: "The 7 Noahide Laws", desc: "The Divine moral foundation given to all of humanity.", to: "/seven-laws" },
   { icon: SevenSeventyIcon, title: "770", desc: "The Rebbe's house — the spiritual capital of world Jewry.", to: "/770" },
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },

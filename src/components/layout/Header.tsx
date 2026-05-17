@@ -11,7 +11,7 @@ import {
 const nav = [
   { to: "/", label: "Home", shortLabel: "Home" },
   { to: "/the-rebbe", label: "The Rebbe", shortLabel: "The Rebbe" },
-  { to: "/moshiach", label: "Messiah & Redemption", shortLabel: "Messiah" },
+  { to: "/moshiach", label: "Redemption & Messiah", shortLabel: "Messiah" },
   { to: "/770", label: "770", shortLabel: "770" },
   { to: "/igrot-kodesh", label: "Letter from the Rebbe", shortLabel: "Igrot Kodesh" },
   { to: "/seven-laws", label: "7 Noahide Laws", shortLabel: "7 Noahide Laws" },
