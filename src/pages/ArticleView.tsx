@@ -94,7 +94,7 @@ const ArticleView = () => {
                   const src = staticArticle.images?.[m[2]];
                   if (src) {
                     imgSeen++;
-                    const isAnchor = i === firstImg || i === lastImg;
+                    const isAnchor = imageIdxs.length > 1 && (i === firstImg || i === lastImg);
                     const floatSide = imgSeen % 2 === 0 ? "md:float-right md:ml-8" : "md:float-left md:mr-8";
                     const wrapperClass = isAnchor
                       ? "my-8 mx-auto w-full max-w-sm md:max-w-md"
