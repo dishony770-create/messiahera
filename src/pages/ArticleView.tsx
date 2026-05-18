@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { CmsArticle } from "@/lib/cms-articles";
 import { Markdown } from "@/components/Markdown";
 import { ShareButtons } from "@/components/ShareButtons";
+import { LikeButton } from "@/components/LikeButton";
 import { renderInline } from "@/data/articles";
 import { topics } from "@/data/topics";
 import type { TopicSlug } from "@/data/articles";
@@ -209,7 +210,8 @@ const ArticleView = () => {
           {display.renderBody()}
         </div>
 
-        <div className="mx-auto mt-12 flex max-w-3xl justify-center">
+        <div className="mx-auto mt-12 flex max-w-3xl flex-wrap items-center justify-center gap-4">
+          <LikeButton articleId={display.slug} />
           <ShareButtons title={display.title} path={`/articles/${display.slug}`} />
         </div>
 

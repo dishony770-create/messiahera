@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      article_likes: {
+        Row: {
+          article_id: string
+          likes: number
+          updated_at: string
+        }
+        Insert: {
+          article_id: string
+          likes?: number
+          updated_at?: string
+        }
+        Update: {
+          article_id?: string
+          likes?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       article_views: {
         Row: {
           article_id: string
@@ -489,6 +507,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      decrement_article_like: { Args: { _article_id: string }; Returns: number }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
@@ -505,6 +524,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      increment_article_like: { Args: { _article_id: string }; Returns: number }
       increment_article_view: { Args: { _article_id: string }; Returns: number }
       move_to_dlq: {
         Args: {
