@@ -53,6 +53,11 @@
 
     --radius: 0.25rem;
 
+    /* Unified rounded-corner scale for all article imagery */
+    --radius-article: 0.75rem;          /* cards in grids/lists */
+    --radius-article-hero: 1rem;        /* large hero image on article page */
+    --radius-article-inline: 0.5rem;    /* small inline figures inside article body */
+
     /* Gradients */
     --gradient-hero: linear-gradient(180deg, hsl(222 55% 12% / 0.85) 0%, hsl(222 55% 18% / 0.65) 50%, hsl(222 55% 12% / 0.95) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(40 65% 58%), hsl(40 70% 42%));
@@ -123,9 +128,24 @@
     @apply font-serif tracking-tight;
   }
 
-  /* Default: all content images get rounded corners. Add class `no-round` to opt out. */
+  /* Default: all content images get a unified rounded corner.
+     Use class `no-round` to opt out, or the helpers below for context-specific radii. */
   img:not(.no-round) {
-    border-radius: 0.75rem;
+    border-radius: var(--radius-article);
+  }
+  /* Wrappers (figure/div) that hold an article image — keep the same radius
+     so overflow-hidden containers match the image corners exactly. */
+  .article-image,
+  .article-image > img {
+    border-radius: var(--radius-article) !important;
+  }
+  .article-image-hero,
+  .article-image-hero > img {
+    border-radius: var(--radius-article-hero) !important;
+  }
+  .article-image-inline,
+  .article-image-inline > img {
+    border-radius: var(--radius-article-inline) !important;
   }
 
   /* Respect motion preferences globally */

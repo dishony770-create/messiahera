@@ -30,7 +30,7 @@ export const ArticleListCard = ({ article: a, index = 0 }: Props) => (
           </p>
         )}
       </div>
-      <div className="aspect-square h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-muted sm:h-28 sm:w-28">
+      <div className="article-image aspect-square h-24 w-24 shrink-0 overflow-hidden bg-muted sm:h-28 sm:w-28">
         <img
           src={a.image}
           alt={a.title}
