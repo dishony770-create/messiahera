@@ -210,7 +210,8 @@ const ArticleView = () => {
           {display.renderBody()}
         </div>
 
-        <div className="mx-auto mt-12 flex max-w-3xl justify-center">
+        <div className="mx-auto mt-12 flex max-w-3xl flex-wrap items-center justify-center gap-4">
+          <LikeButton articleId={display.slug} />
           <ShareButtons title={display.title} path={`/articles/${display.slug}`} />
         </div>
 
