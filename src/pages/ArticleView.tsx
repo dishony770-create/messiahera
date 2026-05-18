@@ -100,7 +100,7 @@ const ArticleView = () => {
                       : `my-6 mx-auto w-full max-w-sm md:max-w-none md:w-72 lg:w-80 md:my-2 md:mb-4 ${floatSide}`;
                     return (
                       <figure key={i} className={`not-prose ${wrapperClass}`}>
-                        <div className="overflow-hidden rounded-sm border border-[hsl(var(--gold-rich)/0.25)] shadow-md">
+                        <div className="article-image-inline overflow-hidden border border-[hsl(var(--gold-rich)/0.25)] shadow-md">
                           <img
                             src={src}
                             alt={m[1]}
@@ -195,7 +195,7 @@ const ArticleView = () => {
           <div className="gold-divider mt-6 w-24" />
         </div>
 
-        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl shadow-elegant">
+        <div className="article-image-hero mx-auto mt-10 max-w-4xl overflow-hidden shadow-elegant">
           <img
             src={display.image}
             alt={display.title}
