@@ -1,6 +1,7 @@
 import lawBelief from "@/assets/law-1-belief.jpg";
 import topicMoshiach from "@/assets/topic-moshiach.jpg";
 import sourceOfHappiness from "@/assets/article-source-of-happiness.jpg";
+import sourceOfHappinessDelivery from "@/assets/article-source-of-happiness-delivery.jpg";
 import scienceVsTorah from "@/assets/article-science-vs-torah.jpg";
 import scienceAndMoshiach from "@/assets/article-science-moshiach.jpg";
 import scienceMoshiachLaptop from "@/assets/article-science-moshiach-laptop.jpg";
