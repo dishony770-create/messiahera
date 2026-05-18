@@ -113,7 +113,7 @@ export const articles: Article[] = [
       "The Lubavitcher Rebbe, King Messiah, identifies three pathways:",
       "**First Pathway — Technology as a Vehicle for Spreading Divine Knowledge**",
 'Modern technology makes it possible to spread awareness of G-d to every corner of the world. Radio waves and television signals penetrate everywhere — filling even empty, uninhabited spaces with content. When those same waves carry knowledge of G-d, they literally fulfill the prophetic vision: *"the earth shall be filled with the knowledge of G-d."*',
-      "![Technology bringing the message of Moshiach to every home](laptop)",
+      "![](laptop)",
       'As the prophet Isaiah declared regarding the Messianic Era: *"And all flesh shall see together that the mouth of G-d has spoken"* — meaning the Divine presence itself will become visible to all.',
       "**Second Pathway — Technology as a Tool for Understanding Divine Concepts**",
       "Modern science helps us grasp spiritual concepts that might otherwise remain purely abstract.",
