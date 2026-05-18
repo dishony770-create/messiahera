@@ -155,6 +155,7 @@ export const articles: Article[] = [
       "As we see in our story, when the opportunity to sanctify the Name of the Almighty arises at a certain moment, one simply must not miss it. And the result is a feeling of happiness — under one condition: caring for another person.",
       "And the unsurpassed advice for constant happiness: **one good deed, one good word, and even one good thought…** will ultimately tip the scales and lead to the full revelation of Messiah.",
     ],
+    images: { delivery: sourceOfHappinessDelivery },
   },
   {
     id: "belief-one-name-one",
