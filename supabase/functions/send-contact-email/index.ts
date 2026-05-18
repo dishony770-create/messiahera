@@ -7,7 +7,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const ADMIN_RECIPIENT = "connect@messiahera.com";
+const ADMIN_RECIPIENT = "Hi@messiahera.com";
 
 const BodySchema = z.object({
   name: z.string().trim().min(1).max(100),
