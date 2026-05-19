@@ -219,6 +219,26 @@ const ArticleView = () => {
           {display.renderBody()}
         </div>
 
+        {display.gallery && display.gallery.length > 0 && (
+          <div className="mx-auto mt-16 max-w-4xl">
+            <p className="text-center text-xs uppercase tracking-[0.4em] text-accent">Gallery</p>
+            <div className="gold-divider mx-auto mt-4 w-16" />
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+              {display.gallery.map((src, i) => (
+                <div key={src} className="overflow-hidden border border-[hsl(var(--gold-rich)/0.25)] shadow-md">
+                  <img
+                    src={src}
+                    alt={`${display.title} — image ${i + 1}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+
         <div className="mx-auto mt-12 flex max-w-3xl flex-wrap items-center justify-center gap-4">
           <LikeButton articleId={display.slug} />
           <ShareButtons title={display.title} path={`/articles/${display.slug}`} />
