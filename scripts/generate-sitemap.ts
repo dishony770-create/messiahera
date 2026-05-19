@@ -74,6 +74,7 @@ const EXCLUDED_PATHS: Record<string, string> = {
   "/admin/community": "admin",
   "/admin/inbox": "admin",
   "/admin/whatsapp": "admin",
+  "/admin/site-content": "admin",
   "*": "404 catch-all",
 };
 
