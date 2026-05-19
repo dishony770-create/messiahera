@@ -199,7 +199,7 @@ const Index = () => {
 
       {/* Era of Redemption Prophecies Video */}
       {hasGeulahVideo && (
-        <section ref={videoReveal.ref} className={`bg-gradient-parchment py-16 md:py-24 ${revealCls(videoReveal.revealed)}`}>
+        <section className="bg-gradient-parchment py-16 md:py-24 animate-fade-in">
           <div className="container">
             <div className="mx-auto max-w-5xl text-center">
               <p className="text-xs uppercase tracking-[0.4em] text-accent">{geulahVideo?.eyebrow || "Visions of the Era of Redemption"}</p>
