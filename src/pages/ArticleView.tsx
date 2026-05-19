@@ -48,6 +48,38 @@ const ArticleView = () => {
 
   useTrackArticleView(staticArticle?.id ?? cmsArticle?.slug);
 
+  const currentId = staticArticle?.id ?? cmsArticle?.slug ?? id;
+  const { all: allArticles } = useAllArticles();
+  const { counts: viewCounts } = useArticleViewCounts();
+  const recommendations = (() => {
+    const pool = allArticles.filter((a) => a.id !== currentId);
+    if (pool.length === 0) return [];
+    const newest = [...pool].sort(
+      (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
+    );
+    const byViews = [...pool].sort(
+      (a, b) => (viewCounts[b.id] ?? 0) - (viewCounts[a.id] ?? 0),
+    );
+    const picks: typeof pool = [];
+    const seen = new Set<string>();
+    const add = (a: (typeof pool)[number] | undefined) => {
+      if (a && !seen.has(a.id)) {
+        seen.add(a.id);
+        picks.push(a);
+      }
+    };
+    add(newest[0]);
+    add(newest[1]);
+    const topPopular = byViews.find((a) => (viewCounts[a.id] ?? 0) > 0);
+    add(topPopular);
+    for (const a of newest) {
+      if (picks.length >= 3) break;
+      add(a);
+    }
+    return picks.slice(0, 3);
+  })();
+
+
   if (!loaded) {
     return (
       <Layout>
