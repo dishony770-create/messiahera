@@ -8,7 +8,10 @@ import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import heroImg from "@/assets/hero-rebbe.jpg";
+// Hero is served from /public as a pre-optimized WebP so it can be preloaded
+// from index.html (stable URL, no hashed asset name). Keeps LCP fast.
+const heroImg = "/hero-rebbe.webp";
+
 import { useReveal } from "@/hooks/use-reveal";
 import { SafeVideo } from "@/components/SafeVideo";
 
@@ -139,7 +142,9 @@ const Index = () => {
             width={1920}
             height={1080}
             fetchPriority="high"
+            decoding="async"
           />
+
         </div>
 
 
