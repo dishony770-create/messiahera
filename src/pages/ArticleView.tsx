@@ -278,6 +278,23 @@ const ArticleView = () => {
           <ShareButtons title={display.title} path={`/articles/${display.slug}`} />
         </div>
 
+        {recommendations.length > 0 && (
+          <div className="mx-auto mt-20 max-w-6xl">
+            <div className="text-center">
+              <p className="text-xs uppercase tracking-[0.4em] text-accent">Continue Reading</p>
+              <h2 className="mt-3 font-serif text-3xl md:text-4xl">More from the Library</h2>
+              <div className="gold-divider mx-auto mt-6 w-24" />
+            </div>
+            <div className="mt-10 grid gap-8 md:grid-cols-3">
+              {recommendations.map((a, i) => (
+                <ArticleCard key={a.id} article={a} index={i} />
+              ))}
+            </div>
+          </div>
+        )}
+
+
+
         <div className="mx-auto mt-12 max-w-3xl text-center">
           <Button asChild variant="outline">
             <Link to={backHref}>
