@@ -17,9 +17,19 @@
     <!-- Critical LCP resource: hero image preloaded for fastest paint -->
     <link rel="preload" as="image" href="/hero-rebbe.webp" type="image/webp" fetchpriority="high" />
 
-    <!-- Fonts: preconnect to Google's font hosts so the @import in CSS resolves faster -->
+    <!-- Fonts: preconnect + direct <link> (faster than @import which serializes the request chain) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Preload the two critical latin woff2 files actually used above the fold -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_iE9KnTOig.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiA.woff2" />
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Pinyon+Script&family=Italianno&display=swap" />
+
 
     <!-- Warm up the Supabase origin used immediately on load -->
     <link rel="preconnect" href="https://yeuwdmtqzxvporrlcxnu.supabase.co" crossorigin />
