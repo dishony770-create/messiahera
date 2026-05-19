@@ -78,6 +78,8 @@ const ArticleView = () => {
         publishedAt: staticArticle.publishedAt,
         slug: staticArticle.id,
         topicSlug: staticArticle.topicSlug,
+        editorName: null as string | null,
+        gallery: [] as string[],
         renderBody: () => {
           const imageRe = /^!\[([^\]]*)\]\(([^)]+)\)$/;
           const imageIdxs = staticArticle.body
@@ -136,6 +138,8 @@ const ArticleView = () => {
         publishedAt: cmsArticle!.published_at || cmsArticle!.created_at,
         slug: cmsArticle!.slug,
         topicSlug: (cmsArticle!.topic_slug as TopicSlug | null) ?? undefined,
+        editorName: cmsArticle!.editor_name ?? null,
+        gallery: cmsArticle!.additional_images ?? [],
         renderBody: () => <Markdown source={cmsArticle!.body} />,
       };
 
@@ -193,6 +197,11 @@ const ArticleView = () => {
           {display.date && (
             <p className="mt-3 font-sans text-xs uppercase tracking-widest text-muted-foreground">{display.date}</p>
           )}
+          {display.editorName && (
+            <p className="mt-2 font-sans text-xs uppercase tracking-widest text-muted-foreground">
+              Edited by <span className="text-accent">{display.editorName}</span>
+            </p>
+          )}
           <div className="gold-divider mt-6 w-24" />
         </div>
 
@@ -209,6 +218,26 @@ const ArticleView = () => {
         <div className="mx-auto mt-12 max-w-3xl space-y-6 font-serif text-lg leading-relaxed text-foreground/85">
           {display.renderBody()}
         </div>
+
+        {display.gallery && display.gallery.length > 0 && (
+          <div className="mx-auto mt-16 max-w-4xl">
+            <p className="text-center text-xs uppercase tracking-[0.4em] text-accent">Gallery</p>
+            <div className="gold-divider mx-auto mt-4 w-16" />
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+              {display.gallery.map((src, i) => (
+                <div key={src} className="overflow-hidden border border-[hsl(var(--gold-rich)/0.25)] shadow-md">
+                  <img
+                    src={src}
+                    alt={`${display.title} — image ${i + 1}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
 
         <div className="mx-auto mt-12 flex max-w-3xl flex-wrap items-center justify-center gap-4">
           <LikeButton articleId={display.slug} />

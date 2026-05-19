@@ -52,11 +52,13 @@ export type Database = {
       }
       cms_articles: {
         Row: {
+          additional_images: string[]
           author_id: string | null
           body: string
           category: string
           created_at: string
           display_date: string | null
+          editor_name: string | null
           excerpt: string
           id: string
           image_url: string | null
@@ -68,11 +70,13 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          additional_images?: string[]
           author_id?: string | null
           body?: string
           category?: string
           created_at?: string
           display_date?: string | null
+          editor_name?: string | null
           excerpt?: string
           id?: string
           image_url?: string | null
@@ -84,11 +88,13 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          additional_images?: string[]
           author_id?: string | null
           body?: string
           category?: string
           created_at?: string
           display_date?: string | null
+          editor_name?: string | null
           excerpt?: string
           id?: string
           image_url?: string | null

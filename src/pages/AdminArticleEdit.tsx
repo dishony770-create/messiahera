@@ -27,6 +27,8 @@ const empty: Partial<CmsArticle> = {
   category: ARTICLE_CATEGORIES[0],
   topic_slug: null,
   image_url: null,
+  additional_images: [],
+  editor_name: "",
   display_date: "",
   status: "draft",
 };
@@ -78,7 +80,7 @@ const AdminArticleEdit = () => {
     if (!slugTouched) update("slug", slugify(v));
   };
 
-  const onUploadImage = async (file: File) => {
+  const onUploadImage = async (file: File, target: "cover" | "additional" = "cover") => {
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
       toast({ title: "Image too large", description: "Max 5MB.", variant: "destructive" });
@@ -86,7 +88,7 @@ const AdminArticleEdit = () => {
     }
     setUploading(true);
     const ext = file.name.split(".").pop() || "jpg";
-    const path = `${user!.id}/${Date.now()}.${ext}`;
+    const path = `${user!.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
     const { error } = await supabase.storage.from("article-images").upload(path, file, {
       cacheControl: "3600",
       upsert: false,
@@ -98,10 +100,19 @@ const AdminArticleEdit = () => {
       return;
     }
     const { data } = supabase.storage.from("article-images").getPublicUrl(path);
-    update("image_url", data.publicUrl);
+    if (target === "cover") {
+      update("image_url", data.publicUrl);
+    } else {
+      setForm((f) => ({ ...f, additional_images: [...(f.additional_images ?? []), data.publicUrl] }));
+    }
     setUploading(false);
     toast({ title: "Image uploaded" });
   };
+
+  const removeAdditionalImage = (url: string) => {
+    setForm((f) => ({ ...f, additional_images: (f.additional_images ?? []).filter((u) => u !== url) }));
+  };
+
 
   const save = async (e: FormEvent, nextStatus?: CmsArticleStatus) => {
     e.preventDefault();
@@ -119,6 +130,8 @@ const AdminArticleEdit = () => {
       category: form.category || ARTICLE_CATEGORIES[0],
       topic_slug: form.topic_slug?.trim() ? form.topic_slug.trim() : null,
       image_url: form.image_url?.trim() ? form.image_url.trim() : null,
+      additional_images: form.additional_images ?? [],
+      editor_name: form.editor_name?.trim() ? form.editor_name.trim() : null,
       display_date: form.display_date?.trim() || null,
       status,
       author_id: user!.id,
@@ -278,6 +291,18 @@ const AdminArticleEdit = () => {
             </div>
 
             <div>
+              <Label htmlFor="editor_name">Editor name</Label>
+              <Input
+                id="editor_name"
+                value={form.editor_name ?? ""}
+                onChange={(e) => update("editor_name", e.target.value)}
+                placeholder="e.g. Rabbi Y. Cohen"
+                maxLength={150}
+              />
+              <p className="mt-1 text-xs text-muted-foreground">Shown as the editor byline on the article page.</p>
+            </div>
+
+            <div>
               <Label htmlFor="display_date">Display date</Label>
               <Input
                 id="display_date"
@@ -287,6 +312,7 @@ const AdminArticleEdit = () => {
                 maxLength={100}
               />
             </div>
+
 
             <div>
               <Label>Cover image</Label>
@@ -330,6 +356,39 @@ const AdminArticleEdit = () => {
               )}
               {uploading && <p className="mt-2 text-xs text-muted-foreground">Uploading…</p>}
             </div>
+
+            <div>
+              <Label>Additional images (gallery)</Label>
+              <Input
+                type="file"
+                accept="image/*"
+                className="mt-2"
+                disabled={uploading}
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) onUploadImage(f, "additional");
+                  e.target.value = "";
+                }}
+              />
+              <p className="mt-1 text-xs text-muted-foreground">Upload one at a time. They appear in a gallery below the article body.</p>
+              {(form.additional_images ?? []).length > 0 && (
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {(form.additional_images ?? []).map((url) => (
+                    <div key={url} className="relative group">
+                      <img src={url} alt="" className="aspect-square w-full object-cover rounded-sm" />
+                      <button
+                        type="button"
+                        onClick={() => removeAdditionalImage(url)}
+                        className="absolute top-1 right-1 rounded-sm bg-black/70 px-2 py-0.5 text-[10px] uppercase tracking-widest text-white opacity-0 group-hover:opacity-100 transition"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
           </aside>
         </form>
       </section>
