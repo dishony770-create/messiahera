@@ -130,6 +130,8 @@ const AdminArticleEdit = () => {
       category: form.category || ARTICLE_CATEGORIES[0],
       topic_slug: form.topic_slug?.trim() ? form.topic_slug.trim() : null,
       image_url: form.image_url?.trim() ? form.image_url.trim() : null,
+      additional_images: form.additional_images ?? [],
+      editor_name: form.editor_name?.trim() ? form.editor_name.trim() : null,
       display_date: form.display_date?.trim() || null,
       status,
       author_id: user!.id,
