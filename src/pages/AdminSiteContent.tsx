@@ -44,7 +44,7 @@ const AdminSiteContent = () => {
     setSaving(true);
     const { error } = await supabase
       .from("site_settings")
-      .update({ value: form as unknown as Record<string, unknown>, updated_by: user?.id })
+      .update({ value: form as never, updated_by: user?.id })
       .eq("key", "home_geulah_video");
     setSaving(false);
     if (error) {
