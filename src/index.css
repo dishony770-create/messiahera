@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Pinyon+Script&family=Italianno&display=swap');
+/* Fonts are loaded via <link> tags in index.html with display=swap and
+   preconnect, which is faster than @import (avoids the CSS-blocking chain). */
+
 
 @tailwind base;
 @tailwind components;
