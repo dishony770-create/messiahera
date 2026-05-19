@@ -79,10 +79,17 @@ function checkIndexHtml() {
     else pass("<meta description>", where);
   }
 
-  // canonical
-  /<link[^>]+rel="canonical"/i.test(html)
-    ? pass("canonical link", where)
-    : fail("canonical link", "missing", where);
+  // canonical — if the project has a per-page <Seo /> component, a static
+  // canonical in index.html is optional (and even harmful when it pins every
+  // sub-page to the root URL). Pass when either form is present.
+  const hasDynamicSeo = existsSync(resolve(ROOT, "src/components/Seo.tsx"));
+  if (/<link[^>]+rel="canonical"/i.test(html)) {
+    pass("canonical link", where);
+  } else if (hasDynamicSeo) {
+    pass("canonical link (handled by Seo component)", where);
+  } else {
+    fail("canonical link", "missing", where);
+  }
 
   // Open Graph
   const ogTags = ["og:title", "og:description", "og:type", "og:image", "og:site_name"];
