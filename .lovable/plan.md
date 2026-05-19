@@ -1,19 +1,35 @@
-## Changes
+## מה נבנה
 
-### 1. Home page — cap "Show more" at 5 clicks
-In `src/pages/Index.tsx`:
-- Start with 6 articles visible (unchanged).
-- Track number of "Show more" clicks; allow up to **5 clicks** max (so up to 6 + 5×6 = 36 articles).
-- After 5 clicks (or when all articles are shown, whichever comes first), hide the "Show more" button. The "View All Articles" link below remains as the final entry point.
+החלפת הסרטון המקומי `geulah-video.mp4` בדף הבית בנגן יוטיוב (embed), כך שהסרטון לא ייטען מהשרת של האתר אלא ישירות מיוטיוב — טעינה מהירה יותר ופחות תעבורה. בנוסף, מסך ניהול באדמין שמאפשר לעדכן את הקישור בכל רגע (וגם להחליף בעתיד את הכותרת/תיאור).
 
-### 2. Article recommendations — compact text-only row
-In `src/pages/ArticleView.tsx`, replace the current 3-card `ArticleCard` grid under "Continue Reading" with a compact horizontal row of 3 small items:
-- Layout: `grid grid-cols-1 sm:grid-cols-3 gap-4` (3 side-by-side on tablet+, stacked on mobile since viewport is 571px).
-- Each item: **no image**, just text — category (small uppercase accent), title (serif, ~base/lg size, 2-line clamp), date (tiny muted). Whole block is a `<Link>` with hover color shift to `burgundy-rich`, matching existing tokens.
-- Keep the section heading "Continue Reading / More from the Library" and gold divider.
-- Recommendation logic (newest + popular mix) stays the same.
+## שלבי היישום
 
-### Technical notes
-- No new dependencies, no schema/design-system changes.
-- Reuse existing tokens (`text-accent`, `font-serif`, `text-muted-foreground`, `burgundy-rich`).
-- The new compact item can be inlined in `ArticleView.tsx` (small enough not to warrant a new component).
+### 1. טבלת הגדרות באתר (Supabase)
+טבלה חדשה `site_settings` עם מבנה key/value פשוט (JSONB), שתשמש גם בעתיד עבור טקסטים נוספים שתרצה לערוך מהאדמין.
+
+- `key` (text, ייחודי) — לדוגמה `home_geulah_video`
+- `value` (jsonb) — לדוגמה `{ "youtube_url": "...", "title": "...", "eyebrow": "..." }`
+- `updated_at`, `updated_by`
+
+**RLS:**
+- כל אחד (anon + authenticated) יכול לקרוא — כי זה תוכן ציבורי באתר.
+- רק אדמין (`has_role(auth.uid(), 'admin')`) יכול ליצור/לעדכן/למחוק.
+
+נכניס שורה ראשונית עם ה־URL של הסרטון הנוכחי ביוטיוב (תצטרך לתת לי את הקישור — או שאשתול placeholder ותעדכן מהאדמין מיד).
+
+### 2. רכיב YouTube embed חדש
+`src/components/YouTubeEmbed.tsx` — iframe עם `loading="lazy"`, יחס 16:9, ופרמטרים בסיסיים (`rel=0`, `modestbranding=1`). תומך גם בקישורי `youtu.be` וגם `youtube.com/watch?v=`.
+
+### 3. עדכון דף הבית
+ב־`src/pages/Index.tsx` נחליף את ה־`<SafeVideo src="/geulah-video.mp4" ... />` ב־`<YouTubeEmbed url={...} />`, כשה־URL נשלף מ־`site_settings` דרך hook חדש `use-site-setting.ts`. אם אין עדיין נתון, הסקשן יוסתר (או יציג placeholder עדין).
+
+### 4. מסך ניהול באדמין
+דף חדש `src/pages/AdminSiteContent.tsx` בנתיב `/admin/site-content`, עם:
+- שדה לקישור יוטיוב של סרטון הגאולה
+- שדות כותרת ו־eyebrow של הסקשן (אופציונלי, אם תרצה)
+- כפתור שמירה + תצוגה מקדימה של ה־embed
+
+קישור אליו מתפריט האדמין הקיים.
+
+### 5. ניקוי
+הקובץ הכבד `/public/geulah-video.mp4` יישאר זמנית כגיבוי; אחרי שתאשר שה

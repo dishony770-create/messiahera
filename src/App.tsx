@@ -39,6 +39,7 @@ const CommunityJoin = lazy(() => import("./pages/CommunityJoin.tsx"));
 const AdminCommunity = lazy(() => import("./pages/AdminCommunity.tsx"));
 const AdminWhatsApp = lazy(() => import("./pages/AdminWhatsApp.tsx"));
 const AdminInbox = lazy(() => import("./pages/AdminInbox.tsx"));
+const AdminSiteContent = lazy(() => import("./pages/AdminSiteContent.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -89,6 +90,7 @@ const App = () => (
             <Route path="/admin/community" element={<AdminCommunity />} />
             <Route path="/admin/inbox" element={<AdminInbox />} />
             <Route path="/admin/whatsapp" element={<AdminWhatsApp />} />
+            <Route path="/admin/site-content" element={<AdminSiteContent />} />
             <Route path="/community/join" element={<CommunityJoin />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

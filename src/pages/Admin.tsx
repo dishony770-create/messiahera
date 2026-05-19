@@ -134,6 +134,9 @@ const Admin = () => {
               <Link to="/admin/whatsapp">WhatsApp</Link>
             </Button>
             <Button asChild variant="outline">
+              <Link to="/admin/site-content">Site Content</Link>
+            </Button>
+            <Button asChild variant="outline">
               <Link to="/articles">View Articles</Link>
             </Button>
             <Button onClick={signOut} variant="outline">

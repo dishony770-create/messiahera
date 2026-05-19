@@ -13,7 +13,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 const heroImg = "/hero-rebbe.webp";
 
 import { useReveal } from "@/hooks/use-reveal";
-import { SafeVideo } from "@/components/SafeVideo";
+import { YouTubeEmbed, getYouTubeId } from "@/components/YouTubeEmbed";
+import { useSiteSetting } from "@/hooks/use-site-setting";
 
 const revealCls = (on: boolean) =>
   `transition-all duration-1000 ease-out ${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`;
@@ -92,6 +93,8 @@ const Index = () => {
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
   const { all: allArticles } = useAllArticles();
   const isMobile = useIsMobile();
+  const { value: geulahVideo } = useSiteSetting<{ youtube_url: string; eyebrow: string; title: string }>("home_geulah_video");
+  const hasGeulahVideo = !!geulahVideo?.youtube_url && !!getYouTubeId(geulahVideo.youtube_url);
   // Each load adds the same number that's initially shown — sized to the device.
   const step = isMobile ? 4 : 6;
   const [loadCount, setLoadCount] = useState(0);
@@ -195,32 +198,23 @@ const Index = () => {
       </section>
 
       {/* Era of Redemption Prophecies Video */}
-      <section ref={videoReveal.ref} className={`bg-gradient-parchment py-16 md:py-24 ${revealCls(videoReveal.revealed)}`}>
-        <div className="container">
-          <div className="mx-auto max-w-5xl text-center">
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Visions of the Era of Redemption</p>
-            <h2 className="mt-3 font-serif text-3xl md:text-4xl">
-              Bible prophecies will come to life
-            </h2>
-            <div className="gold-divider mx-auto mt-6 w-24" />
-          </div>
+      {hasGeulahVideo && (
+        <section ref={videoReveal.ref} className={`bg-gradient-parchment py-16 md:py-24 ${revealCls(videoReveal.revealed)}`}>
+          <div className="container">
+            <div className="mx-auto max-w-5xl text-center">
+              <p className="text-xs uppercase tracking-[0.4em] text-accent">{geulahVideo?.eyebrow || "Visions of the Era of Redemption"}</p>
+              <h2 className="mt-3 font-serif text-3xl md:text-4xl">
+                {geulahVideo?.title || "Bible prophecies will come to life"}
+              </h2>
+              <div className="gold-divider mx-auto mt-6 w-24" />
+            </div>
 
-          <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-sm shadow-elegant ring-1 ring-accent/30">
-            <SafeVideo
-              src="/geulah-video.mp4"
-              className="h-auto w-full"
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls
-              preload="metadata"
-              aria-label="Visions of the Era of Redemption — prophecies brought to life"
-              fallbackMessage="The video is currently unavailable."
-            />
+            <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-sm shadow-elegant ring-1 ring-accent/30">
+              <YouTubeEmbed url={geulahVideo!.youtube_url} title={geulahVideo?.title || "Era of Redemption"} />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Divine Blueprint intro */}
       <section ref={blueprintReveal.ref} className={`container pb-4 pt-20 md:pb-8 md:pt-28 ${revealCls(blueprintReveal.revealed)}`}>
