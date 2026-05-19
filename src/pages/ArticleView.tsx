@@ -13,8 +13,6 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { LikeButton } from "@/components/LikeButton";
 import { ArticleCard } from "@/components/ArticleCard";
 import { useAllArticles } from "@/hooks/use-all-articles";
-import { ShareButtons } from "@/components/ShareButtons";
-import { LikeButton } from "@/components/LikeButton";
 import { renderInline } from "@/data/articles";
 import { topics } from "@/data/topics";
 import type { TopicSlug } from "@/data/articles";
