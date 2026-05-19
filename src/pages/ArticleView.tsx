@@ -5,12 +5,14 @@ import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { articles } from "@/data/articles";
-import { useTrackArticleView } from "@/hooks/use-article-views";
+import { useTrackArticleView, useArticleViewCounts } from "@/hooks/use-article-views";
 import { supabase } from "@/integrations/supabase/client";
 import type { CmsArticle } from "@/lib/cms-articles";
 import { Markdown } from "@/components/Markdown";
 import { ShareButtons } from "@/components/ShareButtons";
 import { LikeButton } from "@/components/LikeButton";
+import { ArticleCard } from "@/components/ArticleCard";
+import { useAllArticles } from "@/hooks/use-all-articles";
 import { renderInline } from "@/data/articles";
 import { topics } from "@/data/topics";
 import type { TopicSlug } from "@/data/articles";
@@ -45,6 +47,38 @@ const ArticleView = () => {
   }, [id, staticArticle]);
 
   useTrackArticleView(staticArticle?.id ?? cmsArticle?.slug);
+
+  const currentId = staticArticle?.id ?? cmsArticle?.slug ?? id;
+  const { all: allArticles } = useAllArticles();
+  const { counts: viewCounts } = useArticleViewCounts();
+  const recommendations = (() => {
+    const pool = allArticles.filter((a) => a.id !== currentId);
+    if (pool.length === 0) return [];
+    const newest = [...pool].sort(
+      (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
+    );
+    const byViews = [...pool].sort(
+      (a, b) => (viewCounts[b.id] ?? 0) - (viewCounts[a.id] ?? 0),
+    );
+    const picks: typeof pool = [];
+    const seen = new Set<string>();
+    const add = (a: (typeof pool)[number] | undefined) => {
+      if (a && !seen.has(a.id)) {
+        seen.add(a.id);
+        picks.push(a);
+      }
+    };
+    add(newest[0]);
+    add(newest[1]);
+    const topPopular = byViews.find((a) => (viewCounts[a.id] ?? 0) > 0);
+    add(topPopular);
+    for (const a of newest) {
+      if (picks.length >= 3) break;
+      add(a);
+    }
+    return picks.slice(0, 3);
+  })();
+
 
   if (!loaded) {
     return (
@@ -243,6 +277,23 @@ const ArticleView = () => {
           <LikeButton articleId={display.slug} />
           <ShareButtons title={display.title} path={`/articles/${display.slug}`} />
         </div>
+
+        {recommendations.length > 0 && (
+          <div className="mx-auto mt-20 max-w-6xl">
+            <div className="text-center">
+              <p className="text-xs uppercase tracking-[0.4em] text-accent">Continue Reading</p>
+              <h2 className="mt-3 font-serif text-3xl md:text-4xl">More from the Library</h2>
+              <div className="gold-divider mx-auto mt-6 w-24" />
+            </div>
+            <div className="mt-10 grid gap-8 md:grid-cols-3">
+              {recommendations.map((a, i) => (
+                <ArticleCard key={a.id} article={a} index={i} />
+              ))}
+            </div>
+          </div>
+        )}
+
+
 
         <div className="mx-auto mt-12 max-w-3xl text-center">
           <Button asChild variant="outline">

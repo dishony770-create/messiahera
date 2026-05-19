@@ -81,13 +81,19 @@ const startHere = [
   { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
 ];
 
-import { useFeaturedArticles } from "@/hooks/use-article-views";
+import { useAllArticles } from "@/hooks/use-all-articles";
+
+const HOME_ARTICLES_INITIAL = 6;
+const HOME_ARTICLES_STEP = 6;
 
 const Index = () => {
   const [openLaw, setOpenLaw] = useState<number | null>(null);
   const [blueprintExpanded, setBlueprintExpanded] = useState(false);
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
-  const { featured } = useFeaturedArticles(3);
+  const { all: allArticles } = useAllArticles();
+  const [visibleCount, setVisibleCount] = useState(HOME_ARTICLES_INITIAL);
+  const visibleArticles = allArticles.slice(0, visibleCount);
+  const hasMore = visibleCount < allArticles.length;
 
   // Smooth scroll-reveal for the welcome → yechi → video → blueprint flow
   const welcomeReveal = useReveal<HTMLElement>();
@@ -370,8 +376,8 @@ const Index = () => {
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {featured.map((a) => (
-            <Link key={a.id} to={`/articles/${a.id}`} className="group block">
+          {visibleArticles.map((a) => (
+            <Link key={a.id} to={a.href} className="group block">
               <article>
                 <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted shadow-md ring-1 ring-black/5 transition-shadow duration-300 group-hover:shadow-lg">
                   <img
@@ -394,12 +400,23 @@ const Index = () => {
           ))}
         </div>
 
-        <div className="mt-14 text-center">
+        <div className="mt-14 flex flex-col items-center gap-4">
+          {hasMore && (
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => setVisibleCount((c) => c + HOME_ARTICLES_STEP)}
+              className="border-accent text-primary hover:bg-accent hover:text-accent-foreground"
+            >
+              Show more
+            </Button>
+          )}
           <Button asChild variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
             <Link to="/articles">View All Articles</Link>
           </Button>
         </div>
       </section>
+
 
       {/* Igrot Kodesh */}
       <section className="container py-20 md:py-28">
