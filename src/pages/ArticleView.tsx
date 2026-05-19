@@ -197,6 +197,11 @@ const ArticleView = () => {
           {display.date && (
             <p className="mt-3 font-sans text-xs uppercase tracking-widest text-muted-foreground">{display.date}</p>
           )}
+          {display.editorName && (
+            <p className="mt-2 font-sans text-xs uppercase tracking-widest text-muted-foreground">
+              Edited by <span className="text-accent">{display.editorName}</span>
+            </p>
+          )}
           <div className="gold-divider mt-6 w-24" />
         </div>
 
