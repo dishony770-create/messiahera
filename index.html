@@ -14,6 +14,18 @@
 
     <link rel="canonical" href="https://messiahera.com/" />
 
+    <!-- Critical LCP resource: hero image preloaded for fastest paint -->
+    <link rel="preload" as="image" href="/hero-rebbe.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Fonts: preconnect to Google's font hosts so the @import in CSS resolves faster -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Warm up the Supabase origin used immediately on load -->
+    <link rel="preconnect" href="https://yeuwdmtqzxvporrlcxnu.supabase.co" crossorigin />
+
+
+
     
     
     <meta property="og:type" content="website" />
