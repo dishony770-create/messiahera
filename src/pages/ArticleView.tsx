@@ -279,15 +279,29 @@ const ArticleView = () => {
         </div>
 
         {recommendations.length > 0 && (
-          <div className="mx-auto mt-20 max-w-6xl">
+          <div className="mx-auto mt-20 max-w-4xl">
             <div className="text-center">
               <p className="text-xs uppercase tracking-[0.4em] text-accent">Continue Reading</p>
-              <h2 className="mt-3 font-serif text-3xl md:text-4xl">More from the Library</h2>
-              <div className="gold-divider mx-auto mt-6 w-24" />
+              <h2 className="mt-3 font-serif text-2xl md:text-3xl">More from the Library</h2>
+              <div className="gold-divider mx-auto mt-4 w-16" />
             </div>
-            <div className="mt-10 grid gap-8 md:grid-cols-3">
-              {recommendations.map((a, i) => (
-                <ArticleCard key={a.id} article={a} index={i} />
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {recommendations.map((a) => (
+                <Link
+                  key={a.id}
+                  to={a.href}
+                  className="group block border-t border-[hsl(var(--gold-rich)/0.3)] pt-4 transition-colors"
+                >
+                  {a.category && (
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-accent">{a.category}</p>
+                  )}
+                  <h3 className="mt-2 font-serif text-base leading-snug line-clamp-2 transition-colors group-hover:text-burgundy-rich">
+                    {a.title}
+                  </h3>
+                  {a.date && (
+                    <p className="mt-2 font-sans text-[10px] uppercase tracking-widest text-muted-foreground">{a.date}</p>
+                  )}
+                </Link>
               ))}
             </div>
           </div>
