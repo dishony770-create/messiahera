@@ -1,49 +1,15 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { cn } from "@/lib/utils";
-import { articles as staticArticles, categories } from "@/data/articles";
-import { usePublishedArticles } from "@/hooks/use-published-articles";
-import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
+import { categories } from "@/data/articles";
+import { useAllArticles } from "@/hooks/use-all-articles";
+import { ArticleCard } from "@/components/ArticleCard";
 import { ArticleListCard } from "@/components/ArticleListCard";
-
-type CardItem = ArticleCardData & {
-  category: string;
-  publishedAt: string;
-};
 
 const Articles = () => {
   const [active, setActive] = useState("All");
-  const { articles: cmsArticles } = usePublishedArticles();
-
-  const all = useMemo<CardItem[]>(() => {
-    const cms: CardItem[] = cmsArticles.map((a) => ({
-      id: a.slug,
-      href: `/articles/${a.slug}`,
-      title: a.title,
-      excerpt: a.excerpt,
-      image: a.image_url || "/placeholder.svg",
-      category: a.category,
-      date: a.display_date || "",
-      publishedAt: a.published_at || a.created_at,
-    }));
-    const seen = new Set(cms.map((c) => c.id));
-    const seed: CardItem[] = staticArticles
-      .filter((a) => !seen.has(a.id))
-      .map((a) => ({
-        id: a.id,
-        href: `/articles/${a.id}`,
-        title: a.title,
-        excerpt: a.excerpt,
-        image: a.image,
-        category: a.category,
-        date: a.date,
-        publishedAt: a.publishedAt,
-      }));
-    return [...cms, ...seed].sort(
-      (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
-    );
-  }, [cmsArticles]);
+  const { all } = useAllArticles();
 
   const filtered = active === "All" ? all : all.filter((a) => a.category === active);
 
