@@ -85,15 +85,17 @@ import { useAllArticles } from "@/hooks/use-all-articles";
 
 const HOME_ARTICLES_INITIAL = 6;
 const HOME_ARTICLES_STEP = 6;
+const HOME_ARTICLES_MAX_LOADS = 5;
 
 const Index = () => {
   const [openLaw, setOpenLaw] = useState<number | null>(null);
   const [blueprintExpanded, setBlueprintExpanded] = useState(false);
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
   const { all: allArticles } = useAllArticles();
-  const [visibleCount, setVisibleCount] = useState(HOME_ARTICLES_INITIAL);
+  const [loadCount, setLoadCount] = useState(0);
+  const visibleCount = HOME_ARTICLES_INITIAL + loadCount * HOME_ARTICLES_STEP;
   const visibleArticles = allArticles.slice(0, visibleCount);
-  const hasMore = visibleCount < allArticles.length;
+  const hasMore = visibleCount < allArticles.length && loadCount < HOME_ARTICLES_MAX_LOADS;
 
   // Smooth scroll-reveal for the welcome → yechi → video → blueprint flow
   const welcomeReveal = useReveal<HTMLElement>();
