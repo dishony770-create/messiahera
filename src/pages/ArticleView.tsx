@@ -78,6 +78,8 @@ const ArticleView = () => {
         publishedAt: staticArticle.publishedAt,
         slug: staticArticle.id,
         topicSlug: staticArticle.topicSlug,
+        editorName: null as string | null,
+        gallery: [] as string[],
         renderBody: () => {
           const imageRe = /^!\[([^\]]*)\]\(([^)]+)\)$/;
           const imageIdxs = staticArticle.body
@@ -136,6 +138,8 @@ const ArticleView = () => {
         publishedAt: cmsArticle!.published_at || cmsArticle!.created_at,
         slug: cmsArticle!.slug,
         topicSlug: (cmsArticle!.topic_slug as TopicSlug | null) ?? undefined,
+        editorName: cmsArticle!.editor_name ?? null,
+        gallery: cmsArticle!.additional_images ?? [],
         renderBody: () => <Markdown source={cmsArticle!.body} />,
       };
 
