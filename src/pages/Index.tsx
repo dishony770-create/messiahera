@@ -122,7 +122,7 @@ const Index = () => {
     <Layout>
       <Seo
         title="The King Is Ready. Is The World Ready?"
-        description="A dignified guide to the Redemption & Messiah, the Rebbe King Messiah, and the Seven Noahide Laws given to all humanity. Essays, stories, and weekly inspiration for seekers in the United States and beyond."
+        description="A dignified guide to the Redemption, the Rebbe King Messiah, and the Seven Noahide Laws. Essays and inspiration for all humanity."
         canonicalPath="/"
         image={heroImg}
         jsonLd={{
