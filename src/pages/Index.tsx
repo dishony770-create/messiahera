@@ -407,7 +407,7 @@ const Index = () => {
             <Button
               variant="outline"
               size="lg"
-              onClick={() => setVisibleCount((c) => c + HOME_ARTICLES_STEP)}
+              onClick={() => setLoadCount((c) => c + 1)}
               className="border-accent text-primary hover:bg-accent hover:text-accent-foreground"
             >
               Show more
