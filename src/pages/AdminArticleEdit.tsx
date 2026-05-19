@@ -291,6 +291,18 @@ const AdminArticleEdit = () => {
             </div>
 
             <div>
+              <Label htmlFor="editor_name">Editor name</Label>
+              <Input
+                id="editor_name"
+                value={form.editor_name ?? ""}
+                onChange={(e) => update("editor_name", e.target.value)}
+                placeholder="e.g. Rabbi Y. Cohen"
+                maxLength={150}
+              />
+              <p className="mt-1 text-xs text-muted-foreground">Shown as the editor byline on the article page.</p>
+            </div>
+
+            <div>
               <Label htmlFor="display_date">Display date</Label>
               <Input
                 id="display_date"
@@ -300,6 +312,7 @@ const AdminArticleEdit = () => {
                 maxLength={100}
               />
             </div>
+
 
             <div>
               <Label>Cover image</Label>
