@@ -93,6 +93,8 @@ const Index = () => {
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
   const { all: allArticles } = useAllArticles();
   const isMobile = useIsMobile();
+  const { value: geulahVideo } = useSiteSetting<{ youtube_url: string; eyebrow: string; title: string }>("home_geulah_video");
+  const hasGeulahVideo = !!geulahVideo?.youtube_url && !!getYouTubeId(geulahVideo.youtube_url);
   // Each load adds the same number that's initially shown — sized to the device.
   const step = isMobile ? 4 : 6;
   const [loadCount, setLoadCount] = useState(0);
