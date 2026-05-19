@@ -13,7 +13,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 const heroImg = "/hero-rebbe.webp";
 
 import { useReveal } from "@/hooks/use-reveal";
-import { SafeVideo } from "@/components/SafeVideo";
+import { YouTubeEmbed, getYouTubeId } from "@/components/YouTubeEmbed";
+import { useSiteSetting } from "@/hooks/use-site-setting";
 
 const revealCls = (on: boolean) =>
   `transition-all duration-1000 ease-out ${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`;
