@@ -80,7 +80,7 @@ const AdminArticleEdit = () => {
     if (!slugTouched) update("slug", slugify(v));
   };
 
-  const onUploadImage = async (file: File) => {
+  const onUploadImage = async (file: File, target: "cover" | "additional" = "cover") => {
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
       toast({ title: "Image too large", description: "Max 5MB.", variant: "destructive" });
@@ -88,7 +88,7 @@ const AdminArticleEdit = () => {
     }
     setUploading(true);
     const ext = file.name.split(".").pop() || "jpg";
-    const path = `${user!.id}/${Date.now()}.${ext}`;
+    const path = `${user!.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
     const { error } = await supabase.storage.from("article-images").upload(path, file, {
       cacheControl: "3600",
       upsert: false,
@@ -100,10 +100,19 @@ const AdminArticleEdit = () => {
       return;
     }
     const { data } = supabase.storage.from("article-images").getPublicUrl(path);
-    update("image_url", data.publicUrl);
+    if (target === "cover") {
+      update("image_url", data.publicUrl);
+    } else {
+      setForm((f) => ({ ...f, additional_images: [...(f.additional_images ?? []), data.publicUrl] }));
+    }
     setUploading(false);
     toast({ title: "Image uploaded" });
   };
+
+  const removeAdditionalImage = (url: string) => {
+    setForm((f) => ({ ...f, additional_images: (f.additional_images ?? []).filter((u) => u !== url) }));
+  };
+
 
   const save = async (e: FormEvent, nextStatus?: CmsArticleStatus) => {
     e.preventDefault();
