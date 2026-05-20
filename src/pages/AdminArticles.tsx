@@ -21,7 +21,9 @@ const AdminArticles = () => {
   const navigate = useNavigate();
   const { user, isAdmin, emailVerified, loading } = useAuth();
   const [rows, setRows] = useState<CmsArticle[]>([]);
+  const [viewCounts, setViewCounts] = useState<Record<string, number>>({});
   const [filter, setFilter] = useState<(typeof STATUS_FILTERS)[number]>("all");
+  const [sort, setSort] = useState<SortKey>("newest");
   const [busy, setBusy] = useState<string | null>(null);
 
   const load = async () => {
