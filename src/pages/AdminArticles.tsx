@@ -10,6 +10,12 @@ import { STATUS_LABELS, type CmsArticle, type CmsArticleStatus } from "@/lib/cms
 import { cn } from "@/lib/utils";
 
 const STATUS_FILTERS: ("all" | CmsArticleStatus)[] = ["all", "draft", "pending", "published"];
+const SORT_OPTIONS = [
+  { value: "newest", label: "Newest first" },
+  { value: "oldest", label: "Oldest first" },
+  { value: "views", label: "Most viewed" },
+] as const;
+type SortKey = (typeof SORT_OPTIONS)[number]["value"];
 
 const AdminArticles = () => {
   const navigate = useNavigate();
