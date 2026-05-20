@@ -414,15 +414,20 @@ const AdminArticleEdit = () => {
             </div>
 
             <div>
-              <Label>Inline images</Label>
+              <div className="flex items-center justify-between">
+                <Label>Inline images</Label>
+                <span className="text-xs text-muted-foreground">
+                  {(form.additional_images ?? []).length}/{MAX_INLINE_IMAGES}
+                </span>
+              </div>
               <p className="mt-1 text-xs text-muted-foreground">
-                Upload images, add a caption, then click "Insert into body" to place it. Move it within the article by editing the body markdown.
+                Click in the body where you want the image, then press "Insert into body". Up to {MAX_INLINE_IMAGES} images per article.
               </p>
               <Input
                 type="file"
                 accept="image/*"
                 className="mt-2"
-                disabled={uploading}
+                disabled={uploading || (form.additional_images ?? []).length >= MAX_INLINE_IMAGES}
                 onChange={(e) => {
                   const f = e.target.files?.[0];
                   if (f) onUploadImage(f, "additional");
