@@ -61,6 +61,7 @@ export type Database = {
           editor_name: string | null
           excerpt: string
           id: string
+          image_caption: string | null
           image_url: string | null
           published_at: string | null
           slug: string
@@ -79,6 +80,7 @@ export type Database = {
           editor_name?: string | null
           excerpt?: string
           id?: string
+          image_caption?: string | null
           image_url?: string | null
           published_at?: string | null
           slug: string
@@ -97,6 +99,7 @@ export type Database = {
           editor_name?: string | null
           excerpt?: string
           id?: string
+          image_caption?: string | null
           image_url?: string | null
           published_at?: string | null
           slug?: string
