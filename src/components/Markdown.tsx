@@ -4,6 +4,15 @@ type Props = { source: string };
 
 const imageRe = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
 
+const parseCaption = (raw: string): { caption: string; position: "left" | "right" | "center" } => {
+  const parts = raw.split("|").map((p) => p.trim());
+  const last = parts[parts.length - 1]?.toLowerCase();
+  if (last === "left" || last === "right" || last === "center") {
+    return { caption: parts.slice(0, -1).join(" | ").trim(), position: last };
+  }
+  return { caption: raw.trim(), position: "center" };
+};
+
 export const Markdown = ({ source }: Props) => {
   const blocks = source
     .replace(/\r\n/g, "\n")
@@ -15,10 +24,16 @@ export const Markdown = ({ source }: Props) => {
       {blocks.map((block, i) => {
         const img = imageRe.exec(block);
         if (img) {
-          const caption = img[1]?.trim();
+          const { caption, position } = parseCaption(img[1] ?? "");
           const src = img[2];
+          const wrapperClass =
+            position === "left"
+              ? "not-prose my-4 mx-auto w-full max-w-sm md:max-w-none md:w-72 lg:w-80 md:my-2 md:mb-4 md:mr-8 md:float-left"
+              : position === "right"
+              ? "not-prose my-4 mx-auto w-full max-w-sm md:max-w-none md:w-72 lg:w-80 md:my-2 md:mb-4 md:ml-8 md:float-right"
+              : "not-prose my-8 mx-auto w-full max-w-md";
           return (
-            <figure key={i} className="not-prose my-8">
+            <figure key={i} className={wrapperClass}>
               <div className="article-image-inline overflow-hidden border border-[hsl(var(--gold-rich)/0.25)] shadow-md">
                 <img
                   src={src}
@@ -51,6 +66,7 @@ export const Markdown = ({ source }: Props) => {
         }
         return <p key={i}>{renderInline(block)}</p>;
       })}
+      <div className="clear-both" />
     </>
   );
 };

@@ -46,11 +46,14 @@ const AdminArticleEdit = () => {
   const [showPreview, setShowPreview] = useState(false);
   const [imageMode, setImageMode] = useState<"url" | "upload">("url");
   const [imageCaptions, setImageCaptions] = useState<Record<string, string>>({});
+  const [imagePositions, setImagePositions] = useState<Record<string, "left" | "right" | "center">>({});
 
-  const insertImageIntoBody = (url: string, caption: string) => {
-    const md = `\n\n![${caption.replace(/[\[\]]/g, "")}](${url})\n\n`;
+  const insertImageIntoBody = (url: string, caption: string, position: "left" | "right" | "center") => {
+    const cleanCaption = caption.replace(/[\[\]|]/g, "").trim();
+    const suffix = position === "center" ? "" : `${cleanCaption ? " | " : "| "}${position}`;
+    const md = `\n\n![${cleanCaption}${suffix}](${url})\n\n`;
     setForm((f) => ({ ...f, body: (f.body ?? "") + md }));
-    toast({ title: "Image inserted into body", description: "Move it where you want by editing the body." });
+    toast({ title: "Image inserted into body", description: "Move it where you want by editing the body markdown." });
   };
 
   useEffect(() => {
@@ -397,6 +400,7 @@ const AdminArticleEdit = () => {
                 <div className="mt-3 space-y-3">
                   {(form.additional_images ?? []).map((url) => {
                     const cap = imageCaptions[url] ?? "";
+                    const pos = imagePositions[url] ?? "center";
                     return (
                       <div key={url} className="rounded-sm border border-border p-2">
                         <div className="flex gap-2">
@@ -411,13 +415,25 @@ const AdminArticleEdit = () => {
                               maxLength={300}
                               className="text-xs"
                             />
+                            <div className="flex gap-1">
+                              {(["left", "center", "right"] as const).map((p) => (
+                                <button
+                                  key={p}
+                                  type="button"
+                                  onClick={() => setImagePositions((m) => ({ ...m, [url]: p }))}
+                                  className={`flex-1 rounded-sm border px-2 py-1 text-[10px] uppercase tracking-widest ${pos === p ? "border-accent text-accent" : "border-border text-muted-foreground"}`}
+                                >
+                                  {p}
+                                </button>
+                              ))}
+                            </div>
                             <div className="flex gap-2">
                               <Button
                                 type="button"
                                 size="sm"
                                 variant="outline"
                                 className="h-7 text-[10px] uppercase tracking-widest"
-                                onClick={() => insertImageIntoBody(url, cap)}
+                                onClick={() => insertImageIntoBody(url, cap, pos)}
                               >
                                 Insert into body
                               </Button>
