@@ -174,7 +174,7 @@ const AdminArticles = () => {
             <tbody>
               {visible.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-12 text-center text-muted-foreground">
+                  <td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">
                     No articles in this view.
                   </td>
                 </tr>
@@ -204,7 +204,10 @@ const AdminArticles = () => {
                     <div className="text-muted-foreground">{r.category}</div>
                   </td>
                   <td className="px-4 py-3 text-xs text-muted-foreground">
-                    {new Date(r.updated_at).toLocaleDateString()}
+                    {r.published_at ? new Date(r.published_at).toLocaleDateString() : "—"}
+                  </td>
+                  <td className="px-4 py-3 text-xs tabular-nums text-muted-foreground">
+                    {viewsOf(r).toLocaleString()}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
