@@ -245,7 +245,7 @@ export const articles: Article[] = [
       "Two attempts left. That's all the German programmer, now living in San Francisco, has to crack the password to the digital vault holding his fortune. Hundreds of millions of dollars, locked away and untouchable.",
       "Eight out of ten attempts are gone. Thomas has been trying to unlock his digital wallet — home to Bitcoin worth $245 million — and each failed guess brings him closer to permanent lockout. He wrote the password on a piece of paper over a decade ago, lost the paper, and has since dedicated his life to solving a puzzle that keeps defeating him. The money is legally his. He can't touch a single cent of it.",
       "And he's not alone.",
-      "![​](landfill)",
+      "![He can't touch a single cent of it](landfill)",
       "James Howells once offered the city of Newport roughly $65 million if they'd let him dig through the municipal landfill searching for a hard drive he accidentally threw out years ago. On that drive: the details of a digital wallet containing 7,500 Bitcoin, currently worth over $260 million. Gone in a moment of distraction. His life since has been one long, grinding frustration.",
       "**In the digital age, the gap between the happiness we're sold — through photos, videos, posts, and stories — and reality has never been wider.**",
       "![​](screens)",
