@@ -498,6 +498,72 @@ const AdminArticleEdit = () => {
               )}
             </div>
 
+            <div>
+              <button
+                type="button"
+                onClick={() => setShowArchive((v) => !v)}
+                className="flex w-full items-center justify-between text-left"
+              >
+                <Label className="cursor-pointer">Archive images ({ARCHIVE_IMAGES.length})</Label>
+                <span className="text-xs uppercase tracking-widest text-accent">
+                  {showArchive ? "Hide" : "Show"}
+                </span>
+              </button>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Old article images. Click in the body where you want the image, set caption/position, then press Insert.
+              </p>
+              {showArchive && (
+                <div className="mt-3 max-h-96 space-y-3 overflow-y-auto rounded-sm border border-border p-2">
+                  {ARCHIVE_IMAGES.map(({ url, label }) => {
+                    const cap = archiveCaptions[url] ?? "";
+                    const pos = archivePositions[url] ?? "center";
+                    return (
+                      <div key={url} className="rounded-sm border border-border p-2">
+                        <div className="flex gap-2">
+                          <img src={url} alt={label} className="h-20 w-20 flex-shrink-0 rounded-sm object-cover" loading="lazy" />
+                          <div className="flex-1 space-y-2">
+                            <p className="text-[11px] font-medium text-foreground/80">{label}</p>
+                            <Input
+                              value={cap}
+                              onChange={(e) =>
+                                setArchiveCaptions((m) => ({ ...m, [url]: e.target.value }))
+                              }
+                              placeholder="Caption (optional)"
+                              maxLength={300}
+                              className="text-xs"
+                            />
+                            <div className="flex gap-1">
+                              {(["left", "center", "right"] as const).map((p) => (
+                                <button
+                                  key={p}
+                                  type="button"
+                                  onClick={() => setArchivePositions((m) => ({ ...m, [url]: p }))}
+                                  className={`flex-1 rounded-sm border px-2 py-1 text-[10px] uppercase tracking-widest ${pos === p ? "border-accent text-accent" : "border-border text-muted-foreground"}`}
+                                >
+                                  {p}
+                                </button>
+                              ))}
+                            </div>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="h-7 w-full text-[10px] uppercase tracking-widest"
+                              onClick={() => insertImageIntoBody(url, cap, pos)}
+                            >
+                              Insert into body
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+
+
 
           </aside>
         </form>
