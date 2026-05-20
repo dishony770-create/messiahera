@@ -250,6 +250,11 @@ const ArticleView = () => {
             className="h-full w-full object-cover"
           />
         </div>
+        {display.imageCaption && (
+          <p className="mx-auto mt-3 max-w-4xl text-center font-serif text-sm italic text-muted-foreground">
+            {display.imageCaption}
+          </p>
+        )}
 
         <div className="mx-auto mt-12 max-w-3xl space-y-6 font-serif text-lg leading-relaxed text-foreground/85">
           {display.renderBody()}
