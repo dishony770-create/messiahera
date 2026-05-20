@@ -27,7 +27,7 @@ export function getYouTubeId(url: string): string | null {
 export const YouTubeEmbed = ({ url, title = "YouTube video", className = "" }: YouTubeEmbedProps) => {
   const id = getYouTubeId(url);
   if (!id) return null;
-  const src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`;
+  const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`;
   return (
     <div className={`relative w-full overflow-hidden ${className}`} style={{ aspectRatio: "16 / 9" }}>
       <iframe
