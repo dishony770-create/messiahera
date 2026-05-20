@@ -118,26 +118,45 @@ const AdminArticles = () => {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-2">
-          {STATUS_FILTERS.map((s) => (
-            <button
-              key={s}
-              onClick={() => setFilter(s)}
-              className={cn(
-                "rounded-sm border px-3 py-1.5 font-sans text-xs uppercase tracking-widest transition-all",
-                filter === s
-                  ? "border-burgundy bg-burgundy text-burgundy-foreground"
-                  : "border-border text-foreground/70 hover:border-accent hover:text-accent",
-              )}
-            >
-              {s === "all" ? "All" : STATUS_LABELS[s]}
-              {s !== "all" && (
-                <span className="ml-1.5 text-[10px] opacity-70">
-                  ({rows.filter((r) => r.status === s).length})
-                </span>
-              )}
-            </button>
-          ))}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
+            {STATUS_FILTERS.map((s) => (
+              <button
+                key={s}
+                onClick={() => setFilter(s)}
+                className={cn(
+                  "rounded-sm border px-3 py-1.5 font-sans text-xs uppercase tracking-widest transition-all",
+                  filter === s
+                    ? "border-burgundy bg-burgundy text-burgundy-foreground"
+                    : "border-border text-foreground/70 hover:border-accent hover:text-accent",
+                )}
+              >
+                {s === "all" ? "All" : STATUS_LABELS[s]}
+                {s !== "all" && (
+                  <span className="ml-1.5 text-[10px] opacity-70">
+                    ({rows.filter((r) => r.status === s).length})
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <span className="self-center font-sans text-[11px] uppercase tracking-widest text-muted-foreground">Sort:</span>
+            {SORT_OPTIONS.map((o) => (
+              <button
+                key={o.value}
+                onClick={() => setSort(o.value)}
+                className={cn(
+                  "rounded-sm border px-3 py-1.5 font-sans text-xs uppercase tracking-widest transition-all",
+                  sort === o.value
+                    ? "border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich))]/15 text-[hsl(var(--gold-deep))]"
+                    : "border-border text-foreground/70 hover:border-accent hover:text-accent",
+                )}
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="mt-8 overflow-x-auto rounded-md border border-border">
@@ -147,7 +166,8 @@ const AdminArticles = () => {
                 <th className="px-4 py-3">Title</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Topic / Category</th>
-                <th className="px-4 py-3">Updated</th>
+                <th className="px-4 py-3">Published</th>
+                <th className="px-4 py-3">Views</th>
                 <th className="px-4 py-3">Actions</th>
               </tr>
             </thead>
