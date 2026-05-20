@@ -167,13 +167,14 @@ const ArticleView = () => {
         title: cmsArticle!.title,
         excerpt: cmsArticle!.excerpt,
         image: cmsArticle!.image_url || "/placeholder.svg",
+        imageCaption: cmsArticle!.image_caption ?? null,
         category: cmsArticle!.category,
         date: cmsArticle!.display_date || "",
         publishedAt: cmsArticle!.published_at || cmsArticle!.created_at,
         slug: cmsArticle!.slug,
         topicSlug: (cmsArticle!.topic_slug as TopicSlug | null) ?? undefined,
         editorName: cmsArticle!.editor_name ?? null,
-        gallery: cmsArticle!.additional_images ?? [],
+        gallery: [] as string[],
         renderBody: () => <Markdown source={cmsArticle!.body} />,
       };
 
