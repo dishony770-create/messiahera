@@ -255,8 +255,15 @@ const AdminArticleEdit = () => {
               </div>
               <Textarea
                 id="body"
+                ref={bodyRef}
                 value={form.body ?? ""}
-                onChange={(e) => update("body", e.target.value)}
+                onChange={(e) => {
+                  update("body", e.target.value);
+                  setCursorPos(e.target.selectionStart);
+                }}
+                onSelect={(e) => setCursorPos((e.target as HTMLTextAreaElement).selectionStart)}
+                onClick={(e) => setCursorPos((e.target as HTMLTextAreaElement).selectionStart)}
+                onKeyUp={(e) => setCursorPos((e.target as HTMLTextAreaElement).selectionStart)}
                 rows={20}
                 className="font-mono text-sm"
                 placeholder="Use blank lines between paragraphs.&#10;**bold**, *italic*, # heading, ## subheading"
