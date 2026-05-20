@@ -364,15 +364,35 @@ const AdminArticleEdit = () => {
                 <img src={form.image_url} alt="Cover preview" className="mt-3 aspect-[4/3] w-full object-cover" />
               )}
               {uploading && <p className="mt-2 text-xs text-muted-foreground">Uploading…</p>}
+              <div className="mt-3">
+                <Label htmlFor="image_caption" className="text-xs">Caption under cover image</Label>
+                <Input
+                  id="image_caption"
+                  className="mt-1"
+                  value={form.image_caption ?? ""}
+                  onChange={(e) => update("image_caption", e.target.value)}
+                  placeholder="Optional caption shown below the cover image"
+                  maxLength={300}
+                />
+              </div>
             </div>
 
             <div>
-              <Label>Additional images (gallery)</Label>
+              <Label>Inline images</Label>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Upload images, add a caption, then click "Insert into body" to place it. Move it within the article by editing the body markdown.
+              </p>
               <Input
                 type="file"
                 accept="image/*"
                 className="mt-2"
                 disabled={uploading}
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) onUploadImage(f, "additional");
+                  e.target.value = "";
+                }}
+              />
                 onChange={(e) => {
                   const f = e.target.files?.[0];
                   if (f) onUploadImage(f, "additional");
