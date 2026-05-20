@@ -27,6 +27,7 @@ const empty: Partial<CmsArticle> = {
   category: ARTICLE_CATEGORIES[0],
   topic_slug: null,
   image_url: null,
+  image_caption: null,
   additional_images: [],
   editor_name: "",
   display_date: "",
@@ -44,6 +45,13 @@ const AdminArticleEdit = () => {
   const [uploading, setUploading] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [imageMode, setImageMode] = useState<"url" | "upload">("url");
+  const [imageCaptions, setImageCaptions] = useState<Record<string, string>>({});
+
+  const insertImageIntoBody = (url: string, caption: string) => {
+    const md = `\n\n![${caption.replace(/[\[\]]/g, "")}](${url})\n\n`;
+    setForm((f) => ({ ...f, body: (f.body ?? "") + md }));
+    toast({ title: "Image inserted into body", description: "Move it where you want by editing the body." });
+  };
 
   useEffect(() => {
     if (loading) return;
@@ -130,6 +138,7 @@ const AdminArticleEdit = () => {
       category: form.category || ARTICLE_CATEGORIES[0],
       topic_slug: form.topic_slug?.trim() ? form.topic_slug.trim() : null,
       image_url: form.image_url?.trim() ? form.image_url.trim() : null,
+      image_caption: form.image_caption?.trim() ? form.image_caption.trim() : null,
       additional_images: form.additional_images ?? [],
       editor_name: form.editor_name?.trim() ? form.editor_name.trim() : null,
       display_date: form.display_date?.trim() || null,
@@ -355,10 +364,24 @@ const AdminArticleEdit = () => {
                 <img src={form.image_url} alt="Cover preview" className="mt-3 aspect-[4/3] w-full object-cover" />
               )}
               {uploading && <p className="mt-2 text-xs text-muted-foreground">Uploading…</p>}
+              <div className="mt-3">
+                <Label htmlFor="image_caption" className="text-xs">Caption under cover image</Label>
+                <Input
+                  id="image_caption"
+                  className="mt-1"
+                  value={form.image_caption ?? ""}
+                  onChange={(e) => update("image_caption", e.target.value)}
+                  placeholder="Optional caption shown below the cover image"
+                  maxLength={300}
+                />
+              </div>
             </div>
 
             <div>
-              <Label>Additional images (gallery)</Label>
+              <Label>Inline images</Label>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Upload images, add a caption, then click "Insert into body" to place it. Move it within the article by editing the body markdown.
+              </p>
               <Input
                 type="file"
                 accept="image/*"
@@ -370,24 +393,53 @@ const AdminArticleEdit = () => {
                   e.target.value = "";
                 }}
               />
-              <p className="mt-1 text-xs text-muted-foreground">Upload one at a time. They appear in a gallery below the article body.</p>
               {(form.additional_images ?? []).length > 0 && (
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  {(form.additional_images ?? []).map((url) => (
-                    <div key={url} className="relative group">
-                      <img src={url} alt="" className="aspect-square w-full object-cover rounded-sm" />
-                      <button
-                        type="button"
-                        onClick={() => removeAdditionalImage(url)}
-                        className="absolute top-1 right-1 rounded-sm bg-black/70 px-2 py-0.5 text-[10px] uppercase tracking-widest text-white opacity-0 group-hover:opacity-100 transition"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  ))}
+                <div className="mt-3 space-y-3">
+                  {(form.additional_images ?? []).map((url) => {
+                    const cap = imageCaptions[url] ?? "";
+                    return (
+                      <div key={url} className="rounded-sm border border-border p-2">
+                        <div className="flex gap-2">
+                          <img src={url} alt="" className="h-20 w-20 flex-shrink-0 object-cover rounded-sm" />
+                          <div className="flex-1 space-y-2">
+                            <Input
+                              value={cap}
+                              onChange={(e) =>
+                                setImageCaptions((m) => ({ ...m, [url]: e.target.value }))
+                              }
+                              placeholder="Caption (optional)"
+                              maxLength={300}
+                              className="text-xs"
+                            />
+                            <div className="flex gap-2">
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                className="h-7 text-[10px] uppercase tracking-widest"
+                                onClick={() => insertImageIntoBody(url, cap)}
+                              >
+                                Insert into body
+                              </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                className="h-7 text-[10px] uppercase tracking-widest text-muted-foreground"
+                                onClick={() => removeAdditionalImage(url)}
+                              >
+                                Remove
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
+
 
           </aside>
         </form>

@@ -107,6 +107,7 @@ const ArticleView = () => {
         title: staticArticle.title,
         excerpt: staticArticle.excerpt,
         image: staticArticle.image,
+        imageCaption: null as string | null,
         category: staticArticle.category,
         date: staticArticle.date,
         publishedAt: staticArticle.publishedAt,
@@ -167,13 +168,14 @@ const ArticleView = () => {
         title: cmsArticle!.title,
         excerpt: cmsArticle!.excerpt,
         image: cmsArticle!.image_url || "/placeholder.svg",
+        imageCaption: cmsArticle!.image_caption ?? null,
         category: cmsArticle!.category,
         date: cmsArticle!.display_date || "",
         publishedAt: cmsArticle!.published_at || cmsArticle!.created_at,
         slug: cmsArticle!.slug,
         topicSlug: (cmsArticle!.topic_slug as TopicSlug | null) ?? undefined,
         editorName: cmsArticle!.editor_name ?? null,
-        gallery: cmsArticle!.additional_images ?? [],
+        gallery: [] as string[],
         renderBody: () => <Markdown source={cmsArticle!.body} />,
       };
 
@@ -248,6 +250,11 @@ const ArticleView = () => {
             className="h-full w-full object-cover"
           />
         </div>
+        {display.imageCaption && (
+          <p className="mx-auto mt-3 max-w-4xl text-center font-serif text-sm italic text-muted-foreground">
+            {display.imageCaption}
+          </p>
+        )}
 
         <div className="mx-auto mt-12 max-w-3xl space-y-6 font-serif text-lg leading-relaxed text-foreground/85">
           {display.renderBody()}

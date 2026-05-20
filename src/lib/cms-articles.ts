@@ -11,6 +11,7 @@ export type CmsArticle = {
   category: string;
   topic_slug: string | null;
   image_url: string | null;
+  image_caption: string | null;
   additional_images: string[];
   editor_name: string | null;
   display_date: string | null;

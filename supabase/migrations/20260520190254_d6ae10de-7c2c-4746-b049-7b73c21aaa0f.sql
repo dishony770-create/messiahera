@@ -1,0 +1,1 @@
+ALTER TABLE public.cms_articles ADD COLUMN IF NOT EXISTS image_caption text;
