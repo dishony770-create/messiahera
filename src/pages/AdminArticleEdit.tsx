@@ -27,6 +27,7 @@ const empty: Partial<CmsArticle> = {
   category: ARTICLE_CATEGORIES[0],
   topic_slug: null,
   image_url: null,
+  image_caption: null,
   additional_images: [],
   editor_name: "",
   display_date: "",
