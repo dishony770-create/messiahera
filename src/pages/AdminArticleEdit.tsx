@@ -115,6 +115,10 @@ const AdminArticleEdit = () => {
 
   const onUploadImage = async (file: File, target: "cover" | "additional" = "cover") => {
     if (!file) return;
+    if (target === "additional" && (form.additional_images ?? []).length >= MAX_INLINE_IMAGES) {
+      toast({ title: `Maximum ${MAX_INLINE_IMAGES} images per article`, variant: "destructive" });
+      return;
+    }
     if (file.size > 5 * 1024 * 1024) {
       toast({ title: "Image too large", description: "Max 5MB.", variant: "destructive" });
       return;
