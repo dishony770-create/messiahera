@@ -49,13 +49,33 @@ const AdminArticleEdit = () => {
   const [imageMode, setImageMode] = useState<"url" | "upload">("url");
   const [imageCaptions, setImageCaptions] = useState<Record<string, string>>({});
   const [imagePositions, setImagePositions] = useState<Record<string, "left" | "right" | "center">>({});
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const [cursorPos, setCursorPos] = useState<number | null>(null);
 
   const insertImageIntoBody = (url: string, caption: string, position: "left" | "right" | "center") => {
     const cleanCaption = caption.replace(/[\[\]|]/g, "").trim();
     const suffix = position === "center" ? "" : `${cleanCaption ? " | " : "| "}${position}`;
-    const md = `\n\n![${cleanCaption}${suffix}](${url})\n\n`;
-    setForm((f) => ({ ...f, body: (f.body ?? "") + md }));
-    toast({ title: "Image inserted into body", description: "Move it where you want by editing the body markdown." });
+    const md = `![${cleanCaption}${suffix}](${url})`;
+    const body = form.body ?? "";
+    const pos = cursorPos ?? body.length;
+    const before = body.slice(0, pos);
+    const after = body.slice(pos);
+    const needLeadBreak = before.length > 0 && !before.endsWith("\n\n");
+    const lead = before.length === 0 ? "" : before.endsWith("\n") ? "\n" : "\n\n";
+    const tail = after.length === 0 ? "" : after.startsWith("\n") ? "\n" : "\n\n";
+    const insertion = `${lead}${md}${tail}`;
+    const newBody = before + insertion + after;
+    const newCursor = (before + insertion).length;
+    setForm((f) => ({ ...f, body: newBody }));
+    setCursorPos(newCursor);
+    requestAnimationFrame(() => {
+      const el = bodyRef.current;
+      if (el) {
+        el.focus();
+        el.setSelectionRange(newCursor, newCursor);
+      }
+    });
+    toast({ title: "Image inserted at cursor position" });
   };
 
   useEffect(() => {
