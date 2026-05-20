@@ -393,30 +393,53 @@ const AdminArticleEdit = () => {
                   e.target.value = "";
                 }}
               />
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) onUploadImage(f, "additional");
-                  e.target.value = "";
-                }}
-              />
-              <p className="mt-1 text-xs text-muted-foreground">Upload one at a time. They appear in a gallery below the article body.</p>
               {(form.additional_images ?? []).length > 0 && (
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  {(form.additional_images ?? []).map((url) => (
-                    <div key={url} className="relative group">
-                      <img src={url} alt="" className="aspect-square w-full object-cover rounded-sm" />
-                      <button
-                        type="button"
-                        onClick={() => removeAdditionalImage(url)}
-                        className="absolute top-1 right-1 rounded-sm bg-black/70 px-2 py-0.5 text-[10px] uppercase tracking-widest text-white opacity-0 group-hover:opacity-100 transition"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  ))}
+                <div className="mt-3 space-y-3">
+                  {(form.additional_images ?? []).map((url) => {
+                    const cap = imageCaptions[url] ?? "";
+                    return (
+                      <div key={url} className="rounded-sm border border-border p-2">
+                        <div className="flex gap-2">
+                          <img src={url} alt="" className="h-20 w-20 flex-shrink-0 object-cover rounded-sm" />
+                          <div className="flex-1 space-y-2">
+                            <Input
+                              value={cap}
+                              onChange={(e) =>
+                                setImageCaptions((m) => ({ ...m, [url]: e.target.value }))
+                              }
+                              placeholder="Caption (optional)"
+                              maxLength={300}
+                              className="text-xs"
+                            />
+                            <div className="flex gap-2">
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                className="h-7 text-[10px] uppercase tracking-widest"
+                                onClick={() => insertImageIntoBody(url, cap)}
+                              >
+                                Insert into body
+                              </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                className="h-7 text-[10px] uppercase tracking-widest text-muted-foreground"
+                                onClick={() => removeAdditionalImage(url)}
+                              >
+                                Remove
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
+
 
           </aside>
         </form>
