@@ -19,15 +19,10 @@ import type { TopicSlug } from "@/data/articles";
 
 const ArticleView = () => {
   const { id = "" } = useParams();
-  const staticArticle = articles.find((a) => a.id === id);
   const [cmsArticle, setCmsArticle] = useState<CmsArticle | null>(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    if (staticArticle) {
-      setLoaded(true);
-      return;
-    }
     let active = true;
     supabase
       .from("cms_articles")
@@ -44,7 +39,10 @@ const ArticleView = () => {
     return () => {
       active = false;
     };
-  }, [id, staticArticle]);
+  }, [id]);
+
+  // Fall back to bundled static article only when CMS has no published version.
+  const staticArticle = !cmsArticle ? articles.find((a) => a.id === id) : undefined;
 
   useTrackArticleView(staticArticle?.id ?? cmsArticle?.slug);
 
