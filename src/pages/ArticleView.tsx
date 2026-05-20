@@ -107,6 +107,7 @@ const ArticleView = () => {
         title: staticArticle.title,
         excerpt: staticArticle.excerpt,
         image: staticArticle.image,
+        imageCaption: null as string | null,
         category: staticArticle.category,
         date: staticArticle.date,
         publishedAt: staticArticle.publishedAt,
