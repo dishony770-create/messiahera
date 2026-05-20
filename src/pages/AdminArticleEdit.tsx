@@ -20,6 +20,7 @@ import {
   type CmsArticleStatus,
 } from "@/lib/cms-articles";
 import { Markdown } from "@/components/Markdown";
+import { ARCHIVE_IMAGES } from "@/lib/archive-images";
 
 const empty: Partial<CmsArticle> = {
   slug: "",
