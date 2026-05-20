@@ -1,4 +1,6 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+
+const MAX_INLINE_IMAGES = 5;
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
@@ -47,13 +49,33 @@ const AdminArticleEdit = () => {
   const [imageMode, setImageMode] = useState<"url" | "upload">("url");
   const [imageCaptions, setImageCaptions] = useState<Record<string, string>>({});
   const [imagePositions, setImagePositions] = useState<Record<string, "left" | "right" | "center">>({});
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const [cursorPos, setCursorPos] = useState<number | null>(null);
 
   const insertImageIntoBody = (url: string, caption: string, position: "left" | "right" | "center") => {
     const cleanCaption = caption.replace(/[\[\]|]/g, "").trim();
     const suffix = position === "center" ? "" : `${cleanCaption ? " | " : "| "}${position}`;
-    const md = `\n\n![${cleanCaption}${suffix}](${url})\n\n`;
-    setForm((f) => ({ ...f, body: (f.body ?? "") + md }));
-    toast({ title: "Image inserted into body", description: "Move it where you want by editing the body markdown." });
+    const md = `![${cleanCaption}${suffix}](${url})`;
+    const body = form.body ?? "";
+    const pos = cursorPos ?? body.length;
+    const before = body.slice(0, pos);
+    const after = body.slice(pos);
+    const needLeadBreak = before.length > 0 && !before.endsWith("\n\n");
+    const lead = before.length === 0 ? "" : before.endsWith("\n") ? "\n" : "\n\n";
+    const tail = after.length === 0 ? "" : after.startsWith("\n") ? "\n" : "\n\n";
+    const insertion = `${lead}${md}${tail}`;
+    const newBody = before + insertion + after;
+    const newCursor = (before + insertion).length;
+    setForm((f) => ({ ...f, body: newBody }));
+    setCursorPos(newCursor);
+    requestAnimationFrame(() => {
+      const el = bodyRef.current;
+      if (el) {
+        el.focus();
+        el.setSelectionRange(newCursor, newCursor);
+      }
+    });
+    toast({ title: "Image inserted at cursor position" });
   };
 
   useEffect(() => {
@@ -93,6 +115,10 @@ const AdminArticleEdit = () => {
 
   const onUploadImage = async (file: File, target: "cover" | "additional" = "cover") => {
     if (!file) return;
+    if (target === "additional" && (form.additional_images ?? []).length >= MAX_INLINE_IMAGES) {
+      toast({ title: `Maximum ${MAX_INLINE_IMAGES} images per article`, variant: "destructive" });
+      return;
+    }
     if (file.size > 5 * 1024 * 1024) {
       toast({ title: "Image too large", description: "Max 5MB.", variant: "destructive" });
       return;
@@ -229,8 +255,15 @@ const AdminArticleEdit = () => {
               </div>
               <Textarea
                 id="body"
+                ref={bodyRef}
                 value={form.body ?? ""}
-                onChange={(e) => update("body", e.target.value)}
+                onChange={(e) => {
+                  update("body", e.target.value);
+                  setCursorPos(e.target.selectionStart);
+                }}
+                onSelect={(e) => setCursorPos((e.target as HTMLTextAreaElement).selectionStart)}
+                onClick={(e) => setCursorPos((e.target as HTMLTextAreaElement).selectionStart)}
+                onKeyUp={(e) => setCursorPos((e.target as HTMLTextAreaElement).selectionStart)}
                 rows={20}
                 className="font-mono text-sm"
                 placeholder="Use blank lines between paragraphs.&#10;**bold**, *italic*, # heading, ## subheading"
@@ -381,15 +414,20 @@ const AdminArticleEdit = () => {
             </div>
 
             <div>
-              <Label>Inline images</Label>
+              <div className="flex items-center justify-between">
+                <Label>Inline images</Label>
+                <span className="text-xs text-muted-foreground">
+                  {(form.additional_images ?? []).length}/{MAX_INLINE_IMAGES}
+                </span>
+              </div>
               <p className="mt-1 text-xs text-muted-foreground">
-                Upload images, add a caption, then click "Insert into body" to place it. Move it within the article by editing the body markdown.
+                Click in the body where you want the image, then press "Insert into body". Up to {MAX_INLINE_IMAGES} images per article.
               </p>
               <Input
                 type="file"
                 accept="image/*"
                 className="mt-2"
-                disabled={uploading}
+                disabled={uploading || (form.additional_images ?? []).length >= MAX_INLINE_IMAGES}
                 onChange={(e) => {
                   const f = e.target.files?.[0];
                   if (f) onUploadImage(f, "additional");

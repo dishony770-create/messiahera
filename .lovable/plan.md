@@ -1,35 +1,20 @@
-## מה נבנה
+## שינויים ב-`src/pages/AdminArticleEdit.tsx`
 
-החלפת הסרטון המקומי `geulah-video.mp4` בדף הבית בנגן יוטיוב (embed), כך שהסרטון לא ייטען מהשרת של האתר אלא ישירות מיוטיוב — טעינה מהירה יותר ופחות תעבורה. בנוסף, מסך ניהול באדמין שמאפשר לעדכן את הקישור בכל רגע (וגם להחליף בעתיד את הכותרת/תיאור).
+### 1. הזרקת תמונה במיקום הסמן בגוף הכתבה
+- הוספת `useRef` ל-import, יצירת `bodyRef = useRef<HTMLTextAreaElement>(null)` ו-`cursorPos` state שמתעדכן ב-`onSelect` של ה-Textarea.
+- חיבור `ref={bodyRef}` ו-`onSelect` ל-`<Textarea id="body" ...>`.
+- שכתוב `insertImageIntoBody(url, caption, position)`:
+  - בונה `![caption|position](url)`.
+  - חוצה את `form.body` ב-`cursorPos` (fallback לסוף הטקסט).
+  - מבטיח `\n\n` משני הצדדים כדי שה-Markdown parser יזהה בלוק עצמאי.
+  - מעדכן את ה-form, מחזיר פוקוס ל-Textarea וממקם את הסמן בסוף הבלוק שהוזרק.
+- טיפ קצר מעל רשימת התמונות: "Click in the body where you want the image, then press Insert into body."
 
-## שלבי היישום
+### 2. הגבלת מקסימום 5 תמונות לכתבה
+- קבוע `MAX_INLINE_IMAGES = 5` בראש הקובץ.
+- ב-`onUploadImage` עבור `additional`: אם הגענו ל-5, toast שגיאה ועצירה.
+- הצגת מונה `{count}/5 images` ליד הכותרת "Inline images", והשבתת `<Input type="file">` כשמלא.
 
-### 1. טבלת הגדרות באתר (Supabase)
-טבלה חדשה `site_settings` עם מבנה key/value פשוט (JSONB), שתשמש גם בעתיד עבור טקסטים נוספים שתרצה לערוך מהאדמין.
-
-- `key` (text, ייחודי) — לדוגמה `home_geulah_video`
-- `value` (jsonb) — לדוגמה `{ "youtube_url": "...", "title": "...", "eyebrow": "..." }`
-- `updated_at`, `updated_by`
-
-**RLS:**
-- כל אחד (anon + authenticated) יכול לקרוא — כי זה תוכן ציבורי באתר.
-- רק אדמין (`has_role(auth.uid(), 'admin')`) יכול ליצור/לעדכן/למחוק.
-
-נכניס שורה ראשונית עם ה־URL של הסרטון הנוכחי ביוטיוב (תצטרך לתת לי את הקישור — או שאשתול placeholder ותעדכן מהאדמין מיד).
-
-### 2. רכיב YouTube embed חדש
-`src/components/YouTubeEmbed.tsx` — iframe עם `loading="lazy"`, יחס 16:9, ופרמטרים בסיסיים (`rel=0`, `modestbranding=1`). תומך גם בקישורי `youtu.be` וגם `youtube.com/watch?v=`.
-
-### 3. עדכון דף הבית
-ב־`src/pages/Index.tsx` נחליף את ה־`<SafeVideo src="/geulah-video.mp4" ... />` ב־`<YouTubeEmbed url={...} />`, כשה־URL נשלף מ־`site_settings` דרך hook חדש `use-site-setting.ts`. אם אין עדיין נתון, הסקשן יוסתר (או יציג placeholder עדין).
-
-### 4. מסך ניהול באדמין
-דף חדש `src/pages/AdminSiteContent.tsx` בנתיב `/admin/site-content`, עם:
-- שדה לקישור יוטיוב של סרטון הגאולה
-- שדות כותרת ו־eyebrow של הסקשן (אופציונלי, אם תרצה)
-- כפתור שמירה + תצוגה מקדימה של ה־embed
-
-קישור אליו מתפריט האדמין הקיים.
-
-### 5. ניקוי
-הקובץ הכבד `/public/geulah-video.mp4` יישאר זמנית כגיבוי; אחרי שתאשר שה
+### מחוץ לסקופ
+- אין שינוי בסכימת ה-DB (`additional_images` כבר array).
+- אין שינוי ב-`Markdown.tsx`, בעמוד הצפייה, או בתמונת ה-cover (לא נספרת ב-5).
