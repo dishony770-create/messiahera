@@ -50,6 +50,9 @@ const AdminArticleEdit = () => {
   const [imageMode, setImageMode] = useState<"url" | "upload">("url");
   const [imageCaptions, setImageCaptions] = useState<Record<string, string>>({});
   const [imagePositions, setImagePositions] = useState<Record<string, "left" | "right" | "center">>({});
+  const [archiveCaptions, setArchiveCaptions] = useState<Record<string, string>>({});
+  const [archivePositions, setArchivePositions] = useState<Record<string, "left" | "right" | "center">>({});
+  const [showArchive, setShowArchive] = useState(false);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [cursorPos, setCursorPos] = useState<number | null>(null);
 
