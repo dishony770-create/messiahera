@@ -45,6 +45,13 @@ const AdminArticleEdit = () => {
   const [uploading, setUploading] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [imageMode, setImageMode] = useState<"url" | "upload">("url");
+  const [imageCaptions, setImageCaptions] = useState<Record<string, string>>({});
+
+  const insertImageIntoBody = (url: string, caption: string) => {
+    const md = `\n\n![${caption.replace(/[\[\]]/g, "")}](${url})\n\n`;
+    setForm((f) => ({ ...f, body: (f.body ?? "") + md }));
+    toast({ title: "Image inserted into body", description: "Move it where you want by editing the body." });
+  };
 
   useEffect(() => {
     if (loading) return;
