@@ -544,15 +544,30 @@ const AdminArticleEdit = () => {
                                 </button>
                               ))}
                             </div>
-                            <Button
-                              type="button"
-                              size="sm"
-                              variant="outline"
-                              className="h-7 w-full text-[10px] uppercase tracking-widest"
-                              onClick={() => insertImageIntoBody(url, cap, pos)}
-                            >
-                              Insert into body
-                            </Button>
+                            <div className="flex gap-1">
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                className="h-7 flex-1 text-[10px] uppercase tracking-widest"
+                                onClick={() => insertImageIntoBody(url, cap, pos)}
+                              >
+                                Insert in body
+                              </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                className="h-7 flex-1 text-[10px] uppercase tracking-widest"
+                                onClick={() => {
+                                  update("image_url", url);
+                                  if (cap) update("image_caption", cap);
+                                  toast({ title: "Set as cover image" });
+                                }}
+                              >
+                                Set as cover
+                              </Button>
+                            </div>
                           </div>
                         </div>
                       </div>
