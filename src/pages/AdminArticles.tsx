@@ -10,24 +10,35 @@ import { STATUS_LABELS, type CmsArticle, type CmsArticleStatus } from "@/lib/cms
 import { cn } from "@/lib/utils";
 
 const STATUS_FILTERS: ("all" | CmsArticleStatus)[] = ["all", "draft", "pending", "published"];
+const SORT_OPTIONS = [
+  { value: "newest", label: "Newest first" },
+  { value: "oldest", label: "Oldest first" },
+  { value: "views", label: "Most viewed" },
+] as const;
+type SortKey = (typeof SORT_OPTIONS)[number]["value"];
 
 const AdminArticles = () => {
   const navigate = useNavigate();
   const { user, isAdmin, emailVerified, loading } = useAuth();
   const [rows, setRows] = useState<CmsArticle[]>([]);
+  const [viewCounts, setViewCounts] = useState<Record<string, number>>({});
   const [filter, setFilter] = useState<(typeof STATUS_FILTERS)[number]>("all");
+  const [sort, setSort] = useState<SortKey>("newest");
   const [busy, setBusy] = useState<string | null>(null);
 
   const load = async () => {
-    const { data, error } = await supabase
-      .from("cms_articles")
-      .select("*")
-      .order("updated_at", { ascending: false });
+    const [{ data, error }, viewsRes] = await Promise.all([
+      supabase.from("cms_articles").select("*").order("updated_at", { ascending: false }),
+      supabase.from("article_views").select("article_id, views"),
+    ]);
     if (error) {
       toast({ title: "Failed to load", description: error.message, variant: "destructive" });
       return;
     }
     setRows((data ?? []) as CmsArticle[]);
+    const map: Record<string, number> = {};
+    for (const r of viewsRes.data ?? []) map[r.article_id as string] = Number(r.views);
+    setViewCounts(map);
   };
 
   useEffect(() => {
@@ -79,7 +90,14 @@ const AdminArticles = () => {
     );
   }
 
-  const visible = filter === "all" ? rows : rows.filter((r) => r.status === filter);
+  const filtered = filter === "all" ? rows : rows.filter((r) => r.status === filter);
+  const viewsOf = (r: CmsArticle) => viewCounts[r.slug] ?? 0;
+  const publishedTime = (r: CmsArticle) => +new Date(r.published_at || r.created_at);
+  const visible = [...filtered].sort((a, b) => {
+    if (sort === "views") return viewsOf(b) - viewsOf(a);
+    if (sort === "oldest") return publishedTime(a) - publishedTime(b);
+    return publishedTime(b) - publishedTime(a);
+  });
 
   return (
     <Layout>
@@ -100,26 +118,45 @@ const AdminArticles = () => {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-2">
-          {STATUS_FILTERS.map((s) => (
-            <button
-              key={s}
-              onClick={() => setFilter(s)}
-              className={cn(
-                "rounded-sm border px-3 py-1.5 font-sans text-xs uppercase tracking-widest transition-all",
-                filter === s
-                  ? "border-burgundy bg-burgundy text-burgundy-foreground"
-                  : "border-border text-foreground/70 hover:border-accent hover:text-accent",
-              )}
-            >
-              {s === "all" ? "All" : STATUS_LABELS[s]}
-              {s !== "all" && (
-                <span className="ml-1.5 text-[10px] opacity-70">
-                  ({rows.filter((r) => r.status === s).length})
-                </span>
-              )}
-            </button>
-          ))}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
+            {STATUS_FILTERS.map((s) => (
+              <button
+                key={s}
+                onClick={() => setFilter(s)}
+                className={cn(
+                  "rounded-sm border px-3 py-1.5 font-sans text-xs uppercase tracking-widest transition-all",
+                  filter === s
+                    ? "border-burgundy bg-burgundy text-burgundy-foreground"
+                    : "border-border text-foreground/70 hover:border-accent hover:text-accent",
+                )}
+              >
+                {s === "all" ? "All" : STATUS_LABELS[s]}
+                {s !== "all" && (
+                  <span className="ml-1.5 text-[10px] opacity-70">
+                    ({rows.filter((r) => r.status === s).length})
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <span className="self-center font-sans text-[11px] uppercase tracking-widest text-muted-foreground">Sort:</span>
+            {SORT_OPTIONS.map((o) => (
+              <button
+                key={o.value}
+                onClick={() => setSort(o.value)}
+                className={cn(
+                  "rounded-sm border px-3 py-1.5 font-sans text-xs uppercase tracking-widest transition-all",
+                  sort === o.value
+                    ? "border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich))]/15 text-[hsl(var(--gold-deep))]"
+                    : "border-border text-foreground/70 hover:border-accent hover:text-accent",
+                )}
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="mt-8 overflow-x-auto rounded-md border border-border">
@@ -129,14 +166,15 @@ const AdminArticles = () => {
                 <th className="px-4 py-3">Title</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Topic / Category</th>
-                <th className="px-4 py-3">Updated</th>
+                <th className="px-4 py-3">Published</th>
+                <th className="px-4 py-3">Views</th>
                 <th className="px-4 py-3">Actions</th>
               </tr>
             </thead>
             <tbody>
               {visible.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-12 text-center text-muted-foreground">
+                  <td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">
                     No articles in this view.
                   </td>
                 </tr>
@@ -166,7 +204,10 @@ const AdminArticles = () => {
                     <div className="text-muted-foreground">{r.category}</div>
                   </td>
                   <td className="px-4 py-3 text-xs text-muted-foreground">
-                    {new Date(r.updated_at).toLocaleDateString()}
+                    {r.published_at ? new Date(r.published_at).toLocaleDateString() : "—"}
+                  </td>
+                  <td className="px-4 py-3 text-xs tabular-nums text-muted-foreground">
+                    {viewsOf(r).toLocaleString()}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
