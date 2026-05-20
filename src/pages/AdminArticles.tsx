@@ -90,7 +90,14 @@ const AdminArticles = () => {
     );
   }
 
-  const visible = filter === "all" ? rows : rows.filter((r) => r.status === filter);
+  const filtered = filter === "all" ? rows : rows.filter((r) => r.status === filter);
+  const viewsOf = (r: CmsArticle) => viewCounts[r.slug] ?? 0;
+  const publishedTime = (r: CmsArticle) => +new Date(r.published_at || r.created_at);
+  const visible = [...filtered].sort((a, b) => {
+    if (sort === "views") return viewsOf(b) - viewsOf(a);
+    if (sort === "oldest") return publishedTime(a) - publishedTime(b);
+    return publishedTime(b) - publishedTime(a);
+  });
 
   return (
     <Layout>
