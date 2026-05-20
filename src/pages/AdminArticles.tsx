@@ -27,15 +27,18 @@ const AdminArticles = () => {
   const [busy, setBusy] = useState<string | null>(null);
 
   const load = async () => {
-    const { data, error } = await supabase
-      .from("cms_articles")
-      .select("*")
-      .order("updated_at", { ascending: false });
+    const [{ data, error }, viewsRes] = await Promise.all([
+      supabase.from("cms_articles").select("*").order("updated_at", { ascending: false }),
+      supabase.from("article_views").select("article_id, views"),
+    ]);
     if (error) {
       toast({ title: "Failed to load", description: error.message, variant: "destructive" });
       return;
     }
     setRows((data ?? []) as CmsArticle[]);
+    const map: Record<string, number> = {};
+    for (const r of viewsRes.data ?? []) map[r.article_id as string] = Number(r.views);
+    setViewCounts(map);
   };
 
   useEffect(() => {
