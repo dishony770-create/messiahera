@@ -246,23 +246,35 @@ const Index = () => {
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
-          <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:mt-12 md:gap-6 md:grid-cols-2">
-            {noahideLaws.map((l, i) => (
-              <button key={l.num} onClick={() => setOpenLaw(i)} className="group text-left">
-                <Card className="border-border bg-card p-6 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant md:p-8">
-                  <div className="flex items-start gap-4 md:gap-5">
-                    <span className="font-serif text-4xl text-accent md:text-5xl">{l.num}</span>
-                    <div className="flex-1">
-                      <h3 className="font-serif text-2xl text-primary">{l.title}</h3>
-                      <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
-                      <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                        Read more <ArrowRight className="h-3 w-3" />
-                      </span>
-                    </div>
-                  </div>
-                </Card>
-              </button>
-            ))}
+          <div className="mx-auto mt-10 max-w-6xl md:mt-12">
+            <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-4">
+              {noahideLaws.slice(0, 4).map((l, i) => (
+                <button key={l.num} onClick={() => setOpenLaw(i)} className="group text-left">
+                  <Card className="flex h-full min-h-[340px] flex-col items-center border-border bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant">
+                    <span className="font-serif text-5xl text-accent">{l.num}</span>
+                    <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
+                    <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
+                    <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
+                      Read more <ArrowRight className="h-3 w-3" />
+                    </span>
+                  </Card>
+                </button>
+              ))}
+            </div>
+            <div className="mt-4 md:mt-6 grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-3 md:mx-auto md:max-w-[75%]">
+              {noahideLaws.slice(4).map((l, i) => (
+                <button key={l.num} onClick={() => setOpenLaw(i + 4)} className="group text-left">
+                  <Card className="flex h-full min-h-[340px] flex-col items-center border-border bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant">
+                    <span className="font-serif text-5xl text-accent">{l.num}</span>
+                    <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
+                    <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
+                    <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
+                      Read more <ArrowRight className="h-3 w-3" />
+                    </span>
+                  </Card>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
