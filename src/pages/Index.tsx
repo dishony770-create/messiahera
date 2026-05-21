@@ -262,7 +262,7 @@ const Index = () => {
             <div className="mt-4 md:mt-6 grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-3 md:mx-auto md:max-w-[75%]">
               {noahideLaws.slice(4).map((l, i) => (
                 <button key={l.num} onClick={() => setOpenLaw(i + 4)} className="group text-left">
-                  <Card className="flex h-full min-h-[340px] flex-col items-center border-border bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant">
+                  <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
                     <span className="font-serif text-5xl text-accent">{l.num}</span>
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
                     <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
