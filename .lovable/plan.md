@@ -1,55 +1,40 @@
 ## המטרה
-החלפת הפלטה הסגולה בפלטה רצינית ויוקרתית יותר:
-- **רקע 60%**: לבן מוחלט `#FFFFFF`
-- **Primary 30%**: כחול רויאל עמוק `#0F172A` (כותרות, ניווט, טקסט, כפתורים משניים)
-- **Secondary**: תכלת-רויאל בהיר `#F0F9FF` (רקעי סקציות, ציטוטים, כרטיסים משניים)
-- **Accent 10%**: זהב עשיר `#D97706` (CTA, הדגשות, לינקים פעילים)
+החלפת הפונטים באתר ל-stack מודרני בסגנון Vercel/לינארי:
+- **כותרות (H1-H6 + `.font-serif`)**: Geist Sans (במקום Cormorant Garamond)
+- **טקסט גוף (`body` + `.font-sans`)**: Inter (כבר קיים, נשמר)
+- **מספרים/נתונים/קוד (`.font-mono`)**: Geist Mono (חדש)
 
 ## איפה משנים
-רק `src/index.css` — מחליף את ערכי ה-CSS variables. הקומפוננטים לא משתנים.
 
-### Token mapping (HSL)
+### 1. `index.html` — טעינת הפונטים
+- מסיר את ה-`preload` של Cormorant Garamond.
+- מחליף את ה-`<link>` של Google Fonts כך שיטען: `Geist:wght@400;500;600;700;800;900`, `Geist+Mono:wght@400;500;600`, ו-`Inter:wght@300;400;500;600;700` (נשמר). שומר על `Pinyon Script` ו-`Italianno` אם משמשים את הלוגו.
+- מוסיף `preload` ל-Geist (woff2) כדי שלא יהיה FOUT בכותרת הראשית.
 
-| Token | ערך | מקור |
-|---|---|---|
-| `--background` | `0 0% 100%` | לבן |
-| `--foreground` | `222 47% 11%` | `#0F172A` |
-| `--card` | `0 0% 100%` | לבן |
-| `--card-foreground` | `222 47% 11%` | |
-| `--primary` | `222 47% 11%` | כחול רויאל עמוק |
-| `--primary-foreground` | `0 0% 100%` | לבן |
-| `--primary-glow` | `217 33% 25%` | כחול בינוני |
-| `--secondary` | `204 100% 97%` | `#F0F9FF` תכלת בהירה |
-| `--secondary-foreground` | `222 47% 11%` | |
-| `--muted` | `204 100% 97%` | תכלת עדינה |
-| `--muted-foreground` | `215 25% 35%` | אפור-כחלחל |
-| `--accent` | `32 95% 44%` | `#D97706` זהב עשיר |
-| `--accent-foreground` | `0 0% 100%` | |
-| `--border` | `214 32% 91%` | אפור-תכלת עדין |
-| `--input` | `214 32% 91%` | |
-| `--ring` | `32 95% 44%` | זהב |
+### 2. `tailwind.config.ts`
+```ts
+fontFamily: {
+  serif: ['Geist', 'system-ui', 'sans-serif'],  // נשאר השם 'serif' כדי לא לשבור את h1-h6 ב-CSS
+  sans: ['Inter', 'system-ui', 'sans-serif'],
+  mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
+}
+```
+**הערה:** משאיר את המפתח `serif` עם value של Geist Sans כדי שכל הקוד הקיים שמשתמש ב-`font-serif` (h1-h6 ב-`@layer base`, וקומפוננטים שונים) ימשיך לעבוד בלי לגעת בו. זה החלפה פנימית.
 
-### Tokens תואמים לקוד קיים (burgundy/gold)
-שומרים את השמות, ממפים מחדש כדי שכל ה-`btn-royal`, `gradient-royal`, dividers ימשיכו לעבוד:
-- `--burgundy` → כחול רויאל עמוק
-- `--burgundy-rich` → כחול רויאל בהיר יותר
-- `--burgundy-deep` → כחול כמעט שחור
-- `--gold-rich` → `#D97706`
-- `--gold-shine` → `#EAB308` (זהב מאיר)
-- `--gold-deep` → ענבר כהה
+### 3. `src/index.css`
+- שורות 168-172: עדכון ה-utility classes:
+  - `.font-serif { font-family: 'Geist', system-ui, sans-serif; }`
+  - `.font-sans` נשאר Inter.
+- שורות 134: `h1-h6` ימשיכו `@apply font-serif` — אבל עכשיו זה Geist.
+- שורה 243 (drop-cap): שינוי ל-Geist עם `font-weight: 800`.
 
-### Gradients ו-shadows
-- `--gradient-royal` → מעבר כחול רויאל → זהב (קלאסי ויוקרתי)
-- `--gradient-gold` → מעבר זהב
-- `--gradient-parchment` → לבן→תכלת בהירה
-- `--shadow-glow-gold` → גלואו זהב
-- `--shadow-elegant` → צל כחלחל
-
-### Dark mode
-רקע כחול-לילה עמוק, טקסט לבן, אקסנט זהב זוהר.
+### 4. כותרות — משקל ברירת מחדל
+מאחר ש-Geist נראה הכי טוב ב-bold/extrabold לכותרות, אוסיף `@apply font-bold` ל-`h1-h6` (במקום המראה הסריפי הדק שמתאים ל-Cormorant). אם הכותרות במקומות ספציפיים כבר מגדירות `font-bold`, זה לא ישנה אותן.
 
 ## מה לא משתנה
-טיפוגרפיה, layouts, ספייסינג, תמונות, וידאו, שום TSX.
+- צבעים, layouts, ספייסינג, תמונות, ריווח אותיות
+- שמות הקלאסים — `font-serif` יישאר אבל יציג Geist
+- לוגו (אם משתמש ב-Pinyon Script — נשמר)
 
----
-**מאשר ומריץ?**
+## בדיקה אחרי
+מעבר על: hero בדף הבית, כותרות מאמרים, כפתורי CTA, footer, ו

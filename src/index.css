@@ -131,8 +131,9 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif tracking-tight;
+    @apply font-serif font-bold tracking-tight;
   }
+
 
   /* Default: all content images get a unified rounded corner.
      Use class `no-round` to opt out, or the helpers below for context-specific radii. */
@@ -166,11 +167,15 @@
 
 @layer utilities {
   .font-serif {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Geist', system-ui, sans-serif;
   }
   .font-sans {
     font-family: 'Inter', system-ui, sans-serif;
   }
+  .font-mono {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+  }
+
 
   /* Burgundy + gold colour utilities */
   .text-burgundy { color: hsl(var(--burgundy)); }
@@ -240,13 +245,13 @@
 
   /* Drop-cap for opening paragraph (book-style) */
   .drop-cap::first-letter {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Geist', system-ui, sans-serif;
     color: hsl(var(--gold-rich));
     float: left;
     font-size: 3.6em;
     line-height: 0.85;
     padding: 0.1em 0.12em 0 0;
-    font-weight: 600;
+    font-weight: 800;
   }
 
   /* Animated underline for inline links */
