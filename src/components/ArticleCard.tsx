@@ -23,7 +23,7 @@ export const ArticleCard = ({ article: a, index = 0, showCategory = true }: Prop
     data-reveal
     style={{ transitionDelay: `${Math.min(index * 60, 480)}ms` }}
   >
-    <article>
+    <article className="flex h-full flex-col border border-[hsl(var(--gold-rich)/0.3)] bg-card p-4 transition-colors duration-300 group-hover:border-[hsl(var(--gold-rich)/0.6)]">
       <div className="article-image aspect-[4/3] overflow-hidden bg-muted shadow-md ring-1 ring-black/5 transition-shadow duration-300 group-hover:shadow-lg">
         <img
           src={a.image}
