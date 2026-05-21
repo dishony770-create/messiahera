@@ -13,50 +13,49 @@
 
 @layer base {
   :root {
-    /* Base: cream-peach background, deep aubergine text */
-    --background: 28 100% 96%;
-    --foreground: 271 81% 21%;
+    /* Base: pure white, deep royal navy text */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
 
-    --card: 30 100% 99%;
-    --card-foreground: 271 81% 21%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
 
-    --popover: 30 100% 99%;
-    --popover-foreground: 271 81% 21%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
 
-    /* Primary: deep aubergine purple #3B0764 */
-    --primary: 271 81% 21%;
-    --primary-foreground: 28 100% 96%;
-    --primary-glow: 271 70% 35%;
+    /* Primary: deep royal navy #0F172A */
+    --primary: 222 47% 11%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 217 33% 25%;
 
-    /* Secondary: deep ocean teal #0891B2 */
-    --secondary: 192 91% 36%;
-    --secondary-foreground: 0 0% 100%;
+    /* Secondary: royal light sky #F0F9FF */
+    --secondary: 204 100% 97%;
+    --secondary-foreground: 222 47% 11%;
 
-    /* Muted: soft sky/water #E0F2FE */
-    --muted: 204 94% 94%;
-    --muted-foreground: 271 40% 35%;
+    --muted: 204 100% 97%;
+    --muted-foreground: 215 25% 35%;
 
-    /* Accent: peach-gold #F97316 — CTA */
-    --accent: 21 94% 52%;
+    /* Accent: rich aristocratic gold #D97706 */
+    --accent: 32 95% 44%;
     --accent-foreground: 0 0% 100%;
 
-    /* "Burgundy" family — remapped to purple so existing classes keep working */
-    --burgundy: 271 81% 21%;
-    --burgundy-foreground: 28 100% 96%;
-    --burgundy-rich: 280 70% 35%;
-    --burgundy-deep: 271 85% 14%;
+    /* "Burgundy" family — remapped to royal navy so existing classes keep working */
+    --burgundy: 222 47% 11%;
+    --burgundy-foreground: 0 0% 100%;
+    --burgundy-rich: 217 33% 25%;
+    --burgundy-deep: 222 60% 6%;
 
-    /* "Gold" family — remapped to peach-gold so existing classes keep working */
-    --gold-rich: 21 94% 52%;
-    --gold-shine: 28 100% 66%;
-    --gold-deep: 16 85% 42%;
+    /* "Gold" family — aristocratic gold */
+    --gold-rich: 32 95% 44%;
+    --gold-shine: 45 93% 47%;
+    --gold-deep: 28 90% 35%;
 
     --destructive: 0 70% 42%;
-    --destructive-foreground: 28 100% 96%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 271 30% 85%;
-    --input: 271 30% 85%;
-    --ring: 21 94% 52%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 32 95% 44%;
 
     --radius: 0.25rem;
 
@@ -66,53 +65,53 @@
     --radius-article-inline: 0.5rem;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(180deg, hsl(271 85% 10% / 0.88) 0%, hsl(271 81% 21% / 0.65) 50%, hsl(271 85% 10% / 0.95) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(21 94% 58%), hsl(16 85% 45%));
-    --gradient-parchment: linear-gradient(180deg, hsl(28 100% 97%), hsl(28 90% 92%));
-    --gradient-royal: linear-gradient(135deg, hsl(var(--burgundy)) 0%, hsl(var(--burgundy-rich)) 30%, hsl(var(--secondary)) 65%, hsl(var(--accent)) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(222 60% 6% / 0.88) 0%, hsl(222 47% 11% / 0.65) 50%, hsl(222 60% 6% / 0.95) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(45 93% 50%), hsl(28 90% 38%));
+    --gradient-parchment: linear-gradient(180deg, hsl(0 0% 100%), hsl(204 100% 97%));
+    --gradient-royal: linear-gradient(135deg, hsl(var(--burgundy-deep)) 0%, hsl(var(--burgundy)) 35%, hsl(var(--gold-deep)) 70%, hsl(var(--gold-rich)) 100%);
     --gradient-shimmer: linear-gradient(110deg, transparent 35%, hsl(var(--gold-shine) / 0.55) 50%, transparent 65%);
     --gradient-radial-glow: radial-gradient(circle at 50% 0%, hsl(var(--accent) / 0.18), transparent 60%);
 
     /* Shadows */
-    --shadow-elegant: 0 20px 50px -20px hsl(271 81% 21% / 0.25);
-    --shadow-gold: 0 8px 30px -8px hsl(21 94% 50% / 0.4);
-    --shadow-soft: 0 2px 12px -2px hsl(271 40% 20% / 0.08);
+    --shadow-elegant: 0 20px 50px -20px hsl(222 47% 11% / 0.25);
+    --shadow-gold: 0 8px 30px -8px hsl(32 95% 44% / 0.4);
+    --shadow-soft: 0 2px 12px -2px hsl(222 47% 11% / 0.08);
     --shadow-glow-gold: 0 0 28px -4px hsl(var(--gold-shine) / 0.6), 0 0 64px -16px hsl(var(--accent) / 0.45);
     --shadow-glow-burgundy: 0 0 32px -6px hsl(var(--burgundy-rich) / 0.55);
 
-    /* Decorative SVG patterns — peach-gold dots on cream */
-    --pattern-stars: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='%23f97316' fill-opacity='0.18'><circle cx='12' cy='28' r='1.2'/><circle cx='90' cy='14' r='0.8'/><circle cx='140' cy='44' r='1.4'/><circle cx='40' cy='80' r='1'/><circle cx='110' cy='96' r='1.2'/><circle cx='20' cy='130' r='0.9'/><circle cx='75' cy='148' r='1.3'/><circle cx='148' cy='118' r='0.8'/></g></svg>");
+    /* Decorative SVG patterns — gold dots */
+    --pattern-stars: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='%23d97706' fill-opacity='0.18'><circle cx='12' cy='28' r='1.2'/><circle cx='90' cy='14' r='0.8'/><circle cx='140' cy='44' r='1.4'/><circle cx='40' cy='80' r='1'/><circle cx='110' cy='96' r='1.2'/><circle cx='20' cy='130' r='0.9'/><circle cx='75' cy='148' r='1.3'/><circle cx='148' cy='118' r='0.8'/></g></svg>");
 
-    --sidebar-background: 28 100% 97%;
-    --sidebar-foreground: 271 60% 25%;
-    --sidebar-primary: 271 81% 21%;
-    --sidebar-primary-foreground: 28 100% 96%;
-    --sidebar-accent: 204 94% 94%;
-    --sidebar-accent-foreground: 271 81% 21%;
-    --sidebar-border: 271 30% 85%;
-    --sidebar-ring: 21 94% 52%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 222 47% 11%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 204 100% 97%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 32 95% 44%;
   }
 
   .dark {
-    --background: 271 60% 8%;
-    --foreground: 28 100% 94%;
-    --card: 271 55% 12%;
-    --card-foreground: 28 100% 94%;
-    --popover: 271 55% 12%;
-    --popover-foreground: 28 100% 94%;
-    --primary: 28 100% 94%;
-    --primary-foreground: 271 81% 14%;
-    --secondary: 192 91% 36%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 271 40% 18%;
-    --muted-foreground: 28 60% 80%;
-    --accent: 21 94% 56%;
-    --accent-foreground: 0 0% 100%;
+    --background: 222 60% 6%;
+    --foreground: 0 0% 98%;
+    --card: 222 50% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 222 50% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 222 60% 6%;
+    --secondary: 222 40% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 222 40% 16%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 45 93% 50%;
+    --accent-foreground: 222 60% 6%;
     --destructive: 0 62.8% 45%;
-    --destructive-foreground: 28 100% 94%;
-    --border: 271 40% 22%;
-    --input: 271 40% 22%;
-    --ring: 21 94% 56%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 40% 20%;
+    --input: 222 40% 20%;
+    --ring: 45 93% 50%;
   }
 }
 
