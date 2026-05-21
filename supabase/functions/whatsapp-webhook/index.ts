@@ -85,19 +85,18 @@ Deno.serve(async (req) => {
     const params: Record<string, string> = {};
     new URLSearchParams(rawBody).forEach((v, k) => { params[k] = v; });
 
-    // Verify Twilio signature (skip only if explicitly disabled for testing)
+    // Verify Twilio signature — REQUIRED. Missing token is a fatal misconfiguration.
     const authToken = Deno.env.get("TWILIO_AUTH_TOKEN");
+    if (!authToken) {
+      console.error("TWILIO_AUTH_TOKEN not configured — refusing webhook");
+      return new Response("Service misconfigured", { status: 500, headers: corsHeaders });
+    }
     const sigHeader = req.headers.get("X-Twilio-Signature");
-    if (authToken) {
-      if (!sigHeader) return new Response("Missing signature", { status: 401, headers: corsHeaders });
-      const url = req.url;
-      const expected = await computeTwilioSignature(authToken, url, params);
-      if (expected !== sigHeader) {
-        console.warn("Signature mismatch", { url, expected, got: sigHeader });
-        return new Response("Invalid signature", { status: 401, headers: corsHeaders });
-      }
-    } else {
-      console.warn("TWILIO_AUTH_TOKEN not set — signature not verified");
+    if (!sigHeader) return new Response("Missing signature", { status: 401, headers: corsHeaders });
+    const expected = await computeTwilioSignature(authToken, req.url, params);
+    if (expected !== sigHeader) {
+      console.warn("Signature mismatch");
+      return new Response("Invalid signature", { status: 401, headers: corsHeaders });
     }
 
     const fromRaw = params.From || ""; // e.g. "whatsapp:+15551234567"
