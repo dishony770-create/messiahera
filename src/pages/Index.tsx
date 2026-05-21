@@ -108,28 +108,25 @@ const Index = () => {
   const videoReveal = useReveal<HTMLElement>();
   const blueprintReveal = useReveal<HTMLElement>();
 
-  // Start Here carousel
-  const [startIdx, setStartIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const carouselRef = useRef<HTMLDivElement>(null);
+  // Start Here carousel — 4 per view on desktop, 1 per view on mobile (swipeable)
   const total = startHere.length;
-  const visible = [0, 1, 2].map((o) => ({ item: startHere[(startIdx + o) % total], key: (startIdx + o) % total }));
-  const ghosts = [3, 4].map((o) => ({ item: startHere[(startIdx + o) % total], key: (startIdx + o) % total }));
-  const advance = () => setStartIdx((i) => (i + 1) % total);
-  const retreat = () => setStartIdx((i) => (i - 1 + total) % total);
+  const perView = isMobile ? 1 : 4;
+  const maxIdx = Math.max(0, total - perView);
+  const [startIdx, setStartIdx] = useState(0);
   useEffect(() => {
-    const el = carouselRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-  useEffect(() => {
-    if (paused || !inView) return;
-    const id = setInterval(() => setStartIdx((i) => (i + 1) % total), 4000);
-    return () => clearInterval(id);
-  }, [paused, inView, total]);
+    setStartIdx((i) => Math.min(i, maxIdx));
+  }, [maxIdx]);
+  const advance = () => setStartIdx((i) => Math.min(i + 1, maxIdx));
+  const retreat = () => setStartIdx((i) => Math.max(i - 1, 0));
+  // Touch swipe for mobile
+  const touchStartX = useRef<number | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(dx) > 40) { dx < 0 ? advance() : retreat(); }
+    touchStartX.current = null;
+  };
 
   return (
     <Layout>
