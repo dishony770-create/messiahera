@@ -370,7 +370,7 @@ const Index = () => {
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {visibleArticles.map((a) => (
             <Link key={a.id} to={a.href} className="group block">
-              <article className="flex h-full flex-col border border-[hsl(var(--gold-rich)/0.3)] bg-card p-4 transition-colors duration-300 group-hover:border-[hsl(var(--gold-rich)/0.6)]">
+              <article className="flex h-full flex-col rounded-2xl border border-[hsl(var(--gold-rich)/0.3)] bg-card p-4 transition-colors duration-300 group-hover:border-[hsl(var(--gold-rich)/0.6)]">
                 <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted shadow-md ring-1 ring-black/5 transition-shadow duration-300 group-hover:shadow-lg">
                   <img
                     src={a.image}
