@@ -245,7 +245,7 @@
 
   /* Drop-cap for opening paragraph (book-style) */
   .drop-cap::first-letter {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Geist', system-ui, sans-serif;
     color: hsl(var(--gold-rich));
     float: left;
     font-size: 3.6em;
