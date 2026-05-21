@@ -1,16 +1,17 @@
-## Autoplay for YouTube embed
+## שינוי פריסת הריבועים של 7 מצוות בני נח
 
-Update `src/components/YouTubeEmbed.tsx` so the embedded video starts playing automatically.
+**מיקום:** `src/pages/Index.tsx` — סקציית "The Seven Noahide Laws"
 
-### Change
-In the `src` URL, add autoplay parameters:
-- `autoplay=1` — start playback automatically
-- `mute=1` — required by browsers, otherwise autoplay is blocked
-- `playsinline=1` — keep inline on mobile (no fullscreen takeover)
-- keep existing `rel=0&modestbranding=1`
+**שינויים:**
+1. שינוי הגריד מ-`md:grid-cols-2` ל-`md:grid-cols-12` עם פריסה מותאמת:
+   - שורה 1: 4 כרטיסים (כל אחד `md:col-span-3`)
+   - שורה 2: 3 כרטיסים ממורכזים (כל אחד `md:col-span-3` עם offset, או שימוש ב-flex לשורה השנייה)
+2. הפיכת הכרטיסים לצרים וגבוהים יותר:
+   - שינוי ה-layout הפנימי מ-flex אופקי (מספר ליד הטקסט) ל-flex אנכי (מספר מעל הטקסט, ממורכז)
+   - הוספת `min-h-[320px]` או דומה כדי לתת גובה אחיד
+   - הקטנת padding אופקי
+3. במובייל יישאר עמודה אחת (ללא שינוי)
 
-Result: `https://www.youtube-nocookie.com/embed/{id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1`
+**גישה טכנית מומלצת:** שימוש בשני `div`ים נפרדים — אחד עם `grid-cols-4` לארבעת הראשונים, ואחד עם `grid-cols-3` (במיכל מצומצם וממורכז) לשלושת האחרונים.
 
-### Notes
-- The video will start muted. The viewer can unmute via the player controls. This is the only reliable way to autoplay in modern browsers.
-- Affects every place `<YouTubeEmbed />` is used (homepage Era of Redemption video and the admin preview). If you want autoplay only on the homepage, tell me and I'll add an `autoplay` prop instead.
+האם לאשר?
