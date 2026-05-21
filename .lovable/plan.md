@@ -1,40 +1,28 @@
-## המטרה
-החלפת הפונטים באתר ל-stack מודרני בסגנון Vercel/לינארי:
-- **כותרות (H1-H6 + `.font-serif`)**: Geist Sans (במקום Cormorant Garamond)
-- **טקסט גוף (`body` + `.font-sans`)**: Inter (כבר קיים, נשמר)
-- **מספרים/נתונים/קוד (`.font-mono`)**: Geist Mono (חדש)
+## תוכנית: ניתוק Stripe מהפרויקט
 
-## איפה משנים
+### מה יוסר
+- **דף תרומות** (`src/pages/Donate.tsx`) — הטופס יוחלף ב-placeholder זמני "תרומות יחזרו בקרוב" (או נסיר את הראוט לגמרי)
+- **דף ניהול תרומה** (`src/pages/DonateManage.tsx`) — יוסר
+- **דף תודה** (`src/pages/DonateThankYou.tsx`) — יוסר
+- **באנר מצב בדיקה** (`src/components/PaymentTestModeBanner.tsx`) — יוסר
+- **Stripe client utility** (`src/lib/stripe.ts`) — יוסר
+- **Edge functions**: `create-donation-checkout`, `create-portal-session`, `payments-webhook` — יימחקו
+- **Shared utility**: `supabase/functions/_shared/stripe.ts` — יוסר
+- **חבילות npm**: `@stripe/stripe-js`, `@stripe/react-stripe-js`
+- **רישומים ב-`supabase/config.toml`** עבור פונקציות התשלום
+- **קישורים לתרומה** בניווט/פוטר (אם קיימים) — יוסרו או יוחלפו ב"בקרוב"
+- **`AdminDonations.tsx`** — נשאיר או נסיר? (ראה שאלה למטה)
 
-### 1. `index.html` — טעינת הפונטים
-- מסיר את ה-`preload` של Cormorant Garamond.
-- מחליף את ה-`<link>` של Google Fonts כך שיטען: `Geist:wght@400;500;600;700;800;900`, `Geist+Mono:wght@400;500;600`, ו-`Inter:wght@300;400;500;600;700` (נשמר). שומר על `Pinyon Script` ו-`Italianno` אם משמשים את הלוגו.
-- מוסיף `preload` ל-Geist (woff2) כדי שלא יהיה FOUT בכותרת הראשית.
+### מה יישאר
+- **טבלת `donations` בדאטהבייס** — לא נמחק כדי לשמור היסטוריה. אם תרצה למחוק, נוסיף migration.
+- **הסודות** `STRIPE_SANDBOX_API_KEY` ו-`PAYMENTS_SANDBOX_WEBHOOK_SECRET` יישארו ב-Lovable Cloud. אפשר למחוק ידנית מאוחר יותר.
 
-### 2. `tailwind.config.ts`
-```ts
-fontFamily: {
-  serif: ['Geist', 'system-ui', 'sans-serif'],  // נשאר השם 'serif' כדי לא לשבור את h1-h6 ב-CSS
-  sans: ['Inter', 'system-ui', 'sans-serif'],
-  mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
-}
-```
-**הערה:** משאיר את המפתח `serif` עם value של Geist Sans כדי שכל הקוד הקיים שמשתמש ב-`font-serif` (h1-h6 ב-`@layer base`, וקומפוננטים שונים) ימשיך לעבוד בלי לגעת בו. זה החלפה פנימית.
+### שלב הבא (לא בתוכנית הזו)
+כשתרצה לחבר PayPal — נעשה את זה במשימה נפרדת. PayPal אינו מובנה ב-Lovable, אז זה ידרוש חיבור BYOK עם מפתחות PayPal (Client ID + Secret) ובניית edge functions ייעודיות.
 
-### 3. `src/index.css`
-- שורות 168-172: עדכון ה-utility classes:
-  - `.font-serif { font-family: 'Geist', system-ui, sans-serif; }`
-  - `.font-sans` נשאר Inter.
-- שורות 134: `h1-h6` ימשיכו `@apply font-serif` — אבל עכשיו זה Geist.
-- שורה 243 (drop-cap): שינוי ל-Geist עם `font-weight: 800`.
+### שאלה אחת לפני שאתחיל
+מה לעשות עם דף `/donate`?
+1. להסיר את הראוט לחלוטין (404)
+2. להשאיר דף עם הודעה "תרומות יחזרו בקרוב דרך PayPal"
 
-### 4. כותרות — משקל ברירת מחדל
-מאחר ש-Geist נראה הכי טוב ב-bold/extrabold לכותרות, אוסיף `@apply font-bold` ל-`h1-h6` (במקום המראה הסריפי הדק שמתאים ל-Cormorant). אם הכותרות במקומות ספציפיים כבר מגדירות `font-bold`, זה לא ישנה אותן.
-
-## מה לא משתנה
-- צבעים, layouts, ספייסינג, תמונות, ריווח אותיות
-- שמות הקלאסים — `font-serif` יישאר אבל יציג Geist
-- לוגו (אם משתמש ב-Pinyon Script — נשמר)
-
-## בדיקה אחרי
-מעבר על: hero בדף הבית, כותרות מאמרים, כפתורי CTA, footer, ו
+וגם — האם להסיר את עמוד ניהול התרומות בפאנל אדמין (`AdminDonations.tsx`) או להשאיר כדי לראות היסטוריה?

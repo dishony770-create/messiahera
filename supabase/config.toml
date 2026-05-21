@@ -3,17 +3,11 @@ project_id = "yeuwdmtqzxvporrlcxnu"
 [functions]
   [functions.auth-email-hook]
     verify_jwt = false
-  [functions.create-donation-checkout]
-    verify_jwt = false
-  [functions.create-portal-session]
-    verify_jwt = false
   [functions.generate-community-certificate]
     verify_jwt = false
   [functions.handle-email-suppression]
     verify_jwt = false
   [functions.handle-email-unsubscribe]
-    verify_jwt = false
-  [functions.payments-webhook]
     verify_jwt = false
   [functions.preview-transactional-email]
     verify_jwt = false
