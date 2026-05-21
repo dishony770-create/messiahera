@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
-import { PaymentTestModeBanner } from "./components/PaymentTestModeBanner";
+
 import { NewsletterPopup } from "./components/NewsletterPopup";
 
 // Lazy-load all non-landing routes so the initial bundle stays small.
@@ -30,8 +30,6 @@ const AdminArticles = lazy(() => import("./pages/AdminArticles.tsx"));
 const AdminArticleEdit = lazy(() => import("./pages/AdminArticleEdit.tsx"));
 const Contact = lazy(() => import("./pages/Contact.tsx"));
 const ContactThankYou = lazy(() => import("./pages/ContactThankYou.tsx"));
-const DonateThankYou = lazy(() => import("./pages/DonateThankYou.tsx"));
-const DonateManage = lazy(() => import("./pages/DonateManage.tsx"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe.tsx"));
 const AdminNewsletter = lazy(() => import("./pages/AdminNewsletter.tsx"));
@@ -55,7 +53,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <PaymentTestModeBanner />
+        
         <ScrollToTop />
         <NewsletterPopup />
         <Suspense fallback={<RouteFallback />}>
@@ -72,8 +70,8 @@ const App = () => (
             <Route path="/articles/:id" element={<ArticleView />} />
             <Route path="/articles/:topic/:id" element={<Navigate to="/articles" replace />} />
             <Route path="/donate" element={<Donate />} />
-            <Route path="/donate/thank-you" element={<DonateThankYou />} />
-            <Route path="/donate/manage" element={<DonateManage />} />
+            <Route path="/donate/thank-you" element={<Navigate to="/donate" replace />} />
+            <Route path="/donate/manage" element={<Navigate to="/donate" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/contact/thank-you" element={<ContactThankYou />} />
