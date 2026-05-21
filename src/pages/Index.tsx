@@ -310,65 +310,50 @@ const Index = () => {
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
-          <div
-            ref={carouselRef}
-            className="relative mt-12"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            {/* Ghost stack — reflections of upcoming cards peeking from behind */}
-            <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 md:block" aria-hidden>
-              {ghosts.map((g, i) => (
+          <div className="relative mt-12 overflow-hidden" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            <div
+              className="flex transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(-${startIdx * (100 / perView)}%)` }}
+            >
+              {startHere.map((s, i) => (
                 <div
-                  key={`ghost-${g.key}`}
-                  className="absolute inset-0 -z-10 transition-all duration-500"
-                  style={{
-                    transform: `translateX(${(i + 1) * 18}px) translateY(${(i + 1) * 10}px) scale(${1 - (i + 1) * 0.04})`,
-                    opacity: 0.35 - i * 0.18,
-                    filter: `blur(${i * 0.5}px)`,
-                  }}
+                  key={i}
+                  className="shrink-0 px-3"
+                  style={{ width: `${100 / perView}%` }}
                 >
-                  <Card className="h-full border-border bg-card p-8 shadow-soft" />
+                  <Card className="group relative z-10 h-full border-border bg-card p-8 shadow-soft transition-all duration-500 hover:shadow-elegant">
+                    <s.icon className="h-10 w-10 text-accent" strokeWidth={1.25} />
+                    <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
+                    <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                    <Link to={s.to} className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
+                      Read more <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Card>
                 </div>
               ))}
             </div>
+          </div>
 
-            <div key={startIdx} className="grid gap-6 md:grid-cols-3">
-              {visible.map(({ item: s, key }, i) => (
-                <Card
-                  key={key}
-                  style={{ animationDelay: `${i * 120}ms`, animationFillMode: "both" }}
-                  className="group relative z-10 animate-fade-in border-border bg-card p-8 shadow-soft transition-all duration-500 hover:shadow-elegant"
-                >
-                  <s.icon className="h-10 w-10 text-accent" strokeWidth={1.25} />
-                  <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
-                  <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                  <Link to={s.to} className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                    Read more <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Card>
-              ))}
-            </div>
-
-            {/* Nav buttons */}
-            <div className="mt-10 flex items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={retreat}
-                aria-label="Show previous card"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground md:h-12 md:w-12"
-              >
-                <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
-              </button>
-              <button
-                type="button"
-                onClick={advance}
-                aria-label="Show next card"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground md:h-12 md:w-12"
-              >
-                <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
-              </button>
-            </div>
+          {/* Nav buttons */}
+          <div className="mt-10 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={retreat}
+              disabled={startIdx === 0}
+              aria-label="Show previous card"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
+            >
+              <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={advance}
+              disabled={startIdx >= maxIdx}
+              aria-label="Show next card"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
+            >
+              <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
+            </button>
           </div>
 
         </div>
