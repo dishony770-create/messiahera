@@ -167,11 +167,15 @@
 
 @layer utilities {
   .font-serif {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Geist', system-ui, sans-serif;
   }
   .font-sans {
     font-family: 'Inter', system-ui, sans-serif;
   }
+  .font-mono {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+  }
+
 
   /* Burgundy + gold colour utilities */
   .text-burgundy { color: hsl(var(--burgundy)); }
