@@ -322,7 +322,7 @@ const Index = () => {
                   className="shrink-0 px-3"
                   style={{ width: `${100 / perView}%` }}
                 >
-                  <Card className="group relative z-10 h-full border-border bg-card p-8 shadow-soft transition-all duration-500 hover:shadow-elegant">
+                  <Card className="group relative z-10 h-full rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-8 shadow-soft transition-all duration-500 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
                     <s.icon className="h-10 w-10 text-accent" strokeWidth={1.25} />
                     <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
                     <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
