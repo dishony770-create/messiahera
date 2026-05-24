@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Layout } from "@/components/layout/Layout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
@@ -58,12 +57,12 @@ const AdminCommunity = () => {
 
   if (!authLoading && user && !isAdmin) {
     return (
-      <Layout>
+      <>
         <article dir="rtl" className="container mx-auto max-w-3xl px-4 py-20 text-center">
           <h1 className="font-serif text-2xl text-primary">אין הרשאה</h1>
           <p className="mt-3 text-sm text-muted-foreground">דף זה מיועד למנהלים בלבד.</p>
         </article>
-      </Layout>
+      </>
     );
   }
 
@@ -97,7 +96,7 @@ const AdminCommunity = () => {
   };
 
   return (
-    <Layout>
+    <>
       <article dir="rtl" className="container mx-auto max-w-7xl px-4 py-10">
         <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -169,7 +168,7 @@ const AdminCommunity = () => {
           </div>
         )}
       </article>
-    </Layout>
+    </>
   );
 };
 

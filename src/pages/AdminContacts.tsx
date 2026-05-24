@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -60,27 +59,27 @@ const AdminContacts = () => {
 
   if (loading) {
     return (
-      <Layout>
+      <>
         <section className="container py-24 text-center">
           <p className="font-sans text-muted-foreground">Loading...</p>
         </section>
-      </Layout>
+      </>
     );
   }
 
   if (!isAdmin) {
     return (
-      <Layout>
+      <>
         <Seo title="Admin — Contacts" description="Contact submissions" noindex />
         <section className="container py-24 text-center">
           <h1 className="font-serif text-4xl">Access denied</h1>
         </section>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout>
+    <>
       <Seo title="Admin — Contacts" description="Contact submissions" noindex />
       <section className="container py-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -151,7 +150,7 @@ const AdminContacts = () => {
           )}
         </div>
       </section>
-    </Layout>
+    </>
   );
 };
 
