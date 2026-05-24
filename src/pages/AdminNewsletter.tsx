@@ -488,32 +488,7 @@ const AdminNewsletter = () => {
           ) : (
             <ul className="space-y-2">
               {history.map((c) => (
-                <li
-                  key={c.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-border bg-card p-4"
-                >
-                  <div>
-                    <p className="font-serif text-base">{c.subject}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {c.sent_at
-                        ? `Sent ${new Date(c.sent_at).toLocaleString()}`
-                        : new Date(c.created_at).toLocaleString()}{" "}
-                      · {c.recipient_count} recipient(s)
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Badge
-                      variant={
-                        c.status === "sent" ? "default" : c.status === "failed" ? "destructive" : "secondary"
-                      }
-                    >
-                      {c.status}
-                    </Badge>
-                    <Button variant="ghost" size="sm" onClick={() => handleDeleteCampaign(c.id)}>
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </li>
+                <CampaignHistoryRow key={c.id} campaign={c} onDelete={handleDeleteCampaign} />
               ))}
             </ul>
           )}
