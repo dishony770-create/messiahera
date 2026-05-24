@@ -18,7 +18,9 @@ export const Footer = () => {
       <div className="container relative py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <h3 className="shimmer-on-hover inline-block font-serif text-2xl text-gold-shine">MESSIAHERA</h3>
+            <Link to="/" aria-label="MessiahEra — home" className="inline-block">
+              <h3 className="shimmer-on-hover inline-block font-serif text-2xl text-gold-shine">MESSIAHERA</h3>
+            </Link>
             <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-primary-foreground/75">
               Preparing humanity for a new era of peace, purpose, and Divine unity
             </p>
