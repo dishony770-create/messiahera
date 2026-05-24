@@ -24,6 +24,7 @@ import {
   Settings,
   Home,
   ShieldCheck,
+  Clock,
 } from "lucide-react";
 import type { PermissionKey } from "@/hooks/use-auth";
 import { useAuth } from "@/hooks/use-auth";
@@ -34,6 +35,7 @@ type NavItem = {
   icon: typeof LayoutDashboard;
   end?: boolean;
   perm?: PermissionKey; // undefined = always visible to any admin
+  superOnly?: boolean;
 };
 
 export const ADMIN_NAV: NavItem[] = [
@@ -49,6 +51,7 @@ export const ADMIN_NAV: NavItem[] = [
   { title: "WhatsApp", url: "/admin/whatsapp", icon: MessageCircle, perm: "whatsapp" },
   { title: "Site Content", url: "/admin/site-content", icon: Settings, perm: "site_content" },
   { title: "Users & Permissions", url: "/admin/users", icon: ShieldCheck, perm: "manage_users" },
+  { title: "Cron Runs", url: "/admin/cron", icon: Clock, superOnly: true },
 ];
 
 export function AppAdminSidebar() {
@@ -60,7 +63,10 @@ export function AppAdminSidebar() {
   const isActive = (url: string, end?: boolean) =>
     end ? pathname === url : pathname === url || pathname.startsWith(url + "/");
 
-  const visibleNav = ADMIN_NAV.filter((i) => !i.perm || isSuperAdmin || can(i.perm));
+  const visibleNav = ADMIN_NAV.filter((i) => {
+    if (i.superOnly) return isSuperAdmin;
+    return !i.perm || isSuperAdmin || can(i.perm);
+  });
 
   return (
     <Sidebar collapsible="icon">
