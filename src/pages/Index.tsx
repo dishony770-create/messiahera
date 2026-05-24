@@ -99,8 +99,8 @@ const Index = () => {
   return (
     <Layout>
       <Seo
-        title="The King Is Ready. Is The World Ready?"
-        description="A dignified guide to the Redemption, the Rebbe King Messiah, and the Seven Noahide Laws. Essays and inspiration for all humanity."
+        title={t("seoTitle")}
+        description={t("seoDesc")}
         canonicalPath="/"
         image={heroImg}
         jsonLd={{
@@ -115,7 +115,7 @@ const Index = () => {
         <div className="absolute inset-0 -z-10">
           <img
             src={heroImg}
-            alt="A dignified candlelit portrait evoking the Rebbe"
+            alt={t("heroAlt")}
             className="no-round h-full w-full object-cover object-[center_28%] md:object-center"
             width={1920}
             height={1080}
@@ -129,7 +129,7 @@ const Index = () => {
 
         <div className="container min-h-[68vh] flex-col pb-10 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-12 flex items-center justify-end">
           <h1 className="max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)] text-yellow-400 px-0 py-0 mx-0 my-0 border-slate-50 border-none">
-            The King Is Ready.<br />Is The World Ready?
+            {t("heroH1Line1")}<br />{t("heroH1Line2")}
           </h1>
           <div className="mx-auto mt-8 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent" style={{ animationDelay: "0.6s" }} />
         </div>
@@ -137,10 +137,10 @@ const Index = () => {
 
       <section ref={welcomeReveal.ref} className={`container py-20 md:py-28 ${revealCls(welcomeReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">THE TIDINGS OF REDEMPTION</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("tidings")}</p>
           <div className="gold-divider mx-auto my-6 w-32" />
           <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/80 md:text-2xl">
-            Messiah (the "Anointed One") is the visionary leader who restores the Davidic Dynasty in our modern era. He is guiding humanity toward a new age—a world liberated from conflict, illness, and want. In this era, all nations will thrive in a climate of peace, unity, and divine purpose.
+            {t("intro")}
           </p>
         </div>
       </section>
@@ -154,8 +154,8 @@ const Index = () => {
               className="h-11 rounded-full bg-primary px-6 text-sm uppercase tracking-[0.2em] text-primary-foreground hover:bg-primary/90 md:text-base"
             >
               <Link to="/community/join">
-                Join the 7 Noahide Community
-                <ArrowRight className="ml-2 h-4 w-4" />
+                {t("joinCommunity")}
+                <ArrowRight className="ml-2 h-4 w-4 rtl:rotate-180" />
               </Link>
             </Button>
           </div>
@@ -167,15 +167,15 @@ const Index = () => {
         <section className="bg-gradient-parchment py-16 md:py-24 animate-fade-in">
           <div className="container">
             <div className="mx-auto max-w-5xl text-center">
-              <p className="text-xs uppercase tracking-[0.4em] text-accent">{geulahVideo?.eyebrow || "Visions of the Era of Redemption"}</p>
+              <p className="text-xs uppercase tracking-[0.4em] text-accent">{geulahVideo?.eyebrow || t("geulahDefaultEyebrow")}</p>
               <h2 className="mt-3 font-serif text-3xl md:text-4xl">
-                {geulahVideo?.title || "Bible prophecies will come to life"}
+                {geulahVideo?.title || t("geulahDefaultTitle")}
               </h2>
               <div className="gold-divider mx-auto mt-6 w-24" />
             </div>
 
             <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-sm shadow-elegant ring-1 ring-accent/30">
-              <YouTubeEmbed url={geulahVideo!.youtube_url} title={geulahVideo?.title || "Era of Redemption"} />
+              <YouTubeEmbed url={geulahVideo!.youtube_url} title={geulahVideo?.title || t("geulahDefaultTitle")} />
             </div>
           </div>
         </section>
@@ -186,14 +186,15 @@ const Index = () => {
         <div className="mx-auto max-w-3xl text-center">
           
           <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
-            A Divine Blueprint for<br />Global Transformation
+            {t("blueprintH2Line1")}<br />{t("blueprintH2Line2")}
           </h2>
           <div className="gold-divider mx-auto my-6 w-24" />
           <p className="font-serif text-lg leading-relaxed text-foreground/80 md:text-xl">
-            As the turbulent events of our time shake the world, we must recognize that every positive action has the power to bring immense blessing and change our world for the better. This is why G-d gave the Seven Noahide Laws — the absolute moral foundation for all mankind.
+            {t("blueprintBody")}
           </p>
         </div>
       </section>
+
 
       {/* The Seven Noahide Laws */}
       <section className="bg-gradient-parchment py-20 md:py-28">
