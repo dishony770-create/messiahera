@@ -44,6 +44,7 @@ const AdminWhatsApp = lazy(() => import("./pages/AdminWhatsApp.tsx"));
 const AdminInbox = lazy(() => import("./pages/AdminInbox.tsx"));
 const AdminSiteContent = lazy(() => import("./pages/AdminSiteContent.tsx"));
 const AdminUsers = lazy(() => import("./pages/AdminUsers.tsx"));
+const AdminCron = lazy(() => import("./pages/AdminCron.tsx"));
 
 const queryClient = new QueryClient();
 
