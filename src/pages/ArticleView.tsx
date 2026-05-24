@@ -237,6 +237,9 @@ const ArticleView = () => {
             </p>
           )}
           <div className="gold-divider mt-6 w-24" />
+          <div className="mt-6">
+            <ShareButtons title={display.title} path={`/articles/${display.slug}`} />
+          </div>
         </div>
 
         <div className="article-image-hero mx-auto mt-10 max-w-4xl overflow-hidden shadow-elegant">
