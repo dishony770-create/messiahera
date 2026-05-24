@@ -1,0 +1,91 @@
+{
+  "common": {
+    "readMore": "Read more",
+    "read": "Read",
+    "readFull": "Read full",
+    "learnMore": "Learn More",
+    "showMore": "Show more",
+    "viewAll": "View All Articles",
+    "donate": "Donate",
+    "makeDonation": "Make a Donation",
+    "language": "Language",
+    "switchToHebrew": "עברית",
+    "switchToEnglish": "EN"
+  },
+  "nav": {
+    "home": "Home",
+    "theRebbe": "The Rebbe",
+    "moshiachLong": "Redemption & Messiah",
+    "moshiach": "Messiah",
+    "770": "770",
+    "igrotLong": "Letter from the Rebbe",
+    "igrot": "Igrot Kodesh",
+    "sevenLaws": "7 Noahide Laws",
+    "joinLong": "Join Community",
+    "join": "Join",
+    "articles": "Articles",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "footer": {
+    "tagline": "Preparing humanity for a new era of peace, purpose, and Divine unity",
+    "explore": "Explore",
+    "newsletter": "Newsletter",
+    "newsletterBlurb": "Weekly inspiration delivered to your inbox.",
+    "yechi": "Long live our Master, our Teacher and our Rebbe,\nthe King Messiah, forever",
+    "rights": "© {{year}} · messiahera.com · All rights reserved"
+  },
+  "home": {
+    "seoTitle": "The King Is Ready. Is The World Ready?",
+    "seoDesc": "A dignified guide to the Redemption, the Rebbe King Messiah, and the Seven Noahide Laws. Essays and inspiration for all humanity.",
+    "heroAlt": "A dignified candlelit portrait evoking the Rebbe",
+    "heroH1Line1": "The King Is Ready.",
+    "heroH1Line2": "Is The World Ready?",
+    "tidings": "THE TIDINGS OF REDEMPTION",
+    "intro": "Messiah (the \"Anointed One\") is the visionary leader who restores the Davidic Dynasty in our modern era. He is guiding humanity toward a new age—a world liberated from conflict, illness, and want. In this era, all nations will thrive in a climate of peace, unity, and divine purpose.",
+    "joinCommunity": "Join the 7 Noahide Community",
+    "geulahDefaultEyebrow": "Visions of the Era of Redemption",
+    "geulahDefaultTitle": "Bible prophecies will come to life",
+    "blueprintH2Line1": "A Divine Blueprint for",
+    "blueprintH2Line2": "Global Transformation",
+    "blueprintBody": "As the turbulent events of our time shake the world, we must recognize that every positive action has the power to bring immense blessing and change our world for the better. This is why G-d gave the Seven Noahide Laws — the absolute moral foundation for all mankind.",
+    "noahideEyebrow": "For All Humanity",
+    "noahideH2": "The Seven Noahide Laws",
+    "startHereEyebrow": "Start Here",
+    "startHereH2": "Click to learn more",
+    "prevCard": "Show previous card",
+    "nextCard": "Show next card",
+    "latest": "Latest",
+    "fromLibrary": "From the Library",
+    "igrotEyebrow": "Letter from the Rebbe",
+    "igrotH2": "Write to the Rebbe — Igrot Kodesh",
+    "igrotBody": "For decades, the Rebbe answered hundreds of thousands of letters. Today, this living connection continues through the holy volumes of Igrot Kodesh — write your letter, place it within the pages, and receive the Rebbe's guidance and blessing.",
+    "writeToRebbe": "Write to the Rebbe",
+    "supportEyebrow": "Support the Mission",
+    "supportH2": "Light a Candle in the Darkness",
+    "supportBody": "Your generosity fuels the global effort to share the message of Messiah and the Seven Noahide Laws. Every contribution is a brick in the building of a perfected world. Together, we can tip the balance and usher in the era of eternal peace."
+  },
+  "noahide": {
+    "laws": [
+      { "title": "Belief in G-d", "short": "Acknowledge the One Creator and the source of all life.", "full": "Every person is commanded to believe in the one G-d who created Heaven and Earth. This includes recognizing G-d as the only true power and rejecting all forms of idolatry. Belief in G-d is the foundation of the entire Noahide Code and the starting point for a moral and meaningful life." },
+      { "title": "Do Not Blaspheme", "short": "Honor the sanctity of G-d's Name in speech and thought.", "full": "It is forbidden to curse or speak disrespectfully about G-d. This includes any expression that dishonors His Holy Name. Even in challenging times, one must speak of G-d with reverence. This law protects the sanctity of our relationship with the Creator and reminds us to honor Him in word and thought." },
+      { "title": "Do Not Murder", "short": "Protect the sanctity and value of every human life.", "full": "Taking the life of another is absolutely forbidden. Human life is sacred because every person is created in the Divine Image. This law not only prohibits murder but also teaches us to value life, pursue peace, and avoid causing harm to others in any form." },
+      { "title": "Do Not Steal", "short": "Respect the rights and property of others with integrity.", "full": "Noahides are commanded not to steal, cheat, or take anything without permission. This law applies to both individuals and societies. It forms the basis of trust and fairness in human interaction and ensures that everyone's rights and property are respected." },
+      { "title": "Forbidden Relationships", "short": "Uphold the moral foundation of family and relationships.", "full": "This law defines the boundaries of moral conduct. It strictly prohibits adultery, male-to-male relationships, and incestuous unions as defined by the Torah. By upholding these Divine standards, we protect the sanctity of the family unit and ensure a morally healthy and stable society." },
+      { "title": "Do Not Eat the Limb of a Living Animal", "short": "Treat all living creatures with basic compassion.", "full": "It is forbidden to eat meat taken from an animal while it is still alive. This law teaches fundamental compassion and respect for all creatures. While people are permitted to eat meat, they must never cause unnecessary cruelty to living beings." },
+      { "title": "Establish Courts of Justice", "short": "Commit to a fair legal system based on Divine justice.", "full": "Human society must create systems of justice. This includes setting up courts and appointing judges to apply these laws fairly and consistently. Through law and order, this command ensures peace, responsibility, and moral behavior across all communities and nations." }
+    ]
+  },
+  "startHere": {
+    "rebbe": { "title": "Who is the Rebbe", "desc": "The leader of our generation, the prophet of the Redemption." },
+    "moshiach": { "title": "Redemption & Messiah", "desc": "The anointed king and the dawn of a perfected world — peace, wisdom, and Divine revelation." },
+    "sevenLaws": { "title": "The 7 Noahide Laws", "desc": "The Divine moral foundation given to all of humanity." },
+    "770": { "title": "770", "desc": "The Rebbe's house — the spiritual capital of world Jewry." },
+    "read": { "title": "Read & Reflect", "desc": "Essays, stories, and weekly inspiration." }
+  },
+  "newsletter": {
+    "placeholder": "Your email address",
+    "subscribe": "Subscribe",
+    "subscribing": "Subscribing…"
+  }
+}
