@@ -248,10 +248,15 @@ const ArticleView = () => {
 
         <div className="article-image-hero mx-auto mt-10 max-w-4xl overflow-hidden shadow-elegant">
           <img
+            key={display.image}
             src={display.image}
             alt={display.title}
             width={1536}
             height={1024}
+            loading="eager"
+            decoding="async"
+            // @ts-ignore — valid HTML attribute, not yet in React types
+            fetchpriority="high"
             className="h-full w-full object-cover"
           />
         </div>
