@@ -335,6 +335,54 @@ export type Database = {
         }
         Relationships: []
       }
+      newsletter_campaigns: {
+        Row: {
+          article_ids: string[]
+          body_html: string
+          body_markdown: string
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: string
+          recipient_count: number
+          scheduled_at: string | null
+          sent_at: string | null
+          status: string
+          subject: string
+          updated_at: string
+        }
+        Insert: {
+          article_ids?: string[]
+          body_html?: string
+          body_markdown?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          recipient_count?: number
+          scheduled_at?: string | null
+          sent_at?: string | null
+          status?: string
+          subject: string
+          updated_at?: string
+        }
+        Update: {
+          article_ids?: string[]
+          body_html?: string
+          body_markdown?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          recipient_count?: number
+          scheduled_at?: string | null
+          sent_at?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       newsletter_subscribers: {
         Row: {
           created_at: string
