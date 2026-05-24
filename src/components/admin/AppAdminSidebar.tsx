@@ -54,9 +54,12 @@ export function AppAdminSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const { pathname } = useLocation();
+  const { can, isSuperAdmin } = useAuth();
 
   const isActive = (url: string, end?: boolean) =>
     end ? pathname === url : pathname === url || pathname.startsWith(url + "/");
+
+  const visibleNav = ADMIN_NAV.filter((i) => !i.perm || isSuperAdmin || can(i.perm));
 
   return (
     <Sidebar collapsible="icon">
@@ -65,7 +68,7 @@ export function AppAdminSidebar() {
           <SidebarGroupLabel>Workspace</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {ADMIN_NAV.map((item) => (
+              {visibleNav.map((item) => (
                 <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton asChild isActive={isActive(item.url, item.end)}>
                     <NavLink to={item.url} end={item.end} className="flex items-center gap-2">
