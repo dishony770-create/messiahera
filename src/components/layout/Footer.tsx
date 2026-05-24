@@ -18,7 +18,12 @@ export const Footer = () => {
       <div className="container relative py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Link to="/" aria-label="MessiahEra — home" className="inline-block">
+            <Link
+              to="/"
+              aria-label="MessiahEra — home"
+              className="inline-block"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            >
               <h3 className="shimmer-on-hover inline-block font-serif text-2xl text-gold-shine">MESSIAHERA</h3>
             </Link>
             <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-primary-foreground/75">
