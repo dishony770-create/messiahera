@@ -45,6 +45,7 @@ const AdminInbox = lazy(() => import("./pages/AdminInbox.tsx"));
 const AdminSiteContent = lazy(() => import("./pages/AdminSiteContent.tsx"));
 const AdminUsers = lazy(() => import("./pages/AdminUsers.tsx"));
 const AdminCron = lazy(() => import("./pages/AdminCron.tsx"));
+const AdminAuditLog = lazy(() => import("./pages/AdminAuditLog.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -102,6 +103,7 @@ const App = () => (
               <Route path="site-content" element={<AdminSiteContent />} />
               <Route path="users" element={<AdminUsers />} />
               <Route path="cron" element={<AdminCron />} />
+              <Route path="audit-log" element={<AdminAuditLog />} />
             </Route>
             <Route path="/community/join" element={<CommunityJoin />} />
             <Route path="*" element={<NotFound />} />

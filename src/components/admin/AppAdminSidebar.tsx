@@ -25,6 +25,7 @@ import {
   Home,
   ShieldCheck,
   Clock,
+  History,
 } from "lucide-react";
 import type { PermissionKey } from "@/hooks/use-auth";
 import { useAuth } from "@/hooks/use-auth";
@@ -51,6 +52,7 @@ export const ADMIN_NAV: NavItem[] = [
   { title: "WhatsApp", url: "/admin/whatsapp", icon: MessageCircle, perm: "whatsapp" },
   { title: "Site Content", url: "/admin/site-content", icon: Settings, perm: "site_content" },
   { title: "Users & Permissions", url: "/admin/users", icon: ShieldCheck, perm: "manage_users" },
+  { title: "Audit Log", url: "/admin/audit-log", icon: History, perm: "manage_users" },
   { title: "Cron Runs", url: "/admin/cron", icon: Clock, superOnly: true },
 ];
 
