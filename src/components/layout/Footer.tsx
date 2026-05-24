@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 
 export const Footer = () => {
+  const { t } = useTranslation("footer");
+  const { t: tn } = useTranslation("nav");
   return (
     <footer className="relative overflow-hidden border-t border-border bg-primary text-primary-foreground">
       {/* Decorative sparkle field */}
@@ -27,26 +30,26 @@ export const Footer = () => {
               <h3 className="shimmer-on-hover inline-block font-serif text-2xl text-gold-shine">MESSIAHERA</h3>
             </Link>
             <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-primary-foreground/75">
-              Preparing humanity for a new era of peace, purpose, and Divine unity
+              {t("tagline")}
             </p>
           </div>
 
           <div>
-            <h4 className="font-serif text-lg text-accent">Explore</h4>
+            <h4 className="font-serif text-lg text-accent">{t("explore")}</h4>
             <ul className="mt-3 space-y-2 font-sans text-sm">
-              <li><Link to="/the-rebbe" className="story-link hover:text-gold-shine">The Rebbe</Link></li>
-              <li><Link to="/seven-laws" className="story-link hover:text-gold-shine">7 Noahide Laws</Link></li>
-              <li><Link to="/igrot-kodesh" className="story-link hover:text-gold-shine">Igrot Kodesh</Link></li>
-              <li><Link to="/articles" className="story-link hover:text-gold-shine">Articles</Link></li>
-              <li><Link to="/contact" className="story-link hover:text-gold-shine">Contact</Link></li>
-              <li><Link to="/donate" className="story-link hover:text-gold-shine">Donate</Link></li>
+              <li><Link to="/the-rebbe" className="story-link hover:text-gold-shine">{tn("theRebbe")}</Link></li>
+              <li><Link to="/seven-laws" className="story-link hover:text-gold-shine">{tn("sevenLaws")}</Link></li>
+              <li><Link to="/igrot-kodesh" className="story-link hover:text-gold-shine">{tn("igrot")}</Link></li>
+              <li><Link to="/articles" className="story-link hover:text-gold-shine">{tn("articles")}</Link></li>
+              <li><Link to="/contact" className="story-link hover:text-gold-shine">{tn("contact")}</Link></li>
+              <li><Link to="/donate" className="story-link hover:text-gold-shine">{useTranslation("common").t("donate")}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-serif text-lg text-accent">Newsletter</h4>
+            <h4 className="font-serif text-lg text-accent">{t("newsletter")}</h4>
             <p className="mt-3 font-sans text-xs text-primary-foreground/70">
-              Weekly inspiration delivered to your inbox.
+              {t("newsletterBlurb")}
             </p>
             <div className="mt-3">
               <NewsletterSignup variant="footer" />
@@ -59,13 +62,11 @@ export const Footer = () => {
           <span className="px-4 text-sm text-gold-shine">◆</span>
           <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich))] to-transparent" />
         </div>
-        <p className="mt-8 text-center font-serif text-base italic leading-relaxed text-accent md:text-lg">
-          Long live our Master, our Teacher and our Rebbe,
-          <br />
-          the King Messiah, forever
+        <p className="mt-8 whitespace-pre-line text-center font-serif text-base italic leading-relaxed text-accent md:text-lg">
+          {t("yechi")}
         </p>
         <p className="mt-6 text-center font-sans text-xs uppercase tracking-[0.3em] text-primary-foreground/60">
-          © {new Date().getFullYear()} · messiahera.com · All rights reserved
+          {t("rights", { year: new Date().getFullYear() })}
         </p>
       </div>
     </footer>

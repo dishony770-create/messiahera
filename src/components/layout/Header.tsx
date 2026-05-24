@@ -1,28 +1,33 @@
 import { Link, NavLink } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-
-const nav = [
-  { to: "/", label: "Home", shortLabel: "Home" },
-  { to: "/the-rebbe", label: "The Rebbe", shortLabel: "The Rebbe" },
-  { to: "/moshiach", label: "Redemption & Messiah", shortLabel: "Messiah" },
-  { to: "/770", label: "770", shortLabel: "770" },
-  { to: "/igrot-kodesh", label: "Letter from the Rebbe", shortLabel: "Igrot Kodesh" },
-  { to: "/seven-laws", label: "7 Noahide Laws", shortLabel: "7 Noahide Laws" },
-  { to: "/community/join", label: "Join Community", shortLabel: "Join" },
-  { to: "/articles", label: "Articles", shortLabel: "Articles" },
-  { to: "/about", label: "About", shortLabel: "About" },
-  { to: "/contact", label: "Contact", shortLabel: "Contact" },
-];
+import { LanguageToggle } from "@/components/LanguageToggle";
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
+  const { t } = useTranslation("nav");
+  const { t: tc } = useTranslation("common");
+
+  const nav = [
+    { to: "/", label: t("home"), shortLabel: t("home") },
+    { to: "/the-rebbe", label: t("theRebbe"), shortLabel: t("theRebbe") },
+    { to: "/moshiach", label: t("moshiachLong"), shortLabel: t("moshiach") },
+    { to: "/770", label: t("770"), shortLabel: t("770") },
+    { to: "/igrot-kodesh", label: t("igrotLong"), shortLabel: t("igrot") },
+    { to: "/seven-laws", label: t("sevenLaws"), shortLabel: t("sevenLaws") },
+    { to: "/community/join", label: t("joinLong"), shortLabel: t("join") },
+    { to: "/articles", label: t("articles"), shortLabel: t("articles") },
+    { to: "/about", label: t("about"), shortLabel: t("about") },
+    { to: "/contact", label: t("contact"), shortLabel: t("contact") },
+  ];
+
   return (
     <Collapsible asChild open={open} onOpenChange={setOpen}>
       <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
@@ -63,37 +68,41 @@ export const Header = () => {
                 {n.shortLabel}
               </NavLink>
             ))}
+            <LanguageToggle />
             <Button
               asChild
               className="btn-royal border-0 px-3 font-sans text-xs uppercase tracking-wider hover:text-burgundy-foreground 2xl:px-4 2xl:text-sm 2xl:tracking-widest"
             >
-              <Link to="/donate">Donate</Link>
+              <Link to="/donate">{tc("donate")}</Link>
             </Button>
           </nav>
 
-          <CollapsibleTrigger asChild>
-            <button
-              type="button"
-              className="rounded-sm p-2 text-foreground/80 transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:hidden"
-              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-              aria-controls="mobile-nav"
-            >
-              <span className="relative block h-6 w-6">
-                <Menu
-                  className={`absolute inset-0 h-6 w-6 transition-all duration-300 ${
-                    open ? "rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"
-                  }`}
-                  aria-hidden="true"
-                />
-                <X
-                  className={`absolute inset-0 h-6 w-6 transition-all duration-300 ${
-                    open ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-75 opacity-0"
-                  }`}
-                  aria-hidden="true"
-                />
-              </span>
-            </button>
-          </CollapsibleTrigger>
+          <div className="flex items-center gap-1 xl:hidden">
+            <LanguageToggle />
+            <CollapsibleTrigger asChild>
+              <button
+                type="button"
+                className="rounded-sm p-2 text-foreground/80 transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+                aria-controls="mobile-nav"
+              >
+                <span className="relative block h-6 w-6">
+                  <Menu
+                    className={`absolute inset-0 h-6 w-6 transition-all duration-300 ${
+                      open ? "rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <X
+                    className={`absolute inset-0 h-6 w-6 transition-all duration-300 ${
+                      open ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-75 opacity-0"
+                    }`}
+                    aria-hidden="true"
+                  />
+                </span>
+              </button>
+            </CollapsibleTrigger>
+          </div>
         </div>
 
         <CollapsibleContent
@@ -123,7 +132,7 @@ export const Header = () => {
               style={{ animationDelay: `${nav.length * 40}ms`, animationFillMode: "both" }}
             >
               <Link to="/donate" onClick={() => setOpen(false)}>
-                Donate
+                {tc("donate")}
               </Link>
             </Button>
           </nav>
