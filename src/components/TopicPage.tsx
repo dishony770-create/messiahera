@@ -81,7 +81,7 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlu
       />
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-3xl text-center" data-reveal>
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">{eyebrow}</p>
+          {eyebrow && <p className="text-xs uppercase tracking-[0.4em] text-accent">{eyebrow}</p>}
           <h1 className="mt-4 animate-bloom-in font-serif text-5xl md:text-7xl">{title}</h1>
           {subtitle && (
             <p className="mt-2 font-serif text-2xl italic text-burgundy">{subtitle}</p>
