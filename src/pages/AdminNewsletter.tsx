@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Send, Clock, Save, Trash2, Loader2 } from "lucide-react";
 import { Markdown } from "@/components/Markdown";
+import { CampaignHistoryRow } from "@/components/admin/CampaignHistoryRow";
 
 type Campaign = {
   id: string;
