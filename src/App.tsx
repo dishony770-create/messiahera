@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { HtmlLangSync } from "./components/HtmlLangSync";
+import { PageViewTracker } from "./components/PageViewTracker";
 
 import { NewsletterPopup } from "./components/NewsletterPopup";
 
