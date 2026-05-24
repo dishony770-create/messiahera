@@ -200,22 +200,22 @@ const Index = () => {
       <section className="bg-gradient-parchment py-20 md:py-28">
         <div className="container">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">For All Humanity</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">The Seven Noahide Laws</h2>
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("noahideEyebrow")}</p>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("noahideH2")}</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
           <div className="mx-auto mt-10 max-w-6xl md:mt-12">
             <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-4">
               {noahideLaws.slice(0, 4).map((l, i) => (
-                <button key={l.num} onClick={() => setOpenLaw(i)} className="group text-left">
+                <button key={i} onClick={() => setOpenLaw(i)} className="group text-left">
                   <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
 
-                    <span className="font-serif text-5xl text-accent">{l.num}</span>
+                    <span className="font-serif text-5xl text-accent">{i + 1}</span>
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
                     <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                      Read more <ArrowRight className="h-3 w-3" />
+                      {tc("readMore")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
                   </Card>
                 </button>
@@ -223,13 +223,13 @@ const Index = () => {
             </div>
             <div className="mt-4 md:mt-6 grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-3 md:mx-auto md:max-w-[75%]">
               {noahideLaws.slice(4).map((l, i) => (
-                <button key={l.num} onClick={() => setOpenLaw(i + 4)} className="group text-left">
+                <button key={i + 4} onClick={() => setOpenLaw(i + 4)} className="group text-left">
                   <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
-                    <span className="font-serif text-5xl text-accent">{l.num}</span>
+                    <span className="font-serif text-5xl text-accent">{i + 5}</span>
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
                     <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                      Read more <ArrowRight className="h-3 w-3" />
+                      {tc("readMore")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
                   </Card>
                 </button>
@@ -244,7 +244,7 @@ const Index = () => {
           {active && (
             <>
               <DialogHeader>
-                <p className="font-serif text-4xl text-accent">{active.num}</p>
+                <p className="font-serif text-4xl text-accent">{(openLaw ?? 0) + 1}</p>
                 <DialogTitle className="font-serif text-3xl text-primary">{active.title}</DialogTitle>
                 <DialogDescription className="pt-4 font-serif text-base leading-relaxed text-foreground/80">
                   {active.full}
@@ -256,8 +256,8 @@ const Index = () => {
                   onClick={() => setOpenLaw(null)}
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-accent hover:text-accent/80"
                 >
-                  Read full
-                  <ArrowRight className="h-4 w-4" />
+                  {tc("readFull")}
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </Link>
               </div>
             </>
@@ -268,10 +268,11 @@ const Index = () => {
       <section className="bg-gradient-parchment py-20 md:py-28">
         <div className="container">
           <div className="text-center">
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Start Here</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">Click to learn more</h2>
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("startHereEyebrow")}</p>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("startHereH2")}</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
+
 
           <div className="relative mt-12 overflow-hidden" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             <div
