@@ -101,6 +101,7 @@ const App = () => (
               <Route path="whatsapp" element={<AdminWhatsApp />} />
               <Route path="site-content" element={<AdminSiteContent />} />
               <Route path="users" element={<AdminUsers />} />
+              <Route path="cron" element={<AdminCron />} />
             </Route>
             <Route path="/community/join" element={<CommunityJoin />} />
             <Route path="*" element={<NotFound />} />
