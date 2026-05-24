@@ -78,6 +78,7 @@ const EXCLUDED_PATHS: Record<string, string> = {
   "whatsapp": "admin (nested under /admin)",
   "site-content": "admin (nested under /admin)",
   "users": "admin (nested under /admin)",
+  "cron": "admin (nested under /admin)",
   "*": "404 catch-all",
 };
 
