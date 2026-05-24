@@ -35,6 +35,7 @@ type NavItem = {
   icon: typeof LayoutDashboard;
   end?: boolean;
   perm?: PermissionKey; // undefined = always visible to any admin
+  superOnly?: boolean;
 };
 
 export const ADMIN_NAV: NavItem[] = [
@@ -50,6 +51,7 @@ export const ADMIN_NAV: NavItem[] = [
   { title: "WhatsApp", url: "/admin/whatsapp", icon: MessageCircle, perm: "whatsapp" },
   { title: "Site Content", url: "/admin/site-content", icon: Settings, perm: "site_content" },
   { title: "Users & Permissions", url: "/admin/users", icon: ShieldCheck, perm: "manage_users" },
+  { title: "Cron Runs", url: "/admin/cron", icon: Clock, superOnly: true },
 ];
 
 export function AppAdminSidebar() {
