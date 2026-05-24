@@ -24,6 +24,10 @@ const ArticleView = () => {
 
   useEffect(() => {
     let active = true;
+    // Reset state immediately so we never render a previous article's content (image, title, etc.)
+    // while the new article is being fetched.
+    setCmsArticle(null);
+    setLoaded(false);
     supabase
       .from("cms_articles")
       .select("*")
