@@ -25,19 +25,6 @@ function generateToken(): string {
     .join('')
 }
 
-// Auth: this function may only be called server-to-server with the service role
-// key. Anon callers (browser/public) must be rejected — even though verify_jwt=true
-// will let any anon JWT through, sending arbitrary template emails is privileged.
-function parseJwtRole(token: string): string | null {
-  try {
-    const payload = token.split('.')[1]
-    const json = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')))
-    return typeof json.role === 'string' ? json.role : null
-  } catch {
-    return null
-  }
-}
-
 Deno.serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
@@ -47,15 +34,32 @@ Deno.serve(async (req) => {
   const authHeader = req.headers.get('Authorization') ?? ''
   const token = authHeader.replace(/^Bearer\s+/i, '')
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
-  const isServiceRole =
-    (token && token === serviceKey) ||
-    parseJwtRole(token) === 'service_role'
+
+  // Auth: this function may only be called server-to-server with the service role
+  // key (or a properly-signed JWT carrying the service_role claim). We verify the
+  // JWT signature via getClaims() — never decode the payload without verification.
+  let isServiceRole = Boolean(token) && token === serviceKey
+  if (!isServiceRole && token) {
+    try {
+      const verifier = createClient(
+        Deno.env.get('SUPABASE_URL') ?? '',
+        serviceKey,
+      )
+      const { data, error } = await verifier.auth.getClaims(token)
+      if (!error && data?.claims?.role === 'service_role') {
+        isServiceRole = true
+      }
+    } catch (_e) {
+      // fall through to forbidden
+    }
+  }
   if (!isServiceRole) {
     return new Response(JSON.stringify({ error: 'Forbidden' }), {
       status: 403,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
+
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')
   const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
