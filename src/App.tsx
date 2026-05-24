@@ -45,6 +45,7 @@ const AdminInbox = lazy(() => import("./pages/AdminInbox.tsx"));
 const AdminSiteContent = lazy(() => import("./pages/AdminSiteContent.tsx"));
 const AdminUsers = lazy(() => import("./pages/AdminUsers.tsx"));
 const AdminCron = lazy(() => import("./pages/AdminCron.tsx"));
+const AdminAuditLog = lazy(() => import("./pages/AdminAuditLog.tsx"));
 
 const queryClient = new QueryClient();
 
