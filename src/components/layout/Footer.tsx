@@ -5,6 +5,7 @@ import { NewsletterSignup } from "@/components/NewsletterSignup";
 export const Footer = () => {
   const { t } = useTranslation("footer");
   const { t: tn } = useTranslation("nav");
+  const { t: tc } = useTranslation("common");
   return (
     <footer className="relative overflow-hidden border-t border-border bg-primary text-primary-foreground">
       {/* Decorative sparkle field */}
@@ -42,7 +43,7 @@ export const Footer = () => {
               <li><Link to="/igrot-kodesh" className="story-link hover:text-gold-shine">{tn("igrot")}</Link></li>
               <li><Link to="/articles" className="story-link hover:text-gold-shine">{tn("articles")}</Link></li>
               <li><Link to="/contact" className="story-link hover:text-gold-shine">{tn("contact")}</Link></li>
-              <li><Link to="/donate" className="story-link hover:text-gold-shine">{useTranslation("common").t("donate")}</Link></li>
+              <li><Link to="/donate" className="story-link hover:text-gold-shine">{tc("donate")}</Link></li>
             </ul>
           </div>
 
