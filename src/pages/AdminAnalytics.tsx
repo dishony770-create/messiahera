@@ -17,6 +17,7 @@ import {
   Legend,
 } from "recharts";
 import { Eye, Heart, Mail, Users, Share2, ExternalLink } from "lucide-react";
+import { SiteTrafficSection } from "@/components/admin/SiteTrafficSection";
 
 type ArticleRow = {
   slug: string;
