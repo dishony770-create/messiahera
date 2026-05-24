@@ -104,45 +104,12 @@ const AdminViews = () => {
   return (
     <>
       <Seo title="Admin — Article Views" description="Manage article view counts" noindex />
-      <section className="container py-16">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
-            <h1 className="mt-2 font-serif text-4xl md:text-5xl">Article Views</h1>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button asChild variant="outline">
-              <Link to="/admin/articles">Articles</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/donations">Donations</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/inbox">Inbox</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/contacts">Contacts</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/community">בני נח</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/newsletter">Newsletter</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/whatsapp">WhatsApp</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/site-content">Site Content</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/articles">View Articles</Link>
-            </Button>
-            <Button onClick={signOut} variant="outline">
-              Sign out
-            </Button>
-          </div>
+      <section className="container py-10">
+        <div>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
+          <h1 className="mt-2 font-serif text-4xl md:text-5xl">Article Views</h1>
         </div>
+
 
         <div className="mt-10 overflow-x-auto rounded-md border border-border">
           <table className="w-full font-sans text-sm">
