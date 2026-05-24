@@ -89,7 +89,7 @@ const HOME_ARTICLES_MAX_LOADS = 5;
 
 const Index = () => {
   const [openLaw, setOpenLaw] = useState<number | null>(null);
-  const [blueprintExpanded, setBlueprintExpanded] = useState(false);
+  
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
   const { all: allArticles } = useAllArticles();
   const isMobile = useIsMobile();
@@ -221,16 +221,9 @@ const Index = () => {
             A Divine Blueprint for<br />Global Transformation
           </h2>
           <div className="gold-divider mx-auto my-6 w-24" />
-          <p className={`font-serif text-lg leading-relaxed text-foreground/80 md:text-xl ${blueprintExpanded ? "" : "line-clamp-2"}`}>
+          <p className="font-serif text-lg leading-relaxed text-foreground/80 md:text-xl">
             As the turbulent events of our time shake the world, we must recognize that every positive action has the power to bring immense blessing and change our world for the better. This is why G-d gave the Seven Noahide Laws — the absolute moral foundation for all mankind.
           </p>
-          <button
-            type="button"
-            onClick={() => setBlueprintExpanded((v) => !v)}
-            className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors hover:text-accent"
-          >
-            {blueprintExpanded ? "Read less" : "Read more"} <ArrowRight className="h-3 w-3" />
-          </button>
         </div>
       </section>
 
