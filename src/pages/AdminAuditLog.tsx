@@ -191,7 +191,7 @@ const AdminAuditLog = () => {
                     </td>
                   </tr>
                   {isOpen && (
-                    <tr key={r.id + "-d"} className="border-t bg-muted/20">
+                    <tr className="border-t bg-muted/20">
                       <td />
                       <td colSpan={5} className="p-3">
                         <pre className="text-xs whitespace-pre-wrap break-words max-h-96 overflow-auto bg-background border rounded p-3">
@@ -200,7 +200,7 @@ const AdminAuditLog = () => {
                       </td>
                     </tr>
                   )}
-                </>
+                </Fragment>
               );
             })}
             {filtered.length === 0 && !busy && (
