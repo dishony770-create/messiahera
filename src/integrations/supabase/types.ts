@@ -649,6 +649,19 @@ export type Database = {
         Returns: number
       }
       get_community_members_count: { Args: never; Returns: number }
+      get_cron_job_runs: {
+        Args: { _limit?: number }
+        Returns: {
+          duration_ms: number
+          end_time: string
+          jobid: number
+          jobname: string
+          return_message: string
+          schedule: string
+          start_time: string
+          status: string
+        }[]
+      }
       has_permission: {
         Args: { _key: string; _user_id: string }
         Returns: boolean
