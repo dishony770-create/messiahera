@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,7 +16,7 @@ type Row = {
   liveViews: number;
 };
 
-const Admin = () => {
+const AdminViews = () => {
   const navigate = useNavigate();
   const { user, isAdmin, emailVerified, loading } = useAuth();
   const [rows, setRows] = useState<Row[]>([]);
@@ -75,11 +74,11 @@ const Admin = () => {
 
   if (loading) {
     return (
-      <Layout>
+      <>
         <section className="container py-32 text-center font-sans text-sm text-muted-foreground">
           Loading…
         </section>
-      </Layout>
+      </>
     );
   }
 
@@ -87,7 +86,7 @@ const Admin = () => {
 
   if (!isAdmin) {
     return (
-      <Layout>
+      <>
         <Seo title="Admin" description="Admin dashboard" noindex />
         <section className="container py-24 text-center">
           <h1 className="font-serif text-4xl">Access denied</h1>
@@ -98,12 +97,12 @@ const Admin = () => {
             Sign out
           </Button>
         </section>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout>
+    <>
       <Seo title="Admin — Article Views" description="Manage article view counts" noindex />
       <section className="container py-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -211,8 +210,8 @@ const Admin = () => {
           exists yet for sorting.
         </p>
       </section>
-    </Layout>
+    </>
   );
 };
 
-export default Admin;
+export default AdminViews;
