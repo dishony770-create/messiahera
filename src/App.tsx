@@ -103,6 +103,7 @@ const App = () => (
               <Route path="site-content" element={<AdminSiteContent />} />
               <Route path="users" element={<AdminUsers />} />
               <Route path="cron" element={<AdminCron />} />
+              <Route path="audit-log" element={<AdminAuditLog />} />
             </Route>
             <Route path="/community/join" element={<CommunityJoin />} />
             <Route path="*" element={<NotFound />} />
