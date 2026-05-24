@@ -63,7 +63,10 @@ export function AppAdminSidebar() {
   const isActive = (url: string, end?: boolean) =>
     end ? pathname === url : pathname === url || pathname.startsWith(url + "/");
 
-  const visibleNav = ADMIN_NAV.filter((i) => !i.perm || isSuperAdmin || can(i.perm));
+  const visibleNav = ADMIN_NAV.filter((i) => {
+    if (i.superOnly) return isSuperAdmin;
+    return !i.perm || isSuperAdmin || can(i.perm);
+  });
 
   return (
     <Sidebar collapsible="icon">
