@@ -121,6 +121,16 @@ async function fetchCmsArticles(): Promise<{ slug: string; updated_at: string }[
   }
 }
 
+const noahideLessonSlugs = [
+  "belief-in-god",
+  "respect-god",
+  "respect-life",
+  "respect-property",
+  "respect-family",
+  "respect-creatures",
+  "judicial-system",
+];
+
 const dynamicSources: DynamicSource[] = [
   {
     pattern: "/articles/:id",
@@ -143,6 +153,15 @@ const dynamicSources: DynamicSource[] = [
           })),
       ];
     },
+  },
+  {
+    pattern: "/seven-laws/:slug",
+    resolve: async () =>
+      noahideLessonSlugs.map((slug) => ({
+        path: `/seven-laws/${slug}`,
+        changefreq: "monthly" as const,
+        priority: "0.8",
+      })),
   },
 ];
 
