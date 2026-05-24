@@ -51,6 +51,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/contact", changefreq: "yearly", priority: "0.6" },
   { path: "/donate", changefreq: "yearly", priority: "0.6" },
   { path: "/community/join", changefreq: "monthly", priority: "0.7" },
+  { path: "/join", changefreq: "monthly", priority: "0.9" },
 ];
 
 // Routes intentionally not indexed. Each entry documents *why* so future
