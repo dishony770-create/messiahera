@@ -291,7 +291,7 @@ const Index = () => {
                       <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
                       <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
                       <span className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                        Read more <ArrowRight className="h-4 w-4" />
+                        {tc("readMore")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                       </span>
                     </Card>
                   </Link>
@@ -306,7 +306,7 @@ const Index = () => {
               type="button"
               onClick={retreat}
               disabled={startIdx === 0}
-              aria-label="Show previous card"
+              aria-label={t("prevCard")}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
             >
               <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
@@ -315,7 +315,7 @@ const Index = () => {
               type="button"
               onClick={advance}
               disabled={startIdx >= maxIdx}
-              aria-label="Show next card"
+              aria-label={t("nextCard")}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
             >
               <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
@@ -328,8 +328,8 @@ const Index = () => {
       {/* Featured articles */}
       <section className="container py-20 md:py-28">
         <div className="flex flex-col items-center text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">Latest</p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">From the Library</h2>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("latest")}</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("fromLibrary")}</h2>
           <div className="gold-divider mt-6 w-24" />
         </div>
 
@@ -351,7 +351,7 @@ const Index = () => {
                 <h3 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">{a.title}</h3>
                 <p className="mt-2 font-sans text-sm text-muted-foreground">{a.excerpt}</p>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary group-hover:text-accent">
-                  Read <ArrowRight className="h-4 w-4" />
+                  {tc("read")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </span>
               </article>
             </Link>
@@ -366,11 +366,11 @@ const Index = () => {
               onClick={() => setLoadCount((c) => c + 1)}
               className="border-accent text-primary hover:bg-accent hover:text-accent-foreground"
             >
-              Show more
+              {tc("showMore")}
             </Button>
           )}
           <Button asChild variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-            <Link to="/articles">View All Articles</Link>
+            <Link to="/articles">{tc("viewAll")}</Link>
           </Button>
         </div>
       </section>
@@ -379,21 +379,19 @@ const Index = () => {
       {/* Igrot Kodesh */}
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">Letter from the Rebbe</p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">Write to the Rebbe — Igrot Kodesh</h2>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("igrotEyebrow")}</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("igrotH2")}</h2>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-            For decades, the Rebbe answered hundreds of thousands of letters. Today, this living
-            connection continues through the holy volumes of <em>Igrot Kodesh</em> — write your
-            letter, place it within the pages, and receive the Rebbe's guidance and blessing.
+            {t("igrotBody")}
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-              <Link to="/igrot-kodesh">Learn More</Link>
+              <Link to="/igrot-kodesh">{tc("learnMore")}</Link>
             </Button>
             <Button asChild size="lg" className="btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground">
               <a href="https://www.igrot.com/english/" target="_blank" rel="noopener noreferrer">
-                Write to the Rebbe
+                {t("writeToRebbe")}
               </a>
             </Button>
           </div>
