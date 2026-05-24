@@ -89,7 +89,7 @@ const HOME_ARTICLES_MAX_LOADS = 5;
 
 const Index = () => {
   const [openLaw, setOpenLaw] = useState<number | null>(null);
-  const [blueprintExpanded, setBlueprintExpanded] = useState(false);
+  
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
   const { all: allArticles } = useAllArticles();
   const isMobile = useIsMobile();
