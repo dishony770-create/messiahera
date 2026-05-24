@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -54,21 +53,21 @@ const AdminSiteContent = () => {
     toast({ title: "Saved", description: "Home page video updated." });
   };
 
-  if (loading) return <Layout><section className="container py-32 text-center text-sm text-muted-foreground">Loading…</section></Layout>;
+  if (loading) return <><section className="container py-32 text-center text-sm text-muted-foreground">Loading…</section></>;
   if (!user) return null;
   if (!isAdmin) {
     return (
-      <Layout>
+      <>
         <Seo title="Admin" description="Admin" noindex />
         <section className="container py-24 text-center">
           <h1 className="font-serif text-4xl">Access denied</h1>
         </section>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout>
+    <>
       <Seo title="Admin — Site Content" description="Manage editable site content" noindex />
       <section className="container py-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -128,7 +127,7 @@ const AdminSiteContent = () => {
           )}
         </Card>
       </section>
-    </Layout>
+    </>
   );
 };
 

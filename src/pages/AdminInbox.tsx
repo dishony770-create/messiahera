@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -157,27 +156,27 @@ const AdminInbox = () => {
 
   if (authLoading || loading) {
     return (
-      <Layout>
+      <>
         <section className="container py-24 text-center">
           <Loader2 className="mx-auto h-6 w-6 animate-spin text-accent" />
         </section>
-      </Layout>
+      </>
     );
   }
 
   if (!isAdmin) {
     return (
-      <Layout>
+      <>
         <Seo title="Admin — Inbox" description="Submissions inbox" noindex />
         <section className="container py-24 text-center">
           <h1 className="font-serif text-4xl">Access denied</h1>
         </section>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout>
+    <>
       <Seo title="Admin — Inbox" description="All submissions" noindex />
       <section className="container py-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -318,7 +317,7 @@ const AdminInbox = () => {
           )}
         </div>
       </section>
-    </Layout>
+    </>
   );
 };
 

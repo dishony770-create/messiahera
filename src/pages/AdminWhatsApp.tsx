@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -148,9 +147,9 @@ const AdminWhatsApp = () => {
 
   if (loading) {
     return (
-      <Layout>
+      <>
         <section className="container py-32 text-center font-sans text-sm text-muted-foreground">Loading…</section>
-      </Layout>
+      </>
     );
   }
 
@@ -158,17 +157,17 @@ const AdminWhatsApp = () => {
 
   if (!isAdmin) {
     return (
-      <Layout>
+      <>
         <Seo title="Admin — WhatsApp" description="Admin WhatsApp" noindex />
         <section className="container py-24 text-center">
           <h1 className="font-serif text-4xl">Access denied</h1>
         </section>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout>
+    <>
       <Seo title="Admin — WhatsApp" description="WhatsApp conversations" noindex />
       <section className="container py-10">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -281,7 +280,7 @@ const AdminWhatsApp = () => {
           </div>
         </div>
       </section>
-    </Layout>
+    </>
   );
 };
 

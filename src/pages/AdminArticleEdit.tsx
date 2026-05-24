@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 const MAX_INLINE_IMAGES = 5;
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -190,20 +189,20 @@ const AdminArticleEdit = () => {
     navigate("/admin/articles");
   };
 
-  if (loading) return <Layout><section className="container py-32 text-center text-sm">Loading…</section></Layout>;
+  if (loading) return <><section className="container py-32 text-center text-sm">Loading…</section></>;
   if (!user) return null;
   if (!isAdmin) {
     return (
-      <Layout>
+      <>
         <section className="container py-24 text-center">
           <h1 className="font-serif text-4xl">Access denied</h1>
         </section>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout>
+    <>
       <Seo title={isNew ? "New article" : "Edit article"} description="Article editor" noindex />
       <section className="container py-12">
         <div className="flex items-center justify-between gap-4">
@@ -583,7 +582,7 @@ const AdminArticleEdit = () => {
           </aside>
         </form>
       </section>
-    </Layout>
+    </>
   );
 };
 

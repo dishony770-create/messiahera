@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -77,16 +76,16 @@ const AdminArticles = () => {
     load();
   };
 
-  if (loading) return <Layout><section className="container py-32 text-center text-sm">Loading…</section></Layout>;
+  if (loading) return <><section className="container py-32 text-center text-sm">Loading…</section></>;
   if (!user) return null;
   if (!isAdmin) {
     return (
-      <Layout>
+      <>
         <Seo title="Admin" description="Admin" noindex />
         <section className="container py-24 text-center">
           <h1 className="font-serif text-4xl">Access denied</h1>
         </section>
-      </Layout>
+      </>
     );
   }
 
@@ -100,7 +99,7 @@ const AdminArticles = () => {
   });
 
   return (
-    <Layout>
+    <>
       <Seo title="Admin — Articles" description="Manage articles" noindex />
       <section className="container py-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -249,7 +248,7 @@ const AdminArticles = () => {
           Only <strong>Published</strong> articles appear on the public site.
         </p>
       </section>
-    </Layout>
+    </>
   );
 };
 

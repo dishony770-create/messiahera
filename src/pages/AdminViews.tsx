@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,7 +16,7 @@ type Row = {
   liveViews: number;
 };
 
-const Admin = () => {
+const AdminViews = () => {
   const navigate = useNavigate();
   const { user, isAdmin, emailVerified, loading } = useAuth();
   const [rows, setRows] = useState<Row[]>([]);
@@ -75,11 +74,11 @@ const Admin = () => {
 
   if (loading) {
     return (
-      <Layout>
+      <>
         <section className="container py-32 text-center font-sans text-sm text-muted-foreground">
           Loading…
         </section>
-      </Layout>
+      </>
     );
   }
 
@@ -87,7 +86,7 @@ const Admin = () => {
 
   if (!isAdmin) {
     return (
-      <Layout>
+      <>
         <Seo title="Admin" description="Admin dashboard" noindex />
         <section className="container py-24 text-center">
           <h1 className="font-serif text-4xl">Access denied</h1>
@@ -98,52 +97,19 @@ const Admin = () => {
             Sign out
           </Button>
         </section>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout>
+    <>
       <Seo title="Admin — Article Views" description="Manage article view counts" noindex />
-      <section className="container py-16">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
-            <h1 className="mt-2 font-serif text-4xl md:text-5xl">Article Views</h1>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button asChild variant="outline">
-              <Link to="/admin/articles">Articles</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/donations">Donations</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/inbox">Inbox</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/contacts">Contacts</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/community">בני נח</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/newsletter">Newsletter</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/whatsapp">WhatsApp</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/admin/site-content">Site Content</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/articles">View Articles</Link>
-            </Button>
-            <Button onClick={signOut} variant="outline">
-              Sign out
-            </Button>
-          </div>
+      <section className="container py-10">
+        <div>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
+          <h1 className="mt-2 font-serif text-4xl md:text-5xl">Article Views</h1>
         </div>
+
 
         <div className="mt-10 overflow-x-auto rounded-md border border-border">
           <table className="w-full font-sans text-sm">
@@ -211,8 +177,8 @@ const Admin = () => {
           exists yet for sorting.
         </p>
       </section>
-    </Layout>
+    </>
   );
 };
 
-export default Admin;
+export default AdminViews;

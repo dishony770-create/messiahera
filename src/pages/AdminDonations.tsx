@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import {
@@ -111,9 +110,9 @@ const AdminDonations = () => {
 
   if (loading) {
     return (
-      <Layout>
+      <>
         <section className="container py-32 text-center font-sans text-sm text-muted-foreground">Loading…</section>
-      </Layout>
+      </>
     );
   }
 
@@ -121,17 +120,17 @@ const AdminDonations = () => {
 
   if (!isAdmin) {
     return (
-      <Layout>
+      <>
         <Seo title="Admin — Donations" description="Donations dashboard" noindex />
         <section className="container py-24 text-center">
           <h1 className="font-serif text-4xl">Access denied</h1>
         </section>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout>
+    <>
       <Seo title="Admin — Donations" description="Donations dashboard" noindex />
       <section className="container py-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -257,7 +256,7 @@ const AdminDonations = () => {
           </table>
         </div>
       </section>
-    </Layout>
+    </>
   );
 };
 
