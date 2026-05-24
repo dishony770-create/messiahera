@@ -187,7 +187,7 @@ export function CampaignHistoryRow({
           </DialogHeader>
           <div className="prose prose-sm max-w-none dark:prose-invert">
             {campaign.body_markdown ? (
-              <Markdown>{campaign.body_markdown}</Markdown>
+              <Markdown source={campaign.body_markdown} />
             ) : (
               <p className="text-sm text-muted-foreground italic">No intro body — articles only.</p>
             )}
