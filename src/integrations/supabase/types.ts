@@ -500,6 +500,39 @@ export type Database = {
         }
         Relationships: []
       }
+      page_views: {
+        Row: {
+          created_at: string
+          device: string | null
+          id: string
+          language: string | null
+          path: string
+          referrer_host: string | null
+          session_id: string
+          timezone: string | null
+        }
+        Insert: {
+          created_at?: string
+          device?: string | null
+          id?: string
+          language?: string | null
+          path: string
+          referrer_host?: string | null
+          session_id: string
+          timezone?: string | null
+        }
+        Update: {
+          created_at?: string
+          device?: string | null
+          id?: string
+          language?: string | null
+          path?: string
+          referrer_host?: string | null
+          session_id?: string
+          timezone?: string | null
+        }
+        Relationships: []
+      }
       share_events: {
         Row: {
           channel: string
