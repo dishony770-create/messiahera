@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { HtmlLangSync } from "./components/HtmlLangSync";
 
 import { NewsletterPopup } from "./components/NewsletterPopup";
 
@@ -58,7 +59,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        
+        <HtmlLangSync />
         <ScrollToTop />
         <NewsletterPopup />
         <Suspense fallback={<RouteFallback />}>
