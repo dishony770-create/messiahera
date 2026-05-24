@@ -1,23 +1,20 @@
-## הבעיה
+## מטרה
+לאפשר יצירת חשבון חדש **רק** דרך קישור הזמנה במייל. הרשמה ציבורית תיחסם הן ב-UI והן ברמת ה-API של Supabase Auth.
 
-כשמזמינים עורך אדמין חדש:
-1. הפונקציה `admin-invite-user` קוראת ל-`inviteUserByEmail` עם `redirectTo: ${origin}/auth`.
-2. הקישור מהמייל פותח את `/auth`, שמציג טופס Sign-in רגיל ולא מטפל ב-`#access_token=...&type=invite` שב-hash.
-3. המשתמש לא מקבל מסך "קבע סיסמה" מההזמנה. הוא הולך ל"Forgot password" או נשאר ב-Sign-in, ואז מקבל **"Invalid login credentials"** — כי המייל עדיין לא אומת (הטוקן מההזמנה לא נוצל לאישור) ו/או לא נקבעה סיסמה.
+## שינויים
 
-## התיקון
+### 1. חסימת signup ברמת Supabase Auth
+- להפעיל `disable_signup: true` ב-Supabase Auth.
+- אפקט: כל קריאה ל-`supabase.auth.signUp` מהדפדפן (גם אם מישהו מנסה ידנית) תידחה.
+- הזמנות אדמין דרך `inviteUserByEmail` ימשיכו לעבוד — הן עוקפות את הדגל הזה (נעשות עם service role).
 
-### 1. הפניית ההזמנה ישירות למסך קביעת סיסמה
-- ב-`supabase/functions/admin-invite-user/index.ts`: לשנות `redirectTo` מ-`${origin}/auth` ל-`${origin}/reset-password`.
-- כך לחיצה על הקישור מהמייל פותחת את `/reset-password` עם session פעיל (זה גם מאשר את המייל אוטומטית).
+### 2. הסרת טופס Sign-up מ-`/auth`
+- ב-`src/pages/Auth.tsx`: להסיר את מצב `signup`, את הכפתור "Need an account? Sign up", ואת הענף ב-`handleSubmit` שמטפל ב-signup.
+- העמוד יציג רק טופס Sign-in + "Forgot password".
+- להוסיף שורת עזר קטנה: "Admin access is by invitation only".
 
-### 2. שיפור עמוד `/reset-password`
-- לזהות גם `type=invite` בנוסף ל-`type=recovery` ולהציג כותרת מתאימה ("Welcome — set your password") כשמדובר בהזמנה.
-- לאחר עדכון סיסמה מוצלח: לנווט ל-`/admin` (לא ל-`/auth`) — המשתמש כבר מחובר.
-- להציג הודעת שגיאה ברורה אם אין session (קישור פג/לא חוקי) עם כפתור "בקש קישור חדש".
+### 3. ללא שינוי במנגנון ההזמנות
+- `admin-invite-user` ממשיך כרגיל: שולח מייל → המוזמן מגיע ל-`/reset-password` → קובע סיסמה → נכנס ל-`/admin`. זה כבר עובד אחרי התיקון הקודם.
 
-### 3. רשת ביטחון ב-`/auth`
-- אם מגיעים ל-`/auth` עם `#type=invite` או `#type=recovery` ב-hash — להפנות אוטומטית ל-`/reset-password` (למקרה שמייל ישן עוד בדרך).
-
-### 4. תיעוד למשתמש להזמנה הנוכחית שכבר תקועה
-- מאחר שהמשתמש שכבר הוזמן עלול להיות במצב לא-מאומת, אצרף בתשובה אופציה: או למחו
+## תשובה לשאלה הנלווית
+כן — אחרי התיקון הקודם, מוזמן חדש שלוחץ על קישור ההזמנה מגיע למסך "Welcome — set your password", קובע סיסמה, ומועבר מיד ל-`/admin`. המייל מאומת אוטומטית בלחיצה על הקישור.
