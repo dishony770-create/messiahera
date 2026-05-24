@@ -25,6 +25,7 @@ import {
   Home,
   ShieldCheck,
   Clock,
+  History,
 } from "lucide-react";
 import type { PermissionKey } from "@/hooks/use-auth";
 import { useAuth } from "@/hooks/use-auth";
