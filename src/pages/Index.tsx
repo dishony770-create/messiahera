@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 
@@ -29,65 +30,32 @@ const noahideLawSlugs = [
   "judicial-system",
 ];
 
-const noahideLaws = [
-  {
-    num: "1",
-    title: "Belief in G-d",
-    short: "Acknowledge the One Creator and the source of all life.",
-    full: "Every person is commanded to believe in the one G-d who created Heaven and Earth. This includes recognizing G-d as the only true power and rejecting all forms of idolatry. Belief in G-d is the foundation of the entire Noahide Code and the starting point for a moral and meaningful life.",
-  },
-  {
-    num: "2",
-    title: "Do Not Blaspheme",
-    short: "Honor the sanctity of G-d's Name in speech and thought.",
-    full: "It is forbidden to curse or speak disrespectfully about G-d. This includes any expression that dishonors His Holy Name. Even in challenging times, one must speak of G-d with reverence. This law protects the sanctity of our relationship with the Creator and reminds us to honor Him in word and thought.",
-  },
-  {
-    num: "3",
-    title: "Do Not Murder",
-    short: "Protect the sanctity and value of every human life.",
-    full: "Taking the life of another is absolutely forbidden. Human life is sacred because every person is created in the Divine Image. This law not only prohibits murder but also teaches us to value life, pursue peace, and avoid causing harm to others in any form.",
-  },
-  {
-    num: "4",
-    title: "Do Not Steal",
-    short: "Respect the rights and property of others with integrity.",
-    full: "Noahides are commanded not to steal, cheat, or take anything without permission. This law applies to both individuals and societies. It forms the basis of trust and fairness in human interaction and ensures that everyone's rights and property are respected.",
-  },
-  {
-    num: "5",
-    title: "Forbidden Relationships",
-    short: "Uphold the moral foundation of family and relationships.",
-    full: "This law defines the boundaries of moral conduct. It strictly prohibits adultery, male-to-male relationships, and incestuous unions as defined by the Torah. By upholding these Divine standards, we protect the sanctity of the family unit and ensure a morally healthy and stable society.",
-  },
-  {
-    num: "6",
-    title: "Do Not Eat the Limb of a Living Animal",
-    short: "Treat all living creatures with basic compassion.",
-    full: "It is forbidden to eat meat taken from an animal while it is still alive. This law teaches fundamental compassion and respect for all creatures. While people are permitted to eat meat, they must never cause unnecessary cruelty to living beings.",
-  },
-  {
-    num: "7",
-    title: "Establish Courts of Justice",
-    short: "Commit to a fair legal system based on Divine justice.",
-    full: "Human society must create systems of justice. This includes setting up courts and appointing judges to apply these laws fairly and consistently. Through law and order, this command ensures peace, responsibility, and moral behavior across all communities and nations.",
-  },
-];
-
-const startHere = [
-  { icon: Crown, title: "Who is the Rebbe", desc: "The leader of our generation, the prophet of the Redemption.", to: "/the-rebbe" },
-  { icon: Star, title: "Redemption & Messiah", desc: "The anointed king and the dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/moshiach" },
-  { icon: Scroll, title: "The 7 Noahide Laws", desc: "The Divine moral foundation given to all of humanity.", to: "/seven-laws" },
-  { icon: SevenSeventyIcon, title: "770", desc: "The Rebbe's house — the spiritual capital of world Jewry.", to: "/770" },
-  { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
-];
-
 import { useAllArticles } from "@/hooks/use-all-articles";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 const HOME_ARTICLES_MAX_LOADS = 5;
 
 const Index = () => {
+  const { t } = useTranslation("home");
+  const { t: tc } = useTranslation("common");
+  const { t: tsh } = useTranslation("startHere");
+  const { t: tno } = useTranslation("noahide");
+
+  // Translated, memoizable arrays derived from i18n resources
+  const noahideLaws = (tno("laws", { returnObjects: true }) as Array<{
+    title: string;
+    short: string;
+    full: string;
+  }>) || [];
+
+  const startHere = [
+    { icon: Crown, title: tsh("rebbe.title"), desc: tsh("rebbe.desc"), to: "/the-rebbe" },
+    { icon: Star, title: tsh("moshiach.title"), desc: tsh("moshiach.desc"), to: "/moshiach" },
+    { icon: Scroll, title: tsh("sevenLaws.title"), desc: tsh("sevenLaws.desc"), to: "/seven-laws" },
+    { icon: SevenSeventyIcon, title: tsh("770.title"), desc: tsh("770.desc"), to: "/770" },
+    { icon: BookOpen, title: tsh("read.title"), desc: tsh("read.desc"), to: "/articles" },
+  ];
+
   const [openLaw, setOpenLaw] = useState<number | null>(null);
   
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
