@@ -64,6 +64,7 @@ const App = () => (
       <BrowserRouter>
         <HtmlLangSync />
         <ScrollToTop />
+        <PageViewTracker />
         <NewsletterPopup />
         <Suspense fallback={<RouteFallback />}>
           <Routes>
