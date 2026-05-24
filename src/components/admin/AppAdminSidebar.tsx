@@ -25,7 +25,14 @@ import {
   Home,
 } from "lucide-react";
 
-export const ADMIN_NAV = [
+type NavItem = {
+  title: string;
+  url: string;
+  icon: typeof LayoutDashboard;
+  end?: boolean;
+};
+
+export const ADMIN_NAV: NavItem[] = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard, end: true },
   { title: "Analytics", url: "/admin/analytics", icon: BarChart3 },
   { title: "Articles", url: "/admin/articles", icon: FileText },
@@ -37,7 +44,7 @@ export const ADMIN_NAV = [
   { title: "Donations", url: "/admin/donations", icon: HandCoins },
   { title: "WhatsApp", url: "/admin/whatsapp", icon: MessageCircle },
   { title: "Site Content", url: "/admin/site-content", icon: Settings },
-] as const;
+];
 
 export function AppAdminSidebar() {
   const { state } = useSidebar();
