@@ -274,6 +274,27 @@ const AdminNewsletter = () => {
         </p>
       </div>
 
+      <div className="mb-6 rounded-lg border bg-card p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-semibold">Manual triggers (testing)</h2>
+            <p className="text-xs text-muted-foreground">
+              Run the scheduled jobs immediately to verify before the next automatic run.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={handleSendWeeklyNow} disabled={busy} variant="default" size="sm">
+              {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
+              Send weekly digest now
+            </Button>
+            <Button onClick={handleProcessScheduledNow} disabled={busy} variant="outline" size="sm">
+              {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Clock className="mr-2 h-4 w-4" />}
+              Run scheduled processor (5-min job)
+            </Button>
+          </div>
+        </div>
+      </div>
+
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           <TabsTrigger value="compose">Compose</TabsTrigger>
