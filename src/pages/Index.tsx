@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 
@@ -29,65 +30,32 @@ const noahideLawSlugs = [
   "judicial-system",
 ];
 
-const noahideLaws = [
-  {
-    num: "1",
-    title: "Belief in G-d",
-    short: "Acknowledge the One Creator and the source of all life.",
-    full: "Every person is commanded to believe in the one G-d who created Heaven and Earth. This includes recognizing G-d as the only true power and rejecting all forms of idolatry. Belief in G-d is the foundation of the entire Noahide Code and the starting point for a moral and meaningful life.",
-  },
-  {
-    num: "2",
-    title: "Do Not Blaspheme",
-    short: "Honor the sanctity of G-d's Name in speech and thought.",
-    full: "It is forbidden to curse or speak disrespectfully about G-d. This includes any expression that dishonors His Holy Name. Even in challenging times, one must speak of G-d with reverence. This law protects the sanctity of our relationship with the Creator and reminds us to honor Him in word and thought.",
-  },
-  {
-    num: "3",
-    title: "Do Not Murder",
-    short: "Protect the sanctity and value of every human life.",
-    full: "Taking the life of another is absolutely forbidden. Human life is sacred because every person is created in the Divine Image. This law not only prohibits murder but also teaches us to value life, pursue peace, and avoid causing harm to others in any form.",
-  },
-  {
-    num: "4",
-    title: "Do Not Steal",
-    short: "Respect the rights and property of others with integrity.",
-    full: "Noahides are commanded not to steal, cheat, or take anything without permission. This law applies to both individuals and societies. It forms the basis of trust and fairness in human interaction and ensures that everyone's rights and property are respected.",
-  },
-  {
-    num: "5",
-    title: "Forbidden Relationships",
-    short: "Uphold the moral foundation of family and relationships.",
-    full: "This law defines the boundaries of moral conduct. It strictly prohibits adultery, male-to-male relationships, and incestuous unions as defined by the Torah. By upholding these Divine standards, we protect the sanctity of the family unit and ensure a morally healthy and stable society.",
-  },
-  {
-    num: "6",
-    title: "Do Not Eat the Limb of a Living Animal",
-    short: "Treat all living creatures with basic compassion.",
-    full: "It is forbidden to eat meat taken from an animal while it is still alive. This law teaches fundamental compassion and respect for all creatures. While people are permitted to eat meat, they must never cause unnecessary cruelty to living beings.",
-  },
-  {
-    num: "7",
-    title: "Establish Courts of Justice",
-    short: "Commit to a fair legal system based on Divine justice.",
-    full: "Human society must create systems of justice. This includes setting up courts and appointing judges to apply these laws fairly and consistently. Through law and order, this command ensures peace, responsibility, and moral behavior across all communities and nations.",
-  },
-];
-
-const startHere = [
-  { icon: Crown, title: "Who is the Rebbe", desc: "The leader of our generation, the prophet of the Redemption.", to: "/the-rebbe" },
-  { icon: Star, title: "Redemption & Messiah", desc: "The anointed king and the dawn of a perfected world — peace, wisdom, and Divine revelation.", to: "/moshiach" },
-  { icon: Scroll, title: "The 7 Noahide Laws", desc: "The Divine moral foundation given to all of humanity.", to: "/seven-laws" },
-  { icon: SevenSeventyIcon, title: "770", desc: "The Rebbe's house — the spiritual capital of world Jewry.", to: "/770" },
-  { icon: BookOpen, title: "Read & Reflect", desc: "Essays, stories, and weekly inspiration.", to: "/articles" },
-];
-
 import { useAllArticles } from "@/hooks/use-all-articles";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 const HOME_ARTICLES_MAX_LOADS = 5;
 
 const Index = () => {
+  const { t } = useTranslation("home");
+  const { t: tc } = useTranslation("common");
+  const { t: tsh } = useTranslation("startHere");
+  const { t: tno } = useTranslation("noahide");
+
+  // Translated, memoizable arrays derived from i18n resources
+  const noahideLaws = (tno("laws", { returnObjects: true }) as Array<{
+    title: string;
+    short: string;
+    full: string;
+  }>) || [];
+
+  const startHere = [
+    { icon: Crown, title: tsh("rebbe.title"), desc: tsh("rebbe.desc"), to: "/the-rebbe" },
+    { icon: Star, title: tsh("moshiach.title"), desc: tsh("moshiach.desc"), to: "/moshiach" },
+    { icon: Scroll, title: tsh("sevenLaws.title"), desc: tsh("sevenLaws.desc"), to: "/seven-laws" },
+    { icon: SevenSeventyIcon, title: tsh("770.title"), desc: tsh("770.desc"), to: "/770" },
+    { icon: BookOpen, title: tsh("read.title"), desc: tsh("read.desc"), to: "/articles" },
+  ];
+
   const [openLaw, setOpenLaw] = useState<number | null>(null);
   
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
@@ -131,8 +99,8 @@ const Index = () => {
   return (
     <Layout>
       <Seo
-        title="The King Is Ready. Is The World Ready?"
-        description="A dignified guide to the Redemption, the Rebbe King Messiah, and the Seven Noahide Laws. Essays and inspiration for all humanity."
+        title={t("seoTitle")}
+        description={t("seoDesc")}
         canonicalPath="/"
         image={heroImg}
         jsonLd={{
@@ -147,7 +115,7 @@ const Index = () => {
         <div className="absolute inset-0 -z-10">
           <img
             src={heroImg}
-            alt="A dignified candlelit portrait evoking the Rebbe"
+            alt={t("heroAlt")}
             className="no-round h-full w-full object-cover object-[center_28%] md:object-center"
             width={1920}
             height={1080}
@@ -161,7 +129,7 @@ const Index = () => {
 
         <div className="container min-h-[68vh] flex-col pb-10 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-12 flex items-center justify-end">
           <h1 className="max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-7xl lg:text-8xl [text-shadow:0_2px_12px_rgba(0,0,0,0.55)] text-yellow-400 px-0 py-0 mx-0 my-0 border-slate-50 border-none">
-            The King Is Ready.<br />Is The World Ready?
+            {t("heroH1Line1")}<br />{t("heroH1Line2")}
           </h1>
           <div className="mx-auto mt-8 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent" style={{ animationDelay: "0.6s" }} />
         </div>
@@ -169,10 +137,10 @@ const Index = () => {
 
       <section ref={welcomeReveal.ref} className={`container py-20 md:py-28 ${revealCls(welcomeReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">THE TIDINGS OF REDEMPTION</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("tidings")}</p>
           <div className="gold-divider mx-auto my-6 w-32" />
           <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/80 md:text-2xl">
-            Messiah (the "Anointed One") is the visionary leader who restores the Davidic Dynasty in our modern era. He is guiding humanity toward a new age—a world liberated from conflict, illness, and want. In this era, all nations will thrive in a climate of peace, unity, and divine purpose.
+            {t("intro")}
           </p>
         </div>
       </section>
@@ -186,8 +154,8 @@ const Index = () => {
               className="h-11 rounded-full bg-primary px-6 text-sm uppercase tracking-[0.2em] text-primary-foreground hover:bg-primary/90 md:text-base"
             >
               <Link to="/community/join">
-                Join the 7 Noahide Community
-                <ArrowRight className="ml-2 h-4 w-4" />
+                {t("joinCommunity")}
+                <ArrowRight className="ml-2 h-4 w-4 rtl:rotate-180" />
               </Link>
             </Button>
           </div>
@@ -199,15 +167,15 @@ const Index = () => {
         <section className="bg-gradient-parchment py-16 md:py-24 animate-fade-in">
           <div className="container">
             <div className="mx-auto max-w-5xl text-center">
-              <p className="text-xs uppercase tracking-[0.4em] text-accent">{geulahVideo?.eyebrow || "Visions of the Era of Redemption"}</p>
+              <p className="text-xs uppercase tracking-[0.4em] text-accent">{geulahVideo?.eyebrow || t("geulahDefaultEyebrow")}</p>
               <h2 className="mt-3 font-serif text-3xl md:text-4xl">
-                {geulahVideo?.title || "Bible prophecies will come to life"}
+                {geulahVideo?.title || t("geulahDefaultTitle")}
               </h2>
               <div className="gold-divider mx-auto mt-6 w-24" />
             </div>
 
             <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-sm shadow-elegant ring-1 ring-accent/30">
-              <YouTubeEmbed url={geulahVideo!.youtube_url} title={geulahVideo?.title || "Era of Redemption"} />
+              <YouTubeEmbed url={geulahVideo!.youtube_url} title={geulahVideo?.title || t("geulahDefaultTitle")} />
             </div>
           </div>
         </section>
@@ -218,35 +186,36 @@ const Index = () => {
         <div className="mx-auto max-w-3xl text-center">
           
           <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
-            A Divine Blueprint for<br />Global Transformation
+            {t("blueprintH2Line1")}<br />{t("blueprintH2Line2")}
           </h2>
           <div className="gold-divider mx-auto my-6 w-24" />
           <p className="font-serif text-lg leading-relaxed text-foreground/80 md:text-xl">
-            As the turbulent events of our time shake the world, we must recognize that every positive action has the power to bring immense blessing and change our world for the better. This is why G-d gave the Seven Noahide Laws — the absolute moral foundation for all mankind.
+            {t("blueprintBody")}
           </p>
         </div>
       </section>
+
 
       {/* The Seven Noahide Laws */}
       <section className="bg-gradient-parchment py-20 md:py-28">
         <div className="container">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">For All Humanity</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">The Seven Noahide Laws</h2>
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("noahideEyebrow")}</p>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("noahideH2")}</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
           <div className="mx-auto mt-10 max-w-6xl md:mt-12">
             <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-4">
               {noahideLaws.slice(0, 4).map((l, i) => (
-                <button key={l.num} onClick={() => setOpenLaw(i)} className="group text-left">
+                <button key={i} onClick={() => setOpenLaw(i)} className="group text-left">
                   <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
 
-                    <span className="font-serif text-5xl text-accent">{l.num}</span>
+                    <span className="font-serif text-5xl text-accent">{i + 1}</span>
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
                     <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                      Read more <ArrowRight className="h-3 w-3" />
+                      {tc("readMore")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
                   </Card>
                 </button>
@@ -254,13 +223,13 @@ const Index = () => {
             </div>
             <div className="mt-4 md:mt-6 grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-3 md:mx-auto md:max-w-[75%]">
               {noahideLaws.slice(4).map((l, i) => (
-                <button key={l.num} onClick={() => setOpenLaw(i + 4)} className="group text-left">
+                <button key={i + 4} onClick={() => setOpenLaw(i + 4)} className="group text-left">
                   <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
-                    <span className="font-serif text-5xl text-accent">{l.num}</span>
+                    <span className="font-serif text-5xl text-accent">{i + 5}</span>
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
                     <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                      Read more <ArrowRight className="h-3 w-3" />
+                      {tc("readMore")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
                   </Card>
                 </button>
@@ -275,7 +244,7 @@ const Index = () => {
           {active && (
             <>
               <DialogHeader>
-                <p className="font-serif text-4xl text-accent">{active.num}</p>
+                <p className="font-serif text-4xl text-accent">{(openLaw ?? 0) + 1}</p>
                 <DialogTitle className="font-serif text-3xl text-primary">{active.title}</DialogTitle>
                 <DialogDescription className="pt-4 font-serif text-base leading-relaxed text-foreground/80">
                   {active.full}
@@ -287,8 +256,8 @@ const Index = () => {
                   onClick={() => setOpenLaw(null)}
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-accent hover:text-accent/80"
                 >
-                  Read full
-                  <ArrowRight className="h-4 w-4" />
+                  {tc("readFull")}
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </Link>
               </div>
             </>
@@ -299,10 +268,11 @@ const Index = () => {
       <section className="bg-gradient-parchment py-20 md:py-28">
         <div className="container">
           <div className="text-center">
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">Start Here</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">Click to learn more</h2>
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("startHereEyebrow")}</p>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("startHereH2")}</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
+
 
           <div className="relative mt-12 overflow-hidden" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             <div
@@ -321,7 +291,7 @@ const Index = () => {
                       <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
                       <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
                       <span className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                        Read more <ArrowRight className="h-4 w-4" />
+                        {tc("readMore")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                       </span>
                     </Card>
                   </Link>
@@ -336,7 +306,7 @@ const Index = () => {
               type="button"
               onClick={retreat}
               disabled={startIdx === 0}
-              aria-label="Show previous card"
+              aria-label={t("prevCard")}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
             >
               <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
@@ -345,7 +315,7 @@ const Index = () => {
               type="button"
               onClick={advance}
               disabled={startIdx >= maxIdx}
-              aria-label="Show next card"
+              aria-label={t("nextCard")}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
             >
               <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
@@ -358,8 +328,8 @@ const Index = () => {
       {/* Featured articles */}
       <section className="container py-20 md:py-28">
         <div className="flex flex-col items-center text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">Latest</p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">From the Library</h2>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("latest")}</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("fromLibrary")}</h2>
           <div className="gold-divider mt-6 w-24" />
         </div>
 
@@ -381,7 +351,7 @@ const Index = () => {
                 <h3 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">{a.title}</h3>
                 <p className="mt-2 font-sans text-sm text-muted-foreground">{a.excerpt}</p>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary group-hover:text-accent">
-                  Read <ArrowRight className="h-4 w-4" />
+                  {tc("read")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </span>
               </article>
             </Link>
@@ -396,11 +366,11 @@ const Index = () => {
               onClick={() => setLoadCount((c) => c + 1)}
               className="border-accent text-primary hover:bg-accent hover:text-accent-foreground"
             >
-              Show more
+              {tc("showMore")}
             </Button>
           )}
           <Button asChild variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-            <Link to="/articles">View All Articles</Link>
+            <Link to="/articles">{tc("viewAll")}</Link>
           </Button>
         </div>
       </section>
@@ -409,21 +379,19 @@ const Index = () => {
       {/* Igrot Kodesh */}
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">Letter from the Rebbe</p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">Write to the Rebbe — Igrot Kodesh</h2>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("igrotEyebrow")}</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("igrotH2")}</h2>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-            For decades, the Rebbe answered hundreds of thousands of letters. Today, this living
-            connection continues through the holy volumes of <em>Igrot Kodesh</em> — write your
-            letter, place it within the pages, and receive the Rebbe's guidance and blessing.
+            {t("igrotBody")}
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-              <Link to="/igrot-kodesh">Learn More</Link>
+              <Link to="/igrot-kodesh">{tc("learnMore")}</Link>
             </Button>
             <Button asChild size="lg" className="btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground">
               <a href="https://www.igrot.com/english/" target="_blank" rel="noopener noreferrer">
-                Write to the Rebbe
+                {t("writeToRebbe")}
               </a>
             </Button>
           </div>
@@ -433,10 +401,10 @@ const Index = () => {
       {/* Donation strip */}
       <section className="bg-primary py-20 text-primary-foreground">
         <div className="container text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">Support the Mission</p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">Light a Candle in the Darkness</h2>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("supportEyebrow")}</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("supportH2")}</h2>
           <p className="mx-auto mt-6 max-w-2xl font-serif text-lg italic text-primary-foreground/85">
-            Your generosity fuels the global effort to share the message of Messiah and the Seven Noahide Laws. Every contribution is a brick in the building of a perfected world. Together, we can tip the balance and usher in the era of eternal peace.
+            {t("supportBody")}
           </p>
           <Button asChild size="lg" className="mt-10 bg-accent text-accent-foreground hover:bg-accent/90">
             <Link to="/donate">Make a Donation</Link>
