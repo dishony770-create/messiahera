@@ -246,6 +246,19 @@ const AdminNewsletter = () => {
     load();
   };
 
+  const handleProcessScheduledNow = async () => {
+    setBusy(true);
+    const { data, error } = await supabase.functions.invoke("process-scheduled-newsletters", { body: {} });
+    setBusy(false);
+    if (error) {
+      toast.error("Processor failed", { description: error.message });
+      return;
+    }
+    const d = (data as { processed?: number }) ?? {};
+    toast.success(`Scheduled processor ran — ${d.processed ?? 0} campaign(s) handled`);
+    load();
+  };
+
   const scheduled = campaigns.filter((c) => c.status === "scheduled" || c.status === "sending");
   const history = campaigns.filter((c) => c.status !== "scheduled" && c.status !== "sending");
 
