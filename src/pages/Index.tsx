@@ -401,10 +401,10 @@ const Index = () => {
       {/* Donation strip */}
       <section className="bg-primary py-20 text-primary-foreground">
         <div className="container text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">Support the Mission</p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">Light a Candle in the Darkness</h2>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("supportEyebrow")}</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("supportH2")}</h2>
           <p className="mx-auto mt-6 max-w-2xl font-serif text-lg italic text-primary-foreground/85">
-            Your generosity fuels the global effort to share the message of Messiah and the Seven Noahide Laws. Every contribution is a brick in the building of a perfected world. Together, we can tip the balance and usher in the era of eternal peace.
+            {t("supportBody")}
           </p>
           <Button asChild size="lg" className="mt-10 bg-accent text-accent-foreground hover:bg-accent/90">
             <Link to="/donate">Make a Donation</Link>
