@@ -27,7 +27,7 @@ const Auth = lazy(() => import("./pages/Auth.tsx"));
 const AdminLayout = lazy(() => import("./components/admin/AdminLayout.tsx"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard.tsx"));
 const AdminAnalytics = lazy(() => import("./pages/AdminAnalytics.tsx"));
-const Admin = lazy(() => import("./pages/Admin.tsx"));
+const AdminViews = lazy(() => import("./pages/AdminViews.tsx"));
 const AdminDonations = lazy(() => import("./pages/AdminDonations.tsx"));
 const AdminContacts = lazy(() => import("./pages/AdminContacts.tsx"));
 const AdminArticles = lazy(() => import("./pages/AdminArticles.tsx"));
@@ -83,17 +83,21 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/unsubscribe" element={<Unsubscribe />} />
-            <Route path="/admin" element={<Admin />} />
-            <Route path="/admin/donations" element={<AdminDonations />} />
-            <Route path="/admin/contacts" element={<AdminContacts />} />
-            <Route path="/admin/articles" element={<AdminArticles />} />
-            <Route path="/admin/articles/new" element={<AdminArticleEdit />} />
-            <Route path="/admin/articles/:id/edit" element={<AdminArticleEdit />} />
-            <Route path="/admin/newsletter" element={<AdminNewsletter />} />
-            <Route path="/admin/community" element={<AdminCommunity />} />
-            <Route path="/admin/inbox" element={<AdminInbox />} />
-            <Route path="/admin/whatsapp" element={<AdminWhatsApp />} />
-            <Route path="/admin/site-content" element={<AdminSiteContent />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminDashboard />} />
+              <Route path="analytics" element={<AdminAnalytics />} />
+              <Route path="views" element={<AdminViews />} />
+              <Route path="donations" element={<AdminDonations />} />
+              <Route path="contacts" element={<AdminContacts />} />
+              <Route path="articles" element={<AdminArticles />} />
+              <Route path="articles/new" element={<AdminArticleEdit />} />
+              <Route path="articles/:id/edit" element={<AdminArticleEdit />} />
+              <Route path="newsletter" element={<AdminNewsletter />} />
+              <Route path="community" element={<AdminCommunity />} />
+              <Route path="inbox" element={<AdminInbox />} />
+              <Route path="whatsapp" element={<AdminWhatsApp />} />
+              <Route path="site-content" element={<AdminSiteContent />} />
+            </Route>
             <Route path="/community/join" element={<CommunityJoin />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
