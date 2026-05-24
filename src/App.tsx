@@ -40,6 +40,7 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe.tsx"));
 const AdminNewsletter = lazy(() => import("./pages/AdminNewsletter.tsx"));
 const CommunityJoin = lazy(() => import("./pages/CommunityJoin.tsx"));
+const CampaignLanding = lazy(() => import("./pages/CampaignLanding.tsx"));
 const AdminCommunity = lazy(() => import("./pages/AdminCommunity.tsx"));
 const AdminWhatsApp = lazy(() => import("./pages/AdminWhatsApp.tsx"));
 const AdminInbox = lazy(() => import("./pages/AdminInbox.tsx"));
@@ -108,6 +109,7 @@ const App = () => (
               <Route path="audit-log" element={<AdminAuditLog />} />
             </Route>
             <Route path="/community/join" element={<CommunityJoin />} />
+            <Route path="/join" element={<CampaignLanding />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
