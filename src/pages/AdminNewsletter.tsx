@@ -381,7 +381,7 @@ const AdminNewsletter = () => {
                 )}
                 {mode === "custom" && bodyMd && (
                   <div className="mt-3 text-sm">
-                    <Markdown>{bodyMd}</Markdown>
+                    <Markdown source={bodyMd} />
                   </div>
                 )}
                 {selectedArticleIds.length > 0 && (
