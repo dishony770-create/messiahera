@@ -160,8 +160,8 @@ const AdminAuditLog = () => {
                   ? Object.keys(r.changes ?? {})
                   : [];
               return (
-                <>
-                  <tr key={r.id} className="border-t hover:bg-muted/30">
+                <Fragment key={r.id}>
+                  <tr className="border-t hover:bg-muted/30">
                     <td className="p-3">
                       <button
                         onClick={() => setExpanded((p) => ({ ...p, [r.id]: !isOpen }))}
