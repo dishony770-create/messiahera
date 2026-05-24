@@ -76,6 +76,23 @@
   <meta property="og:description" content="Era of Redemption: a dignified guide to Messiah, the Rebbe King Messiah, and the Seven Noahide Laws given to all humanity.">
   <meta name="twitter:description" content="Era of Redemption: a dignified guide to Messiah, the Rebbe King Messiah, and the Seven Noahide Laws given to all humanity.">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <!-- Google Analytics 4 — measurement ID is injected at build via VITE_GA_MEASUREMENT_ID.
+         If absent, the script is a harmless no-op. -->
+    <script>
+      (function () {
+        var GA_ID = "%VITE_GA_MEASUREMENT_ID%";
+        if (!GA_ID || GA_ID.indexOf("%") === 0 || GA_ID === "undefined") return;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", GA_ID, { anonymize_ip: true });
+      })();
+    </script>
 </head>
 
   <body>
