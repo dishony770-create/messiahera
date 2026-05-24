@@ -119,19 +119,15 @@ const AdminAnalytics = () => {
 
   return (
     <section className="container py-8">
-      <div className="mb-6 rounded-md border border-border bg-muted/30 px-4 py-3 text-xs text-muted-foreground">
-        Site-wide traffic (visitors, pageviews, countries) lives in the{" "}
-        <a
-          href="https://lovable.dev/projects/a50b2b3a-76bc-47d1-a3c0-9755976b9c90/analytics"
-          target="_blank"
-          rel="noreferrer"
-          className="font-medium text-foreground underline underline-offset-2"
-        >
-          Lovable Analytics dashboard <ExternalLink className="ml-0.5 inline h-3 w-3" />
-        </a>
-        . The numbers below are tracked directly in your own database — article
-        engagement, subscribers, community growth, and shares.
+      <SiteTrafficSection />
+
+      <div className="mt-10 mb-4">
+        <h2 className="font-serif text-2xl">Content engagement</h2>
+        <p className="text-xs text-muted-foreground">
+          Article views, likes, subscriber and community growth, and share channels.
+        </p>
       </div>
+
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard label="Article views" value={totals.totalViews.toLocaleString()} icon={Eye} accent="gold" />
