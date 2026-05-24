@@ -1,50 +1,54 @@
+## Goal
 
-# תוכנית להגעה ל-2000 כניסות בשבוע הקרוב
+Turn the Seven Noahide Laws into an interactive "course" experience. Each law is its own dedicated lesson page. When the learner marks the lesson complete (✓), they automatically advance to the next law. Progress is tracked across lessons so users can pause and resume.
 
-מצב נוכחי: 865 כניסות ב-14 ימים, עם ירידה חדה (8-16/יום). היעד דורש ~285 כניסות ביום — מציאותי רק עם **שילוב של הפצה אקטיבית + שיפורי קונברסיה**. SEO ייתן פירות בעוד 4-12 שבועות, לא השבוע, אבל חשוב להניח את התשתית עכשיו.
+## What the user sees
 
-## חלק 1 — שיפורי אתר שאני אבנה (לשבוע הקרוב)
+**`/seven-laws` (course home — redesigned)**
+- Becomes the course landing page: hero ("The Seven Noahide Laws — A Course"), short intro, "Start the course" CTA (jumps to first uncompleted lesson).
+- A vertical list of the 7 laws with: number, title, subtitle, ✓ badge if completed, lock-free (any lesson can be opened directly).
+- Overall progress bar (e.g. "3 of 7 completed").
+- Existing articles for this topic shown lower on the page (kept, but secondary).
 
-### א. שיפורי המרה/שיתוף (השפעה מיידית)
-1. **כפתורי שיתוף בולטים בראש כל מאמר** (כרגע רק בסוף) — מי שמשתף = מביא 3-5 כניסות בממוצע.
-2. **כפתור "שתף בוואטסאפ" צף במובייל** במאמרים — 70% מהמבקרים במובייל, זו הדרך הכי טבעית לשתף.
-3. **שיפור עמוד הבית להורדת bounce rate** (כרגע 70%): בלוק "מאמרים פופולריים" בולט יותר מעל הקיפול, עם 3 מאמרים הכי נצפים.
-4. **OG images דינמיים לכל מאמר** — תמונת תצוגה מקדימה אטרקטיבית בוואטסאפ/פייסבוק/טלגרם. עוקר הבדל ענק ב-CTR של שיתופים.
+**`/seven-laws/:slug` (lesson page — new)**
+- One law per page, using the existing expanded content from `noahideLawsExpanded.ts` (Core Principle, Practical Implementation, Deeper Look).
+- Top: lesson breadcrumb "Lesson X of 7", title, subtitle.
+- Bottom: a prominent "Mark as complete ✓" button.
+  - On click: marks this lesson done, shows a brief confirmation, then auto-navigates to the next lesson (or to a "Course complete" state after lesson 7).
+- Prev / Next lesson links.
+- Side/top mini-nav listing all 7 lessons with checkmarks (reuse the anchor-nav style from the current expanded page).
 
-### ב. SEO טכני (תשתית לטווח בינוני)
-5. **אימות Google Search Console** — דרך הקונקטור הקיים, אאמת את הדומיין, אשלח את ה-sitemap, ואבדוק אם יש בעיות אינדוקס.
-6. **שיפור meta titles ו-descriptions** בכל הדפים הראשיים לפי כללי SEO (לכלול keywords רלוונטיים: "Moshiach", "Rebbe", "Noahide Laws", "Geulah").
-7. **JSON-LD Article schema** לכל מאמר — עוזר לגוגל להציג rich snippets.
-8. **Sitemap מתוחזק אוטומטית** — להבטיח שכל מאמר חדש נכנס מיידית.
+**Course complete state (after lesson 7)**
+- Congratulations panel on `/seven-laws` once all 7 are done, with a CTA to join the community / share / restart.
 
-### ג. ניתוח מתחרים (Semrush)
-9. **סריקת SEO** של המתחרים העיקריים (hageula.com, chabad.org, asknoah.org) כדי לזהות:
-   - מילות מפתח שהם מדורגים עליהן וגם אנחנו יכולים
-   - דפים פופולריים שלהם → רעיונות למאמרים חדשים
-   - פערים שאפשר לנצל
-10. **דו"ח keywords מפורט** לנושאים: Moshiach, Noahide Laws, Rebbe, Igrot Kodesh — כדי לדעת על מה כדאי לכתוב הלאה.
+**`/seven-laws/expanded` (kept as redirect)**
+- 301-style client redirect to `/seven-laws` so existing links keep working.
 
-## חלק 2 — מה אתה צריך לעשות (הפצה — ההשפעה הגדולה השבוע)
+## Progress tracking
 
-זה החלק החשוב ביותר להשיג 2000 השבוע. בלי זה, השיפורים הטכניים לא יספיקו בזמן.
+- Stored in `localStorage` under a single key (e.g. `noahide-course-progress`) as `{ completed: string[] }` of law slugs.
+- A small `useCourseProgress()` hook exposes: `completed`, `isDone(slug)`, `markDone(slug)`, `reset()`, `nextSlug(slug)`, `percent`.
+- No backend / auth required. (Can be upgraded later to per-user storage if desired.)
 
-### ערוצי הפצה חמים (לפי הסיכוי הגבוה ביותר):
-- **WhatsApp** — שלח 3-4 מאמרים הכי חזקים לקבוצות של חב"ד, גאולה, בני נח, יהדות. פוטנציאל: 500-1500 כניסות.
-- **טלגרם** — ערוצי חב"ד וגאולה בעברית ובאנגלית.
-- **פייסבוק** — קבוצות "משיח עכשיו", "גאולה", "Chabad", "Noahide community". פוטנציאל: 300-800.
-- **רדיט** — r/Judaism, r/Chabad, r/Noahide (לא ספאם — לשתף מאמר אחד עם הסבר אישי). פוטנציאל: 100-400.
-- **hageula.com** — כבר שולח 57 כניסות. צור איתם קשר לעוד לינקים/באנר.
-- **רשימת תפוצה קיימת** — שלח אימייל לכל מי שנרשם לניוזלטר עם המאמרים החדשים והכי טובים.
+## Technical changes
 
-## חלק 3 — איך נדע שזה עובד
+New / changed files:
+- `src/data/noahideExpanded.ts` — unchanged content, but used as the single source of truth for lessons.
+- `src/hooks/use-course-progress.ts` — new, localStorage-backed progress hook.
+- `src/pages/SevenLaws.tsx` — rewritten: course landing (lesson list + progress + CTA), keeps the topic articles section below.
+- `src/pages/NoahideLessonPage.tsx` — new, one law per route. Reads `:slug`, renders that law's expanded sections, "Mark complete" button, prev/next nav, lesson sidebar.
+- `src/pages/NoahideLawsExpanded.tsx` — replaced with a `<Navigate to="/seven-laws" replace />` (kept so old links don't 404).
+- `src/App.tsx` — add route `/seven-laws/:slug` → `NoahideLessonPage` (lazy-loaded). Keep `/seven-laws/expanded` route pointing to the redirect component.
+- `src/components/Seo.tsx` usage — each lesson page gets its own title/description/canonical (`/seven-laws/<slug>`) and a `LearningResource` JSON-LD; the course landing uses a `Course` JSON-LD listing all 7 lessons. Good for SEO.
 
-אחרי 3 ימים אבדוק:
-- האם הכניסות עלו ל-150+ ביום
-- מאיפה התנועה הגיעה (analytics)
-- אילו מאמרים הביאו הכי הרבה
+UX details:
+- "Mark complete" uses the existing `Button` + `Check` icon, gold accent, with a 600ms confirmation toast before navigating.
+- Completed lessons in the sidebar show a filled gold checkmark; current lesson is highlighted.
+- Mobile: sidebar collapses into a top "Lesson X of 7" dropdown.
+- Reuse existing typography (`font-serif`, `gold-divider`, parchment gradient) so it feels like the same site.
 
-ואז נתאים — אם ערוץ מסוים עובד טוב, נכפיל את המאמץ בו.
+## Out of scope (can be added later)
 
-## ציפיות ריאליות
-
-- **שבוע הקרוב**: עם הפצה אקטיבית של 5-10 שיתופים ביום בקבוצות הנכונות + השיפורים שאבנה — 2000 כניסות **ניתן לה
+- Per-user progress saved to the backend (would require auth).
+- Quizzes / questions at the end of each lesson.
+- Certificate of course completion (could reuse the community certificate generator).

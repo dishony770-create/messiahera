@@ -14,6 +14,7 @@ import { NewsletterPopup } from "./components/NewsletterPopup";
 const TheRebbe = lazy(() => import("./pages/TheRebbe.tsx"));
 const SevenLaws = lazy(() => import("./pages/SevenLaws.tsx"));
 const NoahideLawsExpanded = lazy(() => import("./pages/NoahideLawsExpanded.tsx"));
+const NoahideLessonPage = lazy(() => import("./pages/NoahideLessonPage.tsx"));
 const Articles = lazy(() => import("./pages/Articles.tsx"));
 const Donate = lazy(() => import("./pages/Donate.tsx"));
 const About = lazy(() => import("./pages/About.tsx"));
@@ -66,6 +67,7 @@ const App = () => (
             <Route path="/igrot-kodesh" element={<IgrotKodesh />} />
             <Route path="/seven-laws" element={<SevenLaws />} />
             <Route path="/seven-laws/expanded" element={<NoahideLawsExpanded />} />
+            <Route path="/seven-laws/:slug" element={<NoahideLessonPage />} />
             <Route path="/articles" element={<Articles />} />
             <Route path="/articles/:id" element={<ArticleView />} />
             <Route path="/articles/:topic/:id" element={<Navigate to="/articles" replace />} />
