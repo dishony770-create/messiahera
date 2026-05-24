@@ -11,17 +11,15 @@ import { toast } from "@/hooks/use-toast";
 const ResetPassword = () => {
   const navigate = useNavigate();
   const [ready, setReady] = useState(false);
+  const [isInvite, setIsInvite] = useState(false);
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // Supabase recovery puts a session in the URL hash; auth client picks it up.
     const hash = window.location.hash;
-    const isRecovery = hash.includes("type=recovery") || hash.includes("access_token");
-    if (!isRecovery) {
-      // Allow direct visit too — user may already be authenticated for recovery.
-    }
+    setIsInvite(hash.includes("type=invite"));
+
     supabase.auth.getSession().then(({ data }) => {
       setReady(!!data.session);
     });
@@ -41,12 +39,17 @@ const ResetPassword = () => {
     try {
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
-      toast({ title: "Password updated", description: "You can now sign in with your new password." });
-      navigate("/auth");
+      toast({
+        title: isInvite ? "Welcome!" : "Password updated",
+        description: isInvite
+          ? "Your account is ready. Redirecting to admin…"
+          : "You can now sign in with your new password.",
+      });
+      navigate(isInvite ? "/admin" : "/auth");
     } catch (err) {
       toast({
         title: "Could not update password",
-        description: err instanceof Error ? err.message : "Try requesting a new reset link.",
+        description: err instanceof Error ? err.message : "Try requesting a new link.",
         variant: "destructive",
       });
     } finally {
@@ -56,14 +59,25 @@ const ResetPassword = () => {
 
   return (
     <Layout>
-      <Seo title="Reset Password" description="Set a new password for your admin account." noindex />
+      <Seo
+        title={isInvite ? "Set Your Password" : "Reset Password"}
+        description="Set a new password for your admin account."
+        noindex
+      />
       <section className="container flex min-h-[60vh] items-center justify-center py-20">
         <div className="w-full max-w-md rounded-lg border border-border bg-card p-8 shadow-soft">
-          <h1 className="font-serif text-3xl">Set a new password</h1>
+          <h1 className="font-serif text-3xl">
+            {isInvite ? "Welcome — set your password" : "Set a new password"}
+          </h1>
           {!ready ? (
-            <p className="mt-4 font-sans text-sm text-muted-foreground">
-              This page is for password recovery. Please open the link from the email we sent.
-            </p>
+            <div className="mt-4 space-y-4">
+              <p className="font-sans text-sm text-muted-foreground">
+                This link looks invalid or has expired. Please request a new one.
+              </p>
+              <Button variant="outline" onClick={() => navigate("/auth")} className="w-full">
+                Back to sign in
+              </Button>
+            </div>
           ) : (
             <form onSubmit={submit} className="mt-6 space-y-4">
               <div>
@@ -75,7 +89,7 @@ const ResetPassword = () => {
                 <Input id="confirm" type="password" required minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} />
               </div>
               <Button type="submit" disabled={loading} className="w-full">
-                {loading ? "Updating…" : "Update password"}
+                {loading ? "Saving…" : isInvite ? "Activate account" : "Update password"}
               </Button>
             </form>
           )}
