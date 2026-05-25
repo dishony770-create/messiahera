@@ -127,7 +127,7 @@ const AdminSiteContent = () => {
   return (
     <>
       <Seo title="Admin — Site Content" description="Manage editable site content" noindex />
-      <section className="container py-16">
+      <section className="container py-8 sm:py-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
