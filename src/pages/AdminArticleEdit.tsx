@@ -251,6 +251,11 @@ const AdminArticleEdit = () => {
           <div>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
             <h1 className="mt-2 font-serif text-4xl">{isNew ? "New article" : "Edit article"}</h1>
+            {autosavedAt && (
+              <p className="mt-1 text-xs text-muted-foreground">
+                Autosaved locally at {autosavedAt.toLocaleTimeString()}
+              </p>
+            )}
           </div>
           <Button asChild variant="outline">
             <Link to="/admin/articles">Back</Link>
