@@ -211,6 +211,7 @@ const AdminArticleEdit = () => {
       excerpt: form.excerpt?.trim() || "",
       body: form.body || "",
       category: form.category || ARTICLE_CATEGORIES[0],
+      content_type: form.content_type || "article",
       topic_slug: form.topic_slug?.trim() ? form.topic_slug.trim() : null,
       image_url: form.image_url?.trim() ? form.image_url.trim() : null,
       image_caption: form.image_caption?.trim() ? form.image_caption.trim() : null,
