@@ -1,22 +1,24 @@
-## מה אסיר
+## החלפת הפונטים של האתר
 
-מתוך `index.html` (שורות 80–104) אסיר את שלושת הבלוקים הבאים:
+החלפת זוג הפונטים הקיים (Geist + Inter) ל-**DM Serif Display** לכותרות ו-**Fira Sans** לטקסט גוף — שילוב מכובד, נוכח ודרמטי לכותרות, עם גוף נקי ומודרני שקריא מאוד.
 
-1. **Google Consent Mode v2** — סקריפט ההסכמה המקדים (`dataLayer` + `gtag('consent', 'default', ...)`)
-2. **CookieYes** — באנר ההסכמה לקוקיז (`<script id="cookieyes" ...>`)
-3. **Google Analytics 4 (gtag.js)** — `googletagmanager.com/gtag/js?id=G-LP6YM4RQH7` + ה־`gtag('config', ...)`
+### עברית
+- כותרות בעברית: **Frank Ruhl Libre** נשאר (מקבילה עברית הכי קרובה ל-DM Serif Display ברוח).
+- טקסט גוף בעברית: **Heebo** נשאר (הכי משלים ל-Fira Sans).
 
-תוצאה: האתר לא יטען יותר אף סקריפט צד שלישי של מעקב/קוקיז, ולא יוצג באנר הסכמה. הכניסות יישארו אורגניות בלבד.
+### קבצים שישתנו
 
-## מה יישאר כפי שהוא
+1. **`index.html`** — להחליף את ה-`<link>` של Google Fonts כך שיטען `DM Serif Display` + `Fira Sans` (במקום Geist + Inter, נשמור על Heebo + Frank Ruhl Libre + Italianno + Geist Mono לקוד). גם להחליף את ה-preload של ה-woff2 הקריטי לקובץ של Fira Sans.
+2. **`src/index.css`** — לעדכן את ה-utilities:
+   - `.font-serif` → `'DM Serif Display', Georgia, serif`
+   - `.font-sans` → `'Fira Sans', system-ui, sans-serif`
+   - `.drop-cap::first-letter` → `'DM Serif Display'`
+3. **`tailwind.config.ts`** — לעדכן `fontFamily.serif` ל-`DM Serif Display` ו-`fontFamily.sans` ל-`Fira Sans`.
 
-- **האנליטיקה הפנימית של האתר** (`src/lib/analytics.ts`, `PageViewTracker`, דשבורד `/admin/analytics`, `SiteTrafficSection`) — זו מערכת first-party שלך השומרת נתוני ביקורים ב־Lovable Cloud, לא Google. היא לא מציבה קוקיז של צד שלישי ולא דורשת באנר הסכמה. משאיר אותה כדי שתוכל להמשיך לראות סטטיסטיקות בסיסיות בפאנל הניהול.
-- **`CampaignLanding.tsx`** מכיל קריאת `gtag(...)` עטופה ב־`typeof window.gtag === "function"` — אחרי ההסרה היא פשוט תהיה no-op. לא נוגע בה (לא שובר כלום, ואם תרצה להחזיר GA בעתיד זה יעבוד שוב).
+### מה לא משתנה
+- כל הצבעים, ה-spacing, ה-layout, וה-animations נשארים בדיוק כמו שהם.
+- בלוקי `html[lang="he"]` / `html[dir="rtl"]` ב-CSS ממשיכים לכפות Frank Ruhl Libre + Heebo, כך שצד העברית לא נפגע.
+- שום שינוי בקומפוננטות עצמן — הכל דרך design tokens.
 
-## אם תרצה גם להסיר את האנליטיקה הפנימית
-
-תגיד לי ואסיר גם את `PageViewTracker`, את `/admin/analytics`, ואת `SiteTrafficSection` — אבל זה אומר שלא תראה יותר אפילו את הספירות הבסיסיות בדשבורד.
-
-## הערה
-
-אחרי הפריסה, מבקרים חוזרים שכבר אישרו קוקיז ישמרו את ה־cookie של CookieYes בדפדפן עד שיפוג — זה לא משפיע על האתר (הסקריפט כבר לא נטען), רק קוקי יתום שיימחק לבד.
+### תוצאה צפויה
+כותרות מקבלות נוכחות הרבה יותר חזקה ו"מלכותית" (DM Serif Display עם הניגודיות הגבוהה שלו), בעוד שגוף הטקסט נשאר ברור, מודרני ונעים לקריאה (Fira Sans).
