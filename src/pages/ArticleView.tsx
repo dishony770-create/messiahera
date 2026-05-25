@@ -118,6 +118,8 @@ const ArticleView = () => {
         image: staticArticle.image,
         imageCaption: null as string | null,
         category: staticArticle.category,
+        contentType: undefined as CmsContentType | undefined,
+
         date: staticArticle.date,
         publishedAt: staticArticle.publishedAt,
         slug: staticArticle.id,
