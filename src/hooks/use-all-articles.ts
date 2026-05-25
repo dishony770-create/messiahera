@@ -4,9 +4,13 @@ import { usePublishedArticles } from "@/hooks/use-published-articles";
 import { useArticleViewCounts } from "@/hooks/use-article-views";
 import { articleReadingMinutes } from "@/lib/reading-time";
 import type { ArticleCardData } from "@/components/ArticleCard";
+import type { CmsContentType } from "@/lib/cms-articles";
 
 export type AllArticleItem = ArticleCardData & {
   category: string;
+  contentType?: CmsContentType;
+  publishedAt: string;
+};
   publishedAt: string;
 };
 
