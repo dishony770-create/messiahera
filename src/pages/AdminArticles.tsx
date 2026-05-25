@@ -200,11 +200,15 @@ const AdminArticles = () => {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-xs">
-                    <div>{r.topic_slug || "—"}</div>
-                    <div className="text-muted-foreground">{r.category}</div>
-                    <div className="mt-1 text-[10px] uppercase tracking-widest text-[hsl(var(--gold-deep))]">
+                    <div>{r.category}</div>
+                    {r.topic_slug && (
+                      <div className="text-[10px] text-muted-foreground">→ {r.topic_slug}</div>
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="inline-block rounded-full border border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich)/0.15)] px-2 py-1 text-[10px] uppercase tracking-widest text-[hsl(var(--gold-deep))]">
                       {CONTENT_TYPE_LABEL[r.content_type] ?? r.content_type}
-                    </div>
+                    </span>
                   </td>
                   <td className="px-4 py-3 text-xs text-muted-foreground">
                     {r.published_at ? new Date(r.published_at).toLocaleDateString() : "—"}
