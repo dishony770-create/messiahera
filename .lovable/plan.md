@@ -1,13 +1,21 @@
 ## Change
 
-In `src/pages/Index.tsx`, the hero `<h1>` currently uses `text-red-500` (along with some unused border classes). Replace the color with the site's gold accent token so the headline reads as elegant and royal while staying bold against the dark hero image.
+Strengthen the hero H1 so the gold text reads cleanly on the photo by stacking two effects in its existing `[text-shadow:...]` arbitrary class:
+
+1. **Soft gold glow** — warm halo around each letter (lifts the gold off the image).
+2. **Deep dark shadow** — increases contrast on light areas of the photo.
 
 ### Edit
 
-File: `src/pages/Index.tsx` — the hero H1 (around line ~140)
+File: `src/pages/Index.tsx` — hero `<h1>` (around line 140)
 
-- Remove: `text-red-500`, `border-slate-50`, `border-none` (leftover classes)
-- Add: `text-[hsl(var(--gold-shine))]`
-- Keep existing text-shadow for legibility on the photo
+Replace the current single shadow:
+```
+[text-shadow:0_2px_12px_rgba(0,0,0,0.55)]
+```
+with a layered shadow (dark drop + gold glow):
+```
+[text-shadow:0_2px_14px_rgba(0,0,0,0.7),0_0_24px_hsl(var(--gold-shine)/0.45),0_0_2px_hsl(var(--gold-shine)/0.6)]
+```
 
-Result: warm gold heading that pairs with the gold divider beneath it and the burgundy/gold palette across the site. No other components, tokens, or files change.
+No other classes, components, or tokens change. Gold color stays as `text-[hsl(var(--gold-shine))]`.
