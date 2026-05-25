@@ -58,6 +58,27 @@ const Articles = () => {
           ))}
         </div>
 
+        <div className="mt-4 flex flex-wrap justify-center gap-2" data-reveal>
+          {(["All", ...CONTENT_TYPES.map((t) => t.value)] as TypeFilter[]).map((t) => {
+            const label = t === "All" ? "All · הכל" : CONTENT_TYPES.find((c) => c.value === t)!.short;
+            return (
+              <button
+                key={t}
+                onClick={() => setActiveType(t)}
+                className={cn(
+                  "rounded-full border px-3 py-1 font-sans text-[11px] uppercase tracking-widest transition-all",
+                  activeType === t
+                    ? "border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich)/0.15)] text-[hsl(var(--gold-deep))]"
+                    : "border-border bg-transparent text-foreground/60 hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
+                )}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+
+
         {/* Mobile: featured first + compact list. Desktop: grid */}
         <div className="mt-14 md:hidden">
           {filtered.length > 0 && (
