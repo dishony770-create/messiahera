@@ -48,9 +48,11 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlu
         readingMinutes: articleReadingMinutes({ body: a.body }),
         views: counts[a.id] ?? a.views,
       }));
-    return [...cmsCards, ...seedCards].sort(
-      (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
-    );
+    return [...cmsCards, ...seedCards].sort((a, b) => {
+      const diff = (b.views ?? 0) - (a.views ?? 0);
+      if (diff !== 0) return diff;
+      return +new Date(b.publishedAt) - +new Date(a.publishedAt);
+    });
   }, [cms, topicSlug, counts]);
 
   return (
