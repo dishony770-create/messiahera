@@ -191,7 +191,7 @@ const AdminSiteContent = () => {
             <div>
               <h2 className="font-serif text-2xl">Home — Additional Videos Carousel</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Shown right after the Era of Redemption video. Auto-advances every 10s with a smooth transition.
+                These videos are merged into the same carousel as the "Era of Redemption Video" above, right after it. The section's eyebrow/title come from that block — the fields below are no longer shown on the homepage.
               </p>
             </div>
             <Button onClick={addItem} variant="outline" size="sm">
