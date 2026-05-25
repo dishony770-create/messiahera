@@ -18,6 +18,7 @@ import { topics } from "@/data/topics";
 import type { TopicSlug } from "@/data/articles";
 import { articleReadingMinutes } from "@/lib/reading-time";
 import { Clock, Eye } from "lucide-react";
+import { extractFootnotes, FootnotesList } from "@/components/Footnotes";
 
 const ArticleView = () => {
   const { id = "" } = useParams();
@@ -121,7 +122,8 @@ const ArticleView = () => {
         gallery: [] as string[],
         renderBody: () => {
           const imageRe = /^!\[([^\]]*)\]\(([^)]+)\)$/;
-          const imageIdxs = staticArticle.body
+          const { content: bodyContent, notes } = extractFootnotes(staticArticle.body);
+          const imageIdxs = bodyContent
             .map((p, i) => (imageRe.test(p.trim()) ? i : -1))
             .filter((i) => i >= 0);
           const firstImg = imageIdxs[0];
@@ -129,7 +131,7 @@ const ArticleView = () => {
           let imgSeen = -1;
           return (
             <>
-              {staticArticle.body.map((p, i) => {
+              {bodyContent.map((p, i) => {
                 const m = imageRe.exec(p.trim());
                 if (m) {
                   const src = staticArticle.images?.[m[2]];
@@ -164,6 +166,7 @@ const ArticleView = () => {
                 return <p key={i}>{renderInline(p)}</p>;
               })}
               <div className="clear-both" />
+              <FootnotesList notes={notes} />
             </>
           );
         },

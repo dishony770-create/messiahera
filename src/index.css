@@ -369,3 +369,10 @@
     transform: translateY(0);
   }
 }
+
+/* Footnote highlight when jumping between ref and note */
+.footnote-flash {
+  background-color: hsl(var(--accent) / 0.25) !important;
+  transition: background-color 0.4s ease;
+  border-radius: 3px;
+}
