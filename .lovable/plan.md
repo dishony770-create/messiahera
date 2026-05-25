@@ -1,19 +1,41 @@
-## איחוד הסרטון הראשי עם הקרוסלה לסקשן אחד
+## Goal
 
-היום בעמוד הבית יש שני סקשנים נפרדים אחד אחרי השני (אותו רקע parchment, שתי כותרות, שני "חלונות"): הסרטון של "ייעודי עידן הגאולה" + סקשן "סרטונים נוספים" עם הקרוסלה. נאחד אותם לסקשן יחיד עם כותרת אחת וקרוסלה אחת.
+הוספת שני נתונים על כל כתבה:
+- **זמן קריאה משוער** (לפי מספר מילים, בערך 200 מילים לדקה)
+- **כמות צפיות**
 
-### השינוי
-ב-`src/pages/Index.tsx` (שורות 170–205):
-- מוחקים את הסקשן הנפרד של הקרוסלה.
-- בסקשן "Era of Redemption Prophecies" מחליפים את ה-`YouTubeEmbed` היחיד ב-`<VideoCarousel items={merged} />`.
-- `merged = [סרטון הגאולה הראשי, ...carouselItems]` (מסננים מה שריק).
-- תנאי הצגת הסקשן: `merged.length > 0`.
-- הכותרת/eyebrow נשארים אלה של "עידן הגאולה" (eyebrow/title של הקרוסלה כבר לא יוצגו בעמוד הבית).
+יוצגו גם בכרטיס הכתבה ברשימות (חוץ), וגם בראש דף הכתבה (פנים), בעיצוב עדין שתואם לסטייל הקיים (uppercase tracked, muted-foreground, מפריד · ).
 
-ב-`src/pages/AdminSiteContent.tsx`:
-- מוסיפים הערה קטנה שהשדות eyebrow/title של הקרוסלה לא מוצגים יותר בעמוד הבית. השדות נשארים כדי לא לאבד נתונים.
+## Steps
 
-ללא שינויי DB, ללא שינוי ל-`VideoCarousel`, ללא שינויי תרגומים.
+1. **utility חדש** `src/lib/reading-time.ts`
+   - `readingMinutes(text: string): number` — סופר מילים (תומך עברית/אנגלית) ומחזיר `max(1, round(words/200))`.
+   - `articleReadingMinutes(article)` עוטף את זה גם לכתבות סטטיות (מאחדות `body[]`) וגם ל-CMS (`body` markdown — מסיר תגי תמונה לפני הספירה).
 
-### תוצאה
-חוויה רציפה: כותרת אחת "ייעודי עידן הגאולה" → חלון וידאו אחד שמתחיל בסרטון הראשי ועובר אוטומטית בין כל הסרטונים הנוספים, עם כפתורי קודם/הבא ונקודות.
+2. **`src/components/ArticleCard.tsx`**
+   - מוסיף שדות אופציונליים ל-`ArticleCardData`: `readingMinutes?: number`, `views?: number`.
+   - מתחת ל-excerpt/date מציג שורה קטנה: `5 min read · 1,240 views` (רק הערכים שקיימים, מופרדים ב-·).
+   - אם שניהם undefined — לא מציג כלום (תאימות לאחור).
+
+3. **מקורות הנתונים לכרטיסים**
+   - `src/hooks/use-all-articles.ts` / `use-published-articles.ts` כבר מספקים את הכתבות; נעדכן את ה-mappers של הכרטיסים בקבצים שמרכיבים `ArticleCardData` (למשל `Articles.tsx`, `Index.tsx`, `TopicPage.tsx`, ההמלצות ב-`ArticleView.tsx`) כדי לכלול:
+     - `readingMinutes`: מ-`articleReadingMinutes`.
+     - `views`: מ-`useArticleViewCounts().counts[id]` (משתמש קיים).
+   - נבדוק כל מקום שמרכיב `ArticleCardData` ונוסיף את שני השדות במקום אחד — דרך helper משותף כדי לא לשכפל לוגיקה.
+
+4. **`src/pages/ArticleView.tsx`**
+   - בראש הכתבה (אחרי השורה של התאריך / Edited by), נוסיף שורה: `5 min read · 1,240 views`.
+   - זמן קריאה מחושב מ-`articleReadingMinutes(staticArticle ?? cmsArticle)`.
+   - צפיות: שולפים מ-`useArticleViewCounts().counts[display.slug]`. מאחר ש-`useTrackArticleView` רץ כבר ב-mount, נציג את הערך מהמסד (אחרי שהוא נטען) — אם עדיין טוען, מציגים רק את זמן הקריאה.
+
+5. **i18n** — אם המחרוזות "min read" / "views" צריכות להיות מתורגמות, נוסיף `home.readingTime` / `home.views` בקבצי `i18n/locales/{en,he}`. אחרת נשאיר באנגלית בלבד (כמו "Continue Reading"). 
+
+## Technical notes
+
+- אין שינויי DB. `article_views` כבר קיים ומשמש.
+- חישוב זמן הקריאה הוא client-side, מהיר וזול — לא נשמר ב-DB.
+- כתבות CMS עלולות לכלול markdown של תמונות/קישורים; ה-util ינקה תגיות לפני הספירה כדי לתת ערך אמין.
+
+## Open question
+
+האם תרצה שהמחרוזות "min read" / "views" יהיו מתורגמות לעברית ("דקות קריאה" / "צפיות") עם החלפה לפי שפת הממשק, או להשאיר באנגלית כמו שאר הטקסטים הקצרים (Continue Reading, וכו')?
