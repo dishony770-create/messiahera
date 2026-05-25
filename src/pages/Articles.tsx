@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { cn } from "@/lib/utils";
@@ -6,7 +7,8 @@ import { categories } from "@/data/articles";
 import { useAllArticles } from "@/hooks/use-all-articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ArticleListCard } from "@/components/ArticleListCard";
-import { CONTENT_TYPES, type CmsContentType } from "@/lib/cms-articles";
+import { CONTENT_TYPES, getContentTypeLabel, type CmsContentType } from "@/lib/cms-articles";
+
 
 type TypeFilter = "All" | CmsContentType;
 
