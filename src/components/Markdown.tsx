@@ -20,9 +20,10 @@ export const Markdown = ({ source }: Props) => {
     .split(/\n\s*\n/)
     .map((b) => b.trim())
     .filter(Boolean);
+  const { content, notes } = extractFootnotes(blocks);
   return (
     <>
-      {blocks.map((block, i) => {
+      {content.map((block, i) => {
         const img = imageRe.exec(block);
         if (img) {
           const { caption, position } = parseCaption(img[1] ?? "");
