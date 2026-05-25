@@ -4,9 +4,11 @@ import { usePublishedArticles } from "@/hooks/use-published-articles";
 import { useArticleViewCounts } from "@/hooks/use-article-views";
 import { articleReadingMinutes } from "@/lib/reading-time";
 import type { ArticleCardData } from "@/components/ArticleCard";
+import type { CmsContentType } from "@/lib/cms-articles";
 
 export type AllArticleItem = ArticleCardData & {
   category: string;
+  contentType?: CmsContentType;
   publishedAt: string;
 };
 
@@ -26,6 +28,7 @@ export const useAllArticles = () => {
       excerpt: a.excerpt,
       image: a.image_url || "/placeholder.svg",
       category: a.category,
+      contentType: a.content_type,
       date: a.display_date || "",
       publishedAt: a.published_at || a.created_at,
       readingMinutes: articleReadingMinutes({ body: a.body }),

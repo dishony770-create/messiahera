@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Clock, Eye } from "lucide-react";
+import { CONTENT_TYPE_LABEL, type CmsContentType } from "@/lib/cms-articles";
 
 export type ArticleCardData = {
   id: string;
@@ -8,6 +9,7 @@ export type ArticleCardData = {
   excerpt: string;
   image: string;
   category?: string;
+  contentType?: string;
   date?: string;
   readingMinutes?: number;
   views?: number;
@@ -39,9 +41,16 @@ export const ArticleCard = ({ article: a, index = 0, showCategory = true }: Prop
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
-        {showCategory && a.category && (
-          <p className="mt-4 text-xs uppercase tracking-widest text-accent">{a.category}</p>
-        )}
+        {(showCategory && a.category) || a.contentType ? (
+          <p className="mt-4 flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest">
+            {showCategory && a.category && <span className="text-accent">{a.category}</span>}
+            {a.contentType && (
+              <span className="rounded-full border border-[hsl(var(--gold-rich)/0.5)] bg-[hsl(var(--gold-rich)/0.1)] px-2 py-0.5 text-[10px] tracking-wider text-[hsl(var(--gold-deep))]">
+                {CONTENT_TYPE_LABEL[a.contentType as CmsContentType] ?? a.contentType}
+              </span>
+            )}
+          </p>
+        ) : null}
         <h2 className={`${showCategory && a.category ? "mt-2" : "mt-4"} font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy-rich`}>
           {a.title}
         </h2>

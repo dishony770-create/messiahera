@@ -6,12 +6,20 @@ import { categories } from "@/data/articles";
 import { useAllArticles } from "@/hooks/use-all-articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ArticleListCard } from "@/components/ArticleListCard";
+import { CONTENT_TYPES, type CmsContentType } from "@/lib/cms-articles";
+
+type TypeFilter = "All" | CmsContentType;
 
 const Articles = () => {
   const [active, setActive] = useState("All");
+  const [activeType, setActiveType] = useState<TypeFilter>("All");
   const { all } = useAllArticles();
 
-  const filtered = active === "All" ? all : all.filter((a) => a.category === active);
+  const filtered = all.filter((a) => {
+    if (active !== "All" && a.category !== active) return false;
+    if (activeType !== "All" && a.contentType !== activeType) return false;
+    return true;
+  });
 
   return (
     <Layout>
@@ -49,6 +57,27 @@ const Articles = () => {
             </button>
           ))}
         </div>
+
+        <div className="mt-4 flex flex-wrap justify-center gap-2" data-reveal>
+          {(["All", ...CONTENT_TYPES.map((t) => t.value)] as TypeFilter[]).map((t) => {
+            const label = t === "All" ? "All · הכל" : CONTENT_TYPES.find((c) => c.value === t)!.short;
+            return (
+              <button
+                key={t}
+                onClick={() => setActiveType(t)}
+                className={cn(
+                  "rounded-full border px-3 py-1 font-sans text-[11px] uppercase tracking-widest transition-all",
+                  activeType === t
+                    ? "border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich)/0.15)] text-[hsl(var(--gold-deep))]"
+                    : "border-border bg-transparent text-foreground/60 hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
+                )}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+
 
         {/* Mobile: featured first + compact list. Desktop: grid */}
         <div className="mt-14 md:hidden">

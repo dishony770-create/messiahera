@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { toast } from "@/hooks/use-toast";
 import {
   ARTICLE_CATEGORIES,
+  CONTENT_TYPES,
   STATUS_LABELS,
   TOPIC_OPTIONS,
   slugify,
@@ -27,6 +28,7 @@ const empty: Partial<CmsArticle> = {
   excerpt: "",
   body: "",
   category: ARTICLE_CATEGORIES[0],
+  content_type: "article",
   topic_slug: null,
   image_url: null,
   image_caption: null,
@@ -209,6 +211,7 @@ const AdminArticleEdit = () => {
       excerpt: form.excerpt?.trim() || "",
       body: form.body || "",
       category: form.category || ARTICLE_CATEGORIES[0],
+      content_type: form.content_type || "article",
       topic_slug: form.topic_slug?.trim() ? form.topic_slug.trim() : null,
       image_url: form.image_url?.trim() ? form.image_url.trim() : null,
       image_caption: form.image_caption?.trim() ? form.image_caption.trim() : null,
@@ -369,6 +372,21 @@ const AdminArticleEdit = () => {
                 ))}
               </select>
             </div>
+
+            <div>
+              <Label htmlFor="content_type">Content type</Label>
+              <select
+                id="content_type"
+                value={form.content_type ?? "article"}
+                onChange={(e) => update("content_type", e.target.value as CmsArticle["content_type"])}
+                className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                {CONTENT_TYPES.map((c) => (
+                  <option key={c.value} value={c.value}>{c.label}</option>
+                ))}
+              </select>
+            </div>
+
 
             <div>
               <Label htmlFor="topic">Topic page</Label>

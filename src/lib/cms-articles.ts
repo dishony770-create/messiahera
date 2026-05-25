@@ -2,6 +2,8 @@ import { supabase } from "@/integrations/supabase/client";
 
 export type CmsArticleStatus = "draft" | "pending" | "published";
 
+export type CmsContentType = "blog" | "article" | "story";
+
 export type CmsArticle = {
   id: string;
   slug: string;
@@ -9,6 +11,7 @@ export type CmsArticle = {
   excerpt: string;
   body: string;
   category: string;
+  content_type: CmsContentType;
   topic_slug: string | null;
   image_url: string | null;
   image_caption: string | null;
@@ -21,6 +24,16 @@ export type CmsArticle = {
   created_at: string;
   updated_at: string;
 };
+
+export const CONTENT_TYPES: { value: CmsContentType; label: string; short: string }[] = [
+  { value: "blog", label: "Blog / בלוג", short: "Blog · בלוג" },
+  { value: "article", label: "Article / מאמר", short: "Article · מאמר" },
+  { value: "story", label: "Story / סיפור", short: "Story · סיפור" },
+];
+
+export const CONTENT_TYPE_LABEL: Record<CmsContentType, string> = Object.fromEntries(
+  CONTENT_TYPES.map((c) => [c.value, c.short]),
+) as Record<CmsContentType, string>;
 
 export const ARTICLE_CATEGORIES = [
   "Redemption & Messiah",
