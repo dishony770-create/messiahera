@@ -276,10 +276,10 @@ export const categories = [
   "Weekly Essays",
 ];
 
-// Renders **bold** and *italic* markers inline.
+// Renders **bold**, *italic*, and [^N] footnote references inline.
 export const renderInline = (text: string): React.ReactNode[] => {
   const parts: React.ReactNode[] = [];
-  const regex = /\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+  const regex = /\*\*([^*]+)\*\*|\*([^*]+)\*|\[\^([^\]\s]+)\]/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let key = 0;
@@ -292,6 +292,29 @@ export const renderInline = (text: string): React.ReactNode[] => {
         </strong>,
       );
     else if (m[2]) parts.push(<em key={key++}>{m[2]}</em>);
+    else if (m[3]) {
+      const id = m[3];
+      parts.push(
+        <sup key={key++} id={`fnref-${id}`} className="footnote-ref">
+          <a
+            href={`#fn-${id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              const el = document.getElementById(`fn-${id}`);
+              if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "center" });
+                el.classList.add("footnote-flash");
+                setTimeout(() => el.classList.remove("footnote-flash"), 1600);
+              }
+            }}
+            className="mx-0.5 inline-flex items-center justify-center rounded-sm bg-[hsl(var(--accent)/0.12)] px-1 text-[0.7em] font-semibold text-accent no-underline hover:bg-[hsl(var(--accent)/0.2)]"
+            aria-label={`Footnote ${id}`}
+          >
+            {id}
+          </a>
+        </sup>,
+      );
+    }
     last = m.index + m[0].length;
   }
   if (last < text.length) parts.push(text.slice(last));
