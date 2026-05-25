@@ -24,6 +24,8 @@ type Props = {
 };
 
 export const ArticleCard = ({ article: a, index = 0, showCategory = true }: Props) => {
+  const { i18n } = useTranslation();
+
   const hasMeta = typeof a.readingMinutes === "number" || typeof a.views === "number";
   return (
     <Link
