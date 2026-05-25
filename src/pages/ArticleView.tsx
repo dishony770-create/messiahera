@@ -243,7 +243,15 @@ const ArticleView = () => {
             </Link>
           </Button>
 
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">{display.category}</p>
+          <p className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.4em] text-accent">
+            <span>{display.category}</span>
+            {display.contentType && (
+              <span className="rounded-full border border-[hsl(var(--gold-rich)/0.5)] bg-[hsl(var(--gold-rich)/0.1)] px-2 py-0.5 text-[10px] tracking-wider text-[hsl(var(--gold-deep))]">
+                {getContentTypeLabel(display.contentType, i18n.language)}
+              </span>
+            )}
+          </p>
+
           <h1 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{display.title}</h1>
           {display.date && (
             <p className="mt-3 font-sans text-xs uppercase tracking-widest text-muted-foreground">{display.date}</p>
