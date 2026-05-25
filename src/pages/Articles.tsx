@@ -65,7 +65,7 @@ const Articles = () => {
 
         <div className="mt-4 flex flex-wrap justify-center gap-2" data-reveal>
           {(["All", ...CONTENT_TYPES.map((t) => t.value)] as TypeFilter[]).map((t) => {
-            const label = t === "All" ? "All · הכל" : CONTENT_TYPES.find((c) => c.value === t)!.short;
+            const label = t === "All" ? (isHe ? "הכל" : "All") : getContentTypeLabel(t, i18n.language);
             return (
               <button
                 key={t}
