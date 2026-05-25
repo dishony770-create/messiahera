@@ -1,32 +1,16 @@
-## הוספת תווית "סוג תוכן" למאמרי CMS
+## הבעיה
 
-תווית משנית לכל מאמר ב-CMS (בלוג / מאמר / סיפור), עם סרגל סינון נוסף בעמוד Articles.
+ב-`index.html` יש שני תגי `<link rel="icon">`:
+- שורה 15: מפנה ל-`/favicon.png` (הלוגו החדש — M זהב על נייבי) ✅
+- שורה 75: מפנה ל-`/favicon.ico` (קובץ שנמחק) ❌
 
-### 1. מסד נתונים
-הוספת עמודה `content_type` לטבלת `cms_articles`:
-- ערכים אפשריים: `blog`, `article`, `story` (טקסט עם CHECK).
-- ברירת מחדל: `article`.
-- ולידציה ב-trigger `validate_cms_article` שתאשר רק ערכים מורשים — כך שקל יהיה להוסיף סוגים בעתיד.
+הדפדפן לוקח את התג האחרון, מנסה לטעון `/favicon.ico`, נכשל, ולא מציג סמל.
 
-### 2. שכבת קוד משותפת
-- `src/lib/cms-articles.ts`: הוספת `content_type` ל-`CmsArticle`, רשימת `CONTENT_TYPES` עם תוויות דו-לשוניות:
-  - `blog` → "Blog / בלוג"
-  - `article` → "Article / מאמר"
-  - `story` → "Story / סיפור"
-- `src/hooks/use-all-articles.ts`: העברת `contentType` ל-`AllArticleItem`. למאמרים סטטיים — `undefined` (לא ייכללו בסינון לפי סוג).
-- `src/components/ArticleCard.tsx`: הצגת התווית בכרטיס (chip קטן בצבע gold, ליד הקטגוריה).
+בנוסף, `public/favicon.png` שוקל ~900KB — כבד מדי ל-favicon.
 
-### 3. עמוד Articles (`src/pages/Articles.tsx`)
-- שמירה על סרגל הקטגוריות הקיים.
-- הוספת סרגל שני מתחתיו עם: All / Blog / Article / Story (תוויות דו-לשוניות).
-- הסינון הוא חיתוך: קטגוריה ∩ סוג תוכן.
-- אם הסוג ≠ All, מאמרים סטטיים (ללא `contentType`) לא יוצגו.
+## שינויים
 
-### 4. אדמין (`src/pages/AdminArticleEdit.tsx`)
-- הוספת שדה Select לבחירת `content_type` בטופס העריכה/יצירה, עם ברירת מחדל `article`.
+1. **`index.html`** — מחיקת שורה 75 (`<link rel="icon" type="image/x-icon" href="/favicon.ico">`).
+2. **`public/favicon.png`** — הקטנה ל-256×256 פיקסלים (מספיק ל-favicon + apple-touch-icon). הלוגו יישאר זהה, רק קטן יותר.
 
-### 5. אדמין רשימה (`src/pages/AdminArticles.tsx`)
-- הוספת עמודה קטנה "Type" בטבלה כדי שהאדמין יראה את הסיווג במבט.
-
-### הרחבה עתידית
-הוספת סוגים נוספים = עדכון ה-CHECK במסד + הוספה למער
+לאחר Publish הסמל יופיע. בפריוויו ייתכן שצריך רענון קשיח (Ctrl+Shift+R) בגלל cache.
