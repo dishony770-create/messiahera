@@ -143,6 +143,7 @@ export type Database = {
           author_id: string | null
           body: string
           category: string
+          content_type: string
           created_at: string
           display_date: string | null
           editor_name: string | null
@@ -162,6 +163,7 @@ export type Database = {
           author_id?: string | null
           body?: string
           category?: string
+          content_type?: string
           created_at?: string
           display_date?: string | null
           editor_name?: string | null
@@ -181,6 +183,7 @@ export type Database = {
           author_id?: string | null
           body?: string
           category?: string
+          content_type?: string
           created_at?: string
           display_date?: string | null
           editor_name?: string | null
