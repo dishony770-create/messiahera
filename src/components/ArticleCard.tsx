@@ -8,6 +8,7 @@ export type ArticleCardData = {
   excerpt: string;
   image: string;
   category?: string;
+  contentType?: string;
   date?: string;
   readingMinutes?: number;
   views?: number;
