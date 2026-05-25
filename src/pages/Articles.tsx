@@ -6,12 +6,20 @@ import { categories } from "@/data/articles";
 import { useAllArticles } from "@/hooks/use-all-articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ArticleListCard } from "@/components/ArticleListCard";
+import { CONTENT_TYPES, type CmsContentType } from "@/lib/cms-articles";
+
+type TypeFilter = "All" | CmsContentType;
 
 const Articles = () => {
   const [active, setActive] = useState("All");
+  const [activeType, setActiveType] = useState<TypeFilter>("All");
   const { all } = useAllArticles();
 
-  const filtered = active === "All" ? all : all.filter((a) => a.category === active);
+  const filtered = all.filter((a) => {
+    if (active !== "All" && a.category !== active) return false;
+    if (activeType !== "All" && a.contentType !== activeType) return false;
+    return true;
+  });
 
   return (
     <Layout>
