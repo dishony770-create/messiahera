@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { toast } from "@/hooks/use-toast";
-import { STATUS_LABELS, type CmsArticle, type CmsArticleStatus } from "@/lib/cms-articles";
+import { CONTENT_TYPE_LABEL, STATUS_LABELS, type CmsArticle, type CmsArticleStatus } from "@/lib/cms-articles";
 import { cn } from "@/lib/utils";
 
 const STATUS_FILTERS: ("all" | CmsArticleStatus)[] = ["all", "draft", "pending", "published"];
