@@ -183,6 +183,8 @@ const ArticleView = () => {
         image: cmsArticle!.image_url || "/placeholder.svg",
         imageCaption: cmsArticle!.image_caption ?? null,
         category: cmsArticle!.category,
+        contentType: cmsArticle!.content_type as CmsContentType | undefined,
+
         date: cmsArticle!.display_date || "",
         publishedAt: cmsArticle!.published_at || cmsArticle!.created_at,
         slug: cmsArticle!.slug,
