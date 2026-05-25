@@ -186,6 +186,26 @@ const Index = () => {
         </section>
       )}
 
+      {/* Additional videos carousel */}
+      {carouselItems.length > 0 && (
+        <section className="bg-gradient-parchment py-16 md:py-24 animate-fade-in">
+          <div className="container">
+            <div className="mx-auto max-w-5xl text-center">
+              <p className="text-xs uppercase tracking-[0.4em] text-accent">{videosCarousel?.eyebrow || t("moreVideosEyebrow")}</p>
+              <h2 className="mt-3 font-serif text-3xl md:text-4xl">
+                {videosCarousel?.title || t("moreVideosTitle")}
+              </h2>
+              <div className="gold-divider mx-auto mt-6 w-24" />
+            </div>
+            <div className="mt-10">
+              <VideoCarousel items={carouselItems} />
+            </div>
+          </div>
+        </section>
+      )}
+
+
+
       {/* Divine Blueprint intro */}
       <section ref={blueprintReveal.ref} className={`container pb-4 pt-20 md:pb-8 md:pt-28 ${revealCls(blueprintReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
