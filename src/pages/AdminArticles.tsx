@@ -174,7 +174,7 @@ const AdminArticles = () => {
             <tbody>
               {visible.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">
+                  <td colSpan={7} className="px-4 py-12 text-center text-muted-foreground">
                     No articles in this view.
                   </td>
                 </tr>
