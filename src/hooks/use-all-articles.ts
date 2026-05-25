@@ -46,9 +46,11 @@ export const useAllArticles = () => {
         readingMinutes: articleReadingMinutes({ body: a.body }),
         views: counts[a.id] ?? a.views,
       }));
-    return [...cms, ...seed].sort(
-      (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
-    );
+    return [...cms, ...seed].sort((a, b) => {
+      const diff = (b.views ?? 0) - (a.views ?? 0);
+      if (diff !== 0) return diff;
+      return +new Date(b.publishedAt) - +new Date(a.publishedAt);
+    });
   }, [cmsArticles, counts]);
 
   return { all, loading };
