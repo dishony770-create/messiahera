@@ -1,29 +1,37 @@
-## מטרה
+## Goal
+Make the admin clearly distinguish between the two kinds of "categories":
+1. **Topic** (נושא) — Moshiach & Redemption, 7 Noahide Laws, Rebbe's Teachings, etc.
+2. **Content type** (סוג כתיבה) — Blog / Article / Story.
 
-1. ניהול סוג התוכן (blog/article/story) נשאר רק באדמין — כפי שכבר קיים (Select + עמודת Type ברשימה). אין שינוי שם.
-2. התווית תופיע בכל מקום בו המאמר מוצג.
-3. התווית תוצג בשפה אחת בלבד — לפי שפת האתר הנוכחית (`i18n.language`): אנגלית באנגלית, עברית בעברית.
+Today both exist as plain dropdowns in `AdminArticleEdit.tsx`, stacked together with `Topic page`, so they look like the same kind of field. We'll restructure them into two clearly-labeled, visually distinct button groups.
 
-## שינויים
+## Changes
 
-### 1. `src/lib/cms-articles.ts`
-- להחליף את `CONTENT_TYPES`/`CONTENT_TYPE_LABEL` הדו-לשוניים במבנה עם תוויות נפרדות לכל שפה:
-  ```
-  CONTENT_TYPE_LABELS = {
-    blog:    { en: "Blog",    he: "בלוג" },
-    article: { en: "Article", he: "מאמר" },
-    story:   { en: "Story",   he: "סיפור" },
-  }
-  ```
-- פונקציית עזר `getContentTypeLabel(type, lang)` שמחזירה את התווית הנכונה.
+### 1. `src/pages/AdminArticleEdit.tsx`
+Replace the three stacked `<select>` blocks (Category, Content type, Topic page) with two grouped sections:
 
-### 2. הצגה — חד-לשונית לפי `i18n.language`
-- **`src/components/ArticleCard.tsx`** — להשתמש ב-`useTranslation()` ולקבל `i18n.language`, להציג רק תווית אחת.
-- **`src/components/ArticleListCard.tsx`** — להוסיף את ה-chip ליד הקטגוריה (לא קיים היום).
-- **`src/pages/ArticleView.tsx`** — להוסיף chip קטן ליד הקטגוריה בכותרת המאמר (שורה ~238) וגם בכרטיסי "מאמרים נוספים" (שורה ~337).
+**Group A — נושא / Topic** (controls `category` + `topic_slug`)
+- Section header: "Topic — what is this article about?"
+- A row of toggle buttons (one per `ARTICLE_CATEGORIES`) instead of a dropdown.
+- Below it, the existing `Topic page` dropdown stays (it's the optional landing-page binding) with a clearer helper note that it's tied to the topic above.
 
-### 3. סינון בעמוד Articles
-- **`src/pages/Articles.tsx`** — סרגל הסינון (All/Blog/Article/Story) יציג גם הוא תוויות בשפה אחת בלבד לפי `i18n.language`. לוגיקת הסינון לא משתנה (ערכי enum).
+**Group B — סוג כתיבה / Writing type** (controls `content_type`)
+- Section header: "Writing type — how is it written?"
+- A row of 3 toggle buttons: Blog / Article / Story, each showing both EN + HE labels (admin stays bilingual, per earlier decision).
+- Selected button uses the gold/royal active styling already used elsewhere in admin.
 
-### 4. אדמין
-- **ללא שינוי תצוגה** — באדמין נשאיר את התוויות הדו-לשוניות (Blog · בלוג וכו') כדי שיהי
+Both groups get a visible divider/spacing between them so the admin sees they are two independent controls.
+
+### 2. `src/pages/AdminArticles.tsx` (list view)
+Small polish so the two concepts stay distinct in the table:
+- Rename the column headers to "Topic" (currently shows `topic_slug` + `category`) and "Type" (currently shows `content_type`).
+- Render the type cell as a small gold chip (same look as the public site) so it's visually obvious it's a different axis from topic.
+
+### Out of scope
+- No DB schema changes (both fields already exist: `category`, `topic_slug`, `content_type`).
+- No change to the public site — content-type chip + topic filter on `Articles.tsx` already work and stay as-is.
+- Admin labels stay bilingual; the public site continues to show single-language labels.
+
+## Technical notes
+- Toggle buttons reuse existing Tailwind classes already in the file (the `btn-royal` / gold-border pattern used by the Save buttons and the public filter bar).
+- State wiring is unchanged: same `update("category", …)`, `update("content_type", …)`, `update("topic_slug", …)` calls — only the input control changes from `<select>` to a button group.

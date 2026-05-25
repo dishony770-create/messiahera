@@ -21,6 +21,7 @@ import {
 } from "@/lib/cms-articles";
 import { Markdown } from "@/components/Markdown";
 import { ARCHIVE_IMAGES } from "@/lib/archive-images";
+import { cn } from "@/lib/utils";
 
 const empty: Partial<CmsArticle> = {
   slug: "",
@@ -359,50 +360,77 @@ const AdminArticleEdit = () => {
               </div>
             </div>
 
-            <div>
-              <Label htmlFor="category">Category</Label>
-              <select
-                id="category"
-                value={form.category ?? ARTICLE_CATEGORIES[0]}
-                onChange={(e) => update("category", e.target.value)}
-                className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
-              >
-                {ARTICLE_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <Label htmlFor="content_type">Content type</Label>
-              <select
-                id="content_type"
-                value={form.content_type ?? "article"}
-                onChange={(e) => update("content_type", e.target.value as CmsArticle["content_type"])}
-                className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
-              >
-                {CONTENT_TYPES.map((c) => (
-                  <option key={c.value} value={c.value}>{c.label}</option>
-                ))}
-              </select>
-            </div>
-
-
-            <div>
-              <Label htmlFor="topic">Topic page</Label>
-              <select
-                id="topic"
-                value={form.topic_slug ?? ""}
-                onChange={(e) => update("topic_slug", e.target.value || null)}
-                className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
-              >
-                {TOPIC_OPTIONS.map((t) => (
-                  <option key={t.value} value={t.value}>{t.label}</option>
-                ))}
-              </select>
-              <p className="mt-1 text-xs text-muted-foreground">
-                If selected, the article appears on the topic page in addition to the library.
+            {/* Group A — Topic (what is it about) */}
+            <div className="rounded-md border border-border/60 bg-muted/20 p-4">
+              <div className="mb-1 text-sm font-semibold">Topic — נושא</div>
+              <p className="mb-3 text-xs text-muted-foreground">
+                What is this article about? (Moshiach, 7 Noahide Laws, etc.)
               </p>
+              <div className="flex flex-wrap gap-2">
+                {ARTICLE_CATEGORIES.map((c) => {
+                  const isActive = (form.category ?? ARTICLE_CATEGORIES[0]) === c;
+                  return (
+                    <button
+                      type="button"
+                      key={c}
+                      onClick={() => update("category", c)}
+                      className={cn(
+                        "rounded-sm border px-3 py-1.5 text-xs uppercase tracking-widest transition-all",
+                        isActive
+                          ? "btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground"
+                          : "border-border bg-background text-foreground/70 hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
+                      )}
+                    >
+                      {c}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4">
+                <Label htmlFor="topic">Topic landing page (optional)</Label>
+                <select
+                  id="topic"
+                  value={form.topic_slug ?? ""}
+                  onChange={(e) => update("topic_slug", e.target.value || null)}
+                  className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                >
+                  {TOPIC_OPTIONS.map((t) => (
+                    <option key={t.value} value={t.value}>{t.label}</option>
+                  ))}
+                </select>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  If selected, the article also appears on that dedicated topic page.
+                </p>
+              </div>
+            </div>
+
+            {/* Group B — Writing type (how is it written) */}
+            <div className="rounded-md border border-[hsl(var(--gold-rich)/0.4)] bg-[hsl(var(--gold-rich)/0.05)] p-4">
+              <div className="mb-1 text-sm font-semibold">Writing type — סוג כתיבה</div>
+              <p className="mb-3 text-xs text-muted-foreground">
+                How is it written? Blog (short), Article (in-depth), or Story.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {CONTENT_TYPES.map((c) => {
+                  const isActive = (form.content_type ?? "article") === c.value;
+                  return (
+                    <button
+                      type="button"
+                      key={c.value}
+                      onClick={() => update("content_type", c.value)}
+                      className={cn(
+                        "rounded-full border px-4 py-1.5 text-xs uppercase tracking-widest transition-all",
+                        isActive
+                          ? "border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich)/0.2)] text-[hsl(var(--gold-deep))]"
+                          : "border-border bg-background text-foreground/70 hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
+                      )}
+                    >
+                      {c.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div>

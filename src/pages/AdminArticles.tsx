@@ -164,7 +164,8 @@ const AdminArticles = () => {
               <tr>
                 <th className="px-4 py-3">Title</th>
                 <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Topic / Category</th>
+                <th className="px-4 py-3">Topic</th>
+                <th className="px-4 py-3">Type</th>
                 <th className="px-4 py-3">Published</th>
                 <th className="px-4 py-3">Views</th>
                 <th className="px-4 py-3">Actions</th>
@@ -173,7 +174,7 @@ const AdminArticles = () => {
             <tbody>
               {visible.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">
+                  <td colSpan={7} className="px-4 py-12 text-center text-muted-foreground">
                     No articles in this view.
                   </td>
                 </tr>
@@ -199,11 +200,15 @@ const AdminArticles = () => {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-xs">
-                    <div>{r.topic_slug || "—"}</div>
-                    <div className="text-muted-foreground">{r.category}</div>
-                    <div className="mt-1 text-[10px] uppercase tracking-widest text-[hsl(var(--gold-deep))]">
+                    <div>{r.category}</div>
+                    {r.topic_slug && (
+                      <div className="text-[10px] text-muted-foreground">→ {r.topic_slug}</div>
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="inline-block rounded-full border border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich)/0.15)] px-2 py-1 text-[10px] uppercase tracking-widest text-[hsl(var(--gold-deep))]">
                       {CONTENT_TYPE_LABEL[r.content_type] ?? r.content_type}
-                    </div>
+                    </span>
                   </td>
                   <td className="px-4 py-3 text-xs text-muted-foreground">
                     {r.published_at ? new Date(r.published_at).toLocaleDateString() : "—"}
