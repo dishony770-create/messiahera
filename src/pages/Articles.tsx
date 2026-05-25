@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { cn } from "@/lib/utils";
@@ -6,14 +7,18 @@ import { categories } from "@/data/articles";
 import { useAllArticles } from "@/hooks/use-all-articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ArticleListCard } from "@/components/ArticleListCard";
-import { CONTENT_TYPES, type CmsContentType } from "@/lib/cms-articles";
+import { CONTENT_TYPES, getContentTypeLabel, type CmsContentType } from "@/lib/cms-articles";
+
 
 type TypeFilter = "All" | CmsContentType;
 
 const Articles = () => {
+  const { i18n } = useTranslation();
+  const isHe = i18n.language?.toLowerCase().startsWith("he");
   const [active, setActive] = useState("All");
   const [activeType, setActiveType] = useState<TypeFilter>("All");
   const { all } = useAllArticles();
+
 
   const filtered = all.filter((a) => {
     if (active !== "All" && a.category !== active) return false;
@@ -60,7 +65,7 @@ const Articles = () => {
 
         <div className="mt-4 flex flex-wrap justify-center gap-2" data-reveal>
           {(["All", ...CONTENT_TYPES.map((t) => t.value)] as TypeFilter[]).map((t) => {
-            const label = t === "All" ? "All · הכל" : CONTENT_TYPES.find((c) => c.value === t)!.short;
+            const label = t === "All" ? (isHe ? "הכל" : "All") : getContentTypeLabel(t, i18n.language);
             return (
               <button
                 key={t}

@@ -7,7 +7,9 @@ import { ArrowLeft } from "lucide-react";
 import { articles } from "@/data/articles";
 import { useTrackArticleView, useArticleViewCounts } from "@/hooks/use-article-views";
 import { supabase } from "@/integrations/supabase/client";
-import type { CmsArticle } from "@/lib/cms-articles";
+import { useTranslation } from "react-i18next";
+import { getContentTypeLabel, type CmsArticle, type CmsContentType } from "@/lib/cms-articles";
+
 import { Markdown } from "@/components/Markdown";
 import { ShareButtons } from "@/components/ShareButtons";
 import { LikeButton } from "@/components/LikeButton";
@@ -21,9 +23,11 @@ import { Clock, Eye } from "lucide-react";
 import { extractFootnotes, FootnotesList } from "@/components/Footnotes";
 
 const ArticleView = () => {
+  const { i18n } = useTranslation();
   const { id = "" } = useParams();
   const [cmsArticle, setCmsArticle] = useState<CmsArticle | null>(null);
   const [loaded, setLoaded] = useState(false);
+
 
   useEffect(() => {
     let active = true;
@@ -114,6 +118,8 @@ const ArticleView = () => {
         image: staticArticle.image,
         imageCaption: null as string | null,
         category: staticArticle.category,
+        contentType: undefined as CmsContentType | undefined,
+
         date: staticArticle.date,
         publishedAt: staticArticle.publishedAt,
         slug: staticArticle.id,
@@ -177,6 +183,8 @@ const ArticleView = () => {
         image: cmsArticle!.image_url || "/placeholder.svg",
         imageCaption: cmsArticle!.image_caption ?? null,
         category: cmsArticle!.category,
+        contentType: cmsArticle!.content_type as CmsContentType | undefined,
+
         date: cmsArticle!.display_date || "",
         publishedAt: cmsArticle!.published_at || cmsArticle!.created_at,
         slug: cmsArticle!.slug,
@@ -235,7 +243,15 @@ const ArticleView = () => {
             </Link>
           </Button>
 
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">{display.category}</p>
+          <p className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.4em] text-accent">
+            <span>{display.category}</span>
+            {display.contentType && (
+              <span className="rounded-full border border-[hsl(var(--gold-rich)/0.5)] bg-[hsl(var(--gold-rich)/0.1)] px-2 py-0.5 text-[10px] tracking-wider text-[hsl(var(--gold-deep))]">
+                {getContentTypeLabel(display.contentType, i18n.language)}
+              </span>
+            )}
+          </p>
+
           <h1 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{display.title}</h1>
           {display.date && (
             <p className="mt-3 font-sans text-xs uppercase tracking-widest text-muted-foreground">{display.date}</p>
@@ -334,9 +350,17 @@ const ArticleView = () => {
                   to={a.href}
                   className="group block border-t border-[hsl(var(--gold-rich)/0.3)] pt-4 transition-colors"
                 >
-                  {a.category && (
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-accent">{a.category}</p>
+                  {(a.category || a.contentType) && (
+                    <p className="flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-[0.3em]">
+                      {a.category && <span className="text-accent">{a.category}</span>}
+                      {a.contentType && (
+                        <span className="rounded-full border border-[hsl(var(--gold-rich)/0.5)] bg-[hsl(var(--gold-rich)/0.1)] px-1.5 py-0.5 tracking-wider text-[hsl(var(--gold-deep))]">
+                          {getContentTypeLabel(a.contentType as CmsContentType, i18n.language)}
+                        </span>
+                      )}
+                    </p>
                   )}
+
                   <h3 className="mt-2 font-serif text-base leading-snug line-clamp-2 transition-colors group-hover:text-burgundy-rich">
                     {a.title}
                   </h3>
