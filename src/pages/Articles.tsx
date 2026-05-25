@@ -13,9 +13,12 @@ import { CONTENT_TYPES, getContentTypeLabel, type CmsContentType } from "@/lib/c
 type TypeFilter = "All" | CmsContentType;
 
 const Articles = () => {
+  const { i18n } = useTranslation();
+  const isHe = i18n.language?.toLowerCase().startsWith("he");
   const [active, setActive] = useState("All");
   const [activeType, setActiveType] = useState<TypeFilter>("All");
   const { all } = useAllArticles();
+
 
   const filtered = all.filter((a) => {
     if (active !== "All" && a.category !== active) return false;
