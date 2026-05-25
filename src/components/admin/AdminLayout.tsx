@@ -58,20 +58,20 @@ const AdminLayout = () => {
       <Seo title={`Admin — ${current.title}`} description="Admin" noindex />
       <div className="flex min-h-screen w-full bg-background">
         <AppAdminSidebar />
-        <div className="flex flex-1 flex-col">
-          <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="sticky top-0 z-10 flex h-14 items-center gap-2 border-b border-border bg-background/80 px-3 backdrop-blur sm:gap-3 sm:px-4">
             <SidebarTrigger />
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
                 Admin
               </p>
-              <h1 className="font-serif text-base leading-none">{current.title}</h1>
+              <h1 className="truncate font-serif text-sm leading-none sm:text-base">{current.title}</h1>
             </div>
-            <Button variant="ghost" size="sm" onClick={signOut}>
+            <Button variant="ghost" size="sm" onClick={signOut} className="shrink-0 px-2 sm:px-3">
               Sign out
             </Button>
           </header>
-          <main className="flex-1 overflow-x-auto">
+          <main className="min-w-0 flex-1 overflow-x-auto">
             <Outlet />
           </main>
         </div>
