@@ -40,6 +40,7 @@ const AdminArticleEdit = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const isNew = !id || id === "new";
+  const draftKey = `cms-article-draft:${isNew ? "new" : id}`;
   const { user, isAdmin, emailVerified, loading } = useAuth();
   const [form, setForm] = useState<Partial<CmsArticle>>(empty);
   const [slugTouched, setSlugTouched] = useState(false);
@@ -52,6 +53,8 @@ const AdminArticleEdit = () => {
   const [archiveCaptions, setArchiveCaptions] = useState<Record<string, string>>({});
   const [archivePositions, setArchivePositions] = useState<Record<string, "left" | "right" | "center">>({});
   const [showArchive, setShowArchive] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  const [autosavedAt, setAutosavedAt] = useState<Date | null>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [cursorPos, setCursorPos] = useState<number | null>(null);
 
