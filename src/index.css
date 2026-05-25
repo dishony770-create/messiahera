@@ -167,10 +167,10 @@
 
 @layer utilities {
   .font-serif {
-    font-family: 'Geist', system-ui, sans-serif;
+    font-family: 'DM Serif Display', Georgia, serif;
   }
   .font-sans {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Fira Sans', system-ui, sans-serif;
   }
   .font-mono {
     font-family: 'Geist Mono', ui-monospace, monospace;
