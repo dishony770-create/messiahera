@@ -16,6 +16,8 @@ import { useAllArticles } from "@/hooks/use-all-articles";
 import { renderInline } from "@/data/articles";
 import { topics } from "@/data/topics";
 import type { TopicSlug } from "@/data/articles";
+import { articleReadingMinutes } from "@/lib/reading-time";
+import { Clock, Eye } from "lucide-react";
 
 const ArticleView = () => {
   const { id = "" } = useParams();
