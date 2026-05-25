@@ -4,6 +4,8 @@ import { Seo } from "@/components/Seo";
 import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
 import { articles as staticArticles, type TopicSlug } from "@/data/articles";
 import { usePublishedArticles } from "@/hooks/use-published-articles";
+import { useArticleViewCounts } from "@/hooks/use-article-views";
+import { articleReadingMinutes } from "@/lib/reading-time";
 
 type Props = {
   eyebrow: string;
@@ -16,8 +18,9 @@ type Props = {
 
 export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlug }: Props) => {
   const { articles: cms } = usePublishedArticles();
+  const { counts } = useArticleViewCounts();
 
-  const cards = useMemo<ArticleCardData[]>(() => {
+  const cards = useMemo<(ArticleCardData & { publishedAt: string })[]>(() => {
     const cmsCards = cms
       .filter((a) => a.topic_slug === topicSlug)
       .map((a) => ({
@@ -28,6 +31,8 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlu
         image: a.image_url || "/placeholder.svg",
         date: a.display_date || undefined,
         publishedAt: a.published_at || a.created_at,
+        readingMinutes: articleReadingMinutes({ body: a.body }),
+        views: counts[a.slug],
       }));
     const seen = new Set(cmsCards.map((c) => c.id));
     const seedCards = staticArticles
@@ -40,11 +45,13 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlu
         image: a.image,
         date: a.date,
         publishedAt: a.publishedAt,
+        readingMinutes: articleReadingMinutes({ body: a.body }),
+        views: counts[a.id] ?? a.views,
       }));
     return [...cmsCards, ...seedCards].sort(
       (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
     );
-  }, [cms, topicSlug]);
+  }, [cms, topicSlug, counts]);
 
   return (
     <Layout>

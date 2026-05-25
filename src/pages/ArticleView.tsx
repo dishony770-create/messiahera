@@ -16,6 +16,8 @@ import { useAllArticles } from "@/hooks/use-all-articles";
 import { renderInline } from "@/data/articles";
 import { topics } from "@/data/topics";
 import type { TopicSlug } from "@/data/articles";
+import { articleReadingMinutes } from "@/lib/reading-time";
+import { Clock, Eye } from "lucide-react";
 
 const ArticleView = () => {
   const { id = "" } = useParams();
@@ -240,6 +242,26 @@ const ArticleView = () => {
               Edited by <span className="text-accent">{display.editorName}</span>
             </p>
           )}
+          {(() => {
+            const minutes = articleReadingMinutes(
+              staticArticle ?? (cmsArticle ? { body: cmsArticle.body } : null),
+            );
+            const liveViews = viewCounts[display.slug] ?? (staticArticle?.views ?? 0);
+            return (
+              <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs uppercase tracking-widest text-muted-foreground">
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3.5 w-3.5" />
+                  {minutes} min read
+                </span>
+                {liveViews > 0 && (
+                  <span className="inline-flex items-center gap-1">
+                    <Eye className="h-3.5 w-3.5" />
+                    {liveViews.toLocaleString()} views
+                  </span>
+                )}
+              </p>
+            );
+          })()}
           <div className="gold-divider mt-6 w-24" />
           <div className="mt-6">
             <ShareButtons title={display.title} path={`/articles/${display.slug}`} />

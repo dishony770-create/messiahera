@@ -8,6 +8,8 @@ import { Progress } from "@/components/ui/progress";
 import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
 import { articles as staticArticles } from "@/data/articles";
 import { usePublishedArticles } from "@/hooks/use-published-articles";
+import { useArticleViewCounts } from "@/hooks/use-article-views";
+import { articleReadingMinutes } from "@/lib/reading-time";
 import { topics } from "@/data/topics";
 import { noahideLawsExpanded } from "@/data/noahideExpanded";
 import { useCourseProgress } from "@/hooks/use-course-progress";
@@ -18,9 +20,10 @@ const t = topics["seven-laws"];
 
 const SevenLaws = () => {
   const { articles: cms } = usePublishedArticles();
+  const { counts } = useArticleViewCounts();
   const progress = useCourseProgress(orderedSlugs);
 
-  const cards = useMemo<ArticleCardData[]>(() => {
+  const cards = useMemo<(ArticleCardData & { publishedAt: string })[]>(() => {
     const cmsCards = cms
       .filter((a) => a.topic_slug === "seven-laws")
       .map((a) => ({
@@ -31,6 +34,8 @@ const SevenLaws = () => {
         image: a.image_url || "/placeholder.svg",
         date: a.display_date || undefined,
         publishedAt: a.published_at || a.created_at,
+        readingMinutes: articleReadingMinutes({ body: a.body }),
+        views: counts[a.slug],
       }));
     const seen = new Set(cmsCards.map((c) => c.id));
     const seedCards = staticArticles
@@ -43,11 +48,13 @@ const SevenLaws = () => {
         image: a.image,
         date: a.date,
         publishedAt: a.publishedAt,
+        readingMinutes: articleReadingMinutes({ body: a.body }),
+        views: counts[a.id] ?? a.views,
       }));
     return [...cmsCards, ...seedCards].sort(
       (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
     );
-  }, [cms]);
+  }, [cms, counts]);
 
   const startSlug = progress.firstUncompletedSlug();
   const startLabel = progress.doneCount === 0
