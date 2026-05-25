@@ -91,7 +91,28 @@ const AdminArticleEdit = () => {
       return;
     }
     if (!isAdmin) return;
-    if (!isNew && id) {
+
+    const restoreDraft = (base: Partial<CmsArticle>) => {
+      try {
+        const raw = localStorage.getItem(draftKey);
+        if (!raw) return base;
+        const draft = JSON.parse(raw) as Partial<CmsArticle>;
+        if (draft && typeof draft === "object") {
+          toast({ title: "Draft restored", description: "Your unsaved changes were recovered." });
+          return { ...base, ...draft };
+        }
+      } catch {
+        /* ignore */
+      }
+      return base;
+    };
+
+    if (isNew) {
+      setForm(restoreDraft(empty));
+      setHydrated(true);
+      return;
+    }
+    if (id) {
       supabase
         .from("cms_articles")
         .select("*")
@@ -100,17 +121,32 @@ const AdminArticleEdit = () => {
         .then(({ data, error }) => {
           if (error) {
             toast({ title: "Failed to load", description: error.message, variant: "destructive" });
+            setHydrated(true);
             return;
           }
           if (data) {
-            setForm(data as CmsArticle);
+            setForm(restoreDraft(data as CmsArticle));
             setSlugTouched(true);
           }
+          setHydrated(true);
         });
     }
-  }, [loading, user, isAdmin, id, isNew, navigate]);
+  }, [loading, user, isAdmin, id, isNew, navigate, draftKey]);
 
-  const update = <K extends keyof CmsArticle>(key: K, value: CmsArticle[K] | null) => {
+  // Autosave form to localStorage on every change (debounced)
+  useEffect(() => {
+    if (!hydrated) return;
+    const t = window.setTimeout(() => {
+      try {
+        localStorage.setItem(draftKey, JSON.stringify(form));
+        setAutosavedAt(new Date());
+      } catch {
+        /* ignore quota errors */
+      }
+    }, 500);
+    return () => window.clearTimeout(t);
+  }, [form, hydrated, draftKey]);
+
     setForm((f) => ({ ...f, [key]: value }));
   };
 
