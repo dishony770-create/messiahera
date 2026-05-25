@@ -23,9 +23,11 @@ import { Clock, Eye } from "lucide-react";
 import { extractFootnotes, FootnotesList } from "@/components/Footnotes";
 
 const ArticleView = () => {
+  const { i18n } = useTranslation();
   const { id = "" } = useParams();
   const [cmsArticle, setCmsArticle] = useState<CmsArticle | null>(null);
   const [loaded, setLoaded] = useState(false);
+
 
   useEffect(() => {
     let active = true;
