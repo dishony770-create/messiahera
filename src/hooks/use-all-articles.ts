@@ -28,6 +28,7 @@ export const useAllArticles = () => {
       excerpt: a.excerpt,
       image: a.image_url || "/placeholder.svg",
       category: a.category,
+      contentType: a.content_type,
       date: a.display_date || "",
       publishedAt: a.published_at || a.created_at,
       readingMinutes: articleReadingMinutes({ body: a.body }),
