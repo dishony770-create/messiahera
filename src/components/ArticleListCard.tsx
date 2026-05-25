@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Clock, Eye } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type { ArticleCardData } from "@/components/ArticleCard";
+import { getContentTypeLabel, type CmsContentType } from "@/lib/cms-articles";
 
 type Props = {
   article: ArticleCardData;
@@ -8,6 +10,8 @@ type Props = {
 };
 
 export const ArticleListCard = ({ article: a, index = 0 }: Props) => {
+  const { i18n } = useTranslation();
+
   const hasMeta = typeof a.readingMinutes === "number" || typeof a.views === "number";
   return (
     <Link
