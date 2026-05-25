@@ -31,9 +31,23 @@ export const CONTENT_TYPES: { value: CmsContentType; label: string; short: strin
   { value: "story", label: "Story / סיפור", short: "Story · סיפור" },
 ];
 
+// Admin (bilingual) — kept for the admin tables/forms.
 export const CONTENT_TYPE_LABEL: Record<CmsContentType, string> = Object.fromEntries(
   CONTENT_TYPES.map((c) => [c.value, c.short]),
 ) as Record<CmsContentType, string>;
+
+// Public display — single language, picked by site language.
+export const CONTENT_TYPE_I18N: Record<CmsContentType, { en: string; he: string }> = {
+  blog: { en: "Blog", he: "בלוג" },
+  article: { en: "Article", he: "מאמר" },
+  story: { en: "Story", he: "סיפור" },
+};
+
+export const getContentTypeLabel = (type: CmsContentType, lang: string): string => {
+  const key = lang?.toLowerCase().startsWith("he") ? "he" : "en";
+  return CONTENT_TYPE_I18N[type]?.[key] ?? type;
+};
+
 
 export const ARTICLE_CATEGORIES = [
   "Redemption & Messiah",
