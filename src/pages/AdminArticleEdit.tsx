@@ -226,6 +226,7 @@ const AdminArticleEdit = () => {
       toast({ title: "Save failed", description: res.error.message, variant: "destructive" });
       return;
     }
+    try { localStorage.removeItem(draftKey); } catch { /* ignore */ }
     toast({ title: "Saved", description: STATUS_LABELS[status] });
     navigate("/admin/articles");
   };
