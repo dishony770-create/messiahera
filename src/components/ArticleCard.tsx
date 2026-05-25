@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Clock, Eye } from "lucide-react";
+import { CONTENT_TYPE_LABEL, type CmsContentType } from "@/lib/cms-articles";
 
 export type ArticleCardData = {
   id: string;
