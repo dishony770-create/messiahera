@@ -22,9 +22,17 @@ export const ArticleListCard = ({ article: a, index = 0 }: Props) => {
     >
       <article className="flex gap-4 overflow-hidden rounded-xl bg-card p-3 shadow-md ring-1 ring-black/5 transition-shadow duration-300 group-hover:shadow-lg">
         <div className="min-w-0 flex-1">
-          {a.category && (
-            <p className="text-[10px] uppercase tracking-widest text-accent">{a.category}</p>
+          {(a.category || a.contentType) && (
+            <p className="flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-widest">
+              {a.category && <span className="text-accent">{a.category}</span>}
+              {a.contentType && (
+                <span className="rounded-full border border-[hsl(var(--gold-rich)/0.5)] bg-[hsl(var(--gold-rich)/0.1)] px-1.5 py-0.5 tracking-wider text-[hsl(var(--gold-deep))]">
+                  {getContentTypeLabel(a.contentType as CmsContentType, i18n.language)}
+                </span>
+              )}
+            </p>
           )}
+
           <h3 className="mt-1 font-serif text-base leading-snug line-clamp-3 transition-colors group-hover:text-burgundy-rich">
             {a.title}
           </h3>
