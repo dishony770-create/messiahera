@@ -69,6 +69,7 @@ export const Markdown = ({ source }: Props) => {
         return <p key={i}>{renderInline(block)}</p>;
       })}
       <div className="clear-both" />
+      <FootnotesList notes={notes} />
     </>
   );
 };
