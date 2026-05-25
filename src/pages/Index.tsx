@@ -122,8 +122,10 @@ const Index = () => {
             fetchPriority="high"
             decoding="async"
           />
-
+          {/* Dark gradient scrim to ensure headline legibility over the photo */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/85 via-black/55 to-transparent" />
         </div>
+
 
 
 
