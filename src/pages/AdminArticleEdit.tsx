@@ -147,8 +147,10 @@ const AdminArticleEdit = () => {
     return () => window.clearTimeout(t);
   }, [form, hydrated, draftKey]);
 
+  const update = <K extends keyof CmsArticle>(key: K, value: CmsArticle[K] | null) => {
     setForm((f) => ({ ...f, [key]: value }));
   };
+
 
   const onTitleChange = (v: string) => {
     update("title", v);
