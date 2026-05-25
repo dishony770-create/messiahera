@@ -1,4 +1,5 @@
 import { renderInline } from "@/data/articles";
+import { extractFootnotes, FootnotesList } from "@/components/Footnotes";
 
 type Props = { source: string };
 
