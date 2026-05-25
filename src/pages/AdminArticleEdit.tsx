@@ -21,6 +21,7 @@ import {
 } from "@/lib/cms-articles";
 import { Markdown } from "@/components/Markdown";
 import { ARCHIVE_IMAGES } from "@/lib/archive-images";
+import { cn } from "@/lib/utils";
 
 const empty: Partial<CmsArticle> = {
   slug: "",
