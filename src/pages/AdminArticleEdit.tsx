@@ -40,6 +40,7 @@ const AdminArticleEdit = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const isNew = !id || id === "new";
+  const draftKey = `cms-article-draft:${isNew ? "new" : id}`;
   const { user, isAdmin, emailVerified, loading } = useAuth();
   const [form, setForm] = useState<Partial<CmsArticle>>(empty);
   const [slugTouched, setSlugTouched] = useState(false);
@@ -52,6 +53,8 @@ const AdminArticleEdit = () => {
   const [archiveCaptions, setArchiveCaptions] = useState<Record<string, string>>({});
   const [archivePositions, setArchivePositions] = useState<Record<string, "left" | "right" | "center">>({});
   const [showArchive, setShowArchive] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  const [autosavedAt, setAutosavedAt] = useState<Date | null>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [cursorPos, setCursorPos] = useState<number | null>(null);
 
@@ -88,7 +91,28 @@ const AdminArticleEdit = () => {
       return;
     }
     if (!isAdmin) return;
-    if (!isNew && id) {
+
+    const restoreDraft = (base: Partial<CmsArticle>) => {
+      try {
+        const raw = localStorage.getItem(draftKey);
+        if (!raw) return base;
+        const draft = JSON.parse(raw) as Partial<CmsArticle>;
+        if (draft && typeof draft === "object") {
+          toast({ title: "Draft restored", description: "Your unsaved changes were recovered." });
+          return { ...base, ...draft };
+        }
+      } catch {
+        /* ignore */
+      }
+      return base;
+    };
+
+    if (isNew) {
+      setForm(restoreDraft(empty));
+      setHydrated(true);
+      return;
+    }
+    if (id) {
       supabase
         .from("cms_articles")
         .select("*")
@@ -97,19 +121,36 @@ const AdminArticleEdit = () => {
         .then(({ data, error }) => {
           if (error) {
             toast({ title: "Failed to load", description: error.message, variant: "destructive" });
+            setHydrated(true);
             return;
           }
           if (data) {
-            setForm(data as CmsArticle);
+            setForm(restoreDraft(data as CmsArticle));
             setSlugTouched(true);
           }
+          setHydrated(true);
         });
     }
-  }, [loading, user, isAdmin, id, isNew, navigate]);
+  }, [loading, user, isAdmin, id, isNew, navigate, draftKey]);
+
+  // Autosave form to localStorage on every change (debounced)
+  useEffect(() => {
+    if (!hydrated) return;
+    const t = window.setTimeout(() => {
+      try {
+        localStorage.setItem(draftKey, JSON.stringify(form));
+        setAutosavedAt(new Date());
+      } catch {
+        /* ignore quota errors */
+      }
+    }, 500);
+    return () => window.clearTimeout(t);
+  }, [form, hydrated, draftKey]);
 
   const update = <K extends keyof CmsArticle>(key: K, value: CmsArticle[K] | null) => {
     setForm((f) => ({ ...f, [key]: value }));
   };
+
 
   const onTitleChange = (v: string) => {
     update("title", v);
@@ -185,6 +226,7 @@ const AdminArticleEdit = () => {
       toast({ title: "Save failed", description: res.error.message, variant: "destructive" });
       return;
     }
+    try { localStorage.removeItem(draftKey); } catch { /* ignore */ }
     toast({ title: "Saved", description: STATUS_LABELS[status] });
     navigate("/admin/articles");
   };
@@ -209,6 +251,11 @@ const AdminArticleEdit = () => {
           <div>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
             <h1 className="mt-2 font-serif text-4xl">{isNew ? "New article" : "Edit article"}</h1>
+            {autosavedAt && (
+              <p className="mt-1 text-xs text-muted-foreground">
+                Autosaved locally at {autosavedAt.toLocaleTimeString()}
+              </p>
+            )}
           </div>
           <Button asChild variant="outline">
             <Link to="/admin/articles">Back</Link>
