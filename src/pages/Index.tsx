@@ -15,6 +15,7 @@ const heroImg = "/hero-rebbe.webp";
 
 import { useReveal } from "@/hooks/use-reveal";
 import { YouTubeEmbed, getYouTubeId } from "@/components/YouTubeEmbed";
+import { VideoCarousel, type CarouselVideo } from "@/components/VideoCarousel";
 import { useSiteSetting } from "@/hooks/use-site-setting";
 
 const revealCls = (on: boolean) =>
@@ -63,6 +64,8 @@ const Index = () => {
   const isMobile = useIsMobile();
   const { value: geulahVideo } = useSiteSetting<{ youtube_url: string; eyebrow: string; title: string }>("home_geulah_video");
   const hasGeulahVideo = !!geulahVideo?.youtube_url && !!getYouTubeId(geulahVideo.youtube_url);
+  const { value: videosCarousel } = useSiteSetting<{ items: CarouselVideo[]; eyebrow?: string; title?: string }>("home_videos_carousel");
+  const carouselItems = (videosCarousel?.items || []).filter((v) => v?.youtube_url && getYouTubeId(v.youtube_url));
   // Each load adds the same number that's initially shown — sized to the device.
   const step = isMobile ? 4 : 6;
   const [loadCount, setLoadCount] = useState(0);
