@@ -1,20 +1,25 @@
-## Change
+## הוספת קרוסלת סרטונים אחרי "נבואות התנך"
 
-Add a gold outline (`-webkit-text-stroke`) plus a deeper dark drop-shadow to the hero H1 so the gold letters separate cleanly from both light skin tones and the dark tallit in the photo.
+### מה נבנה
 
-### Edit
+1. **קרוסלת יוטיוב חדשה בעמוד הבית** — מתחת לסקשן "נבואות עידן הגאולה" הקיים. תנגן אוטומטית סרטון אחד, ותעבור בצורה חלקה (fade + slide) לסרטון הבא כל ~10 שניות, בלופ אינסופי. כפתורי ניווט (קודם/הבא) ונקודות מתחת.
 
-File: `src/pages/Index.tsx` — hero `<h1>` (line ~140)
+2. **ניהול מהאדמין** — בדף `Admin → Site Content` יתווסף בלוק חדש "סרטוני יוטיוב נוספים" שמאפשר:
+   - להוסיף/למחוק שורות סרטונים (כל שורה: כותרת + קישור יוטיוב)
+   - לסדר מחדש (חצים למעלה/למטה)
+   - לשמור הכל למפתח חדש ב-`site_settings`
 
-Update the className:
-- Strengthen the layered shadow: heavier dark drop + small tight dark shadow for crisp edges, plus a subtle gold halo.
-- Add a hairline gold stroke via arbitrary properties:
-  `[-webkit-text-stroke:1px_hsl(var(--gold-rich))] [paint-order:stroke_fill]`
-  (`paint-order: stroke fill` keeps the stroke from eating the letter interior.)
+### פרטים טכניים
 
-Final className shadow + stroke section becomes:
-```
-[paint-order:stroke_fill] [-webkit-text-stroke:1px_hsl(var(--gold-rich))] [text-shadow:0_2px_4px_rgba(0,0,0,0.95),0_4px_18px_rgba(0,0,0,0.85),0_0_28px_hsl(var(--gold-shine)/0.35)]
-```
+- **DB:** רשומה חדשה ב-`site_settings` עם `key = 'home_videos_carousel'`, ערך `{ items: [{ title, youtube_url }] }`. ללא שינויי סכמה — שימוש בטבלה הקיימת. RLS הקיים מטפל בקריאה ציבורית + עריכה למורשי `site_content`.
+- **רכיב חדש:** `src/components/VideoCarousel.tsx` — קרוסלת iframes של יוטיוב (autoplay, mute, playsinline, loop=1). מעבר באמצעות CSS transition opacity + transform; preload של הסרטון הבא כדי שהמעבר יהיה חלק. עצירת auto-advance במצב hover.
+- **`src/pages/Index.tsx`:** הוספת `useSiteSetting<{items:...}>('home_videos_carousel')` ורנדור הקרוסלה ישירות אחרי הסקשן `hasGeulahVideo` הקיים (סביב שורה 175).
+- **`src/pages/AdminSiteContent.tsx`:** הוספת state ושמירה למפתח `home_videos_carousel`, עם UI להוספה/הסרה/סידור פריטים.
+- **תרגומים:** מפתחות חדשים ב-`home.json` (he+en) לכותרת/eyebrow של הסקשן.
+- **Seed:** insert של רשומה ריקה ב-`site_settings` עם המפתח החדש, כך שהאדמין יוכל לערוך מיידית.
 
-No other classes, components, or files change.
+### זרימת UX
+
+- אם אין סרטונים מוגדרים → הסקשן לא מוצג כלל בעמוד הבית.
+- מעבר חלק: 700ms ease, fade-out + slide-up קל של הנוכחי, fade-in של הבא.
+- כפתורי קודם/הבא בסגנון הזהב הקיים של האתר (תואם את הקרוסלה של "Start Here").

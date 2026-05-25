@@ -15,6 +15,7 @@ const heroImg = "/hero-rebbe.webp";
 
 import { useReveal } from "@/hooks/use-reveal";
 import { YouTubeEmbed, getYouTubeId } from "@/components/YouTubeEmbed";
+import { VideoCarousel, type CarouselVideo } from "@/components/VideoCarousel";
 import { useSiteSetting } from "@/hooks/use-site-setting";
 
 const revealCls = (on: boolean) =>
@@ -63,6 +64,8 @@ const Index = () => {
   const isMobile = useIsMobile();
   const { value: geulahVideo } = useSiteSetting<{ youtube_url: string; eyebrow: string; title: string }>("home_geulah_video");
   const hasGeulahVideo = !!geulahVideo?.youtube_url && !!getYouTubeId(geulahVideo.youtube_url);
+  const { value: videosCarousel } = useSiteSetting<{ items: CarouselVideo[]; eyebrow?: string; title?: string }>("home_videos_carousel");
+  const carouselItems = (videosCarousel?.items || []).filter((v) => v?.youtube_url && getYouTubeId(v.youtube_url));
   // Each load adds the same number that's initially shown — sized to the device.
   const step = isMobile ? 4 : 6;
   const [loadCount, setLoadCount] = useState(0);
@@ -182,6 +185,26 @@ const Index = () => {
           </div>
         </section>
       )}
+
+      {/* Additional videos carousel */}
+      {carouselItems.length > 0 && (
+        <section className="bg-gradient-parchment py-16 md:py-24 animate-fade-in">
+          <div className="container">
+            <div className="mx-auto max-w-5xl text-center">
+              <p className="text-xs uppercase tracking-[0.4em] text-accent">{videosCarousel?.eyebrow || t("moreVideosEyebrow")}</p>
+              <h2 className="mt-3 font-serif text-3xl md:text-4xl">
+                {videosCarousel?.title || t("moreVideosTitle")}
+              </h2>
+              <div className="gold-divider mx-auto mt-6 w-24" />
+            </div>
+            <div className="mt-10">
+              <VideoCarousel items={carouselItems} />
+            </div>
+          </div>
+        </section>
+      )}
+
+
 
       {/* Divine Blueprint intro */}
       <section ref={blueprintReveal.ref} className={`container pb-4 pt-20 md:pb-8 md:pt-28 ${revealCls(blueprintReveal.revealed)}`}>
