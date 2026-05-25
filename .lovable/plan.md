@@ -1,16 +1,29 @@
-## הבעיה
+## מטרה
 
-ב-`index.html` יש שני תגי `<link rel="icon">`:
-- שורה 15: מפנה ל-`/favicon.png` (הלוגו החדש — M זהב על נייבי) ✅
-- שורה 75: מפנה ל-`/favicon.ico` (קובץ שנמחק) ❌
-
-הדפדפן לוקח את התג האחרון, מנסה לטעון `/favicon.ico`, נכשל, ולא מציג סמל.
-
-בנוסף, `public/favicon.png` שוקל ~900KB — כבד מדי ל-favicon.
+1. ניהול סוג התוכן (blog/article/story) נשאר רק באדמין — כפי שכבר קיים (Select + עמודת Type ברשימה). אין שינוי שם.
+2. התווית תופיע בכל מקום בו המאמר מוצג.
+3. התווית תוצג בשפה אחת בלבד — לפי שפת האתר הנוכחית (`i18n.language`): אנגלית באנגלית, עברית בעברית.
 
 ## שינויים
 
-1. **`index.html`** — מחיקת שורה 75 (`<link rel="icon" type="image/x-icon" href="/favicon.ico">`).
-2. **`public/favicon.png`** — הקטנה ל-256×256 פיקסלים (מספיק ל-favicon + apple-touch-icon). הלוגו יישאר זהה, רק קטן יותר.
+### 1. `src/lib/cms-articles.ts`
+- להחליף את `CONTENT_TYPES`/`CONTENT_TYPE_LABEL` הדו-לשוניים במבנה עם תוויות נפרדות לכל שפה:
+  ```
+  CONTENT_TYPE_LABELS = {
+    blog:    { en: "Blog",    he: "בלוג" },
+    article: { en: "Article", he: "מאמר" },
+    story:   { en: "Story",   he: "סיפור" },
+  }
+  ```
+- פונקציית עזר `getContentTypeLabel(type, lang)` שמחזירה את התווית הנכונה.
 
-לאחר Publish הסמל יופיע. בפריוויו ייתכן שצריך רענון קשיח (Ctrl+Shift+R) בגלל cache.
+### 2. הצגה — חד-לשונית לפי `i18n.language`
+- **`src/components/ArticleCard.tsx`** — להשתמש ב-`useTranslation()` ולקבל `i18n.language`, להציג רק תווית אחת.
+- **`src/components/ArticleListCard.tsx`** — להוסיף את ה-chip ליד הקטגוריה (לא קיים היום).
+- **`src/pages/ArticleView.tsx`** — להוסיף chip קטן ליד הקטגוריה בכותרת המאמר (שורה ~238) וגם בכרטיסי "מאמרים נוספים" (שורה ~337).
+
+### 3. סינון בעמוד Articles
+- **`src/pages/Articles.tsx`** — סרגל הסינון (All/Blog/Article/Story) יציג גם הוא תוויות בשפה אחת בלבד לפי `i18n.language`. לוגיקת הסינון לא משתנה (ערכי enum).
+
+### 4. אדמין
+- **ללא שינוי תצוגה** — באדמין נשאיר את התוויות הדו-לשוניות (Blog · בלוג וכו') כדי שיהי
