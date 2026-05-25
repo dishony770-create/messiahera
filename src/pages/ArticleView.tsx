@@ -350,9 +350,17 @@ const ArticleView = () => {
                   to={a.href}
                   className="group block border-t border-[hsl(var(--gold-rich)/0.3)] pt-4 transition-colors"
                 >
-                  {a.category && (
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-accent">{a.category}</p>
+                  {(a.category || a.contentType) && (
+                    <p className="flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-[0.3em]">
+                      {a.category && <span className="text-accent">{a.category}</span>}
+                      {a.contentType && (
+                        <span className="rounded-full border border-[hsl(var(--gold-rich)/0.5)] bg-[hsl(var(--gold-rich)/0.1)] px-1.5 py-0.5 tracking-wider text-[hsl(var(--gold-deep))]">
+                          {getContentTypeLabel(a.contentType as CmsContentType, i18n.language)}
+                        </span>
+                      )}
+                    </p>
                   )}
+
                   <h3 className="mt-2 font-serif text-base leading-snug line-clamp-2 transition-colors group-hover:text-burgundy-rich">
                     {a.title}
                   </h3>
