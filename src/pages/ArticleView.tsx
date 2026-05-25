@@ -7,7 +7,9 @@ import { ArrowLeft } from "lucide-react";
 import { articles } from "@/data/articles";
 import { useTrackArticleView, useArticleViewCounts } from "@/hooks/use-article-views";
 import { supabase } from "@/integrations/supabase/client";
-import type { CmsArticle } from "@/lib/cms-articles";
+import { useTranslation } from "react-i18next";
+import { getContentTypeLabel, type CmsArticle, type CmsContentType } from "@/lib/cms-articles";
+
 import { Markdown } from "@/components/Markdown";
 import { ShareButtons } from "@/components/ShareButtons";
 import { LikeButton } from "@/components/LikeButton";
