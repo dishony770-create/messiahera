@@ -59,8 +59,8 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['Geist', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+        sans: ['"Fira Sans"', 'system-ui', 'sans-serif'],
         mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },
       backgroundImage: {
