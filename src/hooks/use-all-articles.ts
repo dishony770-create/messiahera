@@ -11,8 +11,6 @@ export type AllArticleItem = ArticleCardData & {
   contentType?: CmsContentType;
   publishedAt: string;
 };
-  publishedAt: string;
-};
 
 /**
  * Merge published CMS articles with the built-in static articles, dedupe by id,
