@@ -260,7 +260,7 @@
 
   /* Drop-cap for opening paragraph (book-style) */
   .drop-cap::first-letter {
-    font-family: 'Geist', system-ui, sans-serif;
+    font-family: 'DM Serif Display', Georgia, serif;
     color: hsl(var(--gold-rich));
     float: left;
     font-size: 3.6em;
