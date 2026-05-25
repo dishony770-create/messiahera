@@ -319,7 +319,9 @@ const AdminArticleEdit = () => {
                 placeholder="Use blank lines between paragraphs.&#10;**bold**, *italic*, # heading, ## subheading"
               />
               <p className="mt-1 text-xs text-muted-foreground">
-                Supports paragraphs (blank line between), **bold**, *italic*, and # / ## headings.
+                Supports paragraphs (blank line between), **bold**, *italic*, # / ## headings, and footnotes.
+                <br />
+                Footnotes: use <code>[^1]</code> inline, then add a separate paragraph <code>[^1]: your note text</code>. Clicking the number jumps to the note and back.
               </p>
               {showPreview && (
                 <div className="mt-4 rounded-md border border-border bg-card p-6">
