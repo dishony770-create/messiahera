@@ -374,6 +374,21 @@ const AdminArticleEdit = () => {
             </div>
 
             <div>
+              <Label htmlFor="content_type">Content type</Label>
+              <select
+                id="content_type"
+                value={form.content_type ?? "article"}
+                onChange={(e) => update("content_type", e.target.value as CmsArticle["content_type"])}
+                className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                {CONTENT_TYPES.map((c) => (
+                  <option key={c.value} value={c.value}>{c.label}</option>
+                ))}
+              </select>
+            </div>
+
+
+            <div>
               <Label htmlFor="topic">Topic page</Label>
               <select
                 id="topic"
