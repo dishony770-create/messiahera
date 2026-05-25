@@ -18,6 +18,7 @@ import { topics } from "@/data/topics";
 import type { TopicSlug } from "@/data/articles";
 import { articleReadingMinutes } from "@/lib/reading-time";
 import { Clock, Eye } from "lucide-react";
+import { extractFootnotes, FootnotesList, isFootnoteDef } from "@/components/Footnotes";
 
 const ArticleView = () => {
   const { id = "" } = useParams();
