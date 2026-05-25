@@ -1,21 +1,20 @@
 ## Change
 
-Strengthen the hero H1 so the gold text reads cleanly on the photo by stacking two effects in its existing `[text-shadow:...]` arbitrary class:
-
-1. **Soft gold glow** — warm halo around each letter (lifts the gold off the image).
-2. **Deep dark shadow** — increases contrast on light areas of the photo.
+Add a gold outline (`-webkit-text-stroke`) plus a deeper dark drop-shadow to the hero H1 so the gold letters separate cleanly from both light skin tones and the dark tallit in the photo.
 
 ### Edit
 
-File: `src/pages/Index.tsx` — hero `<h1>` (around line 140)
+File: `src/pages/Index.tsx` — hero `<h1>` (line ~140)
 
-Replace the current single shadow:
+Update the className:
+- Strengthen the layered shadow: heavier dark drop + small tight dark shadow for crisp edges, plus a subtle gold halo.
+- Add a hairline gold stroke via arbitrary properties:
+  `[-webkit-text-stroke:1px_hsl(var(--gold-rich))] [paint-order:stroke_fill]`
+  (`paint-order: stroke fill` keeps the stroke from eating the letter interior.)
+
+Final className shadow + stroke section becomes:
 ```
-[text-shadow:0_2px_12px_rgba(0,0,0,0.55)]
-```
-with a layered shadow (dark drop + gold glow):
-```
-[text-shadow:0_2px_14px_rgba(0,0,0,0.7),0_0_24px_hsl(var(--gold-shine)/0.45),0_0_2px_hsl(var(--gold-shine)/0.6)]
+[paint-order:stroke_fill] [-webkit-text-stroke:1px_hsl(var(--gold-rich))] [text-shadow:0_2px_4px_rgba(0,0,0,0.95),0_4px_18px_rgba(0,0,0,0.85),0_0_28px_hsl(var(--gold-shine)/0.35)]
 ```
 
-No other classes, components, or tokens change. Gold color stays as `text-[hsl(var(--gold-shine))]`.
+No other classes, components, or files change.

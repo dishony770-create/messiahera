@@ -122,13 +122,15 @@ const Index = () => {
             fetchPriority="high"
             decoding="async"
           />
-
+          {/* Dark gradient scrim to ensure headline legibility over the photo */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/85 via-black/55 to-transparent" />
         </div>
 
 
 
+
         <div className="container min-h-[68vh] flex-col pb-10 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-12 flex items-center justify-end">
-          <h1 className="max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-7xl lg:text-8xl [text-shadow:0_2px_14px_rgba(0,0,0,0.7),0_0_24px_hsl(var(--gold-shine)/0.45),0_0_2px_hsl(var(--gold-shine)/0.6)] text-[hsl(var(--gold-shine))]">
+          <h1 className="max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-7xl lg:text-8xl text-[hsl(var(--gold-shine))] [paint-order:stroke_fill] [-webkit-text-stroke:1px_hsl(var(--gold-rich))] [text-shadow:0_2px_4px_rgba(0,0,0,0.95),0_4px_18px_rgba(0,0,0,0.85),0_0_28px_hsl(var(--gold-shine)/0.35)]">
             {t("heroH1Line1")}<br />{t("heroH1Line2")}
           </h1>
           <div className="mx-auto mt-8 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent" style={{ animationDelay: "0.6s" }} />
