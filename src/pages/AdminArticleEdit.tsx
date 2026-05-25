@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { toast } from "@/hooks/use-toast";
 import {
   ARTICLE_CATEGORIES,
+  CONTENT_TYPES,
   STATUS_LABELS,
   TOPIC_OPTIONS,
   slugify,
@@ -27,6 +28,7 @@ const empty: Partial<CmsArticle> = {
   excerpt: "",
   body: "",
   category: ARTICLE_CATEGORIES[0],
+  content_type: "article",
   topic_slug: null,
   image_url: null,
   image_caption: null,
