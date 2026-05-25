@@ -164,7 +164,8 @@ const AdminArticles = () => {
               <tr>
                 <th className="px-4 py-3">Title</th>
                 <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Topic / Category</th>
+                <th className="px-4 py-3">Topic</th>
+                <th className="px-4 py-3">Type</th>
                 <th className="px-4 py-3">Published</th>
                 <th className="px-4 py-3">Views</th>
                 <th className="px-4 py-3">Actions</th>
