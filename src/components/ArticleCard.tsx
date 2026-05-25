@@ -50,7 +50,7 @@ export const ArticleCard = ({ article: a, index = 0, showCategory = true }: Prop
             {showCategory && a.category && <span className="text-accent">{a.category}</span>}
             {a.contentType && (
               <span className="rounded-full border border-[hsl(var(--gold-rich)/0.5)] bg-[hsl(var(--gold-rich)/0.1)] px-2 py-0.5 text-[10px] tracking-wider text-[hsl(var(--gold-deep))]">
-                {CONTENT_TYPE_LABEL[a.contentType as CmsContentType] ?? a.contentType}
+                {getContentTypeLabel(a.contentType as CmsContentType, i18n.language)}
               </span>
             )}
           </p>
