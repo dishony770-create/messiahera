@@ -1,6 +1,14 @@
-## מחיקת שורת המשנה בכרטיס הוואטסאפ
+## הצגת תג קטגוריה (סיפור/מאמר/בלוג) גם בדפי הנושאים
 
-מוחקים את שורת הטקסט "Quick, direct — no bots, no forms." מתוך כרטיס הוואטסאפ בדף יצירת קשר. הכותרת "Chat with us on WhatsApp" וכל שאר העיצוב נשארים כמו שהם.
+### המצב היום
+- בספרייה הראשית (`/articles`) ובדף המאמר עצמו — התג של "סיפור / מאמר / בלוג" (`contentType`) מופיע ✓
+- בדפי הנושאים (כל הדפים שמשתמשים ב-`TopicPage` כמו `/the-rebbe`, `/messiah`, `/igrot-kodesh`, `/seven-seventy`, וכן `/seven-laws`) — הכרטיסים לא מקבלים את `contentType`, אז התג לא נראה.
 
-### קובץ
-- `src/pages/Contact.tsx` — הסרת ה-`<p>` השני (שורה 139) בלבד.
+### הסיבה הטכנית
+ב-`TopicPage.tsx` וב-`SevenLaws.tsx` בונים את ה-`cards` ממאמרי ה-CMS בלי להעביר את שדה `content_type`. ה-`ArticleCard` כבר תומך בהצגת התג מתוך `a.contentType` — חסר רק להעביר אותו.
+
+### השינוי
+1. `src/components/TopicPage.tsx` — להוסיף `contentType: a.content_type ?? undefined` למיפוי של `cmsCards` (וגם למיפוי של `seedCards` ל-`undefined` כדי לשמור על אחידות טיפוסים).
+2. `src/pages/SevenLaws.tsx` — אותו שינוי בדיוק.
+
+לא נוגעים בעיצוב, לא מסירים את `showCategory={false}` (זה ממשיך להסתיר את ה-`category` הישנה ולהציג רק את התג החדש של סוג התוכן).
