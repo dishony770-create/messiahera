@@ -74,12 +74,12 @@ export const articles: Article[] = [
   },
   {
     id: "does-science-contradict-the-torah",
-    category: "Rebbe's Teachings",
+    category: "Library",
     title: "Does Science Contradict the Torah?",
     excerpt:
       "Why the apparent conflicts between Torah and science dissolve under closer examination — and what the Rebbe taught about the true relationship between the two.",
     image: scienceVsTorah,
-    date: "Essay · Rebbe's Teachings",
+    date: "Essay",
     publishedAt: "2026-05-11",
     views: 0,
     body: [
