@@ -28,7 +28,10 @@ export const Footer = () => {
               className="inline-flex items-center gap-3"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
-              <h3 className="shimmer-on-hover inline-block font-serif text-2xl text-gold-shine">MESSIAHERA</h3>
+              <h3 className="inline-flex items-baseline gap-2.5">
+                <span className="shimmer-on-hover font-serif text-2xl text-gold-shine">MESSIAH</span>
+                <span className="font-sans text-xs uppercase tracking-[0.4em] text-accent">era</span>
+              </h3>
             </Link>
             <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-primary-foreground/75">
               {t("tagline")}
