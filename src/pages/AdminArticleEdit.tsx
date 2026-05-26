@@ -15,7 +15,7 @@ import {
   CATEGORY_TO_TOPIC_SLUG,
   CONTENT_TYPES,
   STATUS_LABELS,
-  TOPIC_OPTIONS,
+  
   slugify,
   type CmsArticle,
   type CmsArticleStatus,
