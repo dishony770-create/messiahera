@@ -3,10 +3,34 @@ import { renderInline } from "@/data/articles";
 export type Footnote = { id: string; text: string };
 
 const footnoteDefRe = /^\[\^([^\]\s]+)\]:?\s+([\s\S]+)$/;
+const footnoteLineRe = /^\[\^[^\]\s]+\]:?\s+/;
+
+const splitStackedFootnotes = (block: string): string[] => {
+  const lines = block.split("\n");
+  const chunks: string[] = [];
+  let current: string[] = [];
+  const flush = () => {
+    if (current.length) {
+      const joined = current.join("\n").trim();
+      if (joined) chunks.push(joined);
+      current = [];
+    }
+  };
+  for (const line of lines) {
+    if (footnoteLineRe.test(line)) {
+      flush();
+      current.push(line);
+    } else {
+      current.push(line);
+    }
+  }
+  flush();
+  return chunks;
+};
 
 /**
  * Pull footnote definition blocks out of an article body.
- * A footnote definition is a paragraph that starts with `[^id]: text`.
+ * Supports multiple definitions stacked without blank lines between them.
  */
 export const extractFootnotes = (
   blocks: string[],
@@ -14,9 +38,13 @@ export const extractFootnotes = (
   const content: string[] = [];
   const notes: Footnote[] = [];
   for (const b of blocks) {
-    const m = footnoteDefRe.exec(b.trim());
-    if (m) {
-      notes.push({ id: m[1], text: m[2].trim() });
+    const trimmed = b.trim();
+    if (footnoteLineRe.test(trimmed)) {
+      for (const piece of splitStackedFootnotes(trimmed)) {
+        const m = footnoteDefRe.exec(piece);
+        if (m) notes.push({ id: m[1], text: m[2].trim() });
+        else content.push(piece);
+      }
     } else {
       content.push(b);
     }
