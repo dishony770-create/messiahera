@@ -166,10 +166,6 @@ const AdminViews = () => {
           </table>
         </div>
 
-        <p className="mt-6 font-sans text-xs text-muted-foreground">
-          Live views come from the database. Seed values are the static fallback in code used when no live data
-          exists yet for sorting.
-        </p>
       </section>
     </>
   );
