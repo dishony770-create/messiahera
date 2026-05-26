@@ -59,24 +59,28 @@ export const ArticleCard = ({ article: a, index = 0, showCategory = true }: Prop
           {a.title}
         </h2>
         <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
-        {a.date && (
-          <p className="mt-3 font-sans text-xs uppercase tracking-widest text-muted-foreground">{a.date}</p>
-        )}
-        {hasMeta && (
-          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[11px] uppercase tracking-widest text-muted-foreground">
-            {typeof a.readingMinutes === "number" && (
-              <span className="inline-flex items-center gap-1">
-                <Clock className="h-3 w-3" />
-                {a.readingMinutes} min read
-              </span>
+        {(a.date || hasMeta) && (
+          <div className="mt-auto pt-3">
+            {a.date && (
+              <p className="font-sans text-xs uppercase tracking-widest text-muted-foreground">{a.date}</p>
             )}
-            {typeof a.views === "number" && a.views > 0 && (
-              <span className="inline-flex items-center gap-1">
-                <Eye className="h-3 w-3" />
-                {a.views.toLocaleString()} views
-              </span>
+            {hasMeta && (
+              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[11px] uppercase tracking-widest text-muted-foreground">
+                {typeof a.readingMinutes === "number" && (
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="h-3 w-3" />
+                    {a.readingMinutes} min read
+                  </span>
+                )}
+                {typeof a.views === "number" && a.views > 0 && (
+                  <span className="inline-flex items-center gap-1">
+                    <Eye className="h-3 w-3" />
+                    {a.views.toLocaleString()} views
+                  </span>
+                )}
+              </p>
             )}
-          </p>
+          </div>
         )}
       </article>
     </Link>
