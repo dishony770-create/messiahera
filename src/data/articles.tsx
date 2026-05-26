@@ -36,7 +36,7 @@ export type Article = {
 export const articles: Article[] = [
   {
     id: "temple-in-exile",
-    category: "Rebbe's Teachings",
+    category: "770",
     title: "Temple in Exile — The Master's House and the Third Temple",
     excerpt:
       "A written discourse from the Lubavitcher Rebbe, King Messiah שליט\"א, on the unique significance of 770 Eastern Parkway.",
@@ -74,12 +74,12 @@ export const articles: Article[] = [
   },
   {
     id: "does-science-contradict-the-torah",
-    category: "Rebbe's Teachings",
+    category: "Library",
     title: "Does Science Contradict the Torah?",
     excerpt:
       "Why the apparent conflicts between Torah and science dissolve under closer examination — and what the Rebbe taught about the true relationship between the two.",
     image: scienceVsTorah,
-    date: "Essay · Rebbe's Teachings",
+    date: "Essay",
     publishedAt: "2026-05-11",
     views: 0,
     body: [
@@ -93,12 +93,12 @@ export const articles: Article[] = [
   },
   {
     id: "science-and-moshiach",
-    category: "Messiah & Redemption",
+    category: "Redemption & Messiah",
     title: "Science and the Coming of Messiah",
     excerpt:
       "How the Zohar's prophecy of 'springs of wisdom from below' unfolds through modern science — three pathways by which technology prepares the world for the Messianic Era.",
     image: scienceAndMoshiach,
-    date: "Essay · Messiah & Redemption",
+    date: "Essay · Redemption & Messiah",
     publishedAt: "2026-05-11",
     views: 0,
     topicSlug: "moshiach",
@@ -159,12 +159,12 @@ export const articles: Article[] = [
   },
   {
     id: "belief-one-name-one",
-    category: "Rebbe's Teachings",
+    category: "Library",
     title: 'The L-rd Shall Be One, and His Name One',
     excerpt:
       "On the future revelation of the Almighty's unity — and why it transforms not only what we know, but how we experience every moment of life.",
     image: oneNameOne,
-    date: "Essay · Rebbe's Teachings",
+    date: "Essay",
     publishedAt: "2026-03-22",
     views: 3580,
     body: [
@@ -180,12 +180,12 @@ export const articles: Article[] = [
   },
   {
     id: "our-evolving-universe",
-    category: "Messiah & Redemption",
+    category: "Redemption & Messiah",
     title: "Our Evolving Universe",
     excerpt:
       "An ancient Jewish vision is unfolding right now. The signs of Messiah and the Redemption — through the lens of a rapidly changing world.",
     image: evolvingUniverse,
-    date: "Essay · Messiah & Redemption",
+    date: "Essay · Redemption & Messiah",
     publishedAt: "2026-01-15",
     views: 5210,
     topicSlug: "moshiach",
@@ -225,12 +225,12 @@ export const articles: Article[] = [
   },
   {
     id: "where-is-happiness-found",
-    category: "Weekly Essays",
+    category: "Library",
     title: "Where Is Happiness Found?",
     excerpt:
       "Two attempts left, $245 million locked away forever — and a quiet question behind every viral feed: where is real happiness actually found?",
     image: happinessFamily,
-    date: "Essay · Weekly Essays",
+    date: "Essay",
     publishedAt: "2026-05-15",
     views: 0,
     images: {
@@ -268,12 +268,10 @@ export const articles: Article[] = [
 
 export const categories = [
   "All",
-  "Messiah & Redemption",
+  "Redemption & Messiah",
+  "770",
   "7 Noahide Laws",
-  "Rebbe's Teachings",
-  "Current Events",
-  "Stories",
-  "Weekly Essays",
+  "Library",
 ];
 
 // Renders **bold**, *italic*, and [^N] footnote references inline.
