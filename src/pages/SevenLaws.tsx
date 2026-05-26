@@ -69,7 +69,7 @@ const SevenLaws = () => {
     <Layout>
       <Seo
         title={`${t.title} — A Course in Seven Lessons`}
-        description="An interactive course on the Seven Noahide Laws — the moral foundation given by G-d to all humanity. Study each law, mark it complete, and progress through all seven lessons."
+        description="An interactive course on the Seven Noahide Laws — the moral foundation given by G-d to all humanity. Study, complete, and progress."
         image={t.heroImage}
         canonicalPath="/seven-laws"
         jsonLd={[
