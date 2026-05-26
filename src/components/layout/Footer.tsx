@@ -30,7 +30,7 @@ export const Footer = () => {
             >
               <h3 className="inline-flex items-baseline gap-2.5">
                 <span className="shimmer-on-hover font-serif text-2xl text-gold-shine">MESSIAH</span>
-                <span className="font-sans text-xs uppercase tracking-[0.4em] text-accent">era</span>
+                <span className="font-mono text-sm font-bold uppercase tracking-[0.3em] text-[hsl(220_70%_70%)]">era</span>
               </h3>
             </Link>
             <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-primary-foreground/75">
