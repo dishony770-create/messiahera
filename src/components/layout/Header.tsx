@@ -9,6 +9,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import logoMessiah from "@/assets/logo-messiah.png";
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
