@@ -65,9 +65,9 @@ export const FootnotesList = ({ notes }: { notes: Footnote[] }) => {
           <li
             key={n.id}
             id={`fn-${n.id}`}
-            className="scroll-mt-24 rounded-sm pl-2 transition-colors"
+            className="scroll-mt-24 rounded-sm pl-8 -indent-8 transition-colors"
           >
-            <span className="mr-2 font-semibold text-accent">{n.id}.</span>
+            <span className="inline-block w-8 pr-2 text-start font-semibold text-accent">{n.id}.</span>
             <span>{renderInline(n.text)}</span>{" "}
             <a
               href={`#fnref-${n.id}`}
