@@ -159,12 +159,12 @@ export const articles: Article[] = [
   },
   {
     id: "belief-one-name-one",
-    category: "Rebbe's Teachings",
+    category: "Library",
     title: 'The L-rd Shall Be One, and His Name One',
     excerpt:
       "On the future revelation of the Almighty's unity — and why it transforms not only what we know, but how we experience every moment of life.",
     image: oneNameOne,
-    date: "Essay · Rebbe's Teachings",
+    date: "Essay",
     publishedAt: "2026-03-22",
     views: 3580,
     body: [
