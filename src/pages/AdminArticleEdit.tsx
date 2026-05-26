@@ -441,7 +441,7 @@ const AdminArticleEdit = () => {
                 id="display_date"
                 value={form.display_date ?? ""}
                 onChange={(e) => update("display_date", e.target.value)}
-                placeholder="e.g. Essay · Rebbe's Teachings"
+                placeholder="e.g. Essay · Redemption & Messiah"
                 maxLength={100}
               />
             </div>
