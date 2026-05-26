@@ -2,7 +2,7 @@ import { renderInline } from "@/data/articles";
 
 export type Footnote = { id: string; text: string };
 
-const footnoteDefRe = /^\[\^([^\]\s]+)\]:\s*([\s\S]+)$/;
+const footnoteDefRe = /^\[\^([^\]\s]+)\]:?\s+([\s\S]+)$/;
 
 /**
  * Pull footnote definition blocks out of an article body.
