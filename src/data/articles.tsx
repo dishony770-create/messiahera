@@ -271,7 +271,6 @@ export const categories = [
   "Redemption & Messiah",
   "770",
   "7 Noahide Laws",
-  "Library",
 ];
 
 // Renders **bold**, *italic*, and [^N] footnote references inline.
