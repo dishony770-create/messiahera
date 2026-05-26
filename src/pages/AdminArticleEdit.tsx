@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { toast } from "@/hooks/use-toast";
 import {
   ARTICLE_CATEGORIES,
+  CATEGORY_TO_TOPIC_SLUG,
   CONTENT_TYPES,
   STATUS_LABELS,
   TOPIC_OPTIONS,
