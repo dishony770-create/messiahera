@@ -370,15 +370,21 @@ const AdminArticleEdit = () => {
               </p>
               <div className="flex flex-wrap gap-2">
                 {ARTICLE_CATEGORIES.map((c) => {
-                  const isActive = (form.category ?? ARTICLE_CATEGORIES[0]) === c;
+                  const current = form.category ?? "Library";
+                  const isActive = current === c;
                   return (
                     <button
                       type="button"
                       key={c}
                       onClick={() => {
-                        update("category", c);
-                        // Auto-sync the topic landing slug to match the category.
-                        update("topic_slug", CATEGORY_TO_TOPIC_SLUG[c] ?? null);
+                        if (isActive) {
+                          // Toggle off → fall back to Library (no topic page).
+                          update("category", "Library");
+                          update("topic_slug", null);
+                        } else {
+                          update("category", c);
+                          update("topic_slug", CATEGORY_TO_TOPIC_SLUG[c] ?? null);
+                        }
                       }}
                       className={cn(
                         "rounded-sm border px-3 py-1.5 text-xs uppercase tracking-widest transition-all",
