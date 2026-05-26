@@ -138,7 +138,7 @@ const Contact = () => {
                 </span>
                 <div>
                   <p className="font-serif text-lg text-burgundy">Chat with us on WhatsApp</p>
-                  <p className="font-sans text-xs text-foreground/65">Quick, direct — no bots, no forms.</p>
+                  
                 </div>
               </div>
               <span className="font-sans text-xs uppercase tracking-[0.25em] text-accent opacity-0 transition-opacity group-hover:opacity-100">
