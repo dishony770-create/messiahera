@@ -36,7 +36,7 @@ export type Article = {
 export const articles: Article[] = [
   {
     id: "temple-in-exile",
-    category: "Rebbe's Teachings",
+    category: "770",
     title: "Temple in Exile — The Master's House and the Third Temple",
     excerpt:
       "A written discourse from the Lubavitcher Rebbe, King Messiah שליט\"א, on the unique significance of 770 Eastern Parkway.",
