@@ -128,6 +128,16 @@ const Contact = () => {
               href="https://wa.me/19179140527?text=Hi%2C%20I%27d%20like%20to%20get%20in%20touch."
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => {
+                const phone = "19179140527";
+                const text = "Hi, I'd like to get in touch.";
+                const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+                const url = isMobile
+                  ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+                  : `https://web.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
+                e.preventDefault();
+                window.open(url, "_blank", "noopener,noreferrer");
+              }}
               className="group flex items-center justify-between gap-4 rounded-sm border border-border bg-card/95 p-5 shadow-elegant backdrop-blur-sm transition-all hover:shadow-glow-gold"
             >
               <div className="flex items-center gap-4">
