@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Mail, Send } from "lucide-react";
+import { Mail, Send, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -124,6 +124,33 @@ const Contact = () => {
           </div>
 
           <div className="mx-auto mt-12 max-w-xl" data-reveal>
+            <a
+              href="https://wa.me/19179140527?text=Hi%2C%20I%27d%20like%20to%20get%20in%20touch."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-4 rounded-sm border border-border bg-card/95 p-5 shadow-elegant backdrop-blur-sm transition-all hover:shadow-glow-gold"
+            >
+              <div className="flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366]/10 text-[#25D366] transition-transform group-hover:scale-110">
+                  <MessageCircle className="h-6 w-6" strokeWidth={1.75} />
+                </span>
+                <div>
+                  <p className="font-serif text-lg text-burgundy">Chat with us on WhatsApp</p>
+                  <p className="font-sans text-xs text-foreground/65">Quick, direct — no bots, no forms.</p>
+                </div>
+              </div>
+              <span className="font-sans text-xs uppercase tracking-[0.25em] text-accent opacity-0 transition-opacity group-hover:opacity-100">
+                Open →
+              </span>
+            </a>
+
+            <div className="my-8 flex items-center gap-4" aria-hidden>
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich)/0.4)] to-transparent" />
+              <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-accent">or send a message</span>
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich)/0.4)] to-transparent" />
+            </div>
+
+
             <form
               onSubmit={handleSubmit(onSubmit)}
               className="space-y-5 rounded-sm border border-border bg-card/95 p-8 shadow-elegant backdrop-blur-sm"
