@@ -12,7 +12,6 @@ type Row = {
   id: string;
   title: string;
   category: string;
-  seedViews: number;
   liveViews: number;
 };
 
