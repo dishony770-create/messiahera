@@ -12,7 +12,6 @@ type Row = {
   id: string;
   title: string;
   category: string;
-  seedViews: number;
   liveViews: number;
 };
 
@@ -36,7 +35,6 @@ const AdminViews = () => {
         id: a.id,
         title: a.title,
         category: a.category,
-        seedViews: a.views,
         liveViews: map[a.id] ?? 0,
       })),
     );
@@ -117,7 +115,6 @@ const AdminViews = () => {
               <tr>
                 <th className="px-4 py-3">Article</th>
                 <th className="px-4 py-3 text-right">Live views</th>
-                <th className="px-4 py-3 text-right">Seed</th>
                 <th className="px-4 py-3">Set / Reset</th>
               </tr>
             </thead>
@@ -131,9 +128,6 @@ const AdminViews = () => {
                     <p className="text-xs uppercase tracking-widest text-muted-foreground">{r.category}</p>
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">{r.liveViews.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-muted-foreground">
-                    {r.seedViews.toLocaleString()}
-                  </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <Input
@@ -172,10 +166,6 @@ const AdminViews = () => {
           </table>
         </div>
 
-        <p className="mt-6 font-sans text-xs text-muted-foreground">
-          Live views come from the database. Seed values are the static fallback in code used when no live data
-          exists yet for sorting.
-        </p>
       </section>
     </>
   );
