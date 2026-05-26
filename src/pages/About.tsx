@@ -6,7 +6,7 @@ const About = () => {
     <Layout>
       <Seo
         title="About Us — A Vision for a Perfected World"
-        description="Our mission is to share the universal message of the Redemption (Era of Redemption) and the Seven Noahide Laws with every person on Earth, inspired by the vision of the Lubavitcher Rebbe."
+        description="Sharing the universal message of the Redemption and the Seven Noahide Laws with every person on Earth, inspired by the Lubavitcher Rebbe."
         canonicalPath="/about"
       />
       <section className="container py-20 md:py-28">
