@@ -49,14 +49,22 @@ export const getContentTypeLabel = (type: CmsContentType, lang: string): string 
 };
 
 
+// The three topic categories map to the main topic landing pages.
+// "Library" means the article lives in the main library only — no topic page.
 export const ARTICLE_CATEGORIES = [
   "Redemption & Messiah",
+  "770",
   "7 Noahide Laws",
-  "Rebbe's Teachings",
-  "Current Events",
-  "Stories",
-  "Weekly Essays",
+  "Library",
 ];
+
+// Map a category to its topic landing slug (if any).
+export const CATEGORY_TO_TOPIC_SLUG: Record<string, string | null> = {
+  "Redemption & Messiah": "moshiach",
+  "770": "770",
+  "7 Noahide Laws": "seven-laws",
+  Library: null,
+};
 
 export const TOPIC_OPTIONS: { value: string; label: string }[] = [
   { value: "", label: "— Library only —" },
