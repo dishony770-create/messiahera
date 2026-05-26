@@ -268,12 +268,10 @@ export const articles: Article[] = [
 
 export const categories = [
   "All",
-  "Messiah & Redemption",
+  "Redemption & Messiah",
+  "770",
   "7 Noahide Laws",
-  "Rebbe's Teachings",
-  "Current Events",
-  "Stories",
-  "Weekly Essays",
+  "Library",
 ];
 
 // Renders **bold**, *italic*, and [^N] footnote references inline.
