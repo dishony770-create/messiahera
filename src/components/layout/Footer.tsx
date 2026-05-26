@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import logoMessiah from "@/assets/logo-messiah.png";
 
 export const Footer = () => {
   const { t } = useTranslation("footer");
