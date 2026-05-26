@@ -33,6 +33,7 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlu
         publishedAt: a.published_at || a.created_at,
         readingMinutes: articleReadingMinutes({ body: a.body }),
         views: counts[a.slug],
+        contentType: a.content_type ?? undefined,
       }));
     const seen = new Set(cmsCards.map((c) => c.id));
     const seedCards = staticArticles
