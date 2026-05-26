@@ -35,7 +35,6 @@ const AdminViews = () => {
         id: a.id,
         title: a.title,
         category: a.category,
-        seedViews: a.views,
         liveViews: map[a.id] ?? 0,
       })),
     );
