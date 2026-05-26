@@ -1,14 +1,13 @@
-## תיקון כפתור WhatsApp שנחסם (ERR_BLOCKED_BY_RESPONSE על api.whatsapp.com)
+## החזרת הכיתוב MESSIAHERA כלוגו בכותרת ובפוטר
 
-### מה קורה
-הקישור הנוכחי הוא `https://wa.me/19179140527?...`. בדפדפן בדסקטופ, `wa.me` מבצע redirect אוטומטי ל-`api.whatsapp.com/send?...` — וזה מה שנחסם אצלך (כנראה ע"י הרשת, אנטי-וירוס, או הרחבת דפדפן). הדף שראית הוא הודעת חסימה של Chrome, לא באג באתר.
+### מצב נוכחי
+- **Header** (`src/components/layout/Header.tsx`): מציג תמונת `logo-messiah.png` + טקסט קטן "The Redemption".
+- **Footer** (`src/components/layout/Footer.tsx`): מציג תמונת `logo-messiah.png` + הכיתוב `MESSIAHERA` בעיצוב המקורי (font-serif, gold-shine, shimmer-on-hover).
+- **שימושים חיצוניים** של הלוגו (favicon, og:image, schema.org) ב-`index.html` משתמשים ב-`/favicon.png`, `/favicon-512.png`, `/og-image.jpg` — לא בקובץ `logo-messiah.png` כלל. אז ה"כלפי חוץ" כבר עובד נכון ולא דורש שינוי.
 
-### הפתרון
-מחליפים את הקישור לפתרון חכם שמזהה את המכשיר:
-- **במובייל** — `https://wa.me/19179140527?text=...` (פותח את האפליקציה ישירות, בלי redirect דרך api)
-- **בדסקטופ** — `https://web.whatsapp.com/send?phone=19179140527&text=...` (פותח ישירות את WhatsApp Web, עוקף את `api.whatsapp.com` שנחסם)
+### השינוי
+1. **`src/components/layout/Header.tsx`** — להסיר את ה-`<img>` ואת ההגדרה `import logoMessiah`. במקומם להציג את הכיתוב `MESSIAHERA` באותו עיצוב כמו בפוטר (`shimmer-on-hover font-serif text-xl md:text-2xl text-gold-shine`), כך שהראש והתחתית מתואמים.
+2. **`src/components/layout/Footer.tsx`** — להסיר את ה-`<img>` ואת ה-import. להשאיר רק את הכיתוב `MESSIAHERA` הקיים (זה כבר העיצוב המקורי שהמשתמש ביקש להחזיר).
+3. **קובץ הלוגו `src/assets/logo-messiah.png`** נשאר במקום — לא בשימוש בכותרת/פוטר אבל עשוי לשמש בעתיד; ה-favicon וה-og כבר נפרדים.
 
-מימוש: פונקציית `onClick` קצרה שבודקת את `navigator.userAgent` ופותחת את היעד הנכון ב-`window.open(..., "_blank", "noopener,noreferrer")`. ה-`href` יישאר על `wa.me` כ-fallback נגיש (במקרה שגולש כיבה JavaScript או על קוראי מסך).
-
-### קובץ
-- `src/pages/Contact.tsx` — הוספת `onClick` לאנקור הקיים של כרטיס הוואטסאפ. שאר העיצוב והאייקון נשארים זהים.
+לא נוגעים בעיצוב, ב-routing, או בלוגיקה אחרת.

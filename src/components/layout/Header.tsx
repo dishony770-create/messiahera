@@ -9,7 +9,6 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { LanguageToggle } from "@/components/LanguageToggle";
-import logoMessiah from "@/assets/logo-messiah.png";
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
@@ -42,15 +41,8 @@ export const Header = () => {
             }}
             aria-label="MessiahEra — home"
           >
-            <img
-              src={logoMessiah}
-              alt="MessiahEra"
-              width={56}
-              height={56}
-              className="h-10 w-10 shrink-0 transition-transform duration-500 group-hover:rotate-3 md:h-14 md:w-14"
-            />
-            <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich 2xl:inline">
-              The Redemption
+            <span className="shimmer-on-hover inline-block font-serif text-xl text-gold-shine md:text-2xl">
+              MESSIAHERA
             </span>
           </Link>
 
