@@ -115,7 +115,6 @@ const AdminViews = () => {
               <tr>
                 <th className="px-4 py-3">Article</th>
                 <th className="px-4 py-3 text-right">Live views</th>
-                <th className="px-4 py-3 text-right">Seed</th>
                 <th className="px-4 py-3">Set / Reset</th>
               </tr>
             </thead>
@@ -129,9 +128,6 @@ const AdminViews = () => {
                     <p className="text-xs uppercase tracking-widest text-muted-foreground">{r.category}</p>
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">{r.liveViews.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-muted-foreground">
-                    {r.seedViews.toLocaleString()}
-                  </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <Input
