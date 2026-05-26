@@ -1,14 +1,14 @@
-## הצגת תג קטגוריה (סיפור/מאמר/בלוג) גם בדפי הנושאים
+## תיקון כפתור WhatsApp שנחסם (ERR_BLOCKED_BY_RESPONSE על api.whatsapp.com)
 
-### המצב היום
-- בספרייה הראשית (`/articles`) ובדף המאמר עצמו — התג של "סיפור / מאמר / בלוג" (`contentType`) מופיע ✓
-- בדפי הנושאים (כל הדפים שמשתמשים ב-`TopicPage` כמו `/the-rebbe`, `/messiah`, `/igrot-kodesh`, `/seven-seventy`, וכן `/seven-laws`) — הכרטיסים לא מקבלים את `contentType`, אז התג לא נראה.
+### מה קורה
+הקישור הנוכחי הוא `https://wa.me/19179140527?...`. בדפדפן בדסקטופ, `wa.me` מבצע redirect אוטומטי ל-`api.whatsapp.com/send?...` — וזה מה שנחסם אצלך (כנראה ע"י הרשת, אנטי-וירוס, או הרחבת דפדפן). הדף שראית הוא הודעת חסימה של Chrome, לא באג באתר.
 
-### הסיבה הטכנית
-ב-`TopicPage.tsx` וב-`SevenLaws.tsx` בונים את ה-`cards` ממאמרי ה-CMS בלי להעביר את שדה `content_type`. ה-`ArticleCard` כבר תומך בהצגת התג מתוך `a.contentType` — חסר רק להעביר אותו.
+### הפתרון
+מחליפים את הקישור לפתרון חכם שמזהה את המכשיר:
+- **במובייל** — `https://wa.me/19179140527?text=...` (פותח את האפליקציה ישירות, בלי redirect דרך api)
+- **בדסקטופ** — `https://web.whatsapp.com/send?phone=19179140527&text=...` (פותח ישירות את WhatsApp Web, עוקף את `api.whatsapp.com` שנחסם)
 
-### השינוי
-1. `src/components/TopicPage.tsx` — להוסיף `contentType: a.content_type ?? undefined` למיפוי של `cmsCards` (וגם למיפוי של `seedCards` ל-`undefined` כדי לשמור על אחידות טיפוסים).
-2. `src/pages/SevenLaws.tsx` — אותו שינוי בדיוק.
+מימוש: פונקציית `onClick` קצרה שבודקת את `navigator.userAgent` ופותחת את היעד הנכון ב-`window.open(..., "_blank", "noopener,noreferrer")`. ה-`href` יישאר על `wa.me` כ-fallback נגיש (במקרה שגולש כיבה JavaScript או על קוראי מסך).
 
-לא נוגעים בעיצוב, לא מסירים את `showCategory={false}` (זה ממשיך להסתיר את ה-`category` הישנה ולהציג רק את התג החדש של סוג התוכן).
+### קובץ
+- `src/pages/Contact.tsx` — הוספת `onClick` לאנקור הקיים של כרטיס הוואטסאפ. שאר העיצוב והאייקון נשארים זהים.
