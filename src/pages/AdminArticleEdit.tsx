@@ -365,7 +365,8 @@ const AdminArticleEdit = () => {
             <div className="rounded-md border border-border/60 bg-muted/20 p-4">
               <div className="mb-1 text-sm font-semibold">Topic — נושא</div>
               <p className="mb-3 text-xs text-muted-foreground">
-                What is this article about? (Moshiach, 7 Noahide Laws, etc.)
+                Which main topic page does this belong to? Choose <strong>Library</strong> if
+                it should only live in the main articles library.
               </p>
               <div className="flex flex-wrap gap-2">
                 {ARTICLE_CATEGORIES.map((c) => {
@@ -374,7 +375,11 @@ const AdminArticleEdit = () => {
                     <button
                       type="button"
                       key={c}
-                      onClick={() => update("category", c)}
+                      onClick={() => {
+                        update("category", c);
+                        // Auto-sync the topic landing slug to match the category.
+                        update("topic_slug", CATEGORY_TO_TOPIC_SLUG[c] ?? null);
+                      }}
                       className={cn(
                         "rounded-sm border px-3 py-1.5 text-xs uppercase tracking-widest transition-all",
                         isActive
@@ -387,24 +392,8 @@ const AdminArticleEdit = () => {
                   );
                 })}
               </div>
-
-              <div className="mt-4">
-                <Label htmlFor="topic">Topic landing page (optional)</Label>
-                <select
-                  id="topic"
-                  value={form.topic_slug ?? ""}
-                  onChange={(e) => update("topic_slug", e.target.value || null)}
-                  className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
-                >
-                  {TOPIC_OPTIONS.map((t) => (
-                    <option key={t.value} value={t.value}>{t.label}</option>
-                  ))}
-                </select>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  If selected, the article also appears on that dedicated topic page.
-                </p>
-              </div>
             </div>
+
 
             {/* Group B — Writing type (how is it written) */}
             <div className="rounded-md border border-[hsl(var(--gold-rich)/0.4)] bg-[hsl(var(--gold-rich)/0.05)] p-4">
