@@ -9,6 +9,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import logoMessiah from "@/assets/logo-messiah.png";
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
@@ -34,22 +35,22 @@ export const Header = () => {
         <div className="container flex h-16 items-center justify-between md:h-20">
           <Link
             to="/"
-            className="group flex items-baseline gap-1"
+            className="group flex items-center gap-2"
             onClick={() => {
               setOpen(false);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             aria-label="MessiahEra — home"
           >
-            <span className="shimmer-on-hover font-serif text-xl font-semibold uppercase tracking-[0.16em] text-primary md:text-3xl md:tracking-[0.18em]">
-              Messiah
-            </span>
-            <span
-              className="-ml-0.5 bg-gradient-to-br from-[hsl(var(--gold-rich))] via-[hsl(var(--gold-rich))] to-[hsl(var(--burgundy))] bg-clip-text text-3xl leading-[0.85] text-transparent transition-transform duration-500 group-hover:-rotate-3 md:text-5xl md:leading-[0.7]"
-              style={{ fontFamily: "'Italianno', 'Pinyon Script', cursive" }}
-            >era</span>
+            <img
+              src={logoMessiah}
+              alt="MessiahEra"
+              width={56}
+              height={56}
+              className="h-10 w-10 shrink-0 transition-transform duration-500 group-hover:rotate-3 md:h-14 md:w-14"
+            />
             <span className="hidden text-xs uppercase tracking-[0.3em] text-accent transition-colors group-hover:text-gold-rich 2xl:inline">
-              · The Redemption
+              The Redemption
             </span>
           </Link>
 
