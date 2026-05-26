@@ -195,6 +195,8 @@
   /* Burgundy + gold colour utilities */
   .text-burgundy { color: hsl(var(--burgundy)); }
   .bg-burgundy { background-color: hsl(var(--burgundy)); }
+  .text-burgundy-foreground { color: hsl(var(--burgundy-foreground)); }
+  .bg-burgundy-foreground { background-color: hsl(var(--burgundy-foreground)); }
   .text-burgundy-rich { color: hsl(var(--burgundy-rich)); }
   .bg-burgundy-rich { background-color: hsl(var(--burgundy-rich)); }
   .text-gold-rich { color: hsl(var(--gold-rich)); }
