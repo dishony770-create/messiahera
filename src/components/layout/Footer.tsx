@@ -26,9 +26,10 @@ export const Footer = () => {
             <Link
               to="/"
               aria-label="MessiahEra — home"
-              className="inline-block"
+              className="inline-flex items-center gap-3"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
+              <img src={logoMessiah} alt="" width={48} height={48} className="h-12 w-12 shrink-0" />
               <h3 className="shimmer-on-hover inline-block font-serif text-2xl text-gold-shine">MESSIAHERA</h3>
             </Link>
             <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-primary-foreground/75">
