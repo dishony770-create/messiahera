@@ -225,12 +225,12 @@ export const articles: Article[] = [
   },
   {
     id: "where-is-happiness-found",
-    category: "Weekly Essays",
+    category: "Library",
     title: "Where Is Happiness Found?",
     excerpt:
       "Two attempts left, $245 million locked away forever — and a quiet question behind every viral feed: where is real happiness actually found?",
     image: happinessFamily,
-    date: "Essay · Weekly Essays",
+    date: "Essay",
     publishedAt: "2026-05-15",
     views: 0,
     images: {
