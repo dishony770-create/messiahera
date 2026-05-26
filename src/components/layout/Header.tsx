@@ -43,7 +43,7 @@ export const Header = () => {
           >
             <span className="inline-flex items-baseline gap-2">
               <span className="shimmer-on-hover font-serif text-xl text-gold-shine md:text-2xl">MESSIAH</span>
-              <span className="font-sans text-[0.6rem] uppercase tracking-[0.4em] text-accent md:text-xs">era</span>
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.3em] text-[hsl(220_60%_25%)] md:text-sm">era</span>
             </span>
           </Link>
 
