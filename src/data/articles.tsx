@@ -93,12 +93,12 @@ export const articles: Article[] = [
   },
   {
     id: "science-and-moshiach",
-    category: "Messiah & Redemption",
+    category: "Redemption & Messiah",
     title: "Science and the Coming of Messiah",
     excerpt:
       "How the Zohar's prophecy of 'springs of wisdom from below' unfolds through modern science — three pathways by which technology prepares the world for the Messianic Era.",
     image: scienceAndMoshiach,
-    date: "Essay · Messiah & Redemption",
+    date: "Essay · Redemption & Messiah",
     publishedAt: "2026-05-11",
     views: 0,
     topicSlug: "moshiach",
