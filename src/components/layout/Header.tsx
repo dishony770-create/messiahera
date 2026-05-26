@@ -54,8 +54,10 @@ export const Header = () => {
                 to={n.to}
                 end={n.to === "/"}
                 className={({ isActive }) =>
-                  `story-link whitespace-nowrap font-sans text-xs uppercase tracking-wider transition-colors hover:text-accent 2xl:text-sm 2xl:tracking-widest ${
-                    isActive ? "text-accent" : "text-foreground/80"
+                  `whitespace-nowrap rounded-full border px-3 py-1.5 font-sans text-xs uppercase tracking-wider transition-all 2xl:px-4 2xl:text-sm 2xl:tracking-widest ${
+                    isActive
+                      ? "border-accent bg-accent/15 text-accent"
+                      : "border-border/60 text-foreground/80 hover:border-accent hover:bg-accent/10 hover:text-accent"
                   }`
                 }
               >
