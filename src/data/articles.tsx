@@ -180,12 +180,12 @@ export const articles: Article[] = [
   },
   {
     id: "our-evolving-universe",
-    category: "Messiah & Redemption",
+    category: "Redemption & Messiah",
     title: "Our Evolving Universe",
     excerpt:
       "An ancient Jewish vision is unfolding right now. The signs of Messiah and the Redemption — through the lens of a rapidly changing world.",
     image: evolvingUniverse,
-    date: "Essay · Messiah & Redemption",
+    date: "Essay · Redemption & Messiah",
     publishedAt: "2026-01-15",
     views: 5210,
     topicSlug: "moshiach",
