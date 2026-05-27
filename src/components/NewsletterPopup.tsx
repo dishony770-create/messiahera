@@ -1,26 +1,20 @@
 import { useEffect, useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { X } from "lucide-react";
 import { NewsletterSignup } from "./NewsletterSignup";
 
 const POPUP_DELAY_MS = 3 * 60 * 1000; // 3 minutes
 const SESSION_KEY = "ml_newsletter_popup_session";
 const SUBSCRIBED_KEY = "ml_newsletter_subscribed";
+const DISMISSED_KEY = "ml_newsletter_popup_dismissed";
 
 export const NewsletterPopup = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    // Don't show if already subscribed
     try {
       if (localStorage.getItem(SUBSCRIBED_KEY) === "1") return;
-      // Don't show twice in same browser session
       if (sessionStorage.getItem(SESSION_KEY) === "1") return;
+      if (sessionStorage.getItem(DISMISSED_KEY) === "1") return;
     } catch {
       /* ignore */
     }
@@ -42,34 +36,59 @@ export const NewsletterPopup = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  const handleClose = () => {
+    setOpen(false);
+    try {
+      sessionStorage.setItem(DISMISSED_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+  };
+
+  if (!open) return null;
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
+    <div
+      role="dialog"
+      aria-label="Newsletter signup"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center md:inset-x-auto md:bottom-6 md:right-6 md:justify-end"
+    >
+      <div className="pointer-events-auto w-full animate-in fade-in slide-in-from-bottom-4 duration-500 md:max-w-sm">
+        <div className="relative border-t border-border bg-background/95 px-5 pb-5 pt-6 shadow-2xl backdrop-blur-md md:rounded-2xl md:border">
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Close"
+            className="absolute right-3 top-3 rounded-full p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
+          >
+            <X className="h-4 w-4" />
+          </button>
+
           <div className="mb-2 text-center">
-            <span className="font-sans text-xs uppercase tracking-[0.4em] text-burgundy-deep">
+            <span className="font-sans text-[0.65rem] uppercase tracking-[0.4em] text-burgundy-deep">
               MESSIAHERA
             </span>
             <div
-              className="mx-auto mt-2 h-px w-16 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich))] to-transparent"
+              className="mx-auto mt-1.5 h-px w-12 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich))] to-transparent"
               aria-hidden
             />
           </div>
-          <DialogTitle className="text-center font-serif text-2xl font-normal">
+
+          <h2 className="text-center font-serif text-lg font-normal leading-snug">
             Join our weekly inspiration
-          </DialogTitle>
-          <DialogDescription className="text-center font-serif text-base italic text-muted-foreground">
-            Get new articles, teachings of the Rebbe, and reflections on the
-            Geulah delivered to your inbox each week.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="mt-2">
-          <NewsletterSignup variant="popup" onSuccess={() => setOpen(false)} />
-          <p className="mt-3 text-center font-sans text-xs text-muted-foreground">
-            One email per week. Unsubscribe anytime.
+          </h2>
+          <p className="mt-1 text-center font-serif text-sm italic text-muted-foreground">
+            New articles, teachings of the Rebbe, and reflections on the Geulah — each week.
           </p>
+
+          <div className="mt-3">
+            <NewsletterSignup variant="popup" onSuccess={() => setOpen(false)} />
+            <p className="mt-2 text-center font-sans text-[0.7rem] text-muted-foreground">
+              One email per week. Unsubscribe anytime.
+            </p>
+          </div>
         </div>
-      </DialogContent>
-    </Dialog>
+      </div>
+    </div>
   );
 };
