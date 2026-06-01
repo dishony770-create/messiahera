@@ -108,20 +108,26 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/articles/where-is-happiness-found</loc>
-    <lastmod>2026-05-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://messiahera.com/articles/taking-off</loc>
     <lastmod>2026-05-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://messiahera.com/articles/the-grand-scheme-of-things</loc>
+    <lastmod>2026-05-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://messiahera.com/articles/prophecy-fulfilled</loc>
-    <lastmod>2026-05-26</lastmod>
+    <lastmod>2026-05-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/faith-and-reason</loc>
+    <lastmod>2026-05-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -132,14 +138,14 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/articles/doing-good-is-not-enough</loc>
-    <lastmod>2026-05-26</lastmod>
+    <loc>https://messiahera.com/articles/the-miracles-continue</loc>
+    <lastmod>2026-05-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/articles/the-miracles-continue</loc>
-    <lastmod>2026-05-26</lastmod>
+    <loc>https://messiahera.com/articles/doing-good-is-not-enough</loc>
+    <lastmod>2026-05-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
