@@ -8,6 +8,7 @@
     "dev": "vite",
     "prebuild": "bunx tsx scripts/generate-sitemap.ts && bunx tsx scripts/seo-check.ts",
     "build": "vite build",
+    "postbuild": "bunx tsx scripts/prerender-seo.ts",
     "seo:check": "bunx tsx scripts/seo-check.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",

@@ -1,0 +1,353 @@
+/**
+ * Post-build SEO pre-rendering.
+ *
+ * Vite ships a single dist/index.html shared by every route in the SPA.
+ * That means every URL (e.g. /the-rebbe, /moshiach, /seven-laws/...)
+ * sends back the SAME <title>, <meta description>, canonical and og:*
+ * tags on the initial HTML response. Googlebot does eventually render
+ * JS — and our <Seo /> component then mutates document.head — but the
+ * first crawl pass sees ~34 "duplicate" pages, which is why the
+ * Search Console "Submitted" count is 34 while inner pages get almost
+ * no indexing.
+ *
+ * This script runs in `postbuild`, after `vite build` has written
+ * dist/. For every public route we copy dist/index.html to
+ * dist/<route>/index.html and rewrite the <title>, <meta description>,
+ * <link rel="canonical">, og:title/description/url, and twitter:* tags
+ * to be unique per page. The body still ships the empty <div id="root">
+ * — React hydrates from there as usual at runtime. The static hosting
+ * layer serves the right file based on the URL path.
+ */
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
+import { resolve, dirname } from "path";
+
+const BASE_URL = "https://messiahera.com";
+const SITE_NAME = "MESSIAHERA";
+const DIST = resolve("dist");
+
+const SUPABASE_URL =
+  process.env.VITE_SUPABASE_URL ?? "https://yeuwdmtqzxvporrlcxnu.supabase.co";
+const SUPABASE_ANON_KEY =
+  process.env.VITE_SUPABASE_PUBLISHABLE_KEY ??
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlldXdkbXRxenh2cG9ycmxjeG51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MjQyODYsImV4cCI6MjA5NDEwMDI4Nn0.zYFLzIBXgxy41U-OSbVf6ZxmH4WyrpMLfBhc5J3AuYg";
+
+type PageMeta = {
+  path: string;
+  title: string;
+  description: string;
+};
+
+// Mirrors the <Seo /> calls in each src/pages/*.tsx file. Keep in sync
+// when a page's title/description changes.
+const staticPages: PageMeta[] = [
+  {
+    path: "/",
+    title: "The King Is Ready. Is The World Ready?",
+    description:
+      "Era of Redemption: a dignified guide to Messiah, the Rebbe King Messiah, and the Seven Noahide Laws given to all humanity.",
+  },
+  {
+    path: "/the-rebbe",
+    title: "The Rebbe — King Messiah",
+    description:
+      "The life, vision, and global leadership of the Lubavitcher Rebbe, Rabbi Menachem M. Schneerson — the leader of our generation and his call for the Redemption.",
+  },
+  {
+    path: "/moshiach",
+    title: "Moshiach — The Era of Redemption",
+    description:
+      "Who is Moshiach? What is the Redemption? The Rebbe's teachings on the imminent unfolding of the Messianic Era.",
+  },
+  {
+    path: "/770",
+    title: "770 — The Master's House",
+    description:
+      "770 Eastern Parkway, Brooklyn: the spiritual center of the Lubavitcher Rebbe King Messiah and the place from which the Third Temple will debut.",
+  },
+  {
+    path: "/igrot-kodesh",
+    title: "Igrot Kodesh — Write to The Rebbe King Messiah | Era of Redemption",
+    description:
+      "Discover Igrot Kodesh, the holy letters of The Rebbe King Messiah. Learn how to write and receive an answer through this living spiritual practice.",
+  },
+  {
+    path: "/seven-laws",
+    title: "The Seven Noahide Laws — A Course in Seven Lessons",
+    description:
+      "An interactive course on the Seven Noahide Laws — the moral foundation given by G-d to all humanity. Study, complete, and progress.",
+  },
+  {
+    path: "/seven-laws/expanded",
+    title: "The Seven Noahide Laws — Expanded Study",
+    description:
+      "In-depth study of the Seven Noahide Laws — the divine code given to all humanity for a moral and peaceful world.",
+  },
+  {
+    path: "/articles",
+    title: "Articles — Read & Reflect",
+    description:
+      "Essays, stories, and weekly inspiration on the Era of Redemption, the Rebbe King Messiah, and the Seven Noahide Laws.",
+  },
+  {
+    path: "/about",
+    title: "About Us — A Vision for a Perfected World",
+    description:
+      "Sharing the universal message of the Redemption and the Seven Noahide Laws with every person on Earth, inspired by the Lubavitcher Rebbe.",
+  },
+  {
+    path: "/contact",
+    title: "Contact Us — Get in Touch",
+    description:
+      "Reach out with questions, feedback, or to share your story. We'd love to hear from you on the journey toward the Era of Redemption.",
+  },
+  {
+    path: "/donate",
+    title: "Donate — Coming Soon",
+    description: "Donations will return soon via PayPal.",
+  },
+  {
+    path: "/community/join",
+    title: "Join the Bnei Noach Community",
+    description:
+      "Sign the Seven Noahide Commandments declaration, add your digital signature, and receive an official Bnei Noach membership certificate by email.",
+  },
+  {
+    path: "/join",
+    title: "Discover Your Place in God's Plan",
+    description:
+      "Join the global Bnei Noach community. Live the Seven Universal Laws given to all humanity. Free membership, official certificate by email.",
+  },
+];
+
+// Mirrors src/data/noahideExpanded.ts (titles + subtitles).
+const noahideLessons: { slug: string; num: string; title: string; subtitle: string }[] = [
+  { slug: "belief-in-god", num: "1", title: "Belief in G-d", subtitle: "Do Not Worship Idols" },
+  { slug: "respect-god", num: "2", title: "Respect G-d and Praise Him", subtitle: "Do Not Blaspheme His Name" },
+  { slug: "respect-life", num: "3", title: "Respect Life", subtitle: "Do Not Murder" },
+  { slug: "respect-property", num: "4", title: "Respect Property", subtitle: "Do Not Steal" },
+  { slug: "respect-family", num: "5", title: "Respect the Family", subtitle: "No Forbidden Relations" },
+  { slug: "respect-creatures", num: "6", title: "Respect All Creatures", subtitle: "Do Not Eat a Limb from a Living Animal" },
+  { slug: "judicial-system", num: "7", title: "Pursue Justice", subtitle: "Establish a Judicial System" },
+];
+
+// Static articles (src/data/articles.tsx) — id + title + short excerpt.
+// Hand-maintained to avoid Node trying to import .tsx with image deps.
+const staticArticles: { id: string; title: string; excerpt: string }[] = [
+  {
+    id: "temple-in-exile",
+    title: "Temple in Exile — The Master's House and the Third Temple",
+    excerpt:
+      "A written discourse from the Lubavitcher Rebbe, King Messiah on the unique significance of 770 Eastern Parkway.",
+  },
+  {
+    id: "does-science-contradict-the-torah",
+    title: "Does Science Contradict the Torah?",
+    excerpt:
+      "Why the apparent conflicts between Torah and science dissolve under closer examination — and what the Rebbe taught about their true relationship.",
+  },
+  {
+    id: "science-and-moshiach",
+    title: "Science and Moshiach",
+    excerpt:
+      "How the breathtaking advances of modern science are themselves a sign of the imminent Redemption.",
+  },
+  {
+    id: "source-of-happiness",
+    title: "The Source of Happiness",
+    excerpt:
+      "Where real, lasting happiness comes from — and why it has nothing to do with what we own.",
+  },
+  {
+    id: "belief-one-name-one",
+    title: "Belief Is One, Name Is One",
+    excerpt:
+      "On the unity of G-d at the heart of the Seven Noahide Laws and every authentic spiritual tradition.",
+  },
+  {
+    id: "our-evolving-universe",
+    title: "Our Evolving Universe",
+    excerpt:
+      "Creation as a continuous, unfolding act — and how that reshapes our understanding of science and faith.",
+  },
+];
+
+async function fetchCmsArticles(): Promise<
+  { slug: string; title: string; excerpt: string | null }[]
+> {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/cms_articles?select=slug,title,excerpt&status=eq.published`,
+      {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        },
+      },
+    );
+    if (!res.ok) {
+      console.warn(`prerender-seo: CMS fetch failed (${res.status}); skipping CMS articles.`);
+      return [];
+    }
+    return await res.json();
+  } catch (e) {
+    console.warn("prerender-seo: CMS fetch error; skipping CMS articles.", e);
+    return [];
+  }
+}
+
+const escapeHtml = (s: string) =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+const truncate = (s: string, max: number) =>
+  s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
+
+function rewriteHtml(template: string, meta: PageMeta): string {
+  const fullTitle = `${truncate(meta.title, 60 - (SITE_NAME.length + 3))} | ${SITE_NAME}`;
+  const desc = truncate(meta.description, 158);
+  const url = `${BASE_URL}${meta.path}`;
+  const tEsc = escapeHtml(fullTitle);
+  const dEsc = escapeHtml(desc);
+  const uEsc = escapeHtml(url);
+
+  let html = template;
+
+  // <title>
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${tEsc}</title>`);
+
+  // <meta name="description">
+  html = html.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${dEsc}">`,
+  );
+
+  // og:title / og:description / og:url — replace existing or inject after og:type
+  const setOrInjectMeta = (
+    selectorRegex: RegExp,
+    injectAfterRegex: RegExp,
+    newTag: string,
+  ) => {
+    if (selectorRegex.test(html)) {
+      html = html.replace(selectorRegex, newTag);
+    } else {
+      html = html.replace(injectAfterRegex, (m) => `${m}\n    ${newTag}`);
+    }
+  };
+
+  setOrInjectMeta(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+property="og:type"[^>]*>/,
+    `<meta property="og:title" content="${tEsc}">`,
+  );
+  setOrInjectMeta(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+property="og:title"[^>]*>/,
+    `<meta property="og:description" content="${dEsc}">`,
+  );
+  setOrInjectMeta(
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+property="og:type"[^>]*>/,
+    `<meta property="og:url" content="${uEsc}">`,
+  );
+
+  setOrInjectMeta(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+name="twitter:card"[^>]*>/,
+    `<meta name="twitter:title" content="${tEsc}">`,
+  );
+  setOrInjectMeta(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
+    /<meta\s+name="twitter:title"[^>]*>/,
+    `<meta name="twitter:description" content="${dEsc}">`,
+  );
+
+  // <link rel="canonical"> — replace if present, otherwise inject after <title>
+  const canonicalTag = `<link rel="canonical" href="${uEsc}" />`;
+  if (/<link\s+rel="canonical"[^>]*>/.test(html)) {
+    html = html.replace(/<link\s+rel="canonical"[^>]*>/, canonicalTag);
+  } else {
+    html = html.replace(/<\/title>/, `</title>\n    ${canonicalTag}`);
+  }
+
+  return html;
+}
+
+function writeRouteHtml(path: string, html: string) {
+  // "/" → dist/index.html (already exists, we overwrite with rewritten version)
+  // "/the-rebbe" → dist/the-rebbe/index.html
+  // "/seven-laws/expanded" → dist/seven-laws/expanded/index.html
+  const cleanPath = path === "/" ? "" : path.replace(/^\//, "");
+  const target = cleanPath
+    ? resolve(DIST, cleanPath, "index.html")
+    : resolve(DIST, "index.html");
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, html);
+}
+
+async function main() {
+  if (!existsSync(DIST)) {
+    console.error("prerender-seo: dist/ does not exist — run `vite build` first.");
+    process.exit(1);
+  }
+  const templatePath = resolve(DIST, "index.html");
+  if (!existsSync(templatePath)) {
+    console.error("prerender-seo: dist/index.html missing — build output is incomplete.");
+    process.exit(1);
+  }
+  const template = readFileSync(templatePath, "utf8");
+
+  const pages: PageMeta[] = [...staticPages];
+
+  // Noahide lesson pages
+  for (const lesson of noahideLessons) {
+    pages.push({
+      path: `/seven-laws/${lesson.slug}`,
+      title: `Lesson ${lesson.num}: ${lesson.title} — The Seven Noahide Laws Course`,
+      description: `${lesson.title} — ${lesson.subtitle}. Study this lesson in the interactive Seven Noahide Laws course.`,
+    });
+  }
+
+  // Static articles
+  for (const a of staticArticles) {
+    pages.push({
+      path: `/articles/${a.id}`,
+      title: a.title,
+      description: a.excerpt,
+    });
+  }
+
+  // CMS articles
+  const cms = await fetchCmsArticles();
+  const staticIds = new Set(staticArticles.map((a) => a.id));
+  for (const a of cms) {
+    if (!a.slug || staticIds.has(a.slug)) continue;
+    pages.push({
+      path: `/articles/${a.slug}`,
+      title: a.title || a.slug,
+      description: a.excerpt || `Read "${a.title}" on MESSIAHERA.`,
+    });
+  }
+
+  // De-duplicate by path (root may end up listed twice if anything overlaps)
+  const seen = new Set<string>();
+  let written = 0;
+  for (const page of pages) {
+    if (seen.has(page.path)) continue;
+    seen.add(page.path);
+    const html = rewriteHtml(template, page);
+    writeRouteHtml(page.path, html);
+    written++;
+  }
+
+  console.log(`prerender-seo: wrote ${written} HTML files into dist/`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
