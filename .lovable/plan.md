@@ -1,42 +1,69 @@
+# שיפור קריאות וטיפוגרפיה באתר
 
-# למה הדפים הפנימיים לא מאונדקסים
+המטרה: להפוך את כל הטקסטים באתר לקריאים, בולטים, נעימים לעין — עם כותרות מודגשות יותר, אותיות גדולות יותר, ומרווחים נדיבים.
 
-לפי Google Search Console API:
-- הסייטמאפ הוגש תקין (34 דפים, 0 שגיאות, הורד ע"י גוגל ב-30.5)
-- דף הבית מאונדקס (55 קליקים, 105 חשיפות)
-- דפים פנימיים מקבלים ~5 חשיפות כל אחד = כמעט לא מאונדקסים
+## עקרונות העיצוב
 
-**הסיבה**: האתר הוא SPA. כל route מגיש את אותו `index.html` עם אותו `<title>` ואותו `<meta description>`. רק אחרי שה-JS רץ, הקומפוננטה `Seo.tsx` משנה את התגיות. עבור גוגל זה נראה כמו 34 דפים זהים → duplicate content → לא מאנדקס.
+1. **גודל אותיות (Font size)** — להגדיל את גודל ברירת המחדל של גוף הטקסט מ-16px ל-17-18px, ובמובייל לשמור על מינימום 16px לקריאות נוחה.
+2. **מרווח שורות (Line-height)** — להגדיל ל-1.75-1.85 בפסקאות טקסט ארוכות (כיום ~1.5-1.7).
+3. **מרווח בין אותיות (Letter-spacing)** — מעט יותר רווח לטקסט עברי (`tracking-wide` בגוף, `tracking-tight` נשמר לכותרות).
+4. **כותרות בולטות יותר** — הגדלת H1/H2/H3, משקל פונט כבד יותר, מרווח עליון/תחתון נדיב, וקו זהב דקורטיבי מתחת לכותרות מרכזיות (תבנית קיימת `.gold-divider`).
+5. **רווחים סביב סקציות** — הגדלת ה-padding האנכי של סקציות (`py-20` → `py-24/28`), הגדלת מרווחים בין פסקאות (`mt-4` → `mt-6`).
+6. **רוחב שורה אופטימלי** — הגבלת רוחב טקסט ל-`max-w-2xl`/`max-w-prose` לקריאות מיטבית (65-75 תווים בשורה).
+7. **ניגודיות** — חיזוק צבע הטקסט מ-`text-foreground/80` ל-`text-foreground/90` כדי לשפר ניגודיות.
 
-## הפתרון: Pre-rendering בזמן build
+## קבצים שישתנו
 
-נוסיף pre-rendering סטטי לכל route ציבורי. בזמן `vite build`, סקריפט יפעיל את האפליקציה לכל URL מהסייטמאפ ויכתוב את ה-HTML המרונדר ל-disk. גוגל ירואה דף מלא עם title/description/og ייחודיים מיד — בלי לחכות ל-JS.
+### 1. `src/index.css` — שכבת base גלובלית
+- הגדלת `body { font-size: 17px; line-height: 1.75 }` (18px ב-md+).
+- חיזוק כותרות: `h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.15 }`, `h2 { clamp(2rem, 4vw, 3rem) }`, `h3 { clamp(1.5rem, 3vw, 2rem) }`, כולם עם `font-weight: 800` ו-`margin-bottom` נדיב.
+- הוספת utility `.prose-readable` לפסקאות ארוכות: `font-size: 1.125rem; line-height: 1.85; letter-spacing: 0.01em`.
+- ל-RTL/עברית — הוספת `letter-spacing: 0.015em` לגוף הטקסט.
+- שדרוג `.drop-cap` — אות פתיחה גדולה ובולטת יותר.
 
-## שלבים
+### 2. `tailwind.config.ts` — סקאלת טיפוגרפיה
+- הוספת preset `fontSize` מורחב עם line-height מובנה לכל גודל (למשל `text-lg` → 1.125rem/1.8).
+- הוספת spacing tokens חדשים אם נדרש.
 
-1. **התקנה**: `react-snap` (פותר 95% מהמקרים, ללא קוד שרת, רץ בזמן `postbuild`)
-2. **הוספת סקריפט `postbuild`** ל-`package.json` שמריץ react-snap על כל ה-routes מהסייטמאפ
-3. **קונפיג** ב-`package.json` לסריקה (puppeteerArgs, source: 'dist', minify HTML)
-4. **התאמת `src/main.tsx`** — שינוי קטן מ-`createRoot` ל-`hydrateRoot` כשהדף כבר מרונדר (תנאי בודק `rootElement.hasChildNodes()`)
-5. **`Seo.tsx`** — לא משתנה בקוד, אבל ה-effect שלו ירוץ בזמן ה-pre-render ויכתוב את התגיות הנכונות לכל קובץ HTML
-6. **`index.html`** — להוריד את ה-`<title>` וה-`<meta description>` הסטטיים (כי כל דף יקבל משלו ב-build)
-7. **אימות לאחר deploy**:
-   - `curl https://messiahera.com/the-rebbe` יחזיר HTML עם title מותאם
-   - הרצת `scripts/submit-sitemap.ts` לרענון GSC
-   - בקשת אינדוקס ידנית ל-3-4 דפים מובילים דרך URL Inspection ב-GSC
+### 3. דפי תוכן מרכזיים — החלת הסקאלה החדשה
+- `src/pages/About.tsx`
+- `src/pages/Messiah.tsx`
+- `src/pages/TheRebbe.tsx`
+- `src/pages/SevenLaws.tsx`
+- `src/pages/SevenSeventy.tsx`
+- `src/pages/IgrotKodesh.tsx`
+- `src/pages/NoahideLawsExpanded.tsx`, `NoahideLessonPage.tsx`
+- `src/pages/Articles.tsx`, `ArticleView.tsx`
+- `src/pages/Index.tsx` (דף הבית)
 
-## טכני
+שינויים אופייניים לכל דף:
+- `text-lg` → `text-xl`, `text-base` → `text-lg` בפסקאות.
+- `space-y-6/8` → `space-y-10/12` בין בלוקי תוכן.
+- `py-20` → `py-24 md:py-32` לסקציות.
+- כותרות H2 — הוספת `text-4xl md:text-5xl font-extrabold` עם `mb-6` ו-`gold-divider` תחתיו.
+- `text-foreground/80` → `text-foreground/90`.
+- עטיפת פסקאות ארוכות ב-`max-w-2xl mx-auto`.
 
-- **react-snap** עובד דרך puppeteer חסר-ראש בזמן build; אין שינוי בזמן ריצה
-- ה-route splitting הקיים יעבוד כרגיל
-- Supabase queries יורצו פעם בזמן pre-render — נסמן עם בדיקה שלא יקרסו על data חסר
-- דפי admin/auth כבר מסומנים `Disallow` ב-robots.txt — react-snap ידלג עליהם
-- מאמרים דינמיים (`/articles/:slug`) — נמשוך את הרשימה הפורסמת ב-build כמו ש-`generate-sitemap.ts` עושה
+### 4. קומפוננטות משותפות
+- `src/components/Markdown.tsx` — שדרוג ה-prose styles (גודל אותיות, מרווח שורות, מרווחים בין כותרות).
+- `src/components/ArticleCard.tsx`, `ArticleListCard.tsx` — הגדלת כותרת הכרטיס וטקסט תיאור.
+- `src/components/layout/Header.tsx` — וידוא שגודל פריטי התפריט נשאר נוח (לא לפגוע בשינויים הקודמים).
+- `src/components/layout/Footer.tsx` — הגדלת טקסט פוטר מ-`text-sm` ל-`text-base`.
 
-## חלופה אם react-snap לא יספיק
+## פרטים טכניים
 
-`vite-plugin-prerender` (יותר מודרני, תחזוקה פעילה) — אותו עיקרון, יותר קונפיגורציה.
+- כל הצבעים נשארים semantic tokens (HSL מ-`index.css`) — אין שינוי בפלטה.
+- כל השינויים responsive: גדלים גדולים ב-desktop, מותאמים במובייל דרך מודיפיירים של Tailwind (`md:`, `lg:`).
+- שמירה על `prefers-reduced-motion` ועל קריאות RTL/LTR.
+- אין שינוי בלוגיקה, נתונים, או backend — שינויי CSS/Tailwind בלבד.
 
-## מה זה לא יפתור
+## מה לא נכלל
 
-- מהירות אינדוקס תלויה גם בגיל הדומיין ובאיכות הקישורים החיצוניים. גם אחרי התיקון, גוגל יקח 1-4 שבועות לאנדקס מחדש את כל ה-34 דפים. דף הבית כבר מדורג טוב — שאר הדפים יתחילו לטפס בהדרגה.
+- אין שינוי בצבעי הפלטה (burgundy/gold/navy נשמרים).
+- אין שינוי בפונטים עצמם (DM Serif Display + Fira Sans + Frank Ruhl Libre + Heebo נשמרים).
+- אין שינוי במבנה הניווט/תפריט.
+- אין שינוי בקומפוננטות admin (לא רלוונטי למשתמש קצה).
+
+## תוצאה צפויה
+
+טקסט גדול ב-~12-15%, כותרות בולטות ומודגשות יותר, מרווחים אווריריים יותר בין פסקאות וסקציות, וחווית קריאה נוחה במיוחד עבור פסקאות ארוכות בעברית ובאנגלית.
