@@ -319,7 +319,8 @@ const Index = () => {
         </DialogContent>
       </Dialog>
 
-      <section className="bg-gradient-parchment py-20 md:py-28">
+      <section id="start-here" className="bg-gradient-parchment py-20 md:py-28 scroll-mt-20">
+
         <div className="container">
           <div className="text-center">
             <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("startHereEyebrow")}</p>
