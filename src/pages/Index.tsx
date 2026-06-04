@@ -188,15 +188,6 @@ const Index = () => {
         </div>
       </section>
 
-      <section ref={welcomeReveal.ref} className={`container py-20 md:py-28 ${revealCls(welcomeReveal.revealed)}`}>
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("tidings")}</p>
-          <div className="gold-divider mx-auto my-6 w-32" />
-          <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/80 md:text-2xl">
-            {t("intro")}
-          </p>
-        </div>
-      </section>
 
       {/* Join Community CTA */}
       <section ref={yechiReveal.ref} className={`py-10 md:py-12 ${revealCls(yechiReveal.revealed)}`}>
