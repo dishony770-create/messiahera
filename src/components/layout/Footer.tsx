@@ -33,14 +33,14 @@ export const Footer = () => {
                 <span className="font-mono text-sm font-bold uppercase tracking-[0.3em] text-[hsl(220_70%_70%)]">era</span>
               </h3>
             </Link>
-            <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-primary-foreground/75">
+            <p className="mt-4 max-w-md font-sans text-base leading-[1.8] text-primary-foreground/80">
               {t("tagline")}
             </p>
           </div>
 
           <div>
-            <h4 className="font-serif text-lg text-accent">{t("explore")}</h4>
-            <ul className="mt-3 space-y-2 font-sans text-sm">
+            <h4 className="font-serif text-xl font-bold text-accent">{t("explore")}</h4>
+            <ul className="mt-4 space-y-3 font-sans text-base">
               <li><Link to="/the-rebbe" className="story-link hover:text-gold-shine">{tn("theRebbe")}</Link></li>
               <li><Link to="/seven-laws" className="story-link hover:text-gold-shine">{tn("sevenLaws")}</Link></li>
               <li><Link to="/igrot-kodesh" className="story-link hover:text-gold-shine">{tn("igrot")}</Link></li>
@@ -51,11 +51,11 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-serif text-lg text-accent">{t("newsletter")}</h4>
-            <p className="mt-3 font-sans text-xs text-primary-foreground/70">
+            <h4 className="font-serif text-xl font-bold text-accent">{t("newsletter")}</h4>
+            <p className="mt-4 font-sans text-sm leading-relaxed text-primary-foreground/75">
               {t("newsletterBlurb")}
             </p>
-            <div className="mt-3">
+            <div className="mt-4">
               <NewsletterSignup variant="footer" />
             </div>
           </div>
