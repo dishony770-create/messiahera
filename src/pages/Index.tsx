@@ -119,31 +119,31 @@ const Index = () => {
           <img
             src={heroImg}
             alt={t("heroAlt")}
-            className="no-round h-full w-full object-cover object-[center_28%] md:object-center"
+            className="no-round h-full w-full object-cover object-[center_18%] md:object-[center_20%]"
             width={1920}
             height={1080}
             fetchPriority="high"
             decoding="async"
           />
           {/* Dark gradient scrim to ensure headline legibility over the photo */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/85 via-black/55 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-black/90 via-black/65 to-transparent" />
         </div>
 
 
 
 
-        <div className="container min-h-[78vh] flex-col pb-12 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-16 flex items-center justify-end">
-          <h1 className="max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-7xl lg:text-8xl text-[hsl(var(--gold-shine))] [paint-order:stroke_fill] [-webkit-text-stroke:1px_hsl(var(--gold-rich))] [text-shadow:0_2px_4px_rgba(0,0,0,0.95),0_4px_18px_rgba(0,0,0,0.85),0_0_28px_hsl(var(--gold-shine)/0.35)]">
+        <div className="container min-h-[78vh] flex-col pb-8 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-10 flex items-center justify-end">
+          <h1 className="max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-5xl lg:text-7xl xl:text-8xl text-[hsl(var(--gold-shine))] [paint-order:stroke_fill] [-webkit-text-stroke:1px_hsl(var(--gold-rich))] [text-shadow:0_2px_4px_rgba(0,0,0,0.95),0_4px_18px_rgba(0,0,0,0.85),0_0_28px_hsl(var(--gold-shine)/0.35)]">
             {t("heroH1Line1")}<br />{t("heroH1Line2")}
           </h1>
           <p
-            className="mx-auto mt-6 max-w-2xl animate-fade-in font-serif text-base leading-relaxed text-primary-foreground/95 [text-shadow:0_2px_8px_rgba(0,0,0,0.9)] md:mt-8 md:text-xl"
+            className="mx-auto mt-4 max-w-2xl animate-fade-in font-serif text-base leading-relaxed text-primary-foreground/95 [text-shadow:0_2px_8px_rgba(0,0,0,0.9)] md:mt-5 md:text-lg lg:text-xl"
             style={{ animationDelay: "0.4s", animationFillMode: "both" }}
           >
             {t("heroSubtitle")}
           </p>
           <div
-            className="mt-8 flex animate-fade-in flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 md:mt-10"
+            className="mt-5 flex animate-fade-in flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 md:mt-6"
             style={{ animationDelay: "0.7s", animationFillMode: "both" }}
           >
             <Button
@@ -165,7 +165,7 @@ const Index = () => {
               <Link to="/seven-laws">{t("heroCtaLaws")}</Link>
             </Button>
           </div>
-          <div className="mx-auto mt-10 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent" style={{ animationDelay: "0.9s" }} />
+          <div className="mx-auto mt-6 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent" style={{ animationDelay: "0.9s" }} />
           <a
             href="#welcome"
             aria-label={t("heroScrollHint")}
