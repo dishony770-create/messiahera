@@ -51,9 +51,9 @@ export const Header = () => {
                 to={n.to}
                 end={n.to === "/"}
                 className={({ isActive }) =>
-                  `whitespace-nowrap rounded-full border px-3 py-1.5 font-sans text-xs uppercase tracking-wider transition-all 2xl:px-4 2xl:text-sm 2xl:tracking-widest ${
+                  `whitespace-nowrap rounded-full border px-3 py-1.5 font-sans text-xs uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background 2xl:px-4 2xl:text-sm 2xl:tracking-widest ${
                     isActive
-                      ? "border-accent bg-accent/15 text-accent"
+                      ? "border-accent bg-accent/15 text-accent shadow-[0_0_0_1px_hsl(var(--accent)/0.4)]"
                       : "border-border/60 text-foreground/80 hover:border-accent hover:bg-accent/10 hover:text-accent"
                   }`
                 }
