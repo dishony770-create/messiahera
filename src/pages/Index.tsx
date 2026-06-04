@@ -264,7 +264,7 @@ const Index = () => {
                 <button key={i} onClick={() => setOpenLaw(i)} className="group text-left">
                   <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
 
-                    <span className="font-serif text-6xl font-bold text-transparent [background:var(--gradient-gold)] [-webkit-background-clip:text] [background-clip:text]">{i + 1}</span>
+                    <span className="font-serif text-6xl font-bold text-accent">{i + 1}</span>
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
                     <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
