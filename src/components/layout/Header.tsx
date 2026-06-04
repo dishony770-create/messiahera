@@ -18,9 +18,6 @@ export const Header = () => {
   const nav = [
     { to: "/", label: t("home"), shortLabel: t("home") },
     { to: "/the-rebbe", label: t("theRebbe"), shortLabel: t("theRebbe") },
-    { to: "/moshiach", label: t("moshiachLong"), shortLabel: t("moshiach") },
-    { to: "/770", label: t("770"), shortLabel: t("770") },
-    { to: "/igrot-kodesh", label: t("igrotLong"), shortLabel: t("igrot") },
     { to: "/seven-laws", label: t("sevenLaws"), shortLabel: t("sevenLaws") },
     { to: "/community/join", label: t("joinLong"), shortLabel: t("join") },
     { to: "/articles", label: t("articles"), shortLabel: t("articles") },

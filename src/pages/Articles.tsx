@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { categories } from "@/data/articles";
 import { useAllArticles } from "@/hooks/use-all-articles";
@@ -44,6 +47,47 @@ const Articles = () => {
           <p className="text-xs uppercase tracking-[0.4em] text-accent">The Library</p>
           <h1 className="mt-4 animate-bloom-in font-serif text-5xl md:text-7xl">Articles</h1>
           <div className="gold-divider-ornate mx-auto mt-8 w-48" />
+        </div>
+
+        {/* Featured topic pages — accessible only from the library */}
+        <div className="mx-auto mt-14 max-w-5xl" data-reveal>
+          <p className="text-center text-xs uppercase tracking-[0.4em] text-accent">
+            {isHe ? "עיון לפי נושא" : "Browse by Topic"}
+          </p>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {[
+              {
+                to: "/the-rebbe",
+                title: isHe ? "הרבי מליובאוויטש" : "The Rebbe",
+                desc: isHe ? "חייו, הנהגתו ונבואותיו של מלך המשיח." : "His life, leadership, and prophecies.",
+              },
+              {
+                to: "/770",
+                title: "770",
+                desc: isHe ? "בית חיינו — מרכז העולם של חב״ד." : "Beit Chayeinu — the world center of Chabad.",
+              },
+              {
+                to: "/moshiach",
+                title: isHe ? "גאולה ומשיח" : "Redemption & Messiah",
+                desc: isHe ? "החזון של ביאת המשיח והעולם המתוקן." : "The vision of Redemption and a perfected world.",
+              },
+              {
+                to: "/igrot-kodesh",
+                title: isHe ? "אגרות קודש" : "Letter from the Rebbe",
+                desc: isHe ? "קבלת הוראה ממכתב הרבי." : "Receiving guidance through a letter from the Rebbe.",
+              },
+            ].map((p) => (
+              <Link key={p.to} to={p.to} className="group block">
+                <Card className="flex h-full items-start gap-3 rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
+                  <div className="flex-1">
+                    <h3 className="font-serif text-xl text-primary">{p.title}</h3>
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
+                  </div>
+                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                </Card>
+              </Link>
+            ))}
+          </div>
         </div>
 
         <div className="mt-12 flex flex-wrap justify-center gap-2" data-reveal>
