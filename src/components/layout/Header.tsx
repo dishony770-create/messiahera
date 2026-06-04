@@ -112,7 +112,7 @@ export const Header = () => {
                 style={{ animationDelay: `${i * 40}ms`, animationFillMode: "both" }}
                 className={({ isActive }) =>
                   `block animate-fade-in rounded-sm border-b border-border/40 px-2 py-3.5 font-sans text-base uppercase tracking-widest transition-all duration-200 last:border-b-0 hover:translate-x-1 hover:bg-accent/5 hover:text-accent ${
-                    isActive ? "text-accent" : "text-foreground/85"
+                    isActive ? "border-l-2 border-l-accent bg-accent/10 pl-3 text-accent" : "text-foreground/85"
                   }`
                 }
               >
