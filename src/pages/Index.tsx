@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 
 import { Layout } from "@/components/layout/Layout";
@@ -132,23 +132,62 @@ const Index = () => {
 
 
 
-        <div className="container min-h-[68vh] flex-col pb-10 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-12 flex items-center justify-end">
+        <div className="container min-h-[78vh] flex-col pb-12 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-16 flex items-center justify-end">
           <h1 className="max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-7xl lg:text-8xl text-[hsl(var(--gold-shine))] [paint-order:stroke_fill] [-webkit-text-stroke:1px_hsl(var(--gold-rich))] [text-shadow:0_2px_4px_rgba(0,0,0,0.95),0_4px_18px_rgba(0,0,0,0.85),0_0_28px_hsl(var(--gold-shine)/0.35)]">
             {t("heroH1Line1")}<br />{t("heroH1Line2")}
           </h1>
-          <div className="mx-auto mt-8 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent" style={{ animationDelay: "0.6s" }} />
+          <p
+            className="mx-auto mt-6 max-w-2xl animate-fade-in font-serif text-base leading-relaxed text-primary-foreground/95 [text-shadow:0_2px_8px_rgba(0,0,0,0.9)] md:mt-8 md:text-xl"
+            style={{ animationDelay: "0.4s", animationFillMode: "both" }}
+          >
+            {t("heroSubtitle")}
+          </p>
+          <div
+            className="mt-8 flex animate-fade-in flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 md:mt-10"
+            style={{ animationDelay: "0.7s", animationFillMode: "both" }}
+          >
+            <Button
+              asChild
+              size="lg"
+              className="btn-royal h-12 min-w-[200px] border-0 px-7 text-sm uppercase tracking-[0.2em] hover:text-burgundy-foreground md:text-base"
+            >
+              <a href="#start-here">
+                {t("heroCtaStart")}
+                <ArrowRight className="ml-2 h-4 w-4 rtl:rotate-180" />
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-12 min-w-[200px] border-2 border-[hsl(var(--gold-shine))] bg-transparent px-7 text-sm uppercase tracking-[0.2em] text-[hsl(var(--gold-shine))] backdrop-blur-sm hover:bg-[hsl(var(--gold-shine)/0.15)] hover:text-[hsl(var(--gold-shine))] md:text-base"
+            >
+              <Link to="/seven-laws">{t("heroCtaLaws")}</Link>
+            </Button>
+          </div>
+          <div className="mx-auto mt-10 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent" style={{ animationDelay: "0.9s" }} />
+          <a
+            href="#welcome"
+            aria-label={t("heroScrollHint")}
+            className="group mt-6 inline-flex animate-fade-in flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em] text-primary-foreground/80 transition-colors hover:text-[hsl(var(--gold-shine))] md:text-xs"
+            style={{ animationDelay: "1.1s", animationFillMode: "both" }}
+          >
+            <span>{t("heroScrollHint")}</span>
+            <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden />
+          </a>
         </div>
       </section>
 
-      <section ref={welcomeReveal.ref} className={`container py-20 md:py-28 ${revealCls(welcomeReveal.revealed)}`}>
+      <section id="welcome" ref={welcomeReveal.ref} className={`container py-20 md:py-28 ${revealCls(welcomeReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("tidings")}</p>
           <div className="gold-divider mx-auto my-6 w-32" />
-          <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/80 md:text-2xl">
+          <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/90 md:text-2xl">
             {t("intro")}
           </p>
         </div>
       </section>
+
 
       {/* Join Community CTA */}
       <section ref={yechiReveal.ref} className={`py-10 md:py-12 ${revealCls(yechiReveal.revealed)}`}>
@@ -226,9 +265,9 @@ const Index = () => {
                 <button key={i} onClick={() => setOpenLaw(i)} className="group text-left">
                   <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
 
-                    <span className="font-serif text-5xl text-accent">{i + 1}</span>
+                    <span className="font-serif text-6xl font-bold text-transparent [background:var(--gradient-gold)] [-webkit-background-clip:text] [background-clip:text]">{i + 1}</span>
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
-                    <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
+                    <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
                       {tc("readMore")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
@@ -240,9 +279,9 @@ const Index = () => {
               {noahideLaws.slice(4).map((l, i) => (
                 <button key={i + 4} onClick={() => setOpenLaw(i + 4)} className="group text-left">
                   <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
-                    <span className="font-serif text-5xl text-accent">{i + 5}</span>
+                    <span className="font-serif text-6xl font-bold text-transparent [background:var(--gradient-gold)] [-webkit-background-clip:text] [background-clip:text]">{i + 5}</span>
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
-                    <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{l.short}</p>
+                    <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
                       {tc("readMore")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
@@ -280,7 +319,8 @@ const Index = () => {
         </DialogContent>
       </Dialog>
 
-      <section className="bg-gradient-parchment py-20 md:py-28">
+      <section id="start-here" className="bg-gradient-parchment py-20 md:py-28 scroll-mt-20">
+
         <div className="container">
           <div className="text-center">
             <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("startHereEyebrow")}</p>
@@ -300,13 +340,16 @@ const Index = () => {
                   className="shrink-0 px-3"
                   style={{ width: `${100 / perView}%` }}
                 >
-                  <Link to={s.to} className="block h-full">
-                    <Card className="group relative z-10 h-full rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-8 shadow-soft transition-all duration-500 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant cursor-pointer">
-                      <s.icon className="h-10 w-10 text-accent" strokeWidth={1.25} />
-                      <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
-                      <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                  <Link to={s.to} className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-2xl">
+                    <Card className="group relative z-10 h-full overflow-hidden rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-8 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant cursor-pointer">
+                      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden />
+                      <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--gold-shine)/0.12)] ring-1 ring-[hsl(var(--gold-rich)/0.3)] transition-all duration-500 group-hover:bg-[hsl(var(--gold-shine)/0.2)] group-hover:ring-[hsl(var(--gold-rich)/0.6)]">
+                        <s.icon className="h-8 w-8 text-accent" strokeWidth={1.25} />
+                      </div>
+                      <h3 className="mt-6 font-serif text-2xl text-primary">{s.title}</h3>
+                      <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{s.desc}</p>
                       <span className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                        {tc("readMore")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                        {tc("readMore")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                       </span>
                     </Card>
                   </Link>
@@ -322,18 +365,18 @@ const Index = () => {
               onClick={retreat}
               disabled={startIdx === 0}
               aria-label={t("prevCard")}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
             >
-              <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               type="button"
               onClick={advance}
               disabled={startIdx >= maxIdx}
               aria-label={t("nextCard")}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
             >
-              <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
+              <ChevronRight className="h-5 w-5" />
             </button>
           </div>
 

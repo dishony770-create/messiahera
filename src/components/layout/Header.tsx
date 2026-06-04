@@ -51,9 +51,9 @@ export const Header = () => {
                 to={n.to}
                 end={n.to === "/"}
                 className={({ isActive }) =>
-                  `whitespace-nowrap rounded-full border px-3 py-1.5 font-sans text-xs uppercase tracking-wider transition-all 2xl:px-4 2xl:text-sm 2xl:tracking-widest ${
+                  `whitespace-nowrap rounded-full border px-3 py-1.5 font-sans text-xs uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background 2xl:px-4 2xl:text-sm 2xl:tracking-widest ${
                     isActive
-                      ? "border-accent bg-accent/15 text-accent"
+                      ? "border-accent bg-accent/15 text-accent shadow-[0_0_0_1px_hsl(var(--accent)/0.4)]"
                       : "border-border/60 text-foreground/80 hover:border-accent hover:bg-accent/10 hover:text-accent"
                   }`
                 }
@@ -112,7 +112,7 @@ export const Header = () => {
                 style={{ animationDelay: `${i * 40}ms`, animationFillMode: "both" }}
                 className={({ isActive }) =>
                   `block animate-fade-in rounded-sm border-b border-border/40 px-2 py-3.5 font-sans text-base uppercase tracking-widest transition-all duration-200 last:border-b-0 hover:translate-x-1 hover:bg-accent/5 hover:text-accent ${
-                    isActive ? "text-accent" : "text-foreground/85"
+                    isActive ? "border-l-2 border-l-accent bg-accent/10 pl-3 text-accent" : "text-foreground/85"
                   }`
                 }
               >
