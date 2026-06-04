@@ -113,72 +113,70 @@ const Index = () => {
           inLanguage: "en-US",
         }}
       />
-      {/* Hero */}
+      {/* Hero — image only, no text overlay */}
       <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10">
+        <div className="relative h-[60vh] min-h-[420px] w-full md:h-[78vh]">
           <img
             src={heroImg}
             alt={t("heroAlt")}
-            className="no-round h-full w-full object-cover object-[center_18%] md:object-[center_20%]"
+            className="no-round h-full w-full object-cover object-[center_22%] md:object-[center_25%]"
             width={1920}
             height={1080}
             fetchPriority="high"
             decoding="async"
           />
-          {/* Dark gradient scrim to ensure headline legibility over the photo */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-black/90 via-black/65 to-transparent" />
-        </div>
-
-
-
-
-        <div className="container min-h-[78vh] flex-col pb-8 text-center text-primary-foreground md:min-h-screen md:justify-end md:pb-10 flex items-center justify-end">
-          <h1 className="max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-5xl lg:text-7xl xl:text-8xl text-[hsl(var(--gold-shine))] [paint-order:stroke_fill] [-webkit-text-stroke:1px_hsl(var(--gold-rich))] [text-shadow:0_2px_4px_rgba(0,0,0,0.95),0_4px_18px_rgba(0,0,0,0.85),0_0_28px_hsl(var(--gold-shine)/0.35)]">
-            {t("heroH1Line1")}<br />{t("heroH1Line2")}
-          </h1>
-          <p
-            className="mx-auto mt-4 max-w-2xl animate-fade-in font-serif text-base leading-relaxed text-primary-foreground/95 [text-shadow:0_2px_8px_rgba(0,0,0,0.9)] md:mt-5 md:text-lg lg:text-xl"
-            style={{ animationDelay: "0.4s", animationFillMode: "both" }}
-          >
-            {t("heroSubtitle")}
-          </p>
-          <div
-            className="mt-5 flex animate-fade-in flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 md:mt-6"
-            style={{ animationDelay: "0.7s", animationFillMode: "both" }}
-          >
-            <Button
-              asChild
-              size="lg"
-              className="btn-royal h-12 min-w-[200px] border-0 px-7 text-sm uppercase tracking-[0.2em] hover:text-burgundy-foreground md:text-base"
-            >
-              <a href="#start-here">
-                {t("heroCtaStart")}
-                <ArrowRight className="ml-2 h-4 w-4 rtl:rotate-180" />
-              </a>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-12 min-w-[200px] border-2 border-[hsl(var(--gold-shine))] bg-transparent px-7 text-sm uppercase tracking-[0.2em] text-[hsl(var(--gold-shine))] backdrop-blur-sm hover:bg-[hsl(var(--gold-shine)/0.15)] hover:text-[hsl(var(--gold-shine))] md:text-base"
-            >
-              <Link to="/seven-laws">{t("heroCtaLaws")}</Link>
-            </Button>
-          </div>
-          <div className="mx-auto mt-6 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent" style={{ animationDelay: "0.9s" }} />
-          <a
-            href="#welcome"
-            aria-label={t("heroScrollHint")}
-            className="group mt-6 inline-flex animate-fade-in flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em] text-primary-foreground/80 transition-colors hover:text-[hsl(var(--gold-shine))] md:text-xs"
-            style={{ animationDelay: "1.1s", animationFillMode: "both" }}
-          >
-            <span>{t("heroScrollHint")}</span>
-            <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden />
-          </a>
+          {/* Soft fade into the white section below for an elegant transition */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-background" />
         </div>
       </section>
 
-      <section id="welcome" ref={welcomeReveal.ref} className={`container py-20 md:py-28 ${revealCls(welcomeReveal.revealed)}`}>
+      {/* Hero text + CTAs — now below the image, on the white surface */}
+      <section className="container pt-12 pb-6 text-center md:pt-16 md:pb-8">
+        <h1 className="mx-auto max-w-4xl animate-bloom-in font-serif text-4xl font-medium leading-[1.08] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-transparent [background:var(--gradient-gold)] [-webkit-background-clip:text] [background-clip:text]">
+          {t("heroH1Line1")}<br />{t("heroH1Line2")}
+        </h1>
+        <p
+          className="mx-auto mt-6 max-w-2xl animate-fade-in font-serif text-lg leading-relaxed text-foreground/80 md:mt-8 md:text-xl lg:text-2xl"
+          style={{ animationDelay: "0.4s", animationFillMode: "both" }}
+        >
+          {t("heroSubtitle")}
+        </p>
+        <div
+          className="mt-8 flex animate-fade-in flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 md:mt-10"
+          style={{ animationDelay: "0.7s", animationFillMode: "both" }}
+        >
+          <Button
+            asChild
+            size="lg"
+            className="btn-royal h-12 min-w-[200px] border-0 px-7 text-sm uppercase tracking-[0.2em] hover:text-burgundy-foreground md:text-base"
+          >
+            <a href="#start-here">
+              {t("heroCtaStart")}
+              <ArrowRight className="ml-2 h-4 w-4 rtl:rotate-180" />
+            </a>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="h-12 min-w-[200px] border-2 border-accent bg-transparent px-7 text-sm uppercase tracking-[0.2em] text-accent hover:bg-accent hover:text-accent-foreground md:text-base"
+          >
+            <Link to="/seven-laws">{t("heroCtaLaws")}</Link>
+          </Button>
+        </div>
+        <div className="mx-auto mt-10 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-accent to-transparent" style={{ animationDelay: "0.9s" }} />
+        <a
+          href="#welcome"
+          aria-label={t("heroScrollHint")}
+          className="group mt-6 inline-flex animate-fade-in flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em] text-foreground/60 transition-colors hover:text-accent md:text-xs"
+          style={{ animationDelay: "1.1s", animationFillMode: "both" }}
+        >
+          <span>{t("heroScrollHint")}</span>
+          <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden />
+        </a>
+      </section>
+
+      <section id="welcome" ref={welcomeReveal.ref} className={`container py-16 md:py-20 ${revealCls(welcomeReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("tidings")}</p>
           <div className="gold-divider mx-auto my-6 w-32" />
@@ -187,6 +185,7 @@ const Index = () => {
           </p>
         </div>
       </section>
+
 
 
       {/* Join Community CTA */}
