@@ -340,13 +340,16 @@ const Index = () => {
                   className="shrink-0 px-3"
                   style={{ width: `${100 / perView}%` }}
                 >
-                  <Link to={s.to} className="block h-full">
-                    <Card className="group relative z-10 h-full rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-8 shadow-soft transition-all duration-500 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant cursor-pointer">
-                      <s.icon className="h-10 w-10 text-accent" strokeWidth={1.25} />
-                      <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
-                      <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                  <Link to={s.to} className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-2xl">
+                    <Card className="group relative z-10 h-full overflow-hidden rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-8 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant cursor-pointer">
+                      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden />
+                      <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--gold-shine)/0.12)] ring-1 ring-[hsl(var(--gold-rich)/0.3)] transition-all duration-500 group-hover:bg-[hsl(var(--gold-shine)/0.2)] group-hover:ring-[hsl(var(--gold-rich)/0.6)]">
+                        <s.icon className="h-8 w-8 text-accent" strokeWidth={1.25} />
+                      </div>
+                      <h3 className="mt-6 font-serif text-2xl text-primary">{s.title}</h3>
+                      <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{s.desc}</p>
                       <span className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                        {tc("readMore")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                        {tc("readMore")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                       </span>
                     </Card>
                   </Link>
@@ -362,18 +365,18 @@ const Index = () => {
               onClick={retreat}
               disabled={startIdx === 0}
               aria-label={t("prevCard")}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
             >
-              <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               type="button"
               onClick={advance}
               disabled={startIdx >= maxIdx}
               aria-label={t("nextCard")}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
             >
-              <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
+              <ChevronRight className="h-5 w-5" />
             </button>
           </div>
 
