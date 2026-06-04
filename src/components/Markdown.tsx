@@ -54,19 +54,19 @@ export const Markdown = ({ source }: Props) => {
         }
         if (block.startsWith("## ")) {
           return (
-            <h2 key={i} className="mt-10 font-serif text-3xl text-burgundy-rich">
+            <h2 key={i} className="mt-14 mb-5 font-serif text-3xl md:text-4xl font-extrabold text-burgundy-rich">
               {renderInline(block.replace(/^##\s+/, ""))}
             </h2>
           );
         }
         if (block.startsWith("# ")) {
           return (
-            <h1 key={i} className="mt-10 font-serif text-4xl text-burgundy-rich">
+            <h1 key={i} className="mt-14 mb-6 font-serif text-4xl md:text-5xl font-extrabold text-burgundy-rich">
               {renderInline(block.replace(/^#\s+/, ""))}
             </h1>
           );
         }
-        return <p key={i}>{renderInline(block)}</p>;
+        return <p key={i} className="mb-6 text-lg md:text-xl leading-[1.85] text-foreground/90">{renderInline(block)}</p>;
       })}
       <div className="clear-both" />
       <FootnotesList notes={notes} />
