@@ -1,0 +1,21 @@
+{
+  "browseByTopic": "Parcourir par thème",
+  "all": "Tous",
+  "library": "La Bibliothèque",
+  "articles": "Articles",
+  "topics": {
+    "rebbeTitle": "Le Rabbi de Loubavitch",
+    "rebbeDesc": "Sa vie, son leadership et ses prophéties.",
+    "sevenSeventyDesc": "Beit Chayeinu — le centre mondial de Habad.",
+    "moshiachTitle": "Rédemption & Messie",
+    "moshiachDesc": "La vision de la Rédemption et d'un monde parfait.",
+    "igrotTitle": "Lettre du Rabbi",
+    "igrotDesc": "Recevoir une guidance à travers une lettre du Rabbi."
+  },
+  "minRead": "min de lecture",
+  "contentTypes": {
+    "blog": "Blog",
+    "article": "Article",
+    "story": "Récit"
+  }
+}

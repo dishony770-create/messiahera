@@ -1,0 +1,21 @@
+{
+  "browseByTopic": "Browse by Topic",
+  "all": "All",
+  "library": "The Library",
+  "articles": "Articles",
+  "topics": {
+    "rebbeTitle": "The Rebbe",
+    "rebbeDesc": "His life, leadership, and prophecies.",
+    "sevenSeventyDesc": "Beit Chayeinu — the world center of Chabad.",
+    "moshiachTitle": "Redemption & Messiah",
+    "moshiachDesc": "The vision of Redemption and a perfected world.",
+    "igrotTitle": "Letter from the Rebbe",
+    "igrotDesc": "Receiving guidance through a letter from the Rebbe."
+  },
+  "minRead": "min read",
+  "contentTypes": {
+    "blog": "Blog",
+    "article": "Article",
+    "story": "Story"
+  }
+}
