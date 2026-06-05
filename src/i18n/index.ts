@@ -17,7 +17,15 @@ import heHome from "./locales/he/home.json";
 import heStartHere from "./locales/he/startHere.json";
 import heNewsletter from "./locales/he/newsletter.json";
 
-export const SUPPORTED_LANGUAGES = ["en", "he"] as const;
+import frCommon from "./locales/fr/common.json";
+import frNav from "./locales/fr/nav.json";
+import frFooter from "./locales/fr/footer.json";
+import frHome from "./locales/fr/home.json";
+import frStartHere from "./locales/fr/startHere.json";
+import frNoahide from "./locales/fr/noahide.json";
+import frNewsletter from "./locales/fr/newsletter.json";
+
+export const SUPPORTED_LANGUAGES = ["en", "he", "fr"] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 export const RTL_LANGUAGES: SupportedLanguage[] = ["he"];
@@ -41,6 +49,15 @@ const resources = {
     // noahide falls back to English for now
     noahide: enNoahide,
     newsletter: heNewsletter,
+  },
+  fr: {
+    common: frCommon,
+    nav: frNav,
+    footer: frFooter,
+    home: frHome,
+    startHere: frStartHere,
+    noahide: frNoahide,
+    newsletter: frNewsletter,
   },
 };
 
