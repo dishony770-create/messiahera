@@ -9,6 +9,7 @@ import enHome from "./locales/en/home.json";
 import enStartHere from "./locales/en/startHere.json";
 import enNoahide from "./locales/en/noahide.json";
 import enNewsletter from "./locales/en/newsletter.json";
+import enArticles from "./locales/en/articles.json";
 
 import heCommon from "./locales/he/common.json";
 import heNav from "./locales/he/nav.json";
@@ -16,6 +17,7 @@ import heFooter from "./locales/he/footer.json";
 import heHome from "./locales/he/home.json";
 import heStartHere from "./locales/he/startHere.json";
 import heNewsletter from "./locales/he/newsletter.json";
+import heArticles from "./locales/he/articles.json";
 
 import frCommon from "./locales/fr/common.json";
 import frNav from "./locales/fr/nav.json";
@@ -24,6 +26,8 @@ import frHome from "./locales/fr/home.json";
 import frStartHere from "./locales/fr/startHere.json";
 import frNoahide from "./locales/fr/noahide.json";
 import frNewsletter from "./locales/fr/newsletter.json";
+import frArticles from "./locales/fr/articles.json";
+
 
 export const SUPPORTED_LANGUAGES = ["en", "he", "fr"] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
@@ -39,6 +43,7 @@ const resources = {
     startHere: enStartHere,
     noahide: enNoahide,
     newsletter: enNewsletter,
+    articles: enArticles,
   },
   he: {
     common: heCommon,
@@ -49,6 +54,7 @@ const resources = {
     // noahide falls back to English for now
     noahide: enNoahide,
     newsletter: heNewsletter,
+    articles: heArticles,
   },
   fr: {
     common: frCommon,
@@ -58,6 +64,7 @@ const resources = {
     startHere: frStartHere,
     noahide: frNoahide,
     newsletter: frNewsletter,
+    articles: frArticles,
   },
 };
 
@@ -68,7 +75,8 @@ void i18n
     resources,
     fallbackLng: "en",
     supportedLngs: SUPPORTED_LANGUAGES as unknown as string[],
-    ns: ["common", "nav", "footer", "home", "startHere", "noahide", "newsletter"],
+    ns: ["common", "nav", "footer", "home", "startHere", "noahide", "newsletter", "articles"],
+
     defaultNS: "common",
     interpolation: { escapeValue: false },
     detection: {

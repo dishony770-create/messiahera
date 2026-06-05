@@ -1,0 +1,21 @@
+{
+  "browseByTopic": "עיון לפי נושא",
+  "all": "הכל",
+  "library": "הספרייה",
+  "articles": "מאמרים",
+  "topics": {
+    "rebbeTitle": "הרבי מליובאוויטש",
+    "rebbeDesc": "חייו, הנהגתו ונבואותיו של מלך המשיח.",
+    "sevenSeventyDesc": "בית חיינו — מרכז העולם של חב״ד.",
+    "moshiachTitle": "גאולה ומשיח",
+    "moshiachDesc": "החזון של ביאת המשיח והעולם המתוקן.",
+    "igrotTitle": "אגרות קודש",
+    "igrotDesc": "קבלת הוראה ממכתב הרבי."
+  },
+  "minRead": "דק' קריאה",
+  "contentTypes": {
+    "blog": "בלוג",
+    "article": "מאמר",
+    "story": "סיפור"
+  }
+}

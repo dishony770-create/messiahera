@@ -16,7 +16,7 @@ import { CONTENT_TYPES, getContentTypeLabel, type CmsContentType } from "@/lib/c
 type TypeFilter = "All" | CmsContentType;
 
 const Articles = () => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation("articles");
   const isHe = i18n.language?.toLowerCase().startsWith("he");
   const [active, setActive] = useState("All");
   const [activeType, setActiveType] = useState<TypeFilter>("All");
@@ -44,37 +44,37 @@ const Articles = () => {
       />
       <section className="container py-20 md:py-28">
         <div className="text-center" data-reveal>
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">The Library</p>
-          <h1 className="mt-4 animate-bloom-in font-serif text-5xl md:text-7xl">Articles</h1>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("library")}</p>
+          <h1 className="mt-4 animate-bloom-in font-serif text-5xl md:text-7xl">{t("articles")}</h1>
           <div className="gold-divider-ornate mx-auto mt-8 w-48" />
         </div>
 
         {/* Featured topic pages — accessible only from the library */}
         <div className="mx-auto mt-14 max-w-5xl" data-reveal>
           <p className="text-center text-xs uppercase tracking-[0.4em] text-accent">
-            {isHe ? "עיון לפי נושא" : "Browse by Topic"}
+            {t("browseByTopic")}
           </p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {[
               {
                 to: "/the-rebbe",
-                title: isHe ? "הרבי מליובאוויטש" : "The Rebbe",
-                desc: isHe ? "חייו, הנהגתו ונבואותיו של מלך המשיח." : "His life, leadership, and prophecies.",
+                title: t("topics.rebbeTitle"),
+                desc: t("topics.rebbeDesc"),
               },
               {
                 to: "/770",
                 title: "770",
-                desc: isHe ? "בית חיינו — מרכז העולם של חב״ד." : "Beit Chayeinu — the world center of Chabad.",
+                desc: t("topics.sevenSeventyDesc"),
               },
               {
                 to: "/moshiach",
-                title: isHe ? "גאולה ומשיח" : "Redemption & Messiah",
-                desc: isHe ? "החזון של ביאת המשיח והעולם המתוקן." : "The vision of Redemption and a perfected world.",
+                title: t("topics.moshiachTitle"),
+                desc: t("topics.moshiachDesc"),
               },
               {
                 to: "/igrot-kodesh",
-                title: isHe ? "אגרות קודש" : "Letter from the Rebbe",
-                desc: isHe ? "קבלת הוראה ממכתב הרבי." : "Receiving guidance through a letter from the Rebbe.",
+                title: t("topics.igrotTitle"),
+                desc: t("topics.igrotDesc"),
               },
             ].map((p) => (
               <Link key={p.to} to={p.to} className="group block">
@@ -108,15 +108,15 @@ const Articles = () => {
         </div>
 
         <div className="mt-4 flex flex-wrap justify-center gap-2" data-reveal>
-          {(["All", ...CONTENT_TYPES.map((t) => t.value)] as TypeFilter[]).map((t) => {
-            const label = t === "All" ? (isHe ? "הכל" : "All") : getContentTypeLabel(t, i18n.language);
+          {(["All", ...CONTENT_TYPES.map((t) => t.value)] as TypeFilter[]).map((typ) => {
+            const label = typ === "All" ? t("all") : getContentTypeLabel(typ, i18n.language);
             return (
               <button
-                key={t}
-                onClick={() => setActiveType(t)}
+                key={typ}
+                onClick={() => setActiveType(typ)}
                 className={cn(
                   "rounded-full border px-3 py-1 font-sans text-[11px] uppercase tracking-widest transition-all",
-                  activeType === t
+                  activeType === typ
                     ? "border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich)/0.15)] text-[hsl(var(--gold-deep))]"
                     : "border-border bg-transparent text-foreground/60 hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
                 )}
@@ -126,6 +126,7 @@ const Articles = () => {
             );
           })}
         </div>
+
 
 
         {/* Mobile: featured first + compact list. Desktop: grid */}
