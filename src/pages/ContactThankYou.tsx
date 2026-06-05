@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { CheckCircle2, Mail, ArrowLeft, Copy, Check } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -15,16 +16,15 @@ type ThankYouState = {
 
 const ContactThankYou = () => {
   const location = useLocation();
+  const { t } = useTranslation("pages");
   const state = (location.state ?? null) as ThankYouState | null;
   const [copied, setCopied] = useState(false);
 
-  // Block direct access — only reachable after a real submission
   if (!state || (state.status !== "sent" && state.status !== "saved")) {
     return <Navigate to="/contact" replace />;
   }
 
   const sent = state.status === "sent";
-  // Sanitize name defensively (state comes from in-memory navigation but treat as untrusted)
   const safeName =
     typeof state.name === "string"
       ? state.name.replace(/[<>]/g, "").trim().slice(0, 100)
@@ -36,24 +36,23 @@ const ContactThankYou = () => {
     try {
       await navigator.clipboard.writeText(ref);
       setCopied(true);
-      toast.success("Reference copied");
+      toast.success(t("contactThankYou.copied"));
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error("Could not copy reference");
+      toast.error(t("contactThankYou.copyFail"));
     }
   };
 
   return (
     <Layout>
       <Seo
-        title="Thank You — Message Received"
-        description="Your message has been received. We'll get back to you soon."
+        title={t("contactThankYou.seoTitle")}
+        description={t("contactThankYou.seoDescription")}
         canonicalPath="/contact/thank-you"
         noindex
       />
 
       <section className="relative overflow-hidden py-24 md:py-32">
-        {/* Sparkle/halo backdrop */}
         <div aria-hidden className="bg-sparkle pointer-events-none absolute inset-0 opacity-70" />
         <div
           aria-hidden
@@ -63,20 +62,12 @@ const ContactThankYou = () => {
         <div className="container relative">
           <div className="mx-auto max-w-xl text-center animate-bloom-in">
           {sent ? (
-            <CheckCircle2
-              className="mx-auto h-14 w-14 text-burgundy"
-              strokeWidth={1.25}
-              aria-hidden
-            />
+            <CheckCircle2 className="mx-auto h-14 w-14 text-burgundy" strokeWidth={1.25} aria-hidden />
           ) : (
-            <Mail
-              className="mx-auto h-14 w-14 text-burgundy"
-              strokeWidth={1.25}
-              aria-hidden
-            />
+            <Mail className="mx-auto h-14 w-14 text-burgundy" strokeWidth={1.25} aria-hidden />
           )}
 
-          <h1 className="mt-6 font-serif text-5xl md:text-6xl">Thank you</h1>
+          <h1 className="mt-6 font-serif text-5xl md:text-6xl">{t("contactThankYou.title")}</h1>
           <div className="gold-divider mx-auto mt-6 w-24" />
 
           <div
@@ -85,17 +76,13 @@ const ContactThankYou = () => {
             aria-live="polite"
           >
             <p className="font-serif text-xl italic leading-relaxed text-foreground/90">
-              {safeName
-                ? `${safeName}, your message has been received.`
-                : "Your message has been received."}
+              {safeName ? t("contactThankYou.named", { name: safeName }) : t("contactThankYou.unnamed")}
             </p>
 
             <div className="gold-divider mx-auto mt-6 w-12" />
 
             <p className="mt-6 font-sans text-sm leading-relaxed text-muted-foreground">
-              {sent
-                ? "Your message was delivered successfully and saved in our records. We will respond by email as soon as possible."
-                : "Your message was saved in our records. Email delivery is temporarily unavailable, but we have your note and will follow up by email shortly."}
+              {sent ? t("contactThankYou.sentBody") : t("contactThankYou.savedBody")}
             </p>
 
             <p
@@ -104,18 +91,16 @@ const ContactThankYou = () => {
               }`}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  sent ? "bg-burgundy" : "bg-accent"
-                }`}
+                className={`h-1.5 w-1.5 rounded-full ${sent ? "bg-burgundy" : "bg-accent"}`}
                 aria-hidden
               />
-              {sent ? "Delivered" : "Saved"}
+              {sent ? t("contactThankYou.delivered") : t("contactThankYou.saved")}
             </p>
 
             {state.id && (
               <div className="mt-8 border-t border-border/60 pt-6">
                 <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-                  Reference
+                  {t("contactThankYou.reference")}
                 </p>
                 <div className="mt-3 flex items-center justify-center gap-2">
                   <code className="rounded-sm border border-border bg-muted/40 px-3 py-1.5 font-mono text-sm tracking-widest text-foreground">
@@ -126,17 +111,13 @@ const ContactThankYou = () => {
                     variant="outline"
                     size="sm"
                     onClick={handleCopy}
-                    aria-label="Copy reference"
+                    aria-label={t("contactThankYou.copyAria")}
                   >
-                    {copied ? (
-                      <Check className="h-4 w-4" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
+                    {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   </Button>
                 </div>
                 <p className="mt-3 font-sans text-xs text-muted-foreground">
-                  Quote this code if you contact us about this message.
+                  {t("contactThankYou.quote")}
                 </p>
               </div>
             )}
@@ -150,11 +131,11 @@ const ContactThankYou = () => {
             >
               <Link to="/">
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Home
+                {t("contactThankYou.backHome")}
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link to="/contact">Send another message</Link>
+              <Link to="/contact">{t("contactThankYou.sendAnother")}</Link>
             </Button>
           </div>
           </div>

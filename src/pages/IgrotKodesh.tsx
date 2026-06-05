@@ -1,51 +1,25 @@
-import { ExternalLink, Mail, BookOpen, PenLine, Sparkles, UserCheck } from "lucide-react";
+import { ExternalLink, Mail, BookOpen, PenLine, Sparkles, UserCheck, type LucideIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 
 const EXTERNAL_URL = "https://www.igrot.com/english/";
 
-const steps = [
-  {
-    icon: Sparkles,
-    title: "Prepare Yourself",
-    desc: "Take a moment of quiet reflection. Give a coin to charity (tzedakah) and set your heart toward The Rebbe King Messiah.",
-  },
-  {
-    icon: PenLine,
-    title: "Write Your Letter",
-    desc: "Address The Rebbe King Messiah directly. Share what's on your heart — a question, a struggle, a request for blessing.",
-  },
-  {
-    icon: UserCheck,
-    title: "Sign Your Letter",
-    desc: "Everyone should sign with their full name. Jews: full name and the full name of your mother. Non-Jews: full name and the full name of your father.",
-  },
-  {
-    icon: BookOpen,
-    title: "Open the Igrot",
-    desc: "Place your letter inside one of the volumes of Igrot Kodesh and open at random — trusting in Divine Providence.",
-  },
-  {
-    icon: Mail,
-    title: "Read the Reply",
-    desc: "Read the page where your letter was placed. Within The Rebbe King Messiah's words to another, you will find your answer.",
-  },
-];
+const ICONS: LucideIcon[] = [Sparkles, PenLine, UserCheck, BookOpen, Mail];
+
+type Step = { title: string; desc: string };
 
 const IgrotKodesh = () => {
+  const { t } = useTranslation("pages");
+  const steps = (t("igrot.steps", { returnObjects: true }) as Step[]) ?? [];
+
   return (
     <Layout>
       <Seo
-        title="Igrot Kodesh — Write to The Rebbe King Messiah | Era of Redemption"
-        description="Discover Igrot Kodesh, the holy letters of The Rebbe King Messiah. Learn how to write and receive an answer through this living spiritual practice."
+        title={t("igrot.seoTitle")}
+        description={t("igrot.seoDescription")}
         canonicalPath="/igrot-kodesh"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: "Igrot Kodesh — Write to The Rebbe King Messiah",
-          inLanguage: "en-US",
-        }}
       />
 
       <section className="relative overflow-hidden py-20 md:py-28">
@@ -61,21 +35,17 @@ const IgrotKodesh = () => {
         <div className="container relative">
           <div className="mx-auto max-w-3xl text-center" data-reveal>
             <Mail className="mx-auto h-10 w-10 text-burgundy animate-float" strokeWidth={1.25} />
-            <h1 className="mt-6 font-serif text-5xl md:text-6xl">Igrot Kodesh</h1>
+            <h1 className="mt-6 font-serif text-5xl md:text-6xl">{t("igrot.title")}</h1>
             <p className="mt-3 font-sans text-xs uppercase tracking-[0.4em] text-accent">
-              Letter from The Rebbe King Messiah
+              {t("igrot.eyebrow")}
             </p>
             <div className="gold-divider-ornate mx-auto mt-6 w-48" />
-            <p className="mt-8 font-serif text-lg italic leading-relaxed text-foreground/85 md:text-xl">
-              Throughout his leadership, The Lubavitcher Rebbe King Messiah answered hundreds of
-              thousands of letters — guiding souls across the world with clarity, love, and Divine
-              wisdom. These letters were collected into the volumes known as <em>Igrot Kodesh</em>.
-            </p>
+            <p
+              className="mt-8 font-serif text-lg italic leading-relaxed text-foreground/85 md:text-xl"
+              dangerouslySetInnerHTML={{ __html: t("igrot.intro1") }}
+            />
             <p className="mt-6 font-sans text-base leading-relaxed text-foreground/80">
-              Today, this living connection continues. By writing to The Rebbe King Messiah and
-              opening these holy volumes, countless people around the world receive guidance,
-              blessing, and answers to their deepest questions — a tangible expression of The
-              Rebbe King Messiah's eternal presence and care for every Jew and every human being.
+              {t("igrot.intro2")}
             </p>
           </div>
         </div>
@@ -84,14 +54,14 @@ const IgrotKodesh = () => {
       <section className="bg-gradient-parchment py-20 md:py-28">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center" data-reveal>
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">How It Works</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">Writing to The Rebbe King Messiah</h2>
+            <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("igrot.howEyebrow")}</p>
+            <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("igrot.howTitle")}</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
           <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">
             {steps.map((s, i) => {
-              const Icon = s.icon;
+              const Icon = ICONS[i] ?? Sparkles;
               return (
                 <div
                   key={s.title}
@@ -99,7 +69,7 @@ const IgrotKodesh = () => {
                   className="relative rounded-sm border border-border bg-card/95 p-8 shadow-elegant backdrop-blur-sm"
                 >
                   <span className="absolute -top-4 left-6 rounded-full bg-burgundy px-3 py-1 font-serif text-sm text-burgundy-foreground">
-                    Step {i + 1}
+                    {t("igrot.step")} {i + 1}
                   </span>
                   <Icon className="h-8 w-8 text-accent" strokeWidth={1.5} />
                   <h3 className="mt-4 font-serif text-2xl">{s.title}</h3>
@@ -110,16 +80,15 @@ const IgrotKodesh = () => {
               );
             })}
           </div>
-
         </div>
       </section>
 
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-2xl text-center" data-reveal>
-          <h2 className="font-serif text-4xl md:text-5xl">Write to The Rebbe King Messiah Now</h2>
+          <h2 className="font-serif text-4xl md:text-5xl">{t("igrot.ctaTitle")}</h2>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-            To write to the Rebbe through Igros Kodesh, you can visit your nearest Chabad House or access the official website here:
+            {t("igrot.ctaBody")}
           </p>
           <Button
             asChild
@@ -127,13 +96,10 @@ const IgrotKodesh = () => {
             className="btn-royal mt-10 border-0 text-burgundy-foreground hover:text-burgundy-foreground"
           >
             <a href={EXTERNAL_URL} target="_blank" rel="noopener noreferrer">
-              Write to The Rebbe King Messiah
+              {t("igrot.ctaButton")}
               <ExternalLink className="ml-2 h-4 w-4" />
             </a>
           </Button>
-          <p className="mt-4 font-sans text-xs uppercase tracking-widest text-muted-foreground">
-            {" "}
-          </p>
         </div>
       </section>
     </Layout>
