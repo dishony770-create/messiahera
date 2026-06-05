@@ -37,16 +37,18 @@ export const CONTENT_TYPE_LABEL: Record<CmsContentType, string> = Object.fromEnt
 ) as Record<CmsContentType, string>;
 
 // Public display — single language, picked by site language.
-export const CONTENT_TYPE_I18N: Record<CmsContentType, { en: string; he: string }> = {
-  blog: { en: "Blog", he: "בלוג" },
-  article: { en: "Article", he: "מאמר" },
-  story: { en: "Story", he: "סיפור" },
+export const CONTENT_TYPE_I18N: Record<CmsContentType, { en: string; he: string; fr: string }> = {
+  blog: { en: "Blog", he: "בלוג", fr: "Blog" },
+  article: { en: "Article", he: "מאמר", fr: "Article" },
+  story: { en: "Story", he: "סיפור", fr: "Récit" },
 };
 
 export const getContentTypeLabel = (type: CmsContentType, lang: string): string => {
-  const key = lang?.toLowerCase().startsWith("he") ? "he" : "en";
+  const l = lang?.toLowerCase() ?? "";
+  const key: "en" | "he" | "fr" = l.startsWith("he") ? "he" : l.startsWith("fr") ? "fr" : "en";
   return CONTENT_TYPE_I18N[type]?.[key] ?? type;
 };
+
 
 
 // The three topic categories map to the main topic landing pages.
