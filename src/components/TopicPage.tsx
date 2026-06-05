@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
@@ -8,15 +9,17 @@ import { useArticleViewCounts } from "@/hooks/use-article-views";
 import { articleReadingMinutes } from "@/lib/reading-time";
 
 type Props = {
-  eyebrow: string;
-  title: string;
-  subtitle?: string;
-  intro: string;
-  heroImage: string;
   topicSlug: TopicSlug;
+  heroImage: string;
 };
 
-export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlug }: Props) => {
+export const TopicPage = ({ topicSlug, heroImage }: Props) => {
+  const { t } = useTranslation("topics");
+  const eyebrow = t(`${topicSlug}.eyebrow`);
+  const title = t(`${topicSlug}.title`);
+  const subtitle = t(`${topicSlug}.subtitle`);
+  const intro = t(`${topicSlug}.intro`);
+
   const { articles: cms } = usePublishedArticles();
   const { counts } = useArticleViewCounts();
 
@@ -69,7 +72,6 @@ export const TopicPage = ({ eyebrow, title, subtitle, intro, heroImage, topicSlu
             "@type": "CollectionPage",
             name: subtitle ? `${title} — ${subtitle}` : title,
             description: intro,
-            inLanguage: "en-US",
             isPartOf: { "@type": "WebSite", name: "MESSIAHERA" },
             hasPart: cards.map((c) => ({
               "@type": "Article",

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 import { Mail, Send } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
@@ -14,18 +15,19 @@ import { supabase } from "@/integrations/supabase/client";
 import { submissionRef } from "@/lib/contact-ref";
 import { toast } from "sonner";
 
-const ContactSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100),
-  email: z.string().trim().email("Please enter a valid email").max(255),
-  subject: z.string().trim().min(1, "Subject is required").max(200),
-  message: z.string().trim().min(1, "Message is required").max(5000),
-});
-
-type ContactForm = z.infer<typeof ContactSchema>;
-
 const Contact = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation("pages");
   const [submitting, setSubmitting] = useState(false);
+
+  const ContactSchema = z.object({
+    name: z.string().trim().min(1, t("contact.errors.nameRequired")).max(100),
+    email: z.string().trim().email(t("contact.errors.emailInvalid")).max(255),
+    subject: z.string().trim().min(1, t("contact.errors.subjectRequired")).max(200),
+    message: z.string().trim().min(1, t("contact.errors.messageRequired")).max(5000),
+  });
+  type ContactForm = z.infer<typeof ContactSchema>;
+
   const {
     register,
     handleSubmit,
@@ -53,8 +55,6 @@ const Contact = () => {
 
       const status: "sent" | "saved" = result?.emailSent ? "sent" : "saved";
 
-      // Fire-and-forget confirmation email to the submitter (transactional).
-      // Failures here must not block the success flow.
       if (result?.id) {
         supabase.functions
           .invoke("send-transactional-email", {
@@ -81,29 +81,24 @@ const Contact = () => {
         state: { status, name: values.name, id: result?.id ?? null },
       });
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : "Something went wrong. Please try again.";
+      const msg = e instanceof Error ? e.message : t("contact.errors.generic");
       toast.error(msg);
     } finally {
       setSubmitting(false);
     }
   };
 
+  const waMessage = t("contact.whatsappMessage");
+
   return (
     <Layout>
       <Seo
-        title="Contact Us — Get in Touch"
-        description="Reach out with questions, feedback, or to share your story. We'd love to hear from you on the journey toward the Era of Redemption."
+        title={t("contact.seoTitle")}
+        description={t("contact.seoDescription")}
         canonicalPath="/contact"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          name: "Contact — Era of Redemption",
-          inLanguage: "en-US",
-        }}
       />
 
       <section className="relative overflow-hidden py-20 md:py-28">
-        {/* Decorative blurred blobs */}
         <div
           aria-hidden
           className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-[hsl(var(--gold-rich)/0.18)] blur-3xl"
@@ -116,25 +111,24 @@ const Contact = () => {
         <div className="container relative">
           <div className="mx-auto max-w-2xl text-center" data-reveal>
             <Mail className="mx-auto h-10 w-10 text-burgundy animate-float" strokeWidth={1.25} />
-            <h1 className="mt-6 font-serif text-5xl md:text-6xl">Contact Us</h1>
+            <h1 className="mt-6 font-serif text-5xl md:text-6xl">{t("contact.title")}</h1>
             <div className="gold-divider-ornate mx-auto mt-6 w-48" />
             <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-              Questions, reflections, or a story to share — we'd love to hear from you.
+              {t("contact.intro")}
             </p>
           </div>
 
           <div className="mx-auto mt-12 max-w-xl" data-reveal>
             <a
-              href="https://wa.me/19179140527?text=Hi%2C%20I%27d%20like%20to%20get%20in%20touch."
+              href={`https://wa.me/19179140527?text=${encodeURIComponent(waMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => {
                 const phone = "19179140527";
-                const text = "Hi, I'd like to get in touch.";
                 const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
                 const url = isMobile
-                  ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
-                  : `https://web.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
+                  ? `https://wa.me/${phone}?text=${encodeURIComponent(waMessage)}`
+                  : `https://web.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(waMessage)}`;
                 e.preventDefault();
                 window.open(url, "_blank", "noopener,noreferrer");
               }}
@@ -147,21 +141,19 @@ const Contact = () => {
                   </svg>
                 </span>
                 <div>
-                  <p className="font-serif text-lg text-burgundy">Chat with us on WhatsApp</p>
-                  
+                  <p className="font-serif text-lg text-burgundy">{t("contact.whatsappTitle")}</p>
                 </div>
               </div>
               <span className="font-sans text-xs uppercase tracking-[0.25em] text-accent opacity-0 transition-opacity group-hover:opacity-100">
-                Open →
+                {t("contact.open")}
               </span>
             </a>
 
             <div className="my-8 flex items-center gap-4" aria-hidden>
               <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich)/0.4)] to-transparent" />
-              <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-accent">or send a message</span>
+              <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-accent">{t("contact.or")}</span>
               <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich)/0.4)] to-transparent" />
             </div>
-
 
             <form
               onSubmit={handleSubmit(onSubmit)}
@@ -170,7 +162,7 @@ const Contact = () => {
             >
               <div>
                 <Label htmlFor="name" className="text-xs uppercase tracking-widest text-accent">
-                  Name
+                  {t("contact.name")}
                 </Label>
                 <Input
                   id="name"
@@ -185,7 +177,7 @@ const Contact = () => {
 
               <div>
                 <Label htmlFor="email" className="text-xs uppercase tracking-widest text-accent">
-                  Email
+                  {t("contact.email")}
                 </Label>
                 <Input
                   id="email"
@@ -201,7 +193,7 @@ const Contact = () => {
 
               <div>
                 <Label htmlFor="subject" className="text-xs uppercase tracking-widest text-accent">
-                  Subject
+                  {t("contact.subject")}
                 </Label>
                 <Input
                   id="subject"
@@ -215,7 +207,7 @@ const Contact = () => {
 
               <div>
                 <Label htmlFor="message" className="text-xs uppercase tracking-widest text-accent">
-                  Message
+                  {t("contact.message")}
                 </Label>
                 <Textarea
                   id="message"
@@ -235,7 +227,7 @@ const Contact = () => {
                 className="btn-royal w-full border-0 text-burgundy-foreground hover:text-burgundy-foreground"
               >
                 <Send className="mr-2 h-4 w-4" />
-                {submitting ? "Sending..." : "Send Message"}
+                {submitting ? t("contact.sending") : t("contact.send")}
               </Button>
             </form>
           </div>

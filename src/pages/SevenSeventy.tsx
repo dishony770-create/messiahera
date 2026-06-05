@@ -1,17 +1,8 @@
 import { TopicPage } from "@/components/TopicPage";
 import { topics } from "@/data/topics";
 
-const t = topics["770"];
-
 const SevenSeventy = () => (
-  <TopicPage
-    topicSlug={t.slug}
-    eyebrow={t.eyebrow}
-    title={t.title}
-    subtitle={t.subtitle}
-    heroImage={t.heroImage}
-    intro={t.intro}
-  />
+  <TopicPage topicSlug={topics["770"].slug} heroImage={topics["770"].heroImage} />
 );
 
 export default SevenSeventy;

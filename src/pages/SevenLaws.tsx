@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, RotateCcw } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -16,12 +17,18 @@ import { useCourseProgress } from "@/hooks/use-course-progress";
 import { cn } from "@/lib/utils";
 
 const orderedSlugs = noahideLawsExpanded.map((l) => l.slug);
-const t = topics["seven-laws"];
+const topic = topics["seven-laws"];
 
 const SevenLaws = () => {
+  const { t } = useTranslation("pages");
+  const { t: tt } = useTranslation("topics");
   const { articles: cms } = usePublishedArticles();
   const { counts } = useArticleViewCounts();
   const progress = useCourseProgress(orderedSlugs);
+
+  const title = tt("seven-laws.title");
+  const subtitle = tt("seven-laws.subtitle");
+  const eyebrow = tt("seven-laws.eyebrow");
 
   const cards = useMemo<(ArticleCardData & { publishedAt: string })[]>(() => {
     const cmsCards = cms
@@ -60,72 +67,58 @@ const SevenLaws = () => {
   }, [cms, counts]);
 
   const startSlug = progress.firstUncompletedSlug();
-  const startLabel = progress.doneCount === 0
-    ? "Start the course"
-    : progress.allDone
-      ? "Review the course"
-      : "Continue the course";
+  const startLabel =
+    progress.doneCount === 0
+      ? t("sevenLaws.start")
+      : progress.allDone
+        ? t("sevenLaws.review")
+        : t("sevenLaws.continue");
+
+  const remaining = progress.total - progress.doneCount;
+  const remainingText = progress.allDone
+    ? t("sevenLaws.allDone")
+    : remaining === 1
+      ? t("sevenLaws.remainingOne", { count: remaining })
+      : t("sevenLaws.remainingOther", { count: remaining });
 
   return (
     <Layout>
       <Seo
-        title={`${t.title} — A Course in Seven Lessons`}
-        description="An interactive course on the Seven Noahide Laws — the moral foundation given by G-d to all humanity. Study, complete, and progress."
-        image={t.heroImage}
+        title={`${title} — ${t("sevenLaws.courseSuffix")}`}
+        description={t("sevenLaws.seoDescription")}
+        image={topic.heroImage}
         canonicalPath="/seven-laws"
-        jsonLd={[
-          {
-            "@context": "https://schema.org",
-            "@type": "Course",
-            name: `${t.title} — A Course in Seven Lessons`,
-            description:
-              "An interactive course on the Seven Noahide Laws given by G-d to all humanity.",
-            provider: { "@type": "Organization", name: "MESSIAHERA" },
-            hasCourseInstance: noahideLawsExpanded.map((l) => ({
-              "@type": "CourseInstance",
-              name: `Lesson ${l.num}: ${l.title}`,
-              url: `/seven-laws/${l.slug}`,
-            })),
-          },
-        ]}
       />
 
       <section className="container py-16 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t.eyebrow}</p>
-          <h1 className="mt-4 animate-bloom-in font-serif text-5xl md:text-7xl">{t.title}</h1>
-          {t.subtitle && (
-            <p className="mt-2 font-serif text-2xl italic text-burgundy">{t.subtitle}</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{eyebrow}</p>
+          <h1 className="mt-4 animate-bloom-in font-serif text-5xl md:text-7xl">{title}</h1>
+          {subtitle && (
+            <p className="mt-2 font-serif text-2xl italic text-burgundy">{subtitle}</p>
           )}
           <div className="gold-divider-ornate mx-auto mt-8 w-48" />
           <p className="mt-8 font-serif text-lg leading-relaxed text-foreground/80 md:text-xl">
-            A seven-lesson course on the universal commandments given by G-d to all humanity
-            through Noah and reaffirmed at Sinai. Study each law in depth, then mark it complete
-            to move on to the next.
+            {t("sevenLaws.intro")}
           </p>
         </div>
       </section>
 
-      {/* Course panel */}
       <section className="container pb-16 md:pb-24">
         <div className="mx-auto max-w-3xl rounded-sm border border-accent/25 bg-background/70 p-6 md:p-10">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-accent">Your progress</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-accent">{t("sevenLaws.yourProgress")}</p>
               <p className="mt-2 font-serif text-3xl text-primary">
                 {progress.doneCount} <span className="text-foreground/50">/ {progress.total}</span>
               </p>
-              <p className="mt-1 text-sm text-foreground/60">
-                {progress.allDone
-                  ? "All lessons complete — mazal tov!"
-                  : `${progress.total - progress.doneCount} ${progress.total - progress.doneCount === 1 ? "lesson" : "lessons"} remaining`}
-              </p>
+              <p className="mt-1 text-sm text-foreground/60">{remainingText}</p>
             </div>
             <div className="flex items-center gap-3">
               {progress.doneCount > 0 && (
                 <Button variant="outline" size="sm" onClick={progress.reset}>
                   <RotateCcw className="h-4 w-4" />
-                  Reset
+                  {t("sevenLaws.reset")}
                 </Button>
               )}
               <Button asChild size="lg">
@@ -173,8 +166,8 @@ const SevenLaws = () => {
       {cards.length > 0 && (
         <section className="container pb-24">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs uppercase tracking-[0.3em] text-accent">Further reading</p>
-            <h2 className="mt-3 font-serif text-3xl md:text-4xl">Articles on the Seven Laws</h2>
+            <p className="text-xs uppercase tracking-[0.3em] text-accent">{t("sevenLaws.furtherEyebrow")}</p>
+            <h2 className="mt-3 font-serif text-3xl md:text-4xl">{t("sevenLaws.furtherTitle")}</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
           <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
