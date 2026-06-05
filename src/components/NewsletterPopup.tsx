@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { NewsletterSignup } from "./NewsletterSignup";
 
-const POPUP_DELAY_MS = 3 * 60 * 1000; // 3 minutes
+const POPUP_DELAY_MS = 3 * 60 * 1000;
 const SESSION_KEY = "ml_newsletter_popup_session";
 const SUBSCRIBED_KEY = "ml_newsletter_subscribed";
 const DISMISSED_KEY = "ml_newsletter_popup_dismissed";
 
 export const NewsletterPopup = () => {
+  const { t } = useTranslation("pages");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -50,7 +52,7 @@ export const NewsletterPopup = () => {
   return (
     <div
       role="dialog"
-      aria-label="Newsletter signup"
+      aria-label={t("newsletterUi.popupAria")}
       className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center md:inset-x-auto md:bottom-6 md:right-6 md:justify-end"
     >
       <div className="pointer-events-auto w-full animate-in fade-in slide-in-from-bottom-4 duration-500 md:max-w-sm">
@@ -58,7 +60,7 @@ export const NewsletterPopup = () => {
           <button
             type="button"
             onClick={handleClose}
-            aria-label="Close"
+            aria-label={t("newsletterUi.closeAria")}
             className="absolute right-3 top-3 rounded-full p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
             <X className="h-4 w-4" />
@@ -75,16 +77,16 @@ export const NewsletterPopup = () => {
           </div>
 
           <h2 className="text-center font-serif text-lg font-normal leading-snug">
-            Join our weekly inspiration
+            {t("newsletterUi.popupTitle")}
           </h2>
           <p className="mt-1 text-center font-serif text-sm italic text-muted-foreground">
-            New articles, teachings of the Rebbe, and reflections on the Geulah — each week.
+            {t("newsletterUi.popupBody")}
           </p>
 
           <div className="mt-3">
             <NewsletterSignup variant="popup" onSuccess={() => setOpen(false)} />
             <p className="mt-2 text-center font-sans text-[0.7rem] text-muted-foreground">
-              One email per week. Unsubscribe anytime.
+              {t("newsletterUi.popupNote")}
             </p>
           </div>
         </div>

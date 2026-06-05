@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -10,6 +11,7 @@ interface NewsletterSignupProps {
 }
 
 export const NewsletterSignup = ({ variant = "footer", onSuccess }: NewsletterSignupProps) => {
+  const { t } = useTranslation("pages");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -17,7 +19,7 @@ export const NewsletterSignup = ({ variant = "footer", onSuccess }: NewsletterSi
     e.preventDefault();
     const trimmed = email.trim();
     if (!trimmed || trimmed.length > 255 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(trimmed)) {
-      toast({ title: "Please enter a valid email", variant: "destructive" });
+      toast({ title: t("newsletterUi.invalidEmail"), variant: "destructive" });
       return;
     }
     setLoading(true);
@@ -35,15 +37,15 @@ export const NewsletterSignup = ({ variant = "footer", onSuccess }: NewsletterSi
       }
 
       toast({
-        title: "You're subscribed",
-        description: "Check your inbox for a welcome email.",
+        title: t("newsletterUi.successTitle"),
+        description: t("newsletterUi.successBody"),
       });
       setEmail("");
       onSuccess?.();
     } catch (err) {
       toast({
-        title: "Could not subscribe",
-        description: err instanceof Error ? err.message : "Please try again.",
+        title: t("newsletterUi.errorTitle"),
+        description: err instanceof Error ? err.message : t("newsletterUi.errorRetry"),
         variant: "destructive",
       });
     } finally {
@@ -57,10 +59,10 @@ export const NewsletterSignup = ({ variant = "footer", onSuccess }: NewsletterSi
         <Input
           type="email"
           required
-          placeholder="your@email.com"
+          placeholder={t("newsletterUi.emailPlaceholder")}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          aria-label="Email address"
+          aria-label={t("contact.email")}
           className="h-11"
         />
         <Button
@@ -68,7 +70,7 @@ export const NewsletterSignup = ({ variant = "footer", onSuccess }: NewsletterSi
           disabled={loading}
           className="btn-royal h-11 w-full border-0 font-sans text-sm uppercase tracking-widest hover:text-burgundy-foreground"
         >
-          {loading ? "Subscribing…" : "Subscribe"}
+          {loading ? t("newsletterUi.subscribing") : t("newsletterUi.subscribe")}
         </Button>
       </form>
     );
@@ -79,10 +81,10 @@ export const NewsletterSignup = ({ variant = "footer", onSuccess }: NewsletterSi
       <Input
         type="email"
         required
-        placeholder="your@email.com"
+        placeholder={t("newsletterUi.emailPlaceholder")}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        aria-label="Email address"
+        aria-label={t("contact.email")}
         className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/50 focus-visible:ring-gold-rich"
       />
       <Button
@@ -90,7 +92,7 @@ export const NewsletterSignup = ({ variant = "footer", onSuccess }: NewsletterSi
         disabled={loading}
         className="btn-royal border-0 px-4 text-burgundy-foreground hover:text-burgundy-foreground"
       >
-        {loading ? "…" : "Join"}
+        {loading ? t("newsletterUi.loadingShort") : t("newsletterUi.joinShort")}
       </Button>
     </form>
   );
