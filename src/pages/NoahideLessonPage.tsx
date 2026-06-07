@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ import { cn } from "@/lib/utils";
 const orderedSlugs = noahideLawsExpanded.map((l) => l.slug);
 
 const NoahideLessonPage = () => {
+  const { t } = useTranslation("pages");
   const { slug = "" } = useParams();
   const navigate = useNavigate();
   const progress = useCourseProgress(orderedSlugs);
@@ -31,10 +33,10 @@ const NoahideLessonPage = () => {
   const handleComplete = () => {
     progress.markDone(law.slug);
     if (next) {
-      toast.success(`Lesson ${law.num} complete — opening next lesson`);
+      toast.success(t("noahideLesson.toastComplete", { num: law.num }));
       setTimeout(() => navigate(`/seven-laws/${next.slug}`), 600);
     } else {
-      toast.success("Course complete! Mazal tov!");
+      toast.success(t("noahideLesson.toastCourseDone"));
       setTimeout(() => navigate("/seven-laws"), 800);
     }
   };
@@ -73,15 +75,15 @@ const NoahideLessonPage = () => {
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-accent hover:text-accent/80"
                 >
                   <ArrowLeft className="h-3 w-3" />
-                  Course home
+                  {t("noahideLesson.courseHome")}
                 </Link>
                 <div className="mt-4">
                   <p className="text-[10px] uppercase tracking-[0.3em] text-foreground/60">
-                    Progress
+                    {t("noahideLesson.progress")}
                   </p>
                   <Progress value={progress.percent} className="mt-2 h-1.5" />
                   <p className="mt-1 text-xs text-foreground/60">
-                    {progress.doneCount} of {progress.total} complete
+                    {t("noahideLesson.ofComplete", { done: progress.doneCount, total: progress.total })}
                   </p>
                 </div>
                 <ol className="mt-5 space-y-1">
@@ -123,7 +125,7 @@ const NoahideLessonPage = () => {
             {/* Lesson content */}
             <div>
               <p className="text-xs uppercase tracking-[0.4em] text-accent">
-                Lesson {law.num} of {noahideLawsExpanded.length}
+                {t("noahideLesson.lessonOf", { num: law.num, total: noahideLawsExpanded.length })}
               </p>
               <h1 className="mt-3 font-serif text-4xl leading-tight text-primary md:text-5xl">
                 {law.title}
@@ -157,35 +159,35 @@ const NoahideLessonPage = () => {
                         <Check className="h-5 w-5" />
                       </span>
                       <div>
-                        <p className="font-serif text-lg text-primary">Lesson complete</p>
+                        <p className="font-serif text-lg text-primary">{t("noahideLesson.lessonComplete")}</p>
                         <p className="text-sm text-foreground/60">
-                          {next ? "Continue to the next lesson." : "You've reached the end of the course."}
+                          {next ? t("noahideLesson.continueNext") : t("noahideLesson.reachedEnd")}
                         </p>
                       </div>
                     </div>
                     {next ? (
                       <Button asChild size="lg">
                         <Link to={`/seven-laws/${next.slug}`}>
-                          Next lesson <ArrowRight className="h-4 w-4" />
+                          {t("noahideLesson.nextLesson")} <ArrowRight className="h-4 w-4" />
                         </Link>
                       </Button>
                     ) : (
                       <Button asChild size="lg">
-                        <Link to="/seven-laws">Back to course home</Link>
+                        <Link to="/seven-laws">{t("noahideLesson.backCourseHome")}</Link>
                       </Button>
                     )}
                   </div>
                 ) : (
                   <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
                     <div>
-                      <p className="font-serif text-lg text-primary">Finished studying?</p>
+                      <p className="font-serif text-lg text-primary">{t("noahideLesson.finishedStudying")}</p>
                       <p className="text-sm text-foreground/60">
-                        Mark this lesson complete to {next ? "unlock the next one" : "finish the course"}.
+                        {next ? t("noahideLesson.markToUnlock") : t("noahideLesson.markToFinish")}
                       </p>
                     </div>
                     <Button size="lg" onClick={handleComplete}>
                       <Check className="h-4 w-4" />
-                      Mark as complete
+                      {t("noahideLesson.markComplete")}
                     </Button>
                   </div>
                 )}
@@ -197,7 +199,7 @@ const NoahideLessonPage = () => {
                       className="inline-flex items-center gap-2 text-accent hover:text-accent/80"
                     >
                       <ArrowLeft className="h-4 w-4" />
-                      <span className="font-serif">Lesson {prev.num}: {prev.shortNav}</span>
+                      <span className="font-serif">{t("noahideLesson.lessonShort", { num: prev.num, title: prev.shortNav })}</span>
                     </Link>
                   ) : (
                     <span />
@@ -207,7 +209,7 @@ const NoahideLessonPage = () => {
                       to={`/seven-laws/${next.slug}`}
                       className="inline-flex items-center gap-2 text-accent hover:text-accent/80"
                     >
-                      <span className="font-serif">Lesson {next.num}: {next.shortNav}</span>
+                      <span className="font-serif">{t("noahideLesson.lessonShort", { num: next.num, title: next.shortNav })}</span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   ) : (
