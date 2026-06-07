@@ -464,7 +464,7 @@ const Index = () => {
             {t("supportBody")}
           </p>
           <Button asChild size="lg" className="mt-10 bg-accent text-accent-foreground hover:bg-accent/90">
-            <Link to="/donate">Make a Donation</Link>
+            <Link to="/donate">{tc("makeDonation")}</Link>
           </Button>
         </div>
       </section>

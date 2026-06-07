@@ -12,5 +12,12 @@
   "switchToEnglish": "EN",
   "switchToFrench": "FR",
   "prev": "הקודם",
-  "next": "הבא"
+  "next": "הבא",
+  "copyLink": "העתקת קישור",
+  "previousVideo": "סרטון קודם",
+  "nextVideo": "סרטון הבא",
+  "signHere": "חתמו כאן באמצעות העכבר או האצבע",
+  "communityMembers": "חברי הקהילה",
+  "homeAriaLabel": "MessiahEra — דף הבית",
+  "skipToMain": "דלגו לתוכן הראשי"
 }

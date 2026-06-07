@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { getYouTubeId } from "@/components/YouTubeEmbed";
 
 export type CarouselVideo = {
@@ -37,6 +38,7 @@ const loadYouTubeApi = (): Promise<void> => {
  * video ends, then smoothly fades to the next one and starts it.
  */
 export const VideoCarousel = ({ items }: VideoCarouselProps) => {
+  const { t } = useTranslation("common");
   const valid = items.filter((v) => v && getYouTubeId(v.youtube_url));
   const [idx, setIdx] = useState(0);
   const [transitioning, setTransitioning] = useState(false);
@@ -158,7 +160,7 @@ export const VideoCarousel = ({ items }: VideoCarouselProps) => {
           <button
             type="button"
             onClick={prev}
-            aria-label="Previous video"
+            aria-label={t("previousVideo")}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground md:h-12 md:w-12"
           >
             <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
@@ -181,7 +183,7 @@ export const VideoCarousel = ({ items }: VideoCarouselProps) => {
           <button
             type="button"
             onClick={next}
-            aria-label="Next video"
+            aria-label={t("nextVideo")}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground md:h-12 md:w-12"
           >
             <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />

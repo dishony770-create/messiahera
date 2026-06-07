@@ -171,11 +171,26 @@
     "howTitle": "Écrire au Rabbi Roi Messie",
     "step": "Étape",
     "steps": [
-      { "title": "Préparez-vous", "desc": "Prenez un moment de réflexion silencieuse. Donnez une pièce à la tsedaka et tournez votre cœur vers le Rabbi Roi Messie." },
-      { "title": "Rédigez votre lettre", "desc": "Adressez-vous directement au Rabbi Roi Messie. Partagez ce qui est sur votre cœur — une question, une lutte, une demande de bénédiction." },
-      { "title": "Signez votre lettre", "desc": "Chacun signe avec son nom complet. Juifs : nom complet et nom complet de la mère. Non-juifs : nom complet et nom complet du père." },
-      { "title": "Ouvrez les Igrot", "desc": "Placez votre lettre dans l'un des volumes des Igrot Kodesh et ouvrez au hasard — en confiance dans la Providence divine." },
-      { "title": "Lisez la réponse", "desc": "Lisez la page où votre lettre a été placée. Dans les mots du Rabbi Roi Messie à un autre, vous trouverez votre réponse." }
+      {
+        "title": "Préparez-vous",
+        "desc": "Prenez un moment de réflexion silencieuse. Donnez une pièce à la tsedaka et tournez votre cœur vers le Rabbi Roi Messie."
+      },
+      {
+        "title": "Rédigez votre lettre",
+        "desc": "Adressez-vous directement au Rabbi Roi Messie. Partagez ce qui est sur votre cœur — une question, une lutte, une demande de bénédiction."
+      },
+      {
+        "title": "Signez votre lettre",
+        "desc": "Chacun signe avec son nom complet. Juifs : nom complet et nom complet de la mère. Non-juifs : nom complet et nom complet du père."
+      },
+      {
+        "title": "Ouvrez les Igrot",
+        "desc": "Placez votre lettre dans l'un des volumes des Igrot Kodesh et ouvrez au hasard — en confiance dans la Providence divine."
+      },
+      {
+        "title": "Lisez la réponse",
+        "desc": "Lisez la page où votre lettre a été placée. Dans les mots du Rabbi Roi Messie à un autre, vous trouverez votre réponse."
+      }
     ],
     "ctaTitle": "Écrivez au Rabbi Roi Messie maintenant",
     "ctaBody": "Pour écrire au Rabbi via les Igros Kodesh, vous pouvez visiter votre Beth Habad le plus proche ou accéder au site officiel ici :",
@@ -213,5 +228,201 @@
     "popupTitle": "Rejoignez notre inspiration hebdomadaire",
     "popupBody": "Nouveaux articles, enseignements du Rabbi et réflexions sur la Geoula — chaque semaine.",
     "popupNote": "Un e-mail par semaine. Désabonnement à tout moment."
+  },
+  "articleView": {
+    "notFoundTitle": "Article introuvable",
+    "notFoundDesc": "L'article que vous cherchez est introuvable.",
+    "notFoundHeading": "Article introuvable",
+    "backToArticles": "Retour aux articles",
+    "backToTopic": "Retour à {{topic}}",
+    "editedBy": "Édité par",
+    "minRead": "{{count}} min de lecture",
+    "views": "{{count}} vues",
+    "gallery": "Galerie",
+    "continueReading": "Continuer la lecture",
+    "moreFromLibrary": "Plus de la bibliothèque",
+    "loading": "Chargement…"
+  },
+  "unsubscribe": {
+    "seoTitle": "Désabonnement — MESSIAHERA",
+    "seoDescription": "Gérez vos préférences d'e-mail.",
+    "validating": "Validation de votre lien…",
+    "title": "Désabonnement",
+    "beforeWithEmail": "Vous êtes sur le point de désabonner {{email}} des e-mails de MESSIAHERA.",
+    "beforeWithoutEmail": "Vous êtes sur le point de vous désabonner des e-mails de MESSIAHERA.",
+    "confirm": "Confirmer le désabonnement",
+    "updating": "Mise à jour de vos préférences…",
+    "alreadyTitle": "Déjà désabonné",
+    "alreadyBody": "Cette adresse est déjà retirée de notre liste. Vous ne recevrez plus d'e-mails de notre part.",
+    "doneTitle": "Vous êtes désabonné",
+    "doneBody": "Votre adresse a été retirée. Désolé de vous voir partir — soyez bénis du bien révélé.",
+    "invalidTitle": "Lien non valide",
+    "backHome": "Retour à l'accueil",
+    "contactUs": "Contactez-nous",
+    "missingToken": "Jeton de désabonnement manquant.",
+    "invalidLink": "Lien non valide ou expiré.",
+    "couldNotValidate": "Impossible de valider le lien.",
+    "couldNotUnsubscribe": "Impossible de se désabonner."
+  },
+  "communityJoin": {
+    "seoTitle": "Rejoignez la communauté des Bné Noah",
+    "seoDescription": "Signez la déclaration des Sept Commandements Noachides, ajoutez votre signature numérique et recevez un certificat officiel de membre par e-mail.",
+    "title": "Rejoignez la communauté des Bné Noah",
+    "intro": "Acceptez sur vous les Sept Commandements Noachides, signez numériquement et recevez un certificat officiel de membre par e-mail.",
+    "declarationTitle": "Déclaration devant le Ciel",
+    "declarationP1": "J'accepte devant D-ieu Tout-Puissant et devant la Cour Rabbinique de la communauté Bné Noah qui Le représente, les Sept Commandements des Enfants de Noé. Je renonce à toute forme d'idolâtrie et m'engage à m'efforcer chaque jour d'améliorer mon observance des lois de D-ieu. Je crois également en la venue du véritable Messie selon la Sainte Torah, et j'accepte sur moi la royauté du Rabbi de Loubavitch en tant que Roi Messie.",
+    "declarationP2": "J'ai appris et reconnais les Sept Commandements Universels donnés par D-ieu à l'humanité, et je souhaite en faire le fondement éthique et spirituel de ma vie :",
+    "commandments": [
+      "Ne pas adorer d'idoles.",
+      "Ne pas blasphémer le Nom Divin.",
+      "Ne pas tuer.",
+      "Ne pas voler.",
+      "Ne pas commettre d'immoralité sexuelle.",
+      "Ne pas manger la chair d'un animal vivant.",
+      "Établir des systèmes de justice."
+    ],
+    "fullName": "Nom complet *",
+    "fatherName": "Nom complet du père *",
+    "email": "E-mail *",
+    "country": "Pays",
+    "city": "Ville",
+    "phone": "Téléphone",
+    "confirm": "Je confirme l'intégralité de la déclaration ci-dessus et accepte sur moi les Sept Commandements Noachides",
+    "signature": "Signature numérique *",
+    "submitting": "Envoi…",
+    "submit": "Je rejoins la communauté",
+    "afterRegistration": "Après l'inscription, vous serez redirigé vers la page des dons. Votre certificat de membre vous sera envoyé par e-mail.",
+    "errors": {
+      "sigEmpty": "Veuillez signer dans la zone de signature",
+      "registrationFailed": "L'inscription a échoué",
+      "unexpected": "Une erreur inattendue est survenue"
+    },
+    "success": "Bienvenue dans la communauté ! Votre certificat a été envoyé à votre e-mail."
+  },
+  "campaign": {
+    "seoTitle": "Découvrez votre place dans le plan de D-ieu",
+    "seoDescription": "Rejoignez la communauté mondiale des Bné Noah. Vivez selon les Sept Lois Universelles données à toute l'humanité. Adhésion gratuite, certificat officiel par e-mail.",
+    "heroBadge": "Pour toute l'humanité",
+    "heroTitle": "Découvrez votre place dans",
+    "heroTitleAccent": "le plan de D-ieu pour l'humanité",
+    "heroIntro": "Rejoignez une communauté mondiale vivant selon les Sept Lois Universelles données par D-ieu à chaque personne sur terre. Recevez votre certificat officiel d'adhésion — gratuit, pour toujours.",
+    "heroCta": "Rejoindre la communauté",
+    "foundationEyebrow": "Le fondement",
+    "foundationTitle": "Les Sept Lois Universelles",
+    "foundationIntro": "Un plan moral plus ancien que les nations. Simple. Éternel. Donné par D-ieu à Noé pour le bénéfice de toute l'humanité.",
+    "laws": [
+      {
+        "t": "Croire en un seul D-ieu",
+        "d": "Rejeter l'idolâtrie. Reconnaître l'unique Créateur."
+      },
+      {
+        "t": "Honorer D-ieu",
+        "d": "Ne pas blasphémer le Nom Divin."
+      },
+      {
+        "t": "Respecter la vie",
+        "d": "Ne pas tuer ; sauvegarder chaque vie humaine."
+      },
+      {
+        "t": "Respecter la famille",
+        "d": "Ne pas commettre d'immoralité sexuelle."
+      },
+      {
+        "t": "Respecter la propriété",
+        "d": "Ne pas voler ni tromper les autres."
+      },
+      {
+        "t": "Respecter les créatures",
+        "d": "Ne pas manger la chair d'un animal vivant."
+      },
+      {
+        "t": "Établir la justice",
+        "d": "Construire des tribunaux équitables et justes."
+      }
+    ],
+    "whyEyebrow": "L'ère de la Rédemption",
+    "whyTitle": "Pourquoi ce moment compte",
+    "why": [
+      {
+        "t": "Un éveil mondial",
+        "d": "Des personnes de chaque continent reconnaissent la vérité universelle — l'humanité est une famille sous un seul Créateur."
+      },
+      {
+        "t": "Un fondement moral",
+        "d": "Dans un monde de confusion, les Sept Lois offrent une ancre éthique claire qui précède et transcende chaque culture."
+      },
+      {
+        "t": "Votre place dans l'histoire",
+        "d": "Le Rabbi Roi Messie a appelé chaque non-juif juste à s'avancer. Votre engagement compte."
+      }
+    ],
+    "quote": "« La mitsva de notre génération est d'amener le monde à reconnaître la souveraineté du Créateur unique — par les Sept Lois Universelles données à toute l'humanité. »",
+    "quoteCite": "— Le Rabbi de Loubavitch, Roi Messie",
+    "faqTitle": "Questions fréquentes",
+    "faqs": [
+      {
+        "q": "À qui s'adressent les Sept Lois ?",
+        "a": "Données par D-ieu à Noé après le déluge, les Sept Lois Universelles ont été données à toute l'humanité — chaque personne, chaque nation, chaque tradition."
+      },
+      {
+        "q": "Dois-je me convertir au judaïsme ?",
+        "a": "Non. Un Ben Noah est un non-juif qui vit selon ces sept commandements universels. Vous gardez votre identité et gagnez une part dans le monde à venir."
+      },
+      {
+        "q": "Que se passe-t-il après mon adhésion ?",
+        "a": "Vous recevrez un certificat officiel d'adhésion par e-mail, rejoindrez une communauté mondiale de chercheurs et accéderez à des ressources d'apprentissage continues."
+      },
+      {
+        "q": "Y a-t-il un coût ?",
+        "a": "L'adhésion est entièrement gratuite. Les dons soutiennent la mission mondiale mais ne sont jamais requis."
+      }
+    ],
+    "finalTitle": "Prenez votre place.",
+    "finalTitleAccent": "Soyez compté.",
+    "finalIntro": "Signez la déclaration, recevez votre certificat et rejoignez des milliers de personnes dans le monde construisant un fondement pour l'ère de la rédemption.",
+    "finalCta": "Rejoignez maintenant — c'est gratuit",
+    "finalSub": "Sans frais · Certificat officiel · Communauté mondiale",
+    "footerMain": "Site principal",
+    "footerAbout": "À propos",
+    "footerContact": "Contact"
+  },
+  "noahideLesson": {
+    "courseHome": "Accueil du cours",
+    "progress": "Progression",
+    "ofComplete": "{{done}} sur {{total}} terminés",
+    "lessonOf": "Leçon {{num}} sur {{total}}",
+    "lessonComplete": "Leçon terminée",
+    "continueNext": "Passez à la leçon suivante.",
+    "reachedEnd": "Vous avez atteint la fin du cours.",
+    "nextLesson": "Leçon suivante",
+    "backCourseHome": "Retour à l'accueil du cours",
+    "finishedStudying": "Fini d'étudier ?",
+    "markToUnlock": "Marquez cette leçon comme terminée pour débloquer la suivante.",
+    "markToFinish": "Marquez cette leçon comme terminée pour finir le cours.",
+    "markComplete": "Marquer comme terminée",
+    "lessonShort": "Leçon {{num}} : {{title}}",
+    "toastComplete": "Leçon {{num}} terminée — ouverture de la leçon suivante",
+    "toastCourseDone": "Cours terminé ! Mazal tov !"
+  },
+  "resetPassword": {
+    "seoTitleInvite": "Définir votre mot de passe",
+    "seoTitleReset": "Réinitialiser le mot de passe",
+    "seoDescription": "Définissez un nouveau mot de passe pour votre compte d'administration.",
+    "h1Invite": "Bienvenue — définissez votre mot de passe",
+    "h1Reset": "Définir un nouveau mot de passe",
+    "expired": "Ce lien semble invalide ou a expiré. Veuillez en demander un nouveau.",
+    "backSignin": "Retour à la connexion",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "saving": "Enregistrement…",
+    "activate": "Activer le compte",
+    "updateBtn": "Mettre à jour le mot de passe",
+    "mismatch": "Les mots de passe ne correspondent pas",
+    "welcomeTitle": "Bienvenue !",
+    "passwordUpdatedTitle": "Mot de passe mis à jour",
+    "welcomeDesc": "Votre compte est prêt. Redirection vers l'administration…",
+    "updatedDesc": "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.",
+    "errorTitle": "Impossible de mettre à jour le mot de passe",
+    "errorDesc": "Demandez un nouveau lien."
   }
 }

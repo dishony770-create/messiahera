@@ -1,37 +1,37 @@
-## Add French (FR) as a third site language
+# Complete Translation Sweep (EN / HE / FR)
 
-Add French alongside the existing English and Hebrew, end-to-end across the i18n system, the language toggle, and HTML metadata — without changing any non-translation behavior.
+The Hebrew issue you're seeing on mobile is leftover hardcoded English in several pages and components. I'll wire them all up to the i18n system so HE and FR render fully.
 
-### 1. Create French translation files
-Create `src/i18n/locales/fr/` with French translations mirroring the English files exactly (same keys/structure):
-- `common.json`
-- `nav.json`
-- `footer.json`
-- `home.json`
-- `startHere.json`
-- `noahide.json`
-- `newsletter.json`
+## What's still untranslated
 
-All user-facing strings translated to French. Hebrew/Torah terms (Rebbe, Moshiach, Noahide, Igrot Kodesh, 770, Yechi) kept in their conventional French-Jewish form (e.g. "le Rabbi", "les 7 lois noachides", "le Messie").
+**Pages**
+- `Index.tsx` — "Make a Donation" CTA
+- `CommunityJoin.tsx` — page title, "Country", "Phone" form labels
+- `CampaignLanding.tsx` — SEO title, hero "Take Your Place. Be Counted."
+- `ArticleView.tsx` — "Article not found", "Gallery", "Continue Reading", "More from the Library"
+- `Unsubscribe.tsx` — SEO title, "Unsubscribe", "Already unsubscribed", "Link not valid", "Back to Home", "Contact us"
+- `NoahideLessonPage.tsx` — "Lesson complete", "Back to course home", "Finished studying?"
+- `ResetPassword.tsx` — "New password", "Confirm password"
 
-### 2. Register French in the i18n config (`src/i18n/index.ts`)
-- Import the 7 new `fr/*.json` files.
-- Add `"fr"` to `SUPPORTED_LANGUAGES`.
-- Add the `fr` resource bundle to `resources`.
-- French stays LTR — no change needed to `RTL_LANGUAGES`.
+**Components**
+- `CommunityMembersCounter.tsx` — "Community members" label
+- `VideoCarousel.tsx` — "Previous video" / "Next video" aria-labels
+- `ShareButtons.tsx` — "Copy link" aria-label
+- `SignaturePad.tsx` — "Sign here using your mouse or finger"
+- `Footer.tsx` / `Header.tsx` — "MessiahEra — home" aria-label
 
-### 3. Upgrade the language toggle to 3 languages
-Currently `LanguageToggle.tsx` is a binary EN ↔ HE switch. Replace it with a small dropdown (using the existing shadcn `dropdown-menu`) that lists EN / עברית / FR, highlights the active one, and calls `i18n.changeLanguage(code)`. Both `header` and `mobile` variants supported, same visual styling (gold accent, uppercase tracking).
+## Approach
 
-Add a `switchToFrench: "FR"` label to `common.json` for EN/HE/FR.
+1. Add the missing keys to the existing namespaces:
+   - `pages.json` (en/he/fr) — articleView, unsubscribe, communityJoin, campaign, noahideLesson, resetPassword, index sections
+   - `common.json` (en/he/fr) — generic UI: backHome, contactUs, copyLink, previous, next, communityMembers, signHere, homeAriaLabel
+2. Refactor each file above to use `useTranslation()` with proper keys (no logic changes — text only).
+3. Verify on mobile in Hebrew that the homepage, article view, community join, and lesson pages render fully in Hebrew with correct RTL.
 
-### 4. HTML lang/dir
-`HtmlLangSync.tsx` already derives `lang`/`dir` from the active language and uses `RTL_LANGUAGES` — it will Just Work for `fr` (lang="fr", dir="ltr"). No code change required.
+## Not in scope
 
-### Out of scope
-- SEO `Seo.tsx` per-page meta translations, sitemap hreflang tags, and translating page-level content that is currently hardcoded in English inside individual page components (e.g. `TheRebbe.tsx`, `Messiah.tsx`, admin pages, article bodies, email templates). The i18n keys that are already wired up will switch to French; pages with hardcoded English will still show English until separately translated. Happy to do those in a follow-up if you want.
+- Article body content (user-authored CMS content stays in its original language).
+- Email templates (separate system).
+- Admin panel (internal tool, English only).
 
-### Technical notes
-- No DB / backend / route changes.
-- No new dependencies — uses existing `react-i18next`, `i18next-browser-languagedetector`, and shadcn `dropdown-menu`.
-- Detector already persists choice to `localStorage` under `i18nextLng`.
+Ready to implement when you approve.

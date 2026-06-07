@@ -23,7 +23,7 @@ import { Clock, Eye } from "lucide-react";
 import { extractFootnotes, FootnotesList } from "@/components/Footnotes";
 
 const ArticleView = () => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation("pages");
   const { id = "" } = useParams();
   const [cmsArticle, setCmsArticle] = useState<CmsArticle | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -92,7 +92,7 @@ const ArticleView = () => {
   if (!loaded) {
     return (
       <Layout>
-        <section className="container py-32 text-center text-sm text-muted-foreground">Loading…</section>
+        <section className="container py-32 text-center text-sm text-muted-foreground">{t("articleView.loading")}</section>
       </Layout>
     );
   }
@@ -100,11 +100,11 @@ const ArticleView = () => {
   if (!staticArticle && !cmsArticle) {
     return (
       <Layout>
-        <Seo title="Article not found" description="The article you're looking for could not be found." noindex />
+        <Seo title={t("articleView.notFoundTitle")} description={t("articleView.notFoundDesc")} noindex />
         <section className="container py-32 text-center">
-          <h1 className="font-serif text-4xl">Article not found</h1>
+          <h1 className="font-serif text-4xl">{t("articleView.notFoundHeading")}</h1>
           <Link to="/articles" className="mt-6 inline-block text-accent underline">
-            Back to Articles
+            {t("articleView.backToArticles")}
           </Link>
         </section>
       </Layout>
@@ -196,7 +196,7 @@ const ArticleView = () => {
 
   const topic = display.topicSlug ? topics[display.topicSlug] : undefined;
   const backHref = topic ? `/${topic.slug}` : "/articles";
-  const backLabel = topic ? `Back to ${topic.title}` : "Back to Articles";
+  const backLabel = topic ? t("articleView.backToTopic", { topic: topic.title }) : t("articleView.backToArticles");
 
   return (
     <Layout>
@@ -258,7 +258,7 @@ const ArticleView = () => {
           )}
           {display.editorName && (
             <p className="mt-2 font-sans text-xs uppercase tracking-widest text-muted-foreground">
-              Edited by <span className="text-accent">{display.editorName}</span>
+              {t("articleView.editedBy")} <span className="text-accent">{display.editorName}</span>
             </p>
           )}
           {(() => {
@@ -270,12 +270,12 @@ const ArticleView = () => {
               <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs uppercase tracking-widest text-muted-foreground">
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5" />
-                  {minutes} min read
+                  {t("articleView.minRead", { count: minutes })}
                 </span>
                 {liveViews > 0 && (
                   <span className="inline-flex items-center gap-1">
                     <Eye className="h-3.5 w-3.5" />
-                    {liveViews.toLocaleString()} views
+                    {t("articleView.views", { count: liveViews.toLocaleString() })}
                   </span>
                 )}
               </p>
@@ -313,7 +313,7 @@ const ArticleView = () => {
 
         {display.gallery && display.gallery.length > 0 && (
           <div className="mx-auto mt-16 max-w-4xl">
-            <p className="text-center text-xs uppercase tracking-[0.4em] text-accent">Gallery</p>
+            <p className="text-center text-xs uppercase tracking-[0.4em] text-accent">{t("articleView.gallery")}</p>
             <div className="gold-divider mx-auto mt-4 w-16" />
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
               {display.gallery.map((src, i) => (
@@ -339,8 +339,8 @@ const ArticleView = () => {
         {recommendations.length > 0 && (
           <div className="mx-auto mt-20 max-w-4xl">
             <div className="text-center">
-              <p className="text-xs uppercase tracking-[0.4em] text-accent">Continue Reading</p>
-              <h2 className="mt-3 font-serif text-2xl md:text-3xl">More from the Library</h2>
+              <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("articleView.continueReading")}</p>
+              <h2 className="mt-3 font-serif text-2xl md:text-3xl">{t("articleView.moreFromLibrary")}</h2>
               <div className="gold-divider mx-auto mt-4 w-16" />
             </div>
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
