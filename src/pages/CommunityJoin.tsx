@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -31,21 +32,14 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
-const COMMANDMENTS = [
-  "Not to worship idols.",
-  "Not to blaspheme the Divine Name.",
-  "Not to murder.",
-  "Not to steal.",
-  "Not to commit sexual immorality.",
-  "Not to eat flesh taken from a living animal.",
-  "To establish systems of justice.",
-];
-
 const CommunityJoin = () => {
+  const { t, i18n } = useTranslation("pages");
   const navigate = useNavigate();
   const sigRef = useRef<SignaturePadHandle>(null);
   const [submitting, setSubmitting] = useState(false);
   const [sigTouched, setSigTouched] = useState(0);
+
+  const commandments = t("communityJoin.commandments", { returnObjects: true }) as string[];
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -57,7 +51,7 @@ const CommunityJoin = () => {
 
   const onSubmit = async (values: FormValues) => {
     if (!sigRef.current || sigRef.current.isEmpty()) {
-      toast.error("Please sign inside the signature box");
+      toast.error(t("communityJoin.errors.sigEmpty"));
       return;
     }
     setSubmitting(true);
@@ -75,14 +69,14 @@ const CommunityJoin = () => {
         },
       });
       if (error || (data as any)?.error) {
-        const msg = (data as any)?.error || error?.message || "Registration failed";
+        const msg = (data as any)?.error || error?.message || t("communityJoin.errors.registrationFailed");
         toast.error(msg);
         return;
       }
-      toast.success("Welcome to the community! Your certificate has been sent to your email.", { duration: 5000 });
+      toast.success(t("communityJoin.success"), { duration: 5000 });
       setTimeout(() => navigate("/donate?from=community-join"), 1800);
     } catch (e) {
-      toast.error("An unexpected error occurred");
+      toast.error(t("communityJoin.errors.unexpected"));
     } finally {
       setSubmitting(false);
     }
@@ -91,18 +85,17 @@ const CommunityJoin = () => {
   return (
     <Layout>
       <Seo
-        title="Join the Bnei Noach Community"
-        description="Sign the Seven Noahide Commandments declaration, add your digital signature, and receive an official Bnei Noach membership certificate by email."
+        title={t("communityJoin.seoTitle")}
+        description={t("communityJoin.seoDescription")}
         canonicalPath="/community/join"
         type="website"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "Join the Bnei Noach Community",
-          description:
-            "Official registration page for the Bnei Noach Community: accept the Seven Noahide Commandments, sign digitally, and receive a membership certificate.",
+          name: t("communityJoin.seoTitle"),
+          description: t("communityJoin.seoDescription"),
           url: "https://messiahera.com/community/join",
-          inLanguage: "en",
+          inLanguage: i18n.language,
           isPartOf: {
             "@type": "WebSite",
             name: "MESSIAHERA",
@@ -114,10 +107,10 @@ const CommunityJoin = () => {
         <header className="mb-10 text-center">
           <ScrollText className="mx-auto mb-4 h-10 w-10 text-accent" />
           <h1 className="font-serif text-4xl font-semibold tracking-tight text-primary md:text-5xl">
-            Join the Bnei Noach Community
+            {t("communityJoin.title")}
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-            Accept upon yourself the Seven Noahide Commandments, sign digitally, and receive an official membership certificate by email.
+            {t("communityJoin.intro")}
           </p>
           <div className="mt-6 flex justify-center">
             <CommunityMembersCounter refreshKey={submitting ? 0 : 1} />
@@ -127,22 +120,16 @@ const CommunityJoin = () => {
         {/* Declaration */}
         <section className="mb-10 rounded-lg border border-accent/30 bg-card/40 p-6 text-left shadow-inner md:p-8">
           <h2 className="font-serif text-2xl font-semibold text-primary">
-            Declaration Before Heaven
+            {t("communityJoin.declarationTitle")}
           </h2>
           <p className="mt-4 leading-relaxed text-foreground/90">
-            I accept before Almighty God and the Rabbinical Court of the Bnei Noach Community,
-            which represents Him, the Seven Commandments of the Children of Noah. I renounce
-            every form of idolatry and commit myself to striving each day to improve my
-            observance of God’s laws, as an expression of both my material and spiritual growth.
-            I also believe in the coming of the true Messiah according to the Holy Torah, and
-            I accept upon myself the kingship of the Lubavitcher Rebbe as King Messiah.
+            {t("communityJoin.declarationP1")}
           </p>
           <p className="mt-4 leading-relaxed text-foreground/90">
-            I have learned and acknowledge the Seven Universal Commandments given by God to
-            humanity, and I wish to make them the ethical and spiritual foundation of my life:
+            {t("communityJoin.declarationP2")}
           </p>
           <ol className="mt-4 list-decimal space-y-1.5 pl-6 text-foreground/90">
-            {COMMANDMENTS.map((c) => <li key={c}>{c}</li>)}
+            {commandments.map((c) => <li key={c}>{c}</li>)}
           </ol>
         </section>
 
@@ -151,42 +138,42 @@ const CommunityJoin = () => {
             <div className="grid gap-4 md:grid-cols-2">
               <FormField control={form.control} name="fullName" render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full name *</FormLabel>
+                  <FormLabel>{t("communityJoin.fullName")}</FormLabel>
                   <FormControl><Input {...field} maxLength={150} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               <FormField control={form.control} name="fatherName" render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Father's full name *</FormLabel>
+                  <FormLabel>{t("communityJoin.fatherName")}</FormLabel>
                   <FormControl><Input {...field} maxLength={150} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               <FormField control={form.control} name="email" render={({ field }) => (
                 <FormItem className="md:col-span-2">
-                  <FormLabel>Email *</FormLabel>
+                  <FormLabel>{t("communityJoin.email")}</FormLabel>
                   <FormControl><Input type="email" {...field} maxLength={255} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               <FormField control={form.control} name="country" render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Country</FormLabel>
+                  <FormLabel>{t("communityJoin.country")}</FormLabel>
                   <FormControl><Input {...field} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               <FormField control={form.control} name="city" render={({ field }) => (
                 <FormItem>
-                  <FormLabel>City</FormLabel>
+                  <FormLabel>{t("communityJoin.city")}</FormLabel>
                   <FormControl><Input {...field} /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               <FormField control={form.control} name="phone" render={({ field }) => (
                 <FormItem className="md:col-span-2">
-                  <FormLabel>Phone</FormLabel>
+                  <FormLabel>{t("communityJoin.phone")}</FormLabel>
                   <FormControl><Input type="tel" {...field} /></FormControl>
                   <FormMessage />
                 </FormItem>
@@ -204,7 +191,7 @@ const CommunityJoin = () => {
                 </FormControl>
                 <div className="space-y-1 leading-snug">
                   <FormLabel className="cursor-pointer font-medium text-foreground">
-                    I confirm the entire declaration above and accept upon myself the Seven Noahide Commandments
+                    {t("communityJoin.confirm")}
                   </FormLabel>
                   <FormMessage />
                 </div>
@@ -212,7 +199,7 @@ const CommunityJoin = () => {
             )} />
 
             <div>
-              <FormLabel className="mb-2 block">Digital signature *</FormLabel>
+              <FormLabel className="mb-2 block">{t("communityJoin.signature")}</FormLabel>
               <SignaturePad ref={sigRef} onChange={() => setSigTouched((n) => n + 1)} />
             </div>
 
@@ -222,11 +209,11 @@ const CommunityJoin = () => {
               className="btn-royal h-12 w-full text-base uppercase tracking-widest hover:text-burgundy-foreground"
             >
               {submitting ? (
-                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Submitting…</>
-              ) : "I am joining the community"}
+                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t("communityJoin.submitting")}</>
+              ) : t("communityJoin.submit")}
             </Button>
             <p className="text-center text-xs text-muted-foreground">
-              After registration you'll be redirected to the donations page. Your membership certificate will be emailed to you.
+              {t("communityJoin.afterRegistration")}
             </p>
             <span className="sr-only" aria-hidden>{sigTouched}</span>
           </form>
