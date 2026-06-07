@@ -12,5 +12,12 @@
   "switchToEnglish": "EN",
   "switchToFrench": "FR",
   "prev": "Previous",
-  "next": "Next"
+  "next": "Next",
+  "copyLink": "Copy link",
+  "previousVideo": "Previous video",
+  "nextVideo": "Next video",
+  "signHere": "Sign here using your mouse or finger",
+  "communityMembers": "Community members",
+  "homeAriaLabel": "MessiahEra — home",
+  "skipToMain": "Skip to main content"
 }

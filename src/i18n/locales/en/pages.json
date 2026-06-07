@@ -171,11 +171,26 @@
     "howTitle": "Writing to The Rebbe King Messiah",
     "step": "Step",
     "steps": [
-      { "title": "Prepare Yourself", "desc": "Take a moment of quiet reflection. Give a coin to charity (tzedakah) and set your heart toward The Rebbe King Messiah." },
-      { "title": "Write Your Letter", "desc": "Address The Rebbe King Messiah directly. Share what's on your heart — a question, a struggle, a request for blessing." },
-      { "title": "Sign Your Letter", "desc": "Everyone should sign with their full name. Jews: full name and the full name of your mother. Non-Jews: full name and the full name of your father." },
-      { "title": "Open the Igrot", "desc": "Place your letter inside one of the volumes of Igrot Kodesh and open at random — trusting in Divine Providence." },
-      { "title": "Read the Reply", "desc": "Read the page where your letter was placed. Within The Rebbe King Messiah's words to another, you will find your answer." }
+      {
+        "title": "Prepare Yourself",
+        "desc": "Take a moment of quiet reflection. Give a coin to charity (tzedakah) and set your heart toward The Rebbe King Messiah."
+      },
+      {
+        "title": "Write Your Letter",
+        "desc": "Address The Rebbe King Messiah directly. Share what's on your heart — a question, a struggle, a request for blessing."
+      },
+      {
+        "title": "Sign Your Letter",
+        "desc": "Everyone should sign with their full name. Jews: full name and the full name of your mother. Non-Jews: full name and the full name of your father."
+      },
+      {
+        "title": "Open the Igrot",
+        "desc": "Place your letter inside one of the volumes of Igrot Kodesh and open at random — trusting in Divine Providence."
+      },
+      {
+        "title": "Read the Reply",
+        "desc": "Read the page where your letter was placed. Within The Rebbe King Messiah's words to another, you will find your answer."
+      }
     ],
     "ctaTitle": "Write to The Rebbe King Messiah Now",
     "ctaBody": "To write to the Rebbe through Igros Kodesh, you can visit your nearest Chabad House or access the official website here:",
@@ -213,5 +228,201 @@
     "popupTitle": "Join our weekly inspiration",
     "popupBody": "New articles, teachings of the Rebbe, and reflections on the Geulah — each week.",
     "popupNote": "One email per week. Unsubscribe anytime."
+  },
+  "articleView": {
+    "notFoundTitle": "Article not found",
+    "notFoundDesc": "The article you're looking for could not be found.",
+    "notFoundHeading": "Article not found",
+    "backToArticles": "Back to Articles",
+    "backToTopic": "Back to {{topic}}",
+    "editedBy": "Edited by",
+    "minRead": "{{count}} min read",
+    "views": "{{count}} views",
+    "gallery": "Gallery",
+    "continueReading": "Continue Reading",
+    "moreFromLibrary": "More from the Library",
+    "loading": "Loading…"
+  },
+  "unsubscribe": {
+    "seoTitle": "Unsubscribe — MESSIAHERA",
+    "seoDescription": "Manage your email preferences.",
+    "validating": "Validating your link…",
+    "title": "Unsubscribe",
+    "beforeWithEmail": "You're about to unsubscribe {{email}} from emails sent by MESSIAHERA.",
+    "beforeWithoutEmail": "You're about to unsubscribe from emails sent by MESSIAHERA.",
+    "confirm": "Confirm unsubscribe",
+    "updating": "Updating your preferences…",
+    "alreadyTitle": "Already unsubscribed",
+    "alreadyBody": "This address is already removed from our list. You will not receive further emails from us.",
+    "doneTitle": "You're unsubscribed",
+    "doneBody": "Your email has been removed. We're sorry to see you go — may you be blessed with revealed good.",
+    "invalidTitle": "Link not valid",
+    "backHome": "Back to Home",
+    "contactUs": "Contact us",
+    "missingToken": "Missing unsubscribe token.",
+    "invalidLink": "Invalid or expired link.",
+    "couldNotValidate": "Could not validate the link.",
+    "couldNotUnsubscribe": "Could not unsubscribe."
+  },
+  "communityJoin": {
+    "seoTitle": "Join the Bnei Noach Community",
+    "seoDescription": "Sign the Seven Noahide Commandments declaration, add your digital signature, and receive an official Bnei Noach membership certificate by email.",
+    "title": "Join the Bnei Noach Community",
+    "intro": "Accept upon yourself the Seven Noahide Commandments, sign digitally, and receive an official membership certificate by email.",
+    "declarationTitle": "Declaration Before Heaven",
+    "declarationP1": "I accept before Almighty God and the Rabbinical Court of the Bnei Noach Community, which represents Him, the Seven Commandments of the Children of Noah. I renounce every form of idolatry and commit myself to striving each day to improve my observance of God's laws, as an expression of both my material and spiritual growth. I also believe in the coming of the true Messiah according to the Holy Torah, and I accept upon myself the kingship of the Lubavitcher Rebbe as King Messiah.",
+    "declarationP2": "I have learned and acknowledge the Seven Universal Commandments given by God to humanity, and I wish to make them the ethical and spiritual foundation of my life:",
+    "commandments": [
+      "Not to worship idols.",
+      "Not to blaspheme the Divine Name.",
+      "Not to murder.",
+      "Not to steal.",
+      "Not to commit sexual immorality.",
+      "Not to eat flesh taken from a living animal.",
+      "To establish systems of justice."
+    ],
+    "fullName": "Full name *",
+    "fatherName": "Father's full name *",
+    "email": "Email *",
+    "country": "Country",
+    "city": "City",
+    "phone": "Phone",
+    "confirm": "I confirm the entire declaration above and accept upon myself the Seven Noahide Commandments",
+    "signature": "Digital signature *",
+    "submitting": "Submitting…",
+    "submit": "I am joining the community",
+    "afterRegistration": "After registration you'll be redirected to the donations page. Your membership certificate will be emailed to you.",
+    "errors": {
+      "sigEmpty": "Please sign inside the signature box",
+      "registrationFailed": "Registration failed",
+      "unexpected": "An unexpected error occurred"
+    },
+    "success": "Welcome to the community! Your certificate has been sent to your email."
+  },
+  "campaign": {
+    "seoTitle": "Discover Your Place in God's Plan",
+    "seoDescription": "Join the global Bnei Noach community. Live the Seven Universal Laws given to all humanity. Free membership, official certificate by email.",
+    "heroBadge": "For All Humanity",
+    "heroTitle": "Discover Your Place in",
+    "heroTitleAccent": "God's Plan for Humanity",
+    "heroIntro": "Join a worldwide community living by the Seven Universal Laws given by God to every person on earth. Receive your official certificate of membership — free, forever.",
+    "heroCta": "Join the Community",
+    "foundationEyebrow": "The Foundation",
+    "foundationTitle": "The Seven Universal Laws",
+    "foundationIntro": "A moral blueprint older than nations. Simple. Eternal. Given by God to Noah for the benefit of all mankind.",
+    "laws": [
+      {
+        "t": "Believe in One God",
+        "d": "Reject idolatry. Recognize the one Creator."
+      },
+      {
+        "t": "Honor God",
+        "d": "Do not blaspheme the Divine Name."
+      },
+      {
+        "t": "Respect Life",
+        "d": "Do not murder; safeguard every human life."
+      },
+      {
+        "t": "Respect Family",
+        "d": "Do not commit sexual immorality."
+      },
+      {
+        "t": "Respect Property",
+        "d": "Do not steal or deceive others."
+      },
+      {
+        "t": "Respect Creatures",
+        "d": "Do not eat flesh taken from a living animal."
+      },
+      {
+        "t": "Establish Justice",
+        "d": "Build courts of fair and righteous law."
+      }
+    ],
+    "whyEyebrow": "The Era of Redemption",
+    "whyTitle": "Why This Moment Matters",
+    "why": [
+      {
+        "t": "A Global Awakening",
+        "d": "People from every continent are recognizing the universal truth — humanity is one family under one Creator."
+      },
+      {
+        "t": "A Moral Foundation",
+        "d": "In a world of confusion, the Seven Laws offer a clear ethical anchor that predates and transcends every culture."
+      },
+      {
+        "t": "Your Place in History",
+        "d": "The Rebbe King Messiah called on every righteous gentile to step forward. Your commitment matters."
+      }
+    ],
+    "quote": "\"The mitzvah of our generation is to bring the world to recognize the sovereignty of the one Creator — through the Seven Universal Laws given to all humanity.\"",
+    "quoteCite": "— The Lubavitcher Rebbe, King Messiah",
+    "faqTitle": "Common Questions",
+    "faqs": [
+      {
+        "q": "Who are the Seven Laws for?",
+        "a": "Given by God to Noah after the flood, the Seven Universal Laws were given to all humanity — every person, every nation, every faith background."
+      },
+      {
+        "q": "Do I have to convert to Judaism?",
+        "a": "No. A Bnei Noach is a non-Jew who lives by these seven universal commandments. You keep your identity and earn a share in the world to come."
+      },
+      {
+        "q": "What happens after I join?",
+        "a": "You'll receive an official membership certificate by email, join a global community of seekers, and gain access to ongoing learning resources."
+      },
+      {
+        "q": "Is there any cost?",
+        "a": "Joining is completely free. Donations support the global mission but are never required."
+      }
+    ],
+    "finalTitle": "Take Your Place.",
+    "finalTitleAccent": "Be Counted.",
+    "finalIntro": "Sign the declaration, receive your certificate, and join thousands worldwide building a foundation for the era of redemption.",
+    "finalCta": "Join Now — It's Free",
+    "finalSub": "No cost · Official certificate · Worldwide community",
+    "footerMain": "Main site",
+    "footerAbout": "About",
+    "footerContact": "Contact"
+  },
+  "noahideLesson": {
+    "courseHome": "Course home",
+    "progress": "Progress",
+    "ofComplete": "{{done}} of {{total}} complete",
+    "lessonOf": "Lesson {{num}} of {{total}}",
+    "lessonComplete": "Lesson complete",
+    "continueNext": "Continue to the next lesson.",
+    "reachedEnd": "You've reached the end of the course.",
+    "nextLesson": "Next lesson",
+    "backCourseHome": "Back to course home",
+    "finishedStudying": "Finished studying?",
+    "markToUnlock": "Mark this lesson complete to unlock the next one.",
+    "markToFinish": "Mark this lesson complete to finish the course.",
+    "markComplete": "Mark as complete",
+    "lessonShort": "Lesson {{num}}: {{title}}",
+    "toastComplete": "Lesson {{num}} complete — opening next lesson",
+    "toastCourseDone": "Course complete! Mazal tov!"
+  },
+  "resetPassword": {
+    "seoTitleInvite": "Set Your Password",
+    "seoTitleReset": "Reset Password",
+    "seoDescription": "Set a new password for your admin account.",
+    "h1Invite": "Welcome — set your password",
+    "h1Reset": "Set a new password",
+    "expired": "This link looks invalid or has expired. Please request a new one.",
+    "backSignin": "Back to sign in",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "saving": "Saving…",
+    "activate": "Activate account",
+    "updateBtn": "Update password",
+    "mismatch": "Passwords don't match",
+    "welcomeTitle": "Welcome!",
+    "passwordUpdatedTitle": "Password updated",
+    "welcomeDesc": "Your account is ready. Redirecting to admin…",
+    "updatedDesc": "You can now sign in with your new password.",
+    "errorTitle": "Could not update password",
+    "errorDesc": "Try requesting a new link."
   }
 }
