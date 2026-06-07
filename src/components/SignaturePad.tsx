@@ -1,5 +1,6 @@
 import SignatureCanvas from "react-signature-canvas";
 import { useRef, useEffect, useState, forwardRef, useImperativeHandle, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Eraser } from "lucide-react";
 
@@ -11,9 +12,11 @@ export type SignaturePadHandle = {
 
 export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: () => void }>(
   ({ onChange }, ref) => {
+    const { t } = useTranslation("common");
     const sigRef = useRef<SignatureCanvas | null>(null);
     const wrapperRef = useRef<HTMLDivElement | null>(null);
     const [penColor, setPenColor] = useState<string>("#111111");
+
 
     useImperativeHandle(ref, () => ({
       isEmpty: () => sigRef.current?.isEmpty() ?? true,
@@ -79,7 +82,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: () => vo
           />
         </div>
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>Sign here using your mouse or finger</span>
+          <span>{t("signHere")}</span>
           <Button
             type="button"
             variant="ghost"
