@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { Loader2, MailX, CheckCircle2, AlertTriangle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ type State =
   | { kind: "invalid"; message: string };
 
 const Unsubscribe = () => {
+  const { t } = useTranslation("pages");
   const [params] = useSearchParams();
   const token = params.get("token") ?? "";
   const [state, setState] = useState<State>({ kind: "loading" });
@@ -25,7 +27,7 @@ const Unsubscribe = () => {
   useEffect(() => {
     let cancelled = false;
     if (!token) {
-      setState({ kind: "invalid", message: "Missing unsubscribe token." });
+      setState({ kind: "invalid", message: t("unsubscribe.missingToken") });
       return;
     }
     (async () => {
@@ -35,7 +37,7 @@ const Unsubscribe = () => {
         const data = await res.json().catch(() => ({}));
         if (cancelled) return;
         if (!res.ok) {
-          setState({ kind: "invalid", message: data?.error ?? "Invalid or expired link." });
+          setState({ kind: "invalid", message: data?.error ?? t("unsubscribe.invalidLink") });
           return;
         }
         if (data?.alreadyUnsubscribed || data?.already_unsubscribed || data?.used) {
@@ -44,13 +46,13 @@ const Unsubscribe = () => {
         }
         setState({ kind: "ready", email: data?.email });
       } catch {
-        if (!cancelled) setState({ kind: "invalid", message: "Could not validate the link." });
+        if (!cancelled) setState({ kind: "invalid", message: t("unsubscribe.couldNotValidate") });
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [token, t]);
 
   const confirm = async () => {
     setState({ kind: "submitting" });
@@ -62,7 +64,7 @@ const Unsubscribe = () => {
       if ((data as any)?.error) throw new Error((data as any).error);
       setState({ kind: "done" });
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Could not unsubscribe.";
+      const msg = e instanceof Error ? e.message : t("unsubscribe.couldNotUnsubscribe");
       setState({ kind: "invalid", message: msg });
     }
   };
@@ -70,8 +72,8 @@ const Unsubscribe = () => {
   return (
     <Layout>
       <Seo
-        title="Unsubscribe — MESSIAHERA"
-        description="Manage your email preferences."
+        title={t("unsubscribe.seoTitle")}
+        description={t("unsubscribe.seoDescription")}
         canonicalPath="/unsubscribe"
         noindex
       />
@@ -82,7 +84,7 @@ const Unsubscribe = () => {
               <>
                 <Loader2 className="mx-auto h-10 w-10 animate-spin text-burgundy" strokeWidth={1.25} />
                 <p className="mt-6 font-serif text-lg italic text-foreground/80">
-                  Validating your link…
+                  {t("unsubscribe.validating")}
                 </p>
               </>
             )}
@@ -90,19 +92,19 @@ const Unsubscribe = () => {
             {state.kind === "ready" && (
               <>
                 <MailX className="mx-auto h-12 w-12 text-burgundy" strokeWidth={1.25} />
-                <h1 className="mt-6 font-serif text-4xl">Unsubscribe</h1>
+                <h1 className="mt-6 font-serif text-4xl">{t("unsubscribe.title")}</h1>
                 <div className="gold-divider mx-auto mt-5 w-20" />
                 <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
                   {state.email
-                    ? `You're about to unsubscribe ${state.email} from emails sent by MESSIAHERA.`
-                    : "You're about to unsubscribe from emails sent by MESSIAHERA."}
+                    ? t("unsubscribe.beforeWithEmail", { email: state.email })
+                    : t("unsubscribe.beforeWithoutEmail")}
                 </p>
                 <Button
                   size="lg"
                   onClick={confirm}
                   className="btn-royal mt-8 border-0 text-burgundy-foreground hover:text-burgundy-foreground"
                 >
-                  Confirm unsubscribe
+                  {t("unsubscribe.confirm")}
                 </Button>
               </>
             )}
@@ -111,7 +113,7 @@ const Unsubscribe = () => {
               <>
                 <Loader2 className="mx-auto h-10 w-10 animate-spin text-burgundy" strokeWidth={1.25} />
                 <p className="mt-6 font-serif text-lg italic text-foreground/80">
-                  Updating your preferences…
+                  {t("unsubscribe.updating")}
                 </p>
               </>
             )}
@@ -119,14 +121,13 @@ const Unsubscribe = () => {
             {state.kind === "already" && (
               <>
                 <CheckCircle2 className="mx-auto h-12 w-12 text-burgundy" strokeWidth={1.25} />
-                <h1 className="mt-6 font-serif text-4xl">Already unsubscribed</h1>
+                <h1 className="mt-6 font-serif text-4xl">{t("unsubscribe.alreadyTitle")}</h1>
                 <div className="gold-divider mx-auto mt-5 w-20" />
                 <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-                  This address is already removed from our list. You will not receive
-                  further emails from us.
+                  {t("unsubscribe.alreadyBody")}
                 </p>
                 <Button asChild variant="outline" size="lg" className="mt-8">
-                  <Link to="/">Back to Home</Link>
+                  <Link to="/">{t("unsubscribe.backHome")}</Link>
                 </Button>
               </>
             )}
@@ -134,14 +135,13 @@ const Unsubscribe = () => {
             {state.kind === "done" && (
               <>
                 <CheckCircle2 className="mx-auto h-12 w-12 text-burgundy" strokeWidth={1.25} />
-                <h1 className="mt-6 font-serif text-4xl">You're unsubscribed</h1>
+                <h1 className="mt-6 font-serif text-4xl">{t("unsubscribe.doneTitle")}</h1>
                 <div className="gold-divider mx-auto mt-5 w-20" />
                 <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-                  Your email has been removed. We're sorry to see you go — may you be
-                  blessed with revealed good.
+                  {t("unsubscribe.doneBody")}
                 </p>
                 <Button asChild variant="outline" size="lg" className="mt-8">
-                  <Link to="/">Back to Home</Link>
+                  <Link to="/">{t("unsubscribe.backHome")}</Link>
                 </Button>
               </>
             )}
@@ -149,11 +149,11 @@ const Unsubscribe = () => {
             {state.kind === "invalid" && (
               <>
                 <AlertTriangle className="mx-auto h-12 w-12 text-destructive" strokeWidth={1.25} />
-                <h1 className="mt-6 font-serif text-4xl">Link not valid</h1>
+                <h1 className="mt-6 font-serif text-4xl">{t("unsubscribe.invalidTitle")}</h1>
                 <div className="gold-divider mx-auto mt-5 w-20" />
                 <p className="mt-6 font-sans text-sm text-muted-foreground">{state.message}</p>
                 <Button asChild variant="outline" size="lg" className="mt-8">
-                  <Link to="/contact">Contact us</Link>
+                  <Link to="/contact">{t("unsubscribe.contactUs")}</Link>
                 </Button>
               </>
             )}
