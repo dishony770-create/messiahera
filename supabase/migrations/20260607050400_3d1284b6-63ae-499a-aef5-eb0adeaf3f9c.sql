@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Admins only on wa channels" ON realtime.messages;
