@@ -21,7 +21,6 @@ export const Header = () => {
     { to: "/community/join", label: t("joinLong"), shortLabel: t("join") },
     { to: "/articles", label: t("articles"), shortLabel: t("articles") },
     { to: "/about", label: t("about"), shortLabel: t("about") },
-    { to: "/contact", label: t("contact"), shortLabel: t("contact") },
   ];
 
   return (
