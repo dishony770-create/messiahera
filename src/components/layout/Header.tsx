@@ -13,7 +13,6 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 export const Header = () => {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation("nav");
-  const { t: tc } = useTranslation("common");
 
   const nav = [
     { to: "/", label: t("home"), shortLabel: t("home") },
