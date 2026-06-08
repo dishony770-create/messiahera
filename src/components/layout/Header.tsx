@@ -60,6 +60,19 @@ export const Header = () => {
               </NavLink>
             ))}
             <LanguageToggle />
+            <NavLink
+              to="/contact"
+              className={({ isActive }) =>
+                `rounded-full border p-2.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                  isActive
+                    ? "border-accent bg-accent/15 text-accent shadow-[0_0_0_1px_hsl(var(--accent)/0.4)]"
+                    : "border-border/60 text-foreground/80 hover:border-accent hover:bg-accent/10 hover:text-accent"
+                }`
+              }
+              aria-label={t("contact")}
+            >
+              <Mail className="h-4 w-4" />
+            </NavLink>
           </nav>
 
           <div className="flex items-center gap-1 xl:hidden">
