@@ -1,37 +1,43 @@
-# Complete Translation Sweep (EN / HE / FR)
 
-The Hebrew issue you're seeing on mobile is leftover hardcoded English in several pages and components. I'll wire them all up to the i18n system so HE and FR render fully.
+## Goal
+Completely remove the Donate page, all Donate buttons/links, and related unused code from the site across all languages (EN/HE/FR) and all devices.
 
-## What's still untranslated
+## Changes
 
-**Pages**
-- `Index.tsx` — "Make a Donation" CTA
-- `CommunityJoin.tsx` — page title, "Country", "Phone" form labels
-- `CampaignLanding.tsx` — SEO title, hero "Take Your Place. Be Counted."
-- `ArticleView.tsx` — "Article not found", "Gallery", "Continue Reading", "More from the Library"
-- `Unsubscribe.tsx` — SEO title, "Unsubscribe", "Already unsubscribed", "Link not valid", "Back to Home", "Contact us"
-- `NoahideLessonPage.tsx` — "Lesson complete", "Back to course home", "Finished studying?"
-- `ResetPassword.tsx` — "New password", "Confirm password"
+### 1. Routing & page removal
+- `src/App.tsx`: remove `Donate` lazy import and the routes `/donate`, `/donate/thank-you`, `/donate/manage`.
+- Delete `src/pages/Donate.tsx`.
 
-**Components**
-- `CommunityMembersCounter.tsx` — "Community members" label
-- `VideoCarousel.tsx` — "Previous video" / "Next video" aria-labels
-- `ShareButtons.tsx` — "Copy link" aria-label
-- `SignaturePad.tsx` — "Sign here using your mouse or finger"
-- `Footer.tsx` / `Header.tsx` — "MessiahEra — home" aria-label
+### 2. Header & Footer (desktop + mobile)
+- `src/components/layout/Header.tsx`: remove the desktop Donate `<Button>` and the mobile Donate button at the bottom of the collapsible nav.
+- `src/components/layout/Footer.tsx`: remove the Donate `<li>` link from the Explore list.
 
-## Approach
+### 3. Other CTAs/links pointing to /donate
+- `src/pages/Index.tsx`: remove the "Make a Donation" CTA.
+- Search the codebase for any remaining `to="/donate"`, `href="/donate"`, `/donate/`, `tc("donate")`, `tc("makeDonation")` references in pages/components and remove the surrounding CTA/section (text-only, no logic).
 
-1. Add the missing keys to the existing namespaces:
-   - `pages.json` (en/he/fr) — articleView, unsubscribe, communityJoin, campaign, noahideLesson, resetPassword, index sections
-   - `common.json` (en/he/fr) — generic UI: backHome, contactUs, copyLink, previous, next, communityMembers, signHere, homeAriaLabel
-2. Refactor each file above to use `useTranslation()` with proper keys (no logic changes — text only).
-3. Verify on mobile in Hebrew that the homepage, article view, community join, and lesson pages render fully in Hebrew with correct RTL.
+### 4. i18n cleanup
+- Remove `donate` and `makeDonation` keys from `src/i18n/locales/{en,he,fr}/common.json`.
+- Remove the `donate` namespace block from `src/i18n/locales/{en,he,fr}/pages.json` if present.
 
-## Not in scope
+### 5. SEO / sitemap
+- `public/sitemap.xml`: remove the `/donate` entry if present.
+- `public/llms.txt`: remove the Donate line under Pages and the Donate management line under Optional.
+- `scripts/generate-sitemap.ts` and `scripts/seo-check.ts`: remove `/donate` from any URL lists if present.
 
-- Article body content (user-authored CMS content stays in its original language).
-- Email templates (separate system).
-- Admin panel (internal tool, English only).
+### 6. Related unused code to delete
+Donate currently has no backend wiring (no Stripe, no payment edge functions). Items to remove because they are exclusive to donations and unused elsewhere:
+- `src/pages/Donate.tsx` (only file dedicated to donations).
+- Any donate-specific imports left dangling after edits.
 
-Ready to implement when you approve.
+Items NOT removed (still used elsewhere or admin-only — out of scope of this request):
+- `src/pages/AdminDonations.tsx` + `/admin/donations` route and sidebar entry — admin reporting screen, kept unless you confirm you want admin removed too.
+- `donations` database table and related migrations — kept (data preservation); no schema changes.
+
+## Verification
+- Grep for `donate`, `/donate`, `Donate` across `src/` and `public/` to confirm no leftover references in user-facing code.
+- Load `/`, header, footer, and mobile menu in EN/HE/FR to confirm no Donate button appears and no broken links.
+- Visit `/donate` to confirm it now resolves to NotFound.
+
+## Question
+Do you also want me to remove the **admin Donations dashboard** (`/admin/donations` page + sidebar link + `AdminDonations.tsx`)? Default plan keeps it; say "yes remove admin too" and I will delete it as well.

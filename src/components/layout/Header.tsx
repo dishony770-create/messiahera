@@ -13,7 +13,6 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 export const Header = () => {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation("nav");
-  const { t: tc } = useTranslation("common");
 
   const nav = [
     { to: "/", label: t("home"), shortLabel: t("home") },
@@ -62,12 +61,6 @@ export const Header = () => {
               </NavLink>
             ))}
             <LanguageToggle />
-            <Button
-              asChild
-              className="btn-royal border-0 px-3 font-sans text-xs uppercase tracking-wider hover:text-burgundy-foreground 2xl:px-4 2xl:text-sm 2xl:tracking-widest"
-            >
-              <Link to="/donate">{tc("donate")}</Link>
-            </Button>
           </nav>
 
           <div className="flex items-center gap-1 xl:hidden">
@@ -119,15 +112,6 @@ export const Header = () => {
                 {n.label}
               </NavLink>
             ))}
-            <Button
-              asChild
-              className="btn-royal mt-4 h-12 animate-fade-in border-0 text-base uppercase tracking-widest hover:text-burgundy-foreground"
-              style={{ animationDelay: `${nav.length * 40}ms`, animationFillMode: "both" }}
-            >
-              <Link to="/donate" onClick={() => setOpen(false)}>
-                {tc("donate")}
-              </Link>
-            </Button>
           </nav>
         </CollapsibleContent>
       </header>

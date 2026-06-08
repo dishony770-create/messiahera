@@ -49,7 +49,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/articles", changefreq: "weekly", priority: "0.8" },
   { path: "/about", changefreq: "yearly", priority: "0.5" },
   { path: "/contact", changefreq: "yearly", priority: "0.6" },
-  { path: "/donate", changefreq: "yearly", priority: "0.6" },
+  
   { path: "/community/join", changefreq: "monthly", priority: "0.7" },
   { path: "/join", changefreq: "monthly", priority: "0.9" },
 ];
@@ -59,8 +59,6 @@ const staticEntries: SitemapEntry[] = [
 const EXCLUDED_PATHS: Record<string, string> = {
   "/geulah": "redirects to /moshiach",
   "/articles/:topic/:id": "legacy URL, redirects to /articles",
-  "/donate/thank-you": "post-action confirmation, no value to crawlers",
-  "/donate/manage": "auth-gated billing portal",
   "/contact/thank-you": "post-action confirmation",
   "/auth": "auth flow",
   "/reset-password": "auth flow",

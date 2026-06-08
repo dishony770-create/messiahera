@@ -46,7 +46,7 @@ export const Footer = () => {
               <li><Link to="/igrot-kodesh" className="story-link hover:text-gold-shine">{tn("igrot")}</Link></li>
               <li><Link to="/articles" className="story-link hover:text-gold-shine">{tn("articles")}</Link></li>
               <li><Link to="/contact" className="story-link hover:text-gold-shine">{tn("contact")}</Link></li>
-              <li><Link to="/donate" className="story-link hover:text-gold-shine">{tc("donate")}</Link></li>
+              
             </ul>
           </div>
 
