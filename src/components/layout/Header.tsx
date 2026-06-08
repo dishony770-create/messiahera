@@ -1,8 +1,8 @@
 import { Link, NavLink } from "react-router-dom";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
+
 import {
   Collapsible,
   CollapsibleContent,
@@ -21,7 +21,6 @@ export const Header = () => {
     { to: "/community/join", label: t("joinLong"), shortLabel: t("join") },
     { to: "/articles", label: t("articles"), shortLabel: t("articles") },
     { to: "/about", label: t("about"), shortLabel: t("about") },
-    { to: "/contact", label: t("contact"), shortLabel: t("contact") },
   ];
 
   return (
@@ -61,9 +60,35 @@ export const Header = () => {
               </NavLink>
             ))}
             <LanguageToggle />
+            <NavLink
+              to="/contact"
+              className={({ isActive }) =>
+                `rounded-full border p-2.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                  isActive
+                    ? "border-accent bg-accent/15 text-accent shadow-[0_0_0_1px_hsl(var(--accent)/0.4)]"
+                    : "border-border/60 text-foreground/80 hover:border-accent hover:bg-accent/10 hover:text-accent"
+                }`
+              }
+              aria-label={t("contact")}
+            >
+              <Mail className="h-4 w-4" />
+            </NavLink>
           </nav>
 
           <div className="flex items-center gap-1 xl:hidden">
+            <NavLink
+              to="/contact"
+              className={({ isActive }) =>
+                `rounded-full border p-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                  isActive
+                    ? "border-accent bg-accent/15 text-accent shadow-[0_0_0_1px_hsl(var(--accent)/0.4)]"
+                    : "border-border/60 text-foreground/80 hover:border-accent hover:bg-accent/10 hover:text-accent"
+                }`
+              }
+              aria-label={t("contact")}
+            >
+              <Mail className="h-4 w-4" />
+            </NavLink>
             <LanguageToggle />
             <CollapsibleTrigger asChild>
               <button
