@@ -18,7 +18,7 @@ const SevenLaws = lazy(() => import("./pages/SevenLaws.tsx"));
 const NoahideLawsExpanded = lazy(() => import("./pages/NoahideLawsExpanded.tsx"));
 const NoahideLessonPage = lazy(() => import("./pages/NoahideLessonPage.tsx"));
 const Articles = lazy(() => import("./pages/Articles.tsx"));
-const Donate = lazy(() => import("./pages/Donate.tsx"));
+
 const About = lazy(() => import("./pages/About.tsx"));
 const Messiah = lazy(() => import("./pages/Messiah.tsx"));
 const SevenSeventy = lazy(() => import("./pages/SevenSeventy.tsx"));
@@ -81,9 +81,6 @@ const App = () => (
             <Route path="/articles" element={<Articles />} />
             <Route path="/articles/:id" element={<ArticleView />} />
             <Route path="/articles/:topic/:id" element={<Navigate to="/articles" replace />} />
-            <Route path="/donate" element={<Donate />} />
-            <Route path="/donate/thank-you" element={<Navigate to="/donate" replace />} />
-            <Route path="/donate/manage" element={<Navigate to="/donate" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/contact/thank-you" element={<ContactThankYou />} />

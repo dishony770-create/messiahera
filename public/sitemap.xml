@@ -51,11 +51,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/donate</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://messiahera.com/community/join</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

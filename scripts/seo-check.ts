@@ -32,7 +32,6 @@ const SEO_OPTIONAL_PAGES = new Set([
   "AdminContacts.tsx",
   "AdminDonations.tsx",
   "ContactThankYou.tsx",
-  "DonateManage.tsx",
 ]);
 
 // ----------------------------------------------------------------------

@@ -74,7 +74,7 @@ const CommunityJoin = () => {
         return;
       }
       toast.success(t("communityJoin.success"), { duration: 5000 });
-      setTimeout(() => navigate("/donate?from=community-join"), 1800);
+      setTimeout(() => navigate("/"), 1800);
     } catch (e) {
       toast.error(t("communityJoin.errors.unexpected"));
     } finally {

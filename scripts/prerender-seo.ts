@@ -102,11 +102,6 @@ const staticPages: PageMeta[] = [
       "Reach out with questions, feedback, or to share your story. We'd love to hear from you on the journey toward the Era of Redemption.",
   },
   {
-    path: "/donate",
-    title: "Donate — Coming Soon",
-    description: "Donations will return soon via PayPal.",
-  },
-  {
     path: "/community/join",
     title: "Join the Bnei Noach Community",
     description:
