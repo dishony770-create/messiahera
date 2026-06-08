@@ -16,8 +16,4 @@ MESSIAHERA shares the universal message of the coming Redemption (Geulah) — ex
 - [Articles](/articles): The library of essays on Torah, science, the Rebbe, and the Redemption.
 - [About](/about): Our mission and vision for a perfected world.
 - [Contact](/contact): Get in touch.
-- [Donate](/donate): Partner in spreading the message of the Redemption.
 
-## Optional
-
-- [Donate management](/donate/manage): Manage a recurring donation.
