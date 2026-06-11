@@ -3,11 +3,11 @@
 // articles, and any published CMS articles from Supabase.
 //
 // Self-checks (fail the build if any of these regress):
-//  1. Every <Route> in src/App.tsx that isn't explicitly excluded must
+//  1. Every <Route> in src/AppRoutes.tsx that isn't explicitly excluded must
 //     either appear in `staticEntries` (static path) or have a
 //     registered dynamic source that produced ≥1 entry.
 //  2. No path in `staticEntries` may point at a route that no longer
-//     exists in src/App.tsx (catches "ghost" / archived pages).
+//     exists in src/AppRoutes.tsx (catches "ghost" / archived pages).
 //  3. No path may be excluded *and* listed in entries (catches stale
 //     EXCLUDED_PATHS entries after a route was deleted).
 
@@ -37,7 +37,7 @@ interface SitemapEntry {
   priority?: string;
 }
 
-// Static, indexable routes (mirrors src/App.tsx).
+// Static, indexable routes (mirrors src/AppRoutes.tsx).
 const staticEntries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/the-rebbe", changefreq: "monthly", priority: "0.9" },
@@ -191,14 +191,14 @@ function generateSitemap(entries: SitemapEntry[]) {
   ].join("\n");
 }
 
-// Parse `<Route path="…" …>` declarations from src/App.tsx via the
+// Parse `<Route path="…" …>` declarations from src/AppRoutes.tsx via the
 // TypeScript AST so the sitemap stays in sync with the actual router
 // config — and isn't fooled by JSX formatting (multi-line attrs,
 // expression containers, comments, etc.).
 function parseAppRoutes(): string[] {
-  const src = readFileSync(resolve("src/App.tsx"), "utf8");
+  const src = readFileSync(resolve("src/AppRoutes.tsx"), "utf8");
   const sf = ts.createSourceFile(
-    "App.tsx",
+    "AppRoutes.tsx",
     src,
     ts.ScriptTarget.Latest,
     true,
@@ -243,7 +243,7 @@ function parseAppRoutes(): string[] {
                 attr.getStart(sf),
               );
               console.warn(
-                `sitemap: <Route path={…}> with non-literal value at src/App.tsx:${line + 1} — skipped`,
+                `sitemap: <Route path={…}> with non-literal value at src/AppRoutes.tsx:${line + 1} — skipped`,
               );
             }
             break;
@@ -276,7 +276,7 @@ function runSelfChecks(
     if (isDynamic(route)) {
       if (!dynamicPatterns.has(route)) {
         errors.push(
-          `dynamic route "${route}" exists in src/App.tsx but has no registered source in dynamicSources[]`,
+          `dynamic route "${route}" exists in src/AppRoutes.tsx but has no registered source in dynamicSources[]`,
         );
       } else if ((dynamicCounts[route] ?? 0) === 0) {
         errors.push(
@@ -285,7 +285,7 @@ function runSelfChecks(
       }
     } else if (!staticPaths.has(route)) {
       errors.push(
-        `static route "${route}" exists in src/App.tsx but is missing from staticEntries (or add to EXCLUDED_PATHS with a reason)`,
+        `static route "${route}" exists in src/AppRoutes.tsx but is missing from staticEntries (or add to EXCLUDED_PATHS with a reason)`,
       );
     }
   }
@@ -294,7 +294,7 @@ function runSelfChecks(
   for (const path of staticPaths) {
     if (!appRouteSet.has(path)) {
       errors.push(
-        `staticEntries contains "${path}" but no matching <Route> in src/App.tsx (page archived?) — remove it`,
+        `staticEntries contains "${path}" but no matching <Route> in src/AppRoutes.tsx (page archived?) — remove it`,
       );
     }
   }
@@ -303,7 +303,7 @@ function runSelfChecks(
   for (const path of Object.keys(EXCLUDED_PATHS)) {
     if (!appRouteSet.has(path)) {
       errors.push(
-        `EXCLUDED_PATHS contains "${path}" but no matching <Route> in src/App.tsx — remove it`,
+        `EXCLUDED_PATHS contains "${path}" but no matching <Route> in src/AppRoutes.tsx — remove it`,
       );
     }
   }
@@ -312,7 +312,7 @@ function runSelfChecks(
   for (const pattern of dynamicPatterns) {
     if (!appRouteSet.has(pattern)) {
       errors.push(
-        `dynamicSources contains pattern "${pattern}" but no matching <Route> in src/App.tsx — remove it`,
+        `dynamicSources contains pattern "${pattern}" but no matching <Route> in src/AppRoutes.tsx — remove it`,
       );
     }
   }
