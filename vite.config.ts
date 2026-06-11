@@ -19,14 +19,14 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: isSsrBuild
-      ? { "@": srcPath }
-      : {
+      ? ({ "@": srcPath } as Record<string, string>)
+      : ({
           "@": srcPath,
           react: reactPath,
           "react-dom": reactDomPath,
           "react/jsx-runtime": path.join(reactPath, "jsx-runtime.js"),
           "react/jsx-dev-runtime": path.join(reactPath, "jsx-dev-runtime.js"),
-        },
+        } as Record<string, string>),
     dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime", "@tanstack/react-query", "@tanstack/query-core"],
   },
   optimizeDeps: {
