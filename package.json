@@ -7,7 +7,7 @@
     "predev": "bunx tsx scripts/generate-sitemap.ts",
     "dev": "vite",
     "prebuild": "bunx tsx scripts/generate-sitemap.ts && bunx tsx scripts/seo-check.ts",
-    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist/server --emptyOutDir",
+    "build": "vite build",
     "postbuild": "bunx tsx scripts/prerender-seo.ts",
     "seo:check": "bunx tsx scripts/seo-check.ts",
     "build:dev": "vite build --mode development",
