@@ -1,26 +1,46 @@
 /**
- * Post-build SEO pre-rendering.
+ * Post-build SEO pre-rendering + Static Site Generation.
  *
- * Vite ships a single dist/index.html shared by every route in the SPA.
- * That means every URL (e.g. /the-rebbe, /moshiach, /seven-laws/...)
- * sends back the SAME <title>, <meta description>, canonical and og:*
- * tags on the initial HTML response. Googlebot does eventually render
- * JS — and our <Seo /> component then mutates document.head — but the
- * first crawl pass sees ~34 "duplicate" pages, which is why the
- * Search Console "Submitted" count is 34 while inner pages get almost
- * no indexing.
+ * Two jobs:
+ * 1. Rewrite per-route <head> meta (title, description, canonical, og:*, twitter:*).
+ * 2. Render each public route's React tree to HTML using the SSR bundle
+ *    (dist/server/entry-server.js) and inject it into <div id="root">…</div>.
+ *    Crawlers and no-JS visitors then see the real page content instead of an
+ *    empty root. The client still mounts via createRoot, so React cleanly
+ *    replaces the SSR HTML on first paint — no hydration mismatch risk.
  *
- * This script runs in `postbuild`, after `vite build` has written
- * dist/. For every public route we copy dist/index.html to
- * dist/<route>/index.html and rewrite the <title>, <meta description>,
- * <link rel="canonical">, og:title/description/url, and twitter:* tags
- * to be unique per page. The body still ships the empty <div id="root">
- * — React hydrates from there as usual at runtime. The static hosting
- * layer serves the right file based on the URL path.
+ * Per-route SSR failures fall back to the empty-root behavior (current
+ * default) so a single broken page never breaks the build.
  */
+
+// --- jsdom globals MUST be installed BEFORE importing the SSR bundle ---
+// The Supabase client references `localStorage` at module load time, and
+// several components touch `window` / `document`. We give them a real DOM
+// to render against.
+import { JSDOM } from "jsdom";
+const jsdom = new JSDOM("<!doctype html><html><body></body></html>", {
+  url: "https://messiahera.com/",
+  pretendToBeVisual: true,
+});
+const g = globalThis as any;
+g.window = jsdom.window;
+g.document = jsdom.window.document;
+try { g.navigator = jsdom.window.navigator; } catch { /* navigator is a read-only getter on newer Node — fine, jsdom's stays available via window */ }
+g.localStorage = jsdom.window.localStorage;
+g.sessionStorage = jsdom.window.sessionStorage;
+g.HTMLElement = jsdom.window.HTMLElement;
+g.Element = jsdom.window.Element;
+g.Node = jsdom.window.Node;
+g.getComputedStyle = jsdom.window.getComputedStyle.bind(jsdom.window);
+if (!g.matchMedia) g.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false });
+g.requestAnimationFrame = (cb: any) => setTimeout(cb, 0);
+g.cancelAnimationFrame = (id: any) => clearTimeout(id);
+g.IntersectionObserver = class { observe(){} unobserve(){} disconnect(){} };
+g.ResizeObserver = class { observe(){} unobserve(){} disconnect(){} };
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { resolve, dirname } from "path";
+import { pathToFileURL } from "url";
 
 const BASE_URL = "https://messiahera.com";
 const SITE_NAME = "MESSIAHERA";
@@ -328,18 +348,61 @@ async function main() {
     });
   }
 
+  // Try to load the SSR bundle so we can render real HTML into <div id="root">.
+  // If it's missing or fails to load, we fall back to meta-only rewriting.
+  type SSR = { render: (url: string) => { html: string } };
+  let ssr: SSR | null = null;
+  const ssrEntry = resolve(DIST, "server/entry-server.js");
+  if (existsSync(ssrEntry)) {
+    try {
+      ssr = (await import(pathToFileURL(ssrEntry).href)) as SSR;
+      console.log("prerender-seo: SSR bundle loaded — body content will be pre-rendered.");
+    } catch (e) {
+      console.warn("prerender-seo: failed to load SSR bundle; meta-only fallback.", e);
+      ssr = null;
+    }
+  } else {
+    console.warn(`prerender-seo: SSR bundle not found at ${ssrEntry}; meta-only fallback.`);
+  }
+
+  const injectBody = (html: string, body: string): string => {
+    // Replace the empty root div with our rendered HTML. Vite emits exactly:
+    // <div id="root"></div>
+    return html.replace(
+      /<div id="root"><\/div>/,
+      `<div id="root">${body}</div>`,
+    );
+  };
+
   // De-duplicate by path (root may end up listed twice if anything overlaps)
   const seen = new Set<string>();
   let written = 0;
+  let ssrOk = 0;
+  let ssrFail = 0;
   for (const page of pages) {
     if (seen.has(page.path)) continue;
     seen.add(page.path);
-    const html = rewriteHtml(template, page);
+    let html = rewriteHtml(template, page);
+    if (ssr) {
+      try {
+        const { html: body } = ssr.render(page.path);
+        if (body && body.length > 0) {
+          html = injectBody(html, body);
+          ssrOk++;
+        }
+      } catch (e) {
+        ssrFail++;
+        const msg = e instanceof Error ? e.message : String(e);
+        console.warn(`prerender-seo: SSR failed for ${page.path} — ${msg}`);
+      }
+    }
     writeRouteHtml(page.path, html);
     written++;
   }
 
-  console.log(`prerender-seo: wrote ${written} HTML files into dist/`);
+  console.log(
+    `prerender-seo: wrote ${written} HTML files into dist/ (SSR ok: ${ssrOk}, SSR failed: ${ssrFail})`,
+  );
 }
 
 main().catch((err) => {
