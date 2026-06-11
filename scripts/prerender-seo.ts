@@ -348,18 +348,61 @@ async function main() {
     });
   }
 
+  // Try to load the SSR bundle so we can render real HTML into <div id="root">.
+  // If it's missing or fails to load, we fall back to meta-only rewriting.
+  type SSR = { render: (url: string) => { html: string } };
+  let ssr: SSR | null = null;
+  const ssrEntry = resolve(DIST, "server/entry-server.js");
+  if (existsSync(ssrEntry)) {
+    try {
+      ssr = (await import(pathToFileURL(ssrEntry).href)) as SSR;
+      console.log("prerender-seo: SSR bundle loaded — body content will be pre-rendered.");
+    } catch (e) {
+      console.warn("prerender-seo: failed to load SSR bundle; meta-only fallback.", e);
+      ssr = null;
+    }
+  } else {
+    console.warn(`prerender-seo: SSR bundle not found at ${ssrEntry}; meta-only fallback.`);
+  }
+
+  const injectBody = (html: string, body: string): string => {
+    // Replace the empty root div with our rendered HTML. Vite emits exactly:
+    // <div id="root"></div>
+    return html.replace(
+      /<div id="root"><\/div>/,
+      `<div id="root">${body}</div>`,
+    );
+  };
+
   // De-duplicate by path (root may end up listed twice if anything overlaps)
   const seen = new Set<string>();
   let written = 0;
+  let ssrOk = 0;
+  let ssrFail = 0;
   for (const page of pages) {
     if (seen.has(page.path)) continue;
     seen.add(page.path);
-    const html = rewriteHtml(template, page);
+    let html = rewriteHtml(template, page);
+    if (ssr) {
+      try {
+        const { html: body } = ssr.render(page.path);
+        if (body && body.length > 0) {
+          html = injectBody(html, body);
+          ssrOk++;
+        }
+      } catch (e) {
+        ssrFail++;
+        const msg = e instanceof Error ? e.message : String(e);
+        console.warn(`prerender-seo: SSR failed for ${page.path} — ${msg}`);
+      }
+    }
     writeRouteHtml(page.path, html);
     written++;
   }
 
-  console.log(`prerender-seo: wrote ${written} HTML files into dist/`);
+  console.log(
+    `prerender-seo: wrote ${written} HTML files into dist/ (SSR ok: ${ssrOk}, SSR failed: ${ssrFail})`,
+  );
 }
 
 main().catch((err) => {
