@@ -105,13 +105,38 @@ const Index = () => {
         title={t("seoTitle")}
         description={t("seoDesc")}
         canonicalPath="/"
-        image={heroImg}
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "MESSIAHERA",
-          inLanguage: "en-US",
-        }}
+        image="/og-image.jpg"
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": "https://messiahera.com/#organization",
+            name: "MESSIAHERA",
+            url: "https://messiahera.com/",
+            logo: "https://messiahera.com/favicon-512.png",
+            sameAs: [] as string[],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": "https://messiahera.com/#website",
+            url: "https://messiahera.com/",
+            name: "MESSIAHERA",
+            publisher: { "@id": "https://messiahera.com/#organization" },
+            inLanguage: ["en", "fr", "he"],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "The Seven Noahide Laws",
+            itemListElement: noahideLawSlugs.map((slug, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              url: `https://messiahera.com/seven-laws/${slug}`,
+              name: noahideLaws[i]?.title ?? slug,
+            })),
+          },
+        ]}
       />
       {/* Hero — image only, no text overlay */}
       <section className="relative isolate overflow-hidden">
@@ -168,7 +193,7 @@ const Index = () => {
         <a
           href="#welcome"
           aria-label={t("heroScrollHint")}
-          className="group mt-6 inline-flex animate-fade-in flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em] text-foreground/60 transition-colors hover:text-accent md:text-xs"
+          className="group mt-6 inline-flex animate-fade-in flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em] text-foreground/80 transition-colors hover:text-accent md:text-xs"
           style={{ animationDelay: "1.1s", animationFillMode: "both" }}
         >
           <span>{t("heroScrollHint")}</span>

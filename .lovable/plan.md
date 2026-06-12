@@ -1,86 +1,39 @@
-# Make the site readable without JavaScript
-
 ## Goal
+Tighten on-page SEO for the homepage (`/`) and resolve the two open findings from the last SEO scan (slow LCP, low contrast). Keep the visual design intact.
 
-Today every URL ships the same empty `<div id="root">` and only React fills it. Google, LinkedIn/Facebook scrapers, screen readers on slow connections, and "view source" all see a blank page until JS runs. We will pre-render the real HTML body of every public route at build time, so the page is fully readable with zero JavaScript. React still hydrates on top for interactivity (no behavior changes for real users).
+## Changes
 
-## What gets pre-rendered (all public routes)
+### 1. Homepage `<Seo>` upgrade (`src/pages/Index.tsx`)
+- Expand the JSON-LD on `/` from a bare `WebSite` to a richer graph: `Organization` + `WebSite` (with `SearchAction` placeholder removed if no search) + `ItemList` of the Seven Noahide Laws so Google can surface them as sitelinks.
+- Use a dedicated, brand-tuned OG image (`/og-image.jpg`) instead of the hero WebP — `og:image` should be 1200×630 JPG/PNG; WebP is not supported by all social crawlers (LinkedIn, X).
+- Pass `type="website"` explicitly (already default) and add `inLanguage` per active locale via `i18n.language`.
 
-Static pages:
-`/`, `/the-rebbe`, `/moshiach`, `/770`, `/igrot-kodesh`, `/seven-laws`, `/seven-laws/expanded`, `/articles`, `/about`, `/contact`, `/community/join`, `/join`
+### 2. Homepage copy/meta strings (`src/i18n/locales/{en,fr,he}/home.json`)
+- Rewrite `seoTitle` to lead with the strongest keyword phrase while keeping ≤45 chars (so full title with " | MESSIAHERA" stays ≤60). Current EN is borderline.
+- Tighten `seoDesc` to ~150 chars, keyword-front-loaded ("Moshiach", "Rebbe", "Seven Noahide Laws", "Redemption"), with a clear value proposition + soft CTA.
+- Apply the same upgrade in FR and HE (no machine-translation feel; mirror style of existing strings).
 
-Dynamic pages:
-- `/seven-laws/:slug` — the 7 Noahide lessons
-- `/articles/:slug` — every static article + every published CMS article (fetched from the backend at build time, same as today's SEO script does)
+### 3. Semantic structure on `/`
+- Confirm a single `<h1>` (already present). Add `aria-label` to the hero `<section>` and convert the "Tidings of Redemption" / "Blueprint" / "Noahide" / "Start Here" / "Igrot" / "Support" eyebrow+title blocks so each section uses `<h2>` (audit and fix any that render as `<p>` or `<div>` styled as a heading).
+- Add descriptive `alt` to any decorative-but-meaningful image still missing one.
 
-Admin routes, `/auth`, `/reset-password`, `/unsubscribe`, `/contact/thank-you`, campaign landings — **not** pre-rendered (auth-gated or transient; current behavior preserved).
+### 4. `index.html` sitewide head
+- Bring the static `<title>` and `<meta name="description">` in line with the new EN homepage strings (these are what no-JS crawlers see first).
+- Add `<link rel="canonical" href="https://messiahera.com/" />` as the sitewide fallback (Seo.tsx still overrides per route, which is fine for JS crawlers).
+- Set `<html lang>` dynamically via `HtmlLangSync` (already exists) — no change needed, just verify.
 
-## Approach
+### 5. Fix open SEO findings
+- **Performance — slow LCP**: Hero `<img>` already has `fetchPriority="high"`, width/height, and is preloaded. Add `font-display: swap` to the Google Fonts request in `index.html` (`&display=swap` already present — verify and keep). The remaining win is removing the 60vh→78vh layout jump: set an explicit `aspectRatio` style on the hero wrapper so the browser reserves space immediately.
+- **Accessibility — contrast**: Audit `text-foreground/80`, `text-muted-foreground/50`, and any `text-white/60` usage on light/cream backgrounds in homepage sections. Replace with `text-foreground` or `text-muted-foreground` (design tokens) to clear 4.5:1.
 
-Extend the existing `scripts/prerender-seo.ts` so instead of only rewriting `<head>` meta, it also renders the React tree to HTML and injects it into `<div id="root">`.
-
-```text
-vite build              → dist/index.html + JS bundles  (unchanged)
-    ↓
-prerender-seo.ts (extended):
-  for each route:
-    1. renderToString(<App location={route}/>)        ← NEW
-    2. inject HTML into <div id="root">…</div>        ← NEW
-    3. rewrite <title>/<meta>/<link rel=canonical>    ← already done
-    4. write dist/<route>/index.html
-```
-
-Hosting already serves `dist/<route>/index.html` for matching URLs (that's how the current SEO prerender works), so no infra change.
-
-## Technical details
-
-1. **New entry `src/entry-server.tsx`** exporting `render(url, lang)` that:
-   - Wraps `<App/>` in `StaticRouter` (from `react-router-dom/server`) with the route's `url`
-   - Wraps in `I18nextProvider` with the right language pre-loaded synchronously (HE for `/he/*`-style — currently the app is single-locale at URL level, so we render the default `en` and let the client switch; lang attr stays correct)
-   - Wraps in `HelmetProvider` so per-page `<Seo>` tags collect into the head
-   - Returns `{ html, helmet }`
-
-2. **Extend `scripts/prerender-seo.ts`**:
-   - After `vite build`, also build a small SSR bundle of `entry-server.tsx` (separate `vite build --ssr`) into `dist/server/entry-server.js`
-   - Import it dynamically, call `render(path)` for each route
-   - Replace `<div id="root"></div>` with `<div id="root">{html}</div>` in the per-route HTML
-   - Use Helmet output to drive the `<title>`/meta rewrite (replaces the hand-rolled `pages` array, so we don't have to keep the metadata mirrored in two places anymore)
-
-3. **Data fetching during prerender**:
-   - Static pages and Noahide lessons: pure render, no fetch needed
-   - Article list + article detail: pre-fetch published articles from the backend (same REST call already used by `fetchCmsArticles`) and seed a tiny in-memory cache that the article components read on the server. On the client, the existing hooks re-fetch and hydrate as usual.
-   - Anything that strictly needs the live user (`useAuth`, like counts, view counters, signature pad) renders its empty/loading state on the server, exactly like a first paint today. No regression — those areas are interactive anyway.
-
-4. **Hydration**: switch `createRoot(...).render(<App/>)` in `src/main.tsx` to `hydrateRoot(container, <App/>)` so React reuses the server HTML instead of throwing it away.
-
-5. **Update `package.json` scripts**:
-   - `build` → `vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && tsx scripts/prerender-seo.ts`
-   - Keeps the existing `postbuild` chain (sitemap, seo-check) intact.
-
-6. **Guardrails for server-only code**:
-   - Add `if (typeof window !== "undefined")` guards in two spots that touch `window` at module scope: `src/main.tsx` reveal observer (already guarded) and any analytics init (will audit while implementing). Anything still SSR-unsafe gets wrapped in a `<ClientOnly>` boundary.
-
-## What stays the same
-
-- React Router, i18n, Tailwind, shadcn, every component file
-- Cloud backend, auth flows, admin pages
-- Behavior in the browser — once JS loads, the app is identical
-- The existing per-route `<title>`/canonical/og rewriting
-
-## What changes for users without JS
-
-Open the page → they see the full article, lesson, navigation, footer text, links — all real HTML. Forms (newsletter, contact, signature, like buttons) still need JS to submit; we will keep their visible labels and inputs in the SSR output and add a small `<noscript>` line on interactive widgets that says "Enable JavaScript to submit this form" where relevant.
-
-## Verification
-
-After the change I'll:
-1. Build locally and `curl https://.../the-rebbe` — confirm the body contains the article text, not an empty root.
-2. Repeat for `/`, `/articles/<slug>`, `/seven-laws/belief-in-god`.
-3. Load the preview in the browser, confirm visual + interactivity unchanged (hydration warning-free in console).
-4. Re-run the SEO scanner so the "JS-rendered content" findings clear.
+### 6. Mark findings fixed
+After the edits land, call `seo_chat--update_findings` for both `lighthouse:lighthouse_performance` and `lighthouse:lighthouse_accessibility` with a short explanation, then prompt the user to republish (the findings reflect the published build).
 
 ## Out of scope
+- Other pages (`/articles`, `/seven-laws/*`, etc.) — separate pass if you want.
+- New OG image generation (will reuse existing `/og-image.jpg`; say the word if you want a fresh one rendered).
+- Sitemap / robots changes — already in good shape.
 
-- Migrating to Next.js / Remix / TanStack Start (would rebuild the project; rejected per your earlier preference for the current stack).
-- Runtime SSR server (no Node origin server — we stay fully static).
-- Translating server-rendered HTML per visitor language (the client-side language toggle keeps working; HE/FR users get the EN HTML first and the toggle swaps instantly on hydration — same UX as today's first paint).
+## Verification
+- Re-read updated files.
+- Run `seo_chat--trigger_scan` (with your approval) after publish to confirm both findings clear.
