@@ -193,7 +193,7 @@ const Index = () => {
         <a
           href="#welcome"
           aria-label={t("heroScrollHint")}
-          className="group mt-6 inline-flex animate-fade-in flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em] text-foreground/60 transition-colors hover:text-accent md:text-xs"
+          className="group mt-6 inline-flex animate-fade-in flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em] text-foreground/80 transition-colors hover:text-accent md:text-xs"
           style={{ animationDelay: "1.1s", animationFillMode: "both" }}
         >
           <span>{t("heroScrollHint")}</span>
