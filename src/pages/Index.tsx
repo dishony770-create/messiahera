@@ -293,7 +293,7 @@ const Index = () => {
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
                     <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                      {tc("readMore")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
+                      {t("viewLawDetails")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
                   </Card>
                 </button>
@@ -307,7 +307,7 @@ const Index = () => {
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
                     <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                      {tc("readMore")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
+                      {t("viewLawDetails")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
                   </Card>
                 </button>
@@ -334,7 +334,7 @@ const Index = () => {
                   onClick={() => setOpenLaw(null)}
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-accent hover:text-accent/80"
                 >
-                  {tc("readFull")}
+                  {t("readFullLaw")}
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </Link>
               </div>
@@ -373,7 +373,7 @@ const Index = () => {
                       <h3 className="mt-6 font-serif text-2xl text-primary">{s.title}</h3>
                       <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{s.desc}</p>
                       <span className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                        {tc("readMore")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                        {t("startLesson")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                       </span>
                     </Card>
                   </Link>
@@ -433,7 +433,7 @@ const Index = () => {
                 <h3 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">{a.title}</h3>
                 <p className="mt-2 font-sans text-sm text-muted-foreground">{a.excerpt}</p>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary group-hover:text-accent">
-                  {tc("read")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                  {t("readArticle")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </span>
               </article>
             </Link>
@@ -469,7 +469,7 @@ const Index = () => {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-              <Link to="/igrot-kodesh">{tc("learnMore")}</Link>
+              <Link to="/igrot-kodesh">{t("exploreLetters")}</Link>
             </Button>
             <Button asChild size="lg" className="btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground">
               <a href="https://www.igrot.com/english/" target="_blank" rel="noopener noreferrer">
