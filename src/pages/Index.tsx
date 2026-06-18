@@ -433,7 +433,7 @@ const Index = () => {
                 <h3 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">{a.title}</h3>
                 <p className="mt-2 font-sans text-sm text-muted-foreground">{a.excerpt}</p>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary group-hover:text-accent">
-                  {tc("read")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                  {t("readArticle", { title: a.title })} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </span>
               </article>
             </Link>
