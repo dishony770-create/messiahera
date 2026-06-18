@@ -469,7 +469,7 @@ const Index = () => {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-              <Link to="/igrot-kodesh">{tc("learnMore")}</Link>
+              <Link to="/igrot-kodesh">{t("exploreLetters")}</Link>
             </Button>
             <Button asChild size="lg" className="btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground">
               <a href="https://www.igrot.com/english/" target="_blank" rel="noopener noreferrer">
