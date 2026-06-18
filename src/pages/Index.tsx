@@ -293,7 +293,7 @@ const Index = () => {
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
                     <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                      {tc("readMore")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
+                      {t("viewLawDetails")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
                   </Card>
                 </button>
