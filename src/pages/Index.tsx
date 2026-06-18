@@ -334,7 +334,7 @@ const Index = () => {
                   onClick={() => setOpenLaw(null)}
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-accent hover:text-accent/80"
                 >
-                  {tc("readFull")}
+                  {t("readFullLaw")}
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </Link>
               </div>
