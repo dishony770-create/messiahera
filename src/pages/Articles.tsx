@@ -80,7 +80,7 @@ const Articles = () => {
               <Link key={p.to} to={p.to} className="group block">
                 <Card className="flex h-full items-start gap-3 rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
                   <div className="flex-1">
-                    <h3 className="font-serif text-xl text-primary">{p.title}</h3>
+                    <h2 className="font-serif text-xl text-primary">{p.title}</h2>
                     <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                   </div>
                   <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
