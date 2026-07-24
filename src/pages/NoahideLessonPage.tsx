@@ -78,11 +78,11 @@ const NoahideLessonPage = () => {
                   {t("noahideLesson.courseHome")}
                 </Link>
                 <div className="mt-4">
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-foreground/60">
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
                     {t("noahideLesson.progress")}
                   </p>
                   <Progress value={progress.percent} className="mt-2 h-1.5" />
-                  <p className="mt-1 text-xs text-foreground/60">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {t("noahideLesson.ofComplete", { done: progress.doneCount, total: progress.total })}
                   </p>
                 </div>
@@ -98,7 +98,7 @@ const NoahideLessonPage = () => {
                             "flex items-center gap-3 rounded-sm px-2 py-2 text-sm transition",
                             isCurrent
                               ? "bg-accent/10 text-foreground"
-                              : "text-foreground/70 hover:bg-accent/5 hover:text-foreground",
+                              : "text-muted-foreground hover:bg-accent/5 hover:text-foreground",
                           )}
                         >
                           <span
@@ -108,7 +108,7 @@ const NoahideLessonPage = () => {
                                 ? "border-accent bg-accent text-accent-foreground"
                                 : isCurrent
                                   ? "border-accent text-accent"
-                                  : "border-foreground/20 text-foreground/60",
+                                  : "border-foreground/20 text-muted-foreground",
                             )}
                           >
                             {isDoneL ? <Check className="h-3.5 w-3.5" /> : l.num}
@@ -130,7 +130,7 @@ const NoahideLessonPage = () => {
               <h1 className="mt-3 font-serif text-4xl leading-tight text-primary md:text-5xl">
                 {law.title}
               </h1>
-              <p className="mt-2 font-serif text-lg italic text-foreground/70 md:text-xl">
+              <p className="mt-2 font-serif text-lg italic text-muted-foreground md:text-xl">
                 {law.subtitle}
               </p>
               <div className="gold-divider my-6 w-24" />
@@ -160,7 +160,7 @@ const NoahideLessonPage = () => {
                       </span>
                       <div>
                         <p className="font-serif text-lg text-primary">{t("noahideLesson.lessonComplete")}</p>
-                        <p className="text-sm text-foreground/60">
+                        <p className="text-sm text-muted-foreground">
                           {next ? t("noahideLesson.continueNext") : t("noahideLesson.reachedEnd")}
                         </p>
                       </div>
@@ -181,7 +181,7 @@ const NoahideLessonPage = () => {
                   <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
                     <div>
                       <p className="font-serif text-lg text-primary">{t("noahideLesson.finishedStudying")}</p>
-                      <p className="text-sm text-foreground/60">
+                      <p className="text-sm text-muted-foreground">
                         {next ? t("noahideLesson.markToUnlock") : t("noahideLesson.markToFinish")}
                       </p>
                     </div>

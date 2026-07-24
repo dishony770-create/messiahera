@@ -47,7 +47,7 @@ const TheRebbe = () => {
           </div>
 
           <article>
-            <p className="text-center font-serif text-sm text-foreground/60">ב"ה</p>
+            <p className="text-center font-serif text-sm text-muted-foreground">ב"ה</p>
 
             {sections.map((s, i) => (
               <div
