@@ -161,7 +161,7 @@ const Index = () => {
           {t("heroH1Line1")}<br />{t("heroH1Line2")}
         </h1>
         <p
-          className="mx-auto mt-6 max-w-2xl animate-fade-in font-serif text-lg leading-relaxed text-foreground/80 md:mt-8 md:text-xl lg:text-2xl"
+          className="mx-auto mt-6 max-w-2xl animate-fade-in font-serif text-lg leading-relaxed text-foreground md:mt-8 md:text-xl lg:text-2xl"
           style={{ animationDelay: "0.4s", animationFillMode: "both" }}
         >
           {t("heroSubtitle")}
@@ -193,7 +193,7 @@ const Index = () => {
         <a
           href="#welcome"
           aria-label={t("heroScrollHint")}
-          className="group mt-6 inline-flex animate-fade-in flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em] text-foreground/80 transition-colors hover:text-accent md:text-xs"
+          className="group mt-6 inline-flex animate-fade-in flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em] text-foreground transition-colors hover:text-accent md:text-xs"
           style={{ animationDelay: "1.1s", animationFillMode: "both" }}
         >
           <span>{t("heroScrollHint")}</span>
@@ -267,7 +267,7 @@ const Index = () => {
             {t("blueprintH2Line1")}<br />{t("blueprintH2Line2")}
           </h2>
           <div className="gold-divider mx-auto my-6 w-24" />
-          <p className="font-serif text-lg leading-relaxed text-foreground/80 md:text-xl">
+          <p className="font-serif text-lg leading-relaxed text-foreground md:text-xl">
             {t("blueprintBody")}
           </p>
         </div>
@@ -291,7 +291,7 @@ const Index = () => {
 
                     <span className="font-serif text-6xl font-bold text-accent">{i + 1}</span>
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
-                    <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{l.short}</p>
+                    <p className="mt-3 font-sans text-base leading-relaxed text-muted-foreground">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
                       {t("viewLawDetails")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
@@ -305,7 +305,7 @@ const Index = () => {
                   <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
                     <span className="font-serif text-6xl font-bold text-accent">{i + 5}</span>
                     <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
-                    <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{l.short}</p>
+                    <p className="mt-3 font-sans text-base leading-relaxed text-muted-foreground">{l.short}</p>
                     <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
                       {t("viewLawDetails")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
@@ -324,7 +324,7 @@ const Index = () => {
               <DialogHeader>
                 <p className="font-serif text-4xl text-accent">{(openLaw ?? 0) + 1}</p>
                 <DialogTitle className="font-serif text-3xl text-primary">{active.title}</DialogTitle>
-                <DialogDescription className="pt-4 font-serif text-base leading-relaxed text-foreground/80">
+                <DialogDescription className="pt-4 font-serif text-base leading-relaxed text-foreground">
                   {active.full}
                 </DialogDescription>
               </DialogHeader>
