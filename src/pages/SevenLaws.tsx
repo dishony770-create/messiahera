@@ -110,9 +110,9 @@ const SevenLaws = () => {
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-accent">{t("sevenLaws.yourProgress")}</p>
               <p className="mt-2 font-serif text-3xl text-primary">
-                {progress.doneCount} <span className="text-foreground/50">/ {progress.total}</span>
+                {progress.doneCount} <span className="text-muted-foreground">/ {progress.total}</span>
               </p>
-              <p className="mt-1 text-sm text-foreground/60">{remainingText}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{remainingText}</p>
             </div>
             <div className="flex items-center gap-3">
               {progress.doneCount > 0 && (
@@ -152,7 +152,7 @@ const SevenLaws = () => {
                     </span>
                     <div className="flex-1">
                       <p className="font-serif text-lg text-primary">{l.title}</p>
-                      <p className="text-sm italic text-foreground/60">{l.subtitle}</p>
+                      <p className="text-sm italic text-muted-foreground">{l.subtitle}</p>
                     </div>
                     <ArrowRight className="h-4 w-4 text-accent opacity-0 transition group-hover:opacity-100" />
                   </Link>

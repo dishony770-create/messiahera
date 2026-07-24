@@ -99,7 +99,7 @@ const Articles = () => {
                 "rounded-sm border px-4 py-2 font-sans text-xs uppercase tracking-widest transition-all",
                 active === c
                   ? "btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground"
-                  : "border-border bg-transparent text-foreground/70 hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
+                  : "border-border bg-transparent text-muted-foreground hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
               )}
             >
               {c}
@@ -118,7 +118,7 @@ const Articles = () => {
                   "rounded-full border px-3 py-1 font-sans text-[11px] uppercase tracking-widest transition-all",
                   activeType === typ
                     ? "border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich)/0.15)] text-[hsl(var(--gold-deep))]"
-                    : "border-border bg-transparent text-foreground/60 hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
+                    : "border-border bg-transparent text-muted-foreground hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
                 )}
               >
                 {label}
