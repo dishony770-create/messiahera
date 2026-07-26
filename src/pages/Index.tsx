@@ -14,9 +14,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 const heroImg = "/hero-rebbe.webp";
 
 import { useReveal } from "@/hooks/use-reveal";
-import { YouTubeEmbed, getYouTubeId } from "@/components/YouTubeEmbed";
-import { VideoCarousel, type CarouselVideo } from "@/components/VideoCarousel";
 import { useSiteSetting } from "@/hooks/use-site-setting";
+
 
 const revealCls = (on: boolean) =>
   `transition-all duration-1000 ease-out ${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`;
@@ -62,10 +61,7 @@ const Index = () => {
   const active = openLaw !== null ? noahideLaws[openLaw] : null;
   const { all: allArticles } = useAllArticles();
   const isMobile = useIsMobile();
-  const { value: geulahVideo } = useSiteSetting<{ youtube_url: string; eyebrow: string; title: string }>("home_geulah_video");
-  const hasGeulahVideo = !!geulahVideo?.youtube_url && !!getYouTubeId(geulahVideo.youtube_url);
-  const { value: videosCarousel } = useSiteSetting<{ items: CarouselVideo[]; eyebrow?: string; title?: string }>("home_videos_carousel");
-  const carouselItems = (videosCarousel?.items || []).filter((v) => v?.youtube_url && getYouTubeId(v.youtube_url));
+
   // Each load adds the same number that's initially shown — sized to the device.
   const step = isMobile ? 4 : 6;
   const [loadCount, setLoadCount] = useState(0);
@@ -230,32 +226,8 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Era of Redemption Prophecies — main video + additional videos in one carousel */}
-      {(() => {
-        const mergedVideos: CarouselVideo[] = [
-          ...(hasGeulahVideo
-            ? [{ title: geulahVideo?.title || t("geulahDefaultTitle"), youtube_url: geulahVideo!.youtube_url }]
-            : []),
-          ...carouselItems,
-        ];
-        if (mergedVideos.length === 0) return null;
-        return (
-          <section className="bg-gradient-parchment py-16 md:py-24 animate-fade-in">
-            <div className="container">
-              <div className="mx-auto max-w-5xl text-center">
-                <p className="text-xs uppercase tracking-[0.4em] text-accent">{geulahVideo?.eyebrow || t("geulahDefaultEyebrow")}</p>
-                <h2 className="mt-3 font-serif text-3xl md:text-4xl">
-                  {geulahVideo?.title || t("geulahDefaultTitle")}
-                </h2>
-                <div className="gold-divider mx-auto mt-6 w-24" />
-              </div>
-              <div className="mt-10">
-                <VideoCarousel items={mergedVideos} />
-              </div>
-            </div>
-          </section>
-        );
-      })()}
+
+
 
 
 
