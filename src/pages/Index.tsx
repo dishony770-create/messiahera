@@ -230,32 +230,8 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Era of Redemption Prophecies — main video + additional videos in one carousel */}
-      {(() => {
-        const mergedVideos: CarouselVideo[] = [
-          ...(hasGeulahVideo
-            ? [{ title: geulahVideo?.title || t("geulahDefaultTitle"), youtube_url: geulahVideo!.youtube_url }]
-            : []),
-          ...carouselItems,
-        ];
-        if (mergedVideos.length === 0) return null;
-        return (
-          <section className="bg-gradient-parchment py-16 md:py-24 animate-fade-in">
-            <div className="container">
-              <div className="mx-auto max-w-5xl text-center">
-                <p className="text-xs uppercase tracking-[0.4em] text-accent">{geulahVideo?.eyebrow || t("geulahDefaultEyebrow")}</p>
-                <h2 className="mt-3 font-serif text-3xl md:text-4xl">
-                  {geulahVideo?.title || t("geulahDefaultTitle")}
-                </h2>
-                <div className="gold-divider mx-auto mt-6 w-24" />
-              </div>
-              <div className="mt-10">
-                <VideoCarousel items={mergedVideos} />
-              </div>
-            </div>
-          </section>
-        );
-      })()}
+
+
 
 
 
