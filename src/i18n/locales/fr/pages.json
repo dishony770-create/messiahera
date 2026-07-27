@@ -285,10 +285,16 @@
     "signature": "Signature numérique *",
     "submitting": "Envoi…",
     "submit": "Je rejoins la communauté",
-    "afterRegistration": "Après l'inscription, vous serez redirigé vers la page des dons. Votre certificat de membre vous sera envoyé par e-mail.",
+    "afterRegistration": "Après l'inscription, vous serez redirigé vers la page d'accueil. Votre certificat de membre vous sera envoyé par e-mail.",
     "errors": {
       "sigEmpty": "Veuillez signer dans la zone de signature",
+      "sigTooShort": "Veuillez dessiner une signature plus complète",
+      "sigTooLarge": "L'image de signature est trop grande — veuillez réessayer",
+      "invalidEmail": "Veuillez entrer une adresse e-mail valide",
+      "invalidName": "Veuillez vérifier les champs de nom",
+      "emailAlreadyRegistered": "Cet e-mail est déjà enregistré — nous avons renvoyé votre certificat dans votre boîte de réception.",
       "registrationFailed": "L'inscription a échoué",
+      "serverError": "Erreur serveur, veuillez réessayer dans un instant",
       "unexpected": "Une erreur inattendue est survenue"
     },
     "success": "Bienvenue dans la communauté ! Votre certificat a été envoyé à votre e-mail."
