@@ -14,6 +14,17 @@ interface Body {
 
 const isEmail = (s: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s)
 
+function j(body: unknown, status: number) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  })
+}
+
+function err(code: string, message: string, status: number) {
+  return j({ error: message, code }, status)
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
@@ -23,14 +34,36 @@ Deno.serve(async (req) => {
     const fatherName = (body.fatherName ?? '').trim()
     const email = (body.email ?? '').trim().toLowerCase()
     const sig = body.signatureDataUrl ?? ''
+    const emailTag = email ? email.slice(0, 2) + '***' : '(none)'
 
     if (!body.acceptDeclaration) {
-      return new Response(JSON.stringify({ error: 'You must accept the declaration' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+      console.info('reject: declaration not accepted', emailTag)
+      return err('declaration_required', 'You must accept the declaration', 400)
     }
-    if (fullName.length < 2 || fullName.length > 150) return j({ error: 'Invalid full name' }, 400)
-    if (fatherName.length < 2 || fatherName.length > 150) return j({ error: "Invalid father's name" }, 400)
-    if (!isEmail(email) || email.length > 255) return j({ error: 'Invalid email' }, 400)
-    if (!sig.startsWith('data:image/') || sig.length < 100 || sig.length > 500000) return j({ error: 'Invalid signature' }, 400)
+    if (fullName.length < 2 || fullName.length > 150) {
+      console.info('reject: invalid full name len', fullName.length)
+      return err('invalid_name', 'Invalid full name', 400)
+    }
+    if (fatherName.length < 2 || fatherName.length > 150) {
+      console.info('reject: invalid father name len', fatherName.length)
+      return err('invalid_name', "Invalid father's name", 400)
+    }
+    if (!isEmail(email) || email.length > 255) {
+      console.info('reject: invalid email', emailTag)
+      return err('invalid_email', 'Invalid email', 400)
+    }
+    if (!sig.startsWith('data:image/')) {
+      console.info('reject: signature missing/invalid prefix', emailTag)
+      return err('signature_missing', 'Invalid signature', 400)
+    }
+    if (sig.length < 100) {
+      console.info('reject: signature too short', sig.length)
+      return err('signature_missing', 'Signature too short', 400)
+    }
+    if (sig.length > 800000) {
+      console.info('reject: signature too large', sig.length)
+      return err('signature_too_large', 'Signature image too large', 400)
+    }
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
@@ -38,12 +71,18 @@ Deno.serve(async (req) => {
     )
 
     // Suppression check
-    const { data: suppressed } = await supabase.from('suppressed_emails').select('email').eq('email', email).maybeSingle()
-    // (we still allow joining even if suppressed, but skip email send)
+    const { data: suppressed } = await supabase
+      .from('suppressed_emails')
+      .select('email')
+      .eq('email', email)
+      .maybeSingle()
 
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? null
     const ua = req.headers.get('user-agent') ?? null
 
+    const baseUrl = Deno.env.get('SUPABASE_URL')!
+
+    // Try insert. On unique-violation, treat as "already registered" and re-send certificate.
     const { data: inserted, error } = await supabase
       .from('community_members')
       .insert({
@@ -61,15 +100,57 @@ Deno.serve(async (req) => {
       .single()
 
     if (error) {
-      const isDup = error.code === '23505'
-      return j({ error: isDup ? 'This email is already registered' : 'Failed to register' }, isDup ? 409 : 500)
+      if ((error as any).code === '23505') {
+        console.info('duplicate email — resending certificate', emailTag)
+        const { data: existing } = await supabase
+          .from('community_members')
+          .select('id, certificate_number, download_token, full_name')
+          .eq('email', email)
+          .maybeSingle()
+
+        if (!existing) {
+          console.error('duplicate but lookup failed', emailTag)
+          return err('server_error', 'Registration failed', 500)
+        }
+
+        const certificateUrl = `${baseUrl}/functions/v1/generate-community-certificate?id=${existing.id}&token=${existing.download_token}`
+
+        if (!suppressed) {
+          try {
+            await supabase.functions.invoke('send-transactional-email', {
+              body: {
+                templateName: 'community-membership-certificate',
+                recipientEmail: email,
+                idempotencyKey: `community-cert-resend-${existing.id}-${Date.now()}`,
+                templateData: {
+                  fullName: existing.full_name,
+                  certificateNumber: existing.certificate_number,
+                  certificateUrl,
+                },
+              },
+            })
+          } catch (e) {
+            console.error('resend email failed', e)
+          }
+        }
+
+        return j({
+          success: true,
+          resent: true,
+          code: 'email_already_registered',
+          error: 'This email is already registered. We resent your certificate.',
+          certificateNumber: existing.certificate_number,
+          certificateUrl,
+        }, 200)
+      }
+
+      console.error('insert error', (error as any).code, error.message)
+      return err('server_error', 'Failed to register', 500)
     }
 
-    const baseUrl = Deno.env.get('SUPABASE_URL')!
     const certificateUrl = `${baseUrl}/functions/v1/generate-community-certificate?id=${inserted.id}&token=${inserted.download_token}`
 
     if (!suppressed) {
-      // Trigger transactional email (fire and forget)
       try {
         await supabase.functions.invoke('send-transactional-email', {
           body: {
@@ -114,6 +195,7 @@ Deno.serve(async (req) => {
 
     const { data: countData } = await supabase.rpc('get_community_members_count')
 
+    console.info('registration success', emailTag, inserted.certificate_number)
     return j({
       success: true,
       certificateNumber: inserted.certificate_number,
@@ -121,11 +203,7 @@ Deno.serve(async (req) => {
       totalCount: countData ?? null,
     }, 200)
   } catch (e) {
-    console.error(e)
-    return j({ error: 'Server error' }, 500)
+    console.error('server error', e)
+    return err('server_error', 'Server error', 500)
   }
 })
-
-function j(body: unknown, status: number) {
-  return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
-}
