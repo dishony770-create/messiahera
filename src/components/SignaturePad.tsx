@@ -7,6 +7,9 @@ import { Eraser } from "lucide-react";
 export type SignaturePadHandle = {
   isEmpty: () => boolean;
   toDataURL: () => string;
+  /** Downscaled PNG (max 600x220, DPR=1) — stays well under 200KB. */
+  toCompressedDataURL: (maxWidth?: number, maxHeight?: number) => string;
+  pointCount: () => number;
   clear: () => void;
 };
 
@@ -21,6 +24,28 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: () => vo
     useImperativeHandle(ref, () => ({
       isEmpty: () => sigRef.current?.isEmpty() ?? true,
       toDataURL: () => sigRef.current?.getCanvas().toDataURL("image/png") ?? "",
+      toCompressedDataURL: (maxWidth = 600, maxHeight = 220) => {
+        const sig = sigRef.current;
+        if (!sig || sig.isEmpty()) return "";
+        const src = sig.getCanvas();
+        // src.width/height are DPR-scaled; CSS box is the display size.
+        const cssW = src.clientWidth || maxWidth;
+        const cssH = src.clientHeight || maxHeight;
+        const scale = Math.min(1, maxWidth / cssW, maxHeight / cssH);
+        const outW = Math.max(1, Math.round(cssW * scale));
+        const outH = Math.max(1, Math.round(cssH * scale));
+        const out = document.createElement("canvas");
+        out.width = outW;
+        out.height = outH;
+        const ctx = out.getContext("2d");
+        if (!ctx) return sig.getCanvas().toDataURL("image/png");
+        ctx.drawImage(src, 0, 0, outW, outH);
+        return out.toDataURL("image/png");
+      },
+      pointCount: () => {
+        const data = sigRef.current?.toData() ?? [];
+        return data.reduce((sum: number, stroke: any) => sum + (stroke?.points?.length ?? 0), 0);
+      },
       clear: () => sigRef.current?.clear(),
     }));
 
