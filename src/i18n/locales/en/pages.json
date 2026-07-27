@@ -285,10 +285,16 @@
     "signature": "Digital signature *",
     "submitting": "Submitting…",
     "submit": "I am joining the community",
-    "afterRegistration": "After registration you'll be redirected to the donations page. Your membership certificate will be emailed to you.",
+    "afterRegistration": "After registration you'll be returned to the home page. Your membership certificate will be emailed to you.",
     "errors": {
       "sigEmpty": "Please sign inside the signature box",
+      "sigTooShort": "Please draw a fuller signature",
+      "sigTooLarge": "Signature image is too large — please try again",
+      "invalidEmail": "Please enter a valid email address",
+      "invalidName": "Please check your name fields",
+      "emailAlreadyRegistered": "This email is already registered — we resent your certificate to your inbox.",
       "registrationFailed": "Registration failed",
+      "serverError": "Server error, please try again in a moment",
       "unexpected": "An unexpected error occurred"
     },
     "success": "Welcome to the community! Your certificate has been sent to your email."
