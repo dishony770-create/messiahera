@@ -49,9 +49,44 @@ const CommunityJoin = () => {
     },
   });
 
+  const errorMessageFor = (code?: string, fallback?: string) => {
+    switch (code) {
+      case "signature_missing":
+      case "signature_empty":
+        return t("communityJoin.errors.sigEmpty");
+      case "signature_too_short":
+        return t("communityJoin.errors.sigTooShort");
+      case "signature_too_large":
+        return t("communityJoin.errors.sigTooLarge");
+      case "invalid_email":
+        return t("communityJoin.errors.invalidEmail");
+      case "invalid_name":
+        return t("communityJoin.errors.invalidName");
+      case "email_already_registered":
+        return t("communityJoin.errors.emailAlreadyRegistered");
+      case "server_error":
+        return t("communityJoin.errors.serverError");
+      default:
+        return fallback || t("communityJoin.errors.registrationFailed");
+    }
+  };
+
   const onSubmit = async (values: FormValues) => {
     if (!sigRef.current || sigRef.current.isEmpty()) {
       toast.error(t("communityJoin.errors.sigEmpty"));
+      return;
+    }
+    if (sigRef.current.pointCount() < 12) {
+      toast.error(t("communityJoin.errors.sigTooShort"));
+      return;
+    }
+    const signatureDataUrl = sigRef.current.toCompressedDataURL();
+    if (!signatureDataUrl || signatureDataUrl.length < 100) {
+      toast.error(t("communityJoin.errors.sigEmpty"));
+      return;
+    }
+    if (signatureDataUrl.length > 700000) {
+      toast.error(t("communityJoin.errors.sigTooLarge"));
       return;
     }
     setSubmitting(true);
@@ -64,13 +99,21 @@ const CommunityJoin = () => {
           country: values.country || undefined,
           city: values.city || undefined,
           phone: values.phone || undefined,
-          signatureDataUrl: sigRef.current.toDataURL(),
+          signatureDataUrl,
           acceptDeclaration: true,
         },
       });
-      if (error || (data as any)?.error) {
-        const msg = (data as any)?.error || error?.message || t("communityJoin.errors.registrationFailed");
-        toast.error(msg);
+      const payload = data as any;
+      if (error || payload?.error) {
+        const code = payload?.code as string | undefined;
+        const msg = errorMessageFor(code, payload?.error || error?.message);
+        // Email-already-registered is a soft outcome — certificate is re-sent, so acknowledge as info.
+        if (code === "email_already_registered") {
+          toast.success(msg, { duration: 6000 });
+          setTimeout(() => navigate("/"), 2000);
+        } else {
+          toast.error(msg);
+        }
         return;
       }
       toast.success(t("communityJoin.success"), { duration: 5000 });
