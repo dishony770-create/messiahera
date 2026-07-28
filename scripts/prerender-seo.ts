@@ -405,7 +405,13 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main()
+  .then(() => {
+    jsdom.window.close();
+    process.exit(0);
+  })
+  .catch((err) => {
+    jsdom.window.close();
+    console.error(err);
+    process.exit(1);
+  });
