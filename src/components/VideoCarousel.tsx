@@ -87,6 +87,8 @@ export const VideoCarousel = ({ items }: VideoCarouselProps) => {
       const firstId = getYouTubeId(valid[0].youtube_url);
       if (!firstId || !containerRef.current) return;
       player = new w.YT.Player(containerRef.current, {
+        // Privacy-enhanced domain: avoids third-party tracking cookies
+        host: "https://www.youtube-nocookie.com",
         videoId: firstId,
         playerVars: {
           autoplay: 1,
