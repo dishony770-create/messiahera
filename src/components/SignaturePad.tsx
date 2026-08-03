@@ -43,9 +43,22 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: () => vo
         return out.toDataURL("image/png");
       },
       pointCount: () => {
-        const data = sigRef.current?.toData() ?? [];
-        return data.reduce((sum: number, stroke: any) => sum + (stroke?.points?.length ?? 0), 0);
+        // Count drawn (non-transparent) pixels — robust across library versions,
+        // unlike toData() which can return an empty array after canvas resizing.
+        const canvas = sigRef.current?.getCanvas();
+        if (!canvas) return 0;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return 0;
+        try {
+          const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          let n = 0;
+          for (let i = 3; i < data.length; i += 4) if (data[i] > 8) n++;
+          return n;
+        } catch {
+          return 0;
+        }
       },
+
       clear: () => sigRef.current?.clear(),
     }));
 
