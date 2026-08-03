@@ -76,7 +76,7 @@ const CommunityJoin = () => {
       toast.error(t("communityJoin.errors.sigEmpty"));
       return;
     }
-    if (sigRef.current.pointCount() < 12) {
+    if (sigRef.current.pointCount() < 150) {
       toast.error(t("communityJoin.errors.sigTooShort"));
       return;
     }
