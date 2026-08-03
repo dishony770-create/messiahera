@@ -72,6 +72,7 @@ const CommunityJoin = () => {
   };
 
   const onSubmit = async (values: FormValues) => {
+    console.info("DBG onSubmit", { empty: sigRef.current?.isEmpty(), pts: sigRef.current?.pointCount() });
     if (!sigRef.current || sigRef.current.isEmpty()) {
       toast.error(t("communityJoin.errors.sigEmpty"));
       return;
@@ -177,7 +178,7 @@ const CommunityJoin = () => {
         </section>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit, (e) => console.info("DBG invalid", JSON.stringify(Object.keys(e))))} className="space-y-6">
             <div className="grid gap-4 md:grid-cols-2">
               <FormField control={form.control} name="fullName" render={({ field }) => (
                 <FormItem>
