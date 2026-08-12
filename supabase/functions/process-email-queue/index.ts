@@ -99,23 +99,17 @@ Deno.serve(async (req) => {
     )
   }
 
-  // verify_jwt=false on this function (cron-invokable), so we authenticate
-  // explicitly. Primary check: exact match against the service role key.
-  // Fallback: a valid signed JWT with role=service_role (verified via getClaims).
+  // Defense in depth: verify_jwt=true already requires a valid JWT at the
+  // gateway layer. This adds an explicit role check so only service-role
+  // callers can trigger queue processing.
   const token = authHeader.slice('Bearer '.length).trim()
-  let authorized = token === supabaseServiceKey
-  if (!authorized) {
-    const verifier = createClient(supabaseUrl, supabaseServiceKey)
-    const { data, error } = await verifier.auth.getClaims(token)
-    authorized = !error && data?.claims?.role === 'service_role'
-  }
-  if (!authorized) {
+  const claims = parseJwtClaims(token)
+  if (claims?.role !== 'service_role') {
     return new Response(
       JSON.stringify({ error: 'Forbidden' }),
       { status: 403, headers: { 'Content-Type': 'application/json' } }
     )
   }
-
 
   const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
