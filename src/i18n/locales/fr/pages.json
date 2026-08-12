@@ -155,8 +155,8 @@
     "invitationOnly": "L'accès administrateur est uniquement sur invitation."
   },
   "igrot": {
-    "seoTitle": "Igrot Kodesh — Écrire au Rabbi Roi Messie",
-    "seoDescription": "Découvrez les Igrot Kodesh, les saintes lettres du Rabbi Roi Messie. Apprenez à écrire et à recevoir une réponse à travers cette pratique spirituelle vivante.",
+    "seoTitle": "Igrot Kodesh : écrire au Rabbi",
+    "seoDescription": "Comment écrire au Rabbi Roi Messie via les Igrot Kodesh — guide étape par étape pour demander conseil et bénédiction, avec les questions fréquentes.",
     "title": "Igrot Kodesh",
     "eyebrow": "Lettre du Rabbi Roi Messie",
     "intro1": "Tout au long de son leadership, le Rabbi de Loubavitch Roi Messie a répondu à des centaines de milliers de lettres — guidant les âmes du monde entier avec clarté, amour et sagesse divine. Ces lettres ont été rassemblées dans les volumes connus sous le nom d'<em>Igrot Kodesh</em>.",
@@ -188,7 +188,35 @@
     ],
     "ctaTitle": "Écrivez au Rabbi Roi Messie maintenant",
     "ctaBody": "Pour écrire au Rabbi via les Igros Kodesh, vous pouvez visiter votre Beth Habad le plus proche ou accéder au site officiel ici :",
-    "ctaButton": "Écrire au Rabbi Roi Messie"
+    "ctaButton": "Écrire au Rabbi Roi Messie",
+    "faqTitle": "Questions fréquentes",
+    "faqEyebrow": "Questions et réponses",
+    "faq": [
+      {
+        "q": "Que sont les Igrot Kodesh ?",
+        "a": "Les Igrot Kodesh (« lettres saintes ») sont les volumes rassemblant les lettres que le Rabbi de Loubavitch Roi Messie a écrites à des personnes du monde entier. Aujourd’hui, beaucoup placent une lettre dans un volume et lisent la page ouverte comme réponse."
+      },
+      {
+        "q": "Comment écrire au Rabbi ?",
+        "a": "Donnez une pièce à la tsedaka, écrivez votre lettre adressée directement au Rabbi Roi Messie, signez de votre nom complet (les Juifs ajoutent le nom complet de leur mère ; les non-Juifs celui de leur père), placez-la dans un volume des Igrot Kodesh et ouvrez au hasard."
+      },
+      {
+        "q": "Les non-Juifs peuvent-ils écrire au Rabbi ?",
+        "a": "Oui. Le Rabbi Roi Messie se souciait de chaque être humain. Les non-Juifs écrivent de la même manière et signent de leur nom complet et du nom complet de leur père."
+      },
+      {
+        "q": "Puis-je écrire en ligne plutôt qu’avec un volume imprimé ?",
+        "a": "Oui. Si vous n’avez pas les volumes, vous pouvez écrire via le site officiel des Igrot Kodesh, ou vous rendre au Beth Habad le plus proche."
+      },
+      {
+        "q": "Et si je ne comprends pas la réponse ?",
+        "a": "Les réponses parlent souvent par le thème plutôt que mot à mot. Lisez toute la page calmement ; si cela reste flou, demandez l’aide d’un rabbin ou émissaire Habad."
+      },
+      {
+        "q": "À quelle fréquence puis-je écrire ?",
+        "a": "Il n’y a pas de limite fixe. La plupart écrivent face à une vraie question ou décision, avec sincérité et non comme un test."
+      }
+    ]
   },
   "about": {
     "seoTitle": "À propos — Une vision pour un monde parfait",

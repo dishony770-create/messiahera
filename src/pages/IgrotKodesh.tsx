@@ -9,10 +9,36 @@ const EXTERNAL_URL = "https://www.igrot.com/english/";
 const ICONS: LucideIcon[] = [Sparkles, PenLine, UserCheck, BookOpen, Mail];
 
 type Step = { title: string; desc: string };
+type Faq = { q: string; a: string };
 
 const IgrotKodesh = () => {
   const { t } = useTranslation("pages");
   const steps = (t("igrot.steps", { returnObjects: true }) as Step[]) ?? [];
+  const faqs = (t("igrot.faq", { returnObjects: true }) as Faq[]) ?? [];
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: t("igrot.howTitle"),
+      description: t("igrot.seoDescription"),
+      step: steps.map((s, i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        name: s.title,
+        text: s.desc,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
 
   return (
     <Layout>
@@ -20,6 +46,7 @@ const IgrotKodesh = () => {
         title={t("igrot.seoTitle")}
         description={t("igrot.seoDescription")}
         canonicalPath="/igrot-kodesh"
+        jsonLd={jsonLd}
       />
 
       <section className="relative overflow-hidden py-20 md:py-28">
@@ -82,6 +109,26 @@ const IgrotKodesh = () => {
           </div>
         </div>
       </section>
+
+      <section className="container py-20 md:py-28">
+        <div className="mx-auto max-w-2xl text-center" data-reveal>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("igrot.faqEyebrow")}</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("igrot.faqTitle")}</h2>
+          <div className="gold-divider mx-auto mt-6 w-24" />
+        </div>
+
+        <div className="mx-auto mt-12 max-w-3xl divide-y divide-border border-y border-border">
+          {faqs.map((f) => (
+            <details key={f.q} className="group py-5" data-reveal>
+              <summary className="cursor-pointer list-none font-serif text-xl text-foreground marker:hidden">
+                {f.q}
+              </summary>
+              <p className="mt-3 font-sans text-base leading-relaxed text-foreground/85">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
 
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-2xl text-center" data-reveal>
