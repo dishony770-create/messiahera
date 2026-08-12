@@ -112,6 +112,26 @@ const IgrotKodesh = () => {
 
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-2xl text-center" data-reveal>
+          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("igrot.faqEyebrow")}</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("igrot.faqTitle")}</h2>
+          <div className="gold-divider mx-auto mt-6 w-24" />
+        </div>
+
+        <div className="mx-auto mt-12 max-w-3xl divide-y divide-border border-y border-border">
+          {faqs.map((f) => (
+            <details key={f.q} className="group py-5" data-reveal>
+              <summary className="cursor-pointer list-none font-serif text-xl text-foreground marker:hidden">
+                {f.q}
+              </summary>
+              <p className="mt-3 font-sans text-base leading-relaxed text-foreground/85">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+
+      <section className="container py-20 md:py-28">
+        <div className="mx-auto max-w-2xl text-center" data-reveal>
           <h2 className="font-serif text-4xl md:text-5xl">{t("igrot.ctaTitle")}</h2>
           <div className="gold-divider mx-auto mt-6 w-24" />
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
