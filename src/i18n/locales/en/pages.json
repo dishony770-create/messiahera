@@ -155,8 +155,8 @@
     "invitationOnly": "Admin access is by invitation only."
   },
   "igrot": {
-    "seoTitle": "Igrot Kodesh — Write to The Rebbe King Messiah | Era of Redemption",
-    "seoDescription": "Discover Igrot Kodesh, the holy letters of The Rebbe King Messiah. Learn how to write and receive an answer through this living spiritual practice.",
+    "seoTitle": "Igrot Kodesh: How to Write to the Rebbe",
+    "seoDescription": "How to write to the Rebbe King Messiah through Igrot Kodesh — a step-by-step guide to asking for guidance and blessing, plus answers to common questions.",
     "title": "Igrot Kodesh",
     "eyebrow": "Letter from The Rebbe King Messiah",
     "intro1": "Throughout his leadership, The Lubavitcher Rebbe King Messiah answered hundreds of thousands of letters — guiding souls across the world with clarity, love, and Divine wisdom. These letters were collected into the volumes known as <em>Igrot Kodesh</em>.",
@@ -188,7 +188,35 @@
     ],
     "ctaTitle": "Write to The Rebbe King Messiah Now",
     "ctaBody": "To write to the Rebbe through Igros Kodesh, you can visit your nearest Chabad House or access the official website here:",
-    "ctaButton": "Write to The Rebbe King Messiah"
+    "ctaButton": "Write to The Rebbe King Messiah",
+    "faqTitle": "Frequently Asked Questions",
+    "faqEyebrow": "Questions & Answers",
+    "faq": [
+      {
+        "q": "What is Igrot Kodesh?",
+        "a": "Igrot Kodesh (\"Holy Letters\") are the collected volumes of letters the Lubavitcher Rebbe King Messiah wrote to people around the world. Today many place a written letter inside a volume and read the page it opens to as guidance."
+      },
+      {
+        "q": "How do I write to the Rebbe?",
+        "a": "Give a coin to charity, write your letter addressed directly to the Rebbe King Messiah, sign with your full name (Jews add their mother’s full name; non-Jews add their father’s full name), place it in a volume of Igrot Kodesh, and open at random."
+      },
+      {
+        "q": "Can non-Jews write to the Rebbe?",
+        "a": "Yes. The Rebbe King Messiah cared for every human being. Non-Jews write in the same way and sign with their full name and their father’s full name."
+      },
+      {
+        "q": "Can I write online instead of using a printed volume?",
+        "a": "Yes. If you do not have the printed volumes, you can write through the official Igrot Kodesh website, or visit your nearest Chabad House where the volumes are available."
+      },
+      {
+        "q": "What if I do not understand the answer I receive?",
+        "a": "Answers often speak through theme rather than literal wording. Read the whole page calmly, and if it remains unclear you can ask a Chabad rabbi or emissary to help you understand it."
+      },
+      {
+        "q": "How often can I write?",
+        "a": "There is no fixed limit. Most people write when facing a real question or decision, approaching it with sincerity rather than as a test."
+      }
+    ]
   },
   "about": {
     "seoTitle": "About Us — A Vision for a Perfected World",
