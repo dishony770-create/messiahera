@@ -9,10 +9,36 @@ const EXTERNAL_URL = "https://www.igrot.com/english/";
 const ICONS: LucideIcon[] = [Sparkles, PenLine, UserCheck, BookOpen, Mail];
 
 type Step = { title: string; desc: string };
+type Faq = { q: string; a: string };
 
 const IgrotKodesh = () => {
   const { t } = useTranslation("pages");
   const steps = (t("igrot.steps", { returnObjects: true }) as Step[]) ?? [];
+  const faqs = (t("igrot.faq", { returnObjects: true }) as Faq[]) ?? [];
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: t("igrot.howTitle"),
+      description: t("igrot.seoDescription"),
+      step: steps.map((s, i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        name: s.title,
+        text: s.desc,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
 
   return (
     <Layout>
@@ -20,6 +46,7 @@ const IgrotKodesh = () => {
         title={t("igrot.seoTitle")}
         description={t("igrot.seoDescription")}
         canonicalPath="/igrot-kodesh"
+        jsonLd={jsonLd}
       />
 
       <section className="relative overflow-hidden py-20 md:py-28">
