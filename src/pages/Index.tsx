@@ -239,9 +239,6 @@ const Index = () => {
             {t("blueprintH2Line1")}<br />{t("blueprintH2Line2")}
           </h2>
           <div className="gold-divider mx-auto my-6 w-24" />
-          <p className="font-serif text-lg leading-relaxed text-foreground md:text-xl">
-            {t("blueprintBody")}
-          </p>
         </div>
       </section>
 
@@ -253,7 +250,11 @@ const Index = () => {
             <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("noahideEyebrow")}</p>
             <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("noahideH2")}</h2>
             <div className="gold-divider mx-auto mt-6 w-24" />
+            <p className="mt-6 font-serif text-lg leading-relaxed text-foreground md:text-xl">
+              {t("blueprintBody")}
+            </p>
           </div>
+
 
           <div className="mx-auto mt-10 max-w-6xl md:mt-12">
             <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-4">
