@@ -73,7 +73,6 @@ const Index = () => {
   const welcomeReveal = useReveal<HTMLElement>();
   const yechiReveal = useReveal<HTMLElement>();
   const videoReveal = useReveal<HTMLElement>();
-  const blueprintReveal = useReveal<HTMLElement>();
 
   // Start Here carousel — 4 per view on desktop, 1 per view on mobile (swipeable)
   const total = startHere.length;
@@ -231,16 +230,6 @@ const Index = () => {
 
 
 
-      {/* Divine Blueprint intro */}
-      <section ref={blueprintReveal.ref} className={`container pb-4 pt-20 md:pb-8 md:pt-28 ${revealCls(blueprintReveal.revealed)}`}>
-        <div className="mx-auto max-w-3xl text-center">
-          
-          <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
-            {t("blueprintH2Line1")}<br />{t("blueprintH2Line2")}
-          </h2>
-          <div className="gold-divider mx-auto my-6 w-24" />
-        </div>
-      </section>
 
 
       {/* The Seven Noahide Laws */}
