@@ -40,6 +40,8 @@ const Index = () => {
   const { t: tc } = useTranslation("common");
   const { t: tsh } = useTranslation("startHere");
   const { t: tno } = useTranslation("noahide");
+  const { i18n } = useTranslation();
+  const isRtl = i18n.dir() === "rtl";
 
   // Translated, memoizable arrays derived from i18n resources
   const noahideLaws = (tno("laws", { returnObjects: true }) as Array<{
@@ -69,10 +71,9 @@ const Index = () => {
   const visibleArticles = allArticles.slice(0, visibleCount);
   const hasMore = visibleCount < allArticles.length && loadCount < HOME_ARTICLES_MAX_LOADS;
 
-  // Smooth scroll-reveal for the welcome → yechi → video → blueprint flow
+  // Smooth scroll-reveal for the welcome → join CTA flow
   const welcomeReveal = useReveal<HTMLElement>();
   const yechiReveal = useReveal<HTMLElement>();
-  const videoReveal = useReveal<HTMLElement>();
 
   // Start Here carousel — 4 per view on desktop, 1 per view on mobile (swipeable)
   const total = startHere.length;
@@ -305,7 +306,7 @@ const Index = () => {
         </DialogContent>
       </Dialog>
 
-      <section id="start-here" className="bg-gradient-parchment py-20 md:py-28 scroll-mt-20">
+      <section id="start-here" className="border-t border-[hsl(var(--gold-rich)/0.2)] py-20 md:py-28 scroll-mt-20">
 
         <div className="container">
           <div className="text-center">
@@ -318,7 +319,7 @@ const Index = () => {
           <div className="relative mt-12 overflow-hidden" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             <div
               className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${startIdx * (100 / perView)}%)` }}
+              style={{ transform: `translateX(${isRtl ? "" : "-"}${startIdx * (100 / perView)}%)` }}
             >
               {startHere.map((s, i) => (
                 <div
@@ -370,7 +371,8 @@ const Index = () => {
       </section>
 
       {/* Featured articles */}
-      <section className="container py-20 md:py-28">
+      <section className="bg-gradient-parchment py-20 md:py-28">
+        <div className="container">
         <div className="flex flex-col items-center text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("latest")}</p>
           <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("fromLibrary")}</h2>
@@ -417,11 +419,13 @@ const Index = () => {
             <Link to="/articles">{tc("viewAll")}</Link>
           </Button>
         </div>
+        </div>
       </section>
 
 
       {/* Igrot Kodesh */}
-      <section className="container py-20 md:py-28">
+      <section className="border-t border-[hsl(var(--gold-rich)/0.2)] py-20 md:py-28">
+        <div className="container">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("igrotEyebrow")}</p>
           <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("igrotH2")}</h2>
@@ -439,6 +443,7 @@ const Index = () => {
               </a>
             </Button>
           </div>
+        </div>
         </div>
       </section>
 
