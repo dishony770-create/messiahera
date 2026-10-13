@@ -209,7 +209,7 @@ const Index = () => {
 
 
       {/* Join Community CTA */}
-      <section ref={yechiReveal.ref} className={`py-10 md:py-12 ${revealCls(yechiReveal.revealed)}`}>
+      <section ref={yechiReveal.ref} className={`pt-10 pb-6 md:pt-12 md:pb-8 ${revealCls(yechiReveal.revealed)}`}>
         <div className="container">
           <div className="mx-auto flex max-w-4xl justify-center">
             <Button
@@ -233,7 +233,7 @@ const Index = () => {
 
 
       {/* The Seven Noahide Laws */}
-      <section className="bg-gradient-parchment py-20 md:py-28">
+      <section className="bg-gradient-parchment pt-10 pb-20 md:pt-14 md:pb-28">
         <div className="container">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("noahideEyebrow")}</p>
