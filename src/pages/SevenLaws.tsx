@@ -1,11 +1,9 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, RotateCcw } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
 import { articles as staticArticles } from "@/data/articles";
 import { usePublishedArticles } from "@/hooks/use-published-articles";
@@ -13,10 +11,7 @@ import { useArticleViewCounts } from "@/hooks/use-article-views";
 import { articleReadingMinutes } from "@/lib/reading-time";
 import { topics } from "@/data/topics";
 import { noahideLawsExpanded } from "@/data/noahideExpanded";
-import { useCourseProgress } from "@/hooks/use-course-progress";
-import { cn } from "@/lib/utils";
 
-const orderedSlugs = noahideLawsExpanded.map((l) => l.slug);
 const topic = topics["seven-laws"];
 
 const SevenLaws = () => {
@@ -24,7 +19,6 @@ const SevenLaws = () => {
   const { t: tt } = useTranslation("topics");
   const { articles: cms } = usePublishedArticles();
   const { counts } = useArticleViewCounts();
-  const progress = useCourseProgress(orderedSlugs);
 
   const title = tt("seven-laws.title");
   const subtitle = tt("seven-laws.subtitle");
@@ -66,25 +60,10 @@ const SevenLaws = () => {
     });
   }, [cms, counts]);
 
-  const startSlug = progress.firstUncompletedSlug();
-  const startLabel =
-    progress.doneCount === 0
-      ? t("sevenLaws.start")
-      : progress.allDone
-        ? t("sevenLaws.review")
-        : t("sevenLaws.continue");
-
-  const remaining = progress.total - progress.doneCount;
-  const remainingText = progress.allDone
-    ? t("sevenLaws.allDone")
-    : remaining === 1
-      ? t("sevenLaws.remainingOne", { count: remaining })
-      : t("sevenLaws.remainingOther", { count: remaining });
-
   return (
     <Layout>
       <Seo
-        title={`${title} — ${t("sevenLaws.courseSuffix")}`}
+        title={title}
         description={t("sevenLaws.seoDescription")}
         image={topic.heroImage}
         canonicalPath="/seven-laws"
@@ -105,60 +84,51 @@ const SevenLaws = () => {
       </section>
 
       <section className="container pb-16 md:pb-24">
-        <div className="mx-auto max-w-3xl rounded-sm border border-accent/25 bg-background/70 p-6 md:p-10">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-accent">{t("sevenLaws.yourProgress")}</p>
-              <p className="mt-2 font-serif text-3xl text-primary">
-                {progress.doneCount} <span className="text-muted-foreground">/ {progress.total}</span>
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">{remainingText}</p>
-            </div>
-            <div className="flex items-center gap-3">
-              {progress.doneCount > 0 && (
-                <Button variant="outline" size="sm" onClick={progress.reset}>
-                  <RotateCcw className="h-4 w-4" />
-                  {t("sevenLaws.reset")}
-                </Button>
-              )}
-              <Button asChild size="lg">
-                <Link to={`/seven-laws/${startSlug}`}>
-                  {startLabel}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-          <Progress value={progress.percent} className="mt-6 h-2" />
-
-          <ol className="mt-8 divide-y divide-accent/15">
-            {noahideLawsExpanded.map((l) => {
-              const isDoneL = progress.isDone(l.slug);
+        <div className="mx-auto max-w-3xl">
+          <svg viewBox="0 0 400 400" className="mx-auto w-full max-w-md" role="img" aria-label={title}>
+            {(() => {
+              const pts = noahideLawsExpanded.map((_, i) => {
+                const a = (i / 7) * Math.PI * 2 - Math.PI / 2;
+                return [200 + 150 * Math.cos(a), 200 + 150 * Math.sin(a)] as const;
+              });
+              const poly = pts.map((p) => p.join(",")).join(" ");
+              const star = [0, 3, 6, 2, 5, 1, 4].map((i) => pts[i].join(",")).join(" ");
               return (
-                <li key={l.slug}>
-                  <Link
-                    to={`/seven-laws/${l.slug}`}
-                    className="group flex items-center gap-4 py-4 transition hover:bg-accent/5"
-                  >
-                    <span
-                      className={cn(
-                        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border font-serif text-lg",
-                        isDoneL
-                          ? "border-accent bg-accent text-accent-foreground"
-                          : "border-accent/40 text-accent",
-                      )}
-                    >
-                      {isDoneL ? <Check className="h-5 w-5" /> : l.num}
-                    </span>
-                    <div className="flex-1">
-                      <p className="font-serif text-lg text-primary">{l.title}</p>
-                      <p className="text-sm italic text-muted-foreground">{l.subtitle}</p>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-accent opacity-0 transition group-hover:opacity-100" />
-                  </Link>
-                </li>
+                <g>
+                  <circle cx="200" cy="200" r="185" fill="none" stroke="hsl(var(--accent))" strokeOpacity="0.25" strokeDasharray="2 6" />
+                  <circle cx="200" cy="200" r="150" fill="none" stroke="hsl(var(--accent))" strokeOpacity="0.35" />
+                  <polygon points={poly} fill="hsl(var(--accent) / 0.05)" stroke="hsl(var(--accent))" strokeWidth="1.5" />
+                  <polygon points={star} fill="none" stroke="hsl(var(--primary))" strokeOpacity="0.45" />
+                  {pts.map(([x, y], i) => (
+                    <line key={`l${i}`} x1="200" y1="200" x2={x} y2={y} stroke="hsl(var(--accent))" strokeOpacity="0.3" />
+                  ))}
+                  <circle cx="200" cy="200" r="42" fill="hsl(var(--background))" stroke="hsl(var(--accent))" strokeWidth="2" />
+                  <text x="200" y="208" textAnchor="middle" className="fill-primary font-serif" fontSize="24">7</text>
+                  {noahideLawsExpanded.map((l, i) => (
+                    <Link key={l.slug} to={`/seven-laws/${l.slug}`} aria-label={l.title}>
+                      <circle cx={pts[i][0]} cy={pts[i][1]} r="24" fill="hsl(var(--accent))" className="transition-opacity hover:opacity-80" />
+                      <text x={pts[i][0]} y={pts[i][1] + 7} textAnchor="middle" fontSize="20" className="fill-accent-foreground font-serif pointer-events-none">{l.num}</text>
+                    </Link>
+                  ))}
+                </g>
               );
-            })}
+            })()}
+          </svg>
+          <ol className="mt-10 grid gap-3 sm:grid-cols-2">
+            {noahideLawsExpanded.map((l) => (
+              <li key={l.slug}>
+                <Link to={`/seven-laws/${l.slug}`} className="group flex items-center gap-4 border border-accent/25 p-4 transition hover:bg-accent/5">
+                  <span className="flex h-10 w-10 shrink-0 rotate-45 items-center justify-center border border-accent font-serif text-lg text-accent">
+                    <span className="-rotate-45">{l.num}</span>
+                  </span>
+                  <div className="flex-1">
+                    <p className="font-serif text-lg text-primary">{l.title}</p>
+                    <p className="text-sm italic text-muted-foreground">{l.subtitle}</p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-accent rtl:rotate-180" />
+                </Link>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
