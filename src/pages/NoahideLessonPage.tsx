@@ -1,14 +1,10 @@
 import { useMemo } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { toast } from "sonner";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { noahideLawsExpanded } from "@/data/noahideExpanded";
-import { useCourseProgress } from "@/hooks/use-course-progress";
 import { cn } from "@/lib/utils";
 
 const orderedSlugs = noahideLawsExpanded.map((l) => l.slug);
@@ -16,8 +12,6 @@ const orderedSlugs = noahideLawsExpanded.map((l) => l.slug);
 const NoahideLessonPage = () => {
   const { t } = useTranslation("pages");
   const { slug = "" } = useParams();
-  const navigate = useNavigate();
-  const progress = useCourseProgress(orderedSlugs);
 
   const law = useMemo(() => noahideLawsExpanded.find((l) => l.slug === slug), [slug]);
 
@@ -28,36 +22,24 @@ const NoahideLessonPage = () => {
   const index = orderedSlugs.indexOf(law.slug);
   const prev = index > 0 ? noahideLawsExpanded[index - 1] : null;
   const next = index < noahideLawsExpanded.length - 1 ? noahideLawsExpanded[index + 1] : null;
-  const done = progress.isDone(law.slug);
-
-  const handleComplete = () => {
-    progress.markDone(law.slug);
-    if (next) {
-      toast.success(t("noahideLesson.toastComplete", { num: law.num }));
-      setTimeout(() => navigate(`/seven-laws/${next.slug}`), 600);
-    } else {
-      toast.success(t("noahideLesson.toastCourseDone"));
-      setTimeout(() => navigate("/seven-laws"), 800);
-    }
-  };
 
   return (
     <Layout>
       <Seo
-        title={`Lesson ${law.num}: ${law.title} — The Seven Noahide Laws Course`}
+        title={`Law ${law.num}: ${law.title} — The Seven Noahide Laws`}
         description={`${law.title} — ${law.subtitle}. ${law.sections[0].body.slice(0, 140)}`}
         canonicalPath={`/seven-laws/${law.slug}`}
         jsonLd={[
           {
             "@context": "https://schema.org",
             "@type": "LearningResource",
-            name: `Lesson ${law.num}: ${law.title}`,
+            name: `Law ${law.num}: ${law.title}`,
             description: law.subtitle,
-            learningResourceType: "Lesson",
+            learningResourceType: "Article",
             inLanguage: "en-US",
             isPartOf: {
-              "@type": "Course",
-              name: "The Seven Noahide Laws — A Course",
+              "@type": "CreativeWorkSeries",
+              name: "The Seven Noahide Laws — Study Guide",
               url: "/seven-laws",
             },
           },
@@ -77,19 +59,9 @@ const NoahideLessonPage = () => {
                   <ArrowLeft className="h-3 w-3" />
                   {t("noahideLesson.courseHome")}
                 </Link>
-                <div className="mt-4">
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                    {t("noahideLesson.progress")}
-                  </p>
-                  <Progress value={progress.percent} className="mt-2 h-1.5" />
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {t("noahideLesson.ofComplete", { done: progress.doneCount, total: progress.total })}
-                  </p>
-                </div>
                 <ol className="mt-5 space-y-1">
                   {noahideLawsExpanded.map((l) => {
                     const isCurrent = l.slug === law.slug;
-                    const isDoneL = progress.isDone(l.slug);
                     return (
                       <li key={l.slug}>
                         <Link
@@ -103,15 +75,13 @@ const NoahideLessonPage = () => {
                         >
                           <span
                             className={cn(
-                              "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-serif",
-                              isDoneL
-                                ? "border-accent bg-accent text-accent-foreground"
-                                : isCurrent
-                                  ? "border-accent text-accent"
-                                  : "border-foreground/20 text-muted-foreground",
+                              "flex h-6 w-6 shrink-0 transition-all duration-300 items-center justify-center rounded-full border text-xs font-serif",
+                              isCurrent
+                                ? "scale-110 border-accent bg-accent text-accent-foreground"
+                                : "border-foreground/20 text-muted-foreground",
                             )}
                           >
-                            {isDoneL ? <Check className="h-3.5 w-3.5" /> : l.num}
+                            {l.num}
                           </span>
                           <span className="font-serif leading-tight">{l.shortNav}</span>
                         </Link>
@@ -123,11 +93,14 @@ const NoahideLessonPage = () => {
             </aside>
 
             {/* Lesson content */}
-            <div>
-              <p className="text-xs uppercase tracking-[0.4em] text-accent">
+            <div key={law.slug}>
+              <div className="animate-bloom-in flex items-center gap-4">
+                <span className="flex h-14 w-14 rotate-45 items-center justify-center border-2 border-accent bg-background/70"><span className="-rotate-45 font-serif text-2xl text-accent">{law.num}</span></span>
+              </div>
+              <p className="mt-6 animate-fade-in text-xs uppercase tracking-[0.4em] text-accent">
                 {t("noahideLesson.lessonOf", { num: law.num, total: noahideLawsExpanded.length })}
               </p>
-              <h1 className="mt-3 font-serif text-4xl leading-tight text-primary md:text-5xl">
+              <h1 className="mt-3 animate-fade-in font-serif text-4xl leading-tight text-primary md:text-5xl">
                 {law.title}
               </h1>
               <p className="mt-2 font-serif text-lg italic text-muted-foreground md:text-xl">
@@ -137,7 +110,7 @@ const NoahideLessonPage = () => {
 
               <div className="space-y-8">
                 {law.sections.map((s, i) => (
-                  <section key={i}>
+                  <section key={i} className="animate-fade-in opacity-0 [animation-fill-mode:forwards] border-s-2 border-accent/20 ps-5 transition-colors hover:border-accent" style={{ animationDelay: `${150 + i * 120}ms` }}>
                     <h2 className="font-serif text-2xl text-primary md:text-3xl">
                       {s.heading}
                     </h2>
@@ -150,56 +123,17 @@ const NoahideLessonPage = () => {
                 ))}
               </div>
 
-              {/* Complete + nav */}
-              <div className="mt-12 rounded-sm border border-accent/30 bg-background/70 p-6 md:p-8">
-                {done ? (
-                  <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-foreground">
-                        <Check className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <p className="font-serif text-lg text-primary">{t("noahideLesson.lessonComplete")}</p>
-                        <p className="text-sm text-muted-foreground">
-                          {next ? t("noahideLesson.continueNext") : t("noahideLesson.reachedEnd")}
-                        </p>
-                      </div>
-                    </div>
-                    {next ? (
-                      <Button asChild size="lg">
-                        <Link to={`/seven-laws/${next.slug}`}>
-                          {t("noahideLesson.nextLesson")} <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      </Button>
-                    ) : (
-                      <Button asChild size="lg">
-                        <Link to="/seven-laws">{t("noahideLesson.backCourseHome")}</Link>
-                      </Button>
-                    )}
-                  </div>
-                ) : (
-                  <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
-                    <div>
-                      <p className="font-serif text-lg text-primary">{t("noahideLesson.finishedStudying")}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {next ? t("noahideLesson.markToUnlock") : t("noahideLesson.markToFinish")}
-                      </p>
-                    </div>
-                    <Button size="lg" onClick={handleComplete}>
-                      <Check className="h-4 w-4" />
-                      {t("noahideLesson.markComplete")}
-                    </Button>
-                  </div>
-                )}
-
-                <div className="mt-8 flex items-center justify-between border-t border-accent/15 pt-6 text-sm">
+              {/* Prev / next */}
+              <div className="mt-14">
+                <div className="gold-divider-ornate mx-auto mb-8 w-40" />
+                <div className="grid gap-4 sm:grid-cols-2">
                   {prev ? (
                     <Link
                       to={`/seven-laws/${prev.slug}`}
-                      className="inline-flex items-center gap-2 text-accent hover:text-accent/80"
+                      className="group flex items-center gap-3 border border-accent/25 bg-background/70 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg"
                     >
-                      <ArrowLeft className="h-4 w-4" />
-                      <span className="font-serif">{t("noahideLesson.lessonShort", { num: prev.num, title: prev.shortNav })}</span>
+                      <ArrowLeft className="h-4 w-4 text-accent transition-transform group-hover:-translate-x-1 rtl:rotate-180" />
+                      <span className="font-serif text-primary">{t("noahideLesson.lessonShort", { num: prev.num, title: prev.shortNav })}</span>
                     </Link>
                   ) : (
                     <span />
@@ -207,10 +141,10 @@ const NoahideLessonPage = () => {
                   {next ? (
                     <Link
                       to={`/seven-laws/${next.slug}`}
-                      className="inline-flex items-center gap-2 text-accent hover:text-accent/80"
+                      className="group flex items-center justify-end gap-3 border border-accent/25 bg-background/70 p-4 text-end transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg"
                     >
-                      <span className="font-serif">{t("noahideLesson.lessonShort", { num: next.num, title: next.shortNav })}</span>
-                      <ArrowRight className="h-4 w-4" />
+                      <span className="font-serif text-primary">{t("noahideLesson.lessonShort", { num: next.num, title: next.shortNav })}</span>
+                      <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-1 rtl:rotate-180" />
                     </Link>
                   ) : (
                     <span />
