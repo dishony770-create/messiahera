@@ -86,26 +86,36 @@ const IgrotKodesh = () => {
             <div className="gold-divider mx-auto mt-6 w-24" />
           </div>
 
-          <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">
+          <ol className="relative mx-auto mt-14 max-w-3xl space-y-8">
+            <span aria-hidden className="absolute bottom-6 start-7 top-6 w-px bg-gradient-to-b from-accent/70 via-accent/30 to-transparent" />
             {steps.map((s, i) => {
               const Icon = ICONS[i] ?? Sparkles;
               return (
-                <div
-                  key={s.title}
-                  data-reveal
-                  className="relative rounded-sm border border-border bg-card/95 p-8 shadow-elegant backdrop-blur-sm"
-                >
-                  <span className="absolute -top-4 left-6 rounded-full bg-burgundy px-3 py-1 font-serif text-sm text-burgundy-foreground">
-                    {t("igrot.step")} {i + 1}
-                  </span>
-                  <Icon className="h-8 w-8 text-accent" strokeWidth={1.5} />
-                  <h3 className="mt-4 font-serif text-2xl">{s.title}</h3>
-                  <p className="mt-3 font-sans text-sm leading-relaxed text-foreground/80">
-                    {s.desc}
-                  </p>
-                </div>
+                <li key={s.title} data-reveal className="relative flex gap-5">
+                  <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-burgundy font-serif text-2xl text-burgundy-foreground shadow-elegant">
+                    {i + 1}
+                  </div>
+                  <div className="flex-1 rounded-sm border border-border bg-card/95 p-6 shadow-elegant transition-transform duration-300 hover:-translate-y-0.5">
+                    <div className="flex items-center gap-3">
+                      <Icon className="h-6 w-6 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                      <h3 className="font-serif text-2xl">
+                        <span className="sr-only">{t("igrot.step")} {i + 1}: </span>
+                        {s.title}
+                      </h3>
+                    </div>
+                    <p className="mt-3 font-sans text-base leading-relaxed text-foreground/85">{s.desc}</p>
+                  </div>
+                </li>
               );
             })}
+          </ol>
+          <div className="mt-12 text-center">
+            <Button asChild size="lg" className="btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground">
+              <a href={EXTERNAL_URL} target="_blank" rel="noopener noreferrer">
+                {t("igrot.ctaButton")}
+                <ExternalLink className="ms-2 h-4 w-4" />
+              </a>
+            </Button>
           </div>
         </div>
       </section>

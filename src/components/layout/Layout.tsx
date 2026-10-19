@@ -1,5 +1,6 @@
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { WriteToRebbeFab } from "@/components/WriteToRebbeFab";
 
 export const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -15,6 +16,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
         {children}
       </main>
       <Footer />
+      <WriteToRebbeFab />
     </div>
   );
 };
