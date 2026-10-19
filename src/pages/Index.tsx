@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
+import { NoahideFaq, getNoahideFaq } from "@/components/home/NoahideFaq";
 
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
@@ -130,6 +131,15 @@ const Index = () => {
               position: i + 1,
               url: `https://messiahera.com/seven-laws/${slug}`,
               name: noahideLaws[i]?.title ?? slug,
+            })),
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: getNoahideFaq(i18n.language).items.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
             })),
           },
         ]}
@@ -279,6 +289,8 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      <NoahideFaq />
 
       <Dialog open={openLaw !== null} onOpenChange={(o) => !o && setOpenLaw(null)}>
         <DialogContent className="max-w-2xl">
