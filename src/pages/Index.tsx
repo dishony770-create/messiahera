@@ -208,7 +208,7 @@ const Index = () => {
         </a>
       </section>
 
-      <section id="welcome" ref={welcomeReveal.ref} className={`container py-16 md:py-20 ${revealCls(welcomeReveal.revealed)}`}>
+<section id="welcome" ref={welcomeReveal.ref} className={`container pt-16 pb-10 md:pt-20 md:pb-12 ${revealCls(welcomeReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("tidings")}</p>
           <div className="gold-divider mx-auto my-6 w-32" />
@@ -218,22 +218,22 @@ const Index = () => {
         </div>
       </section>
 
-
-
       {/* Join Community CTA */}
-      <section ref={yechiReveal.ref} className={`pt-10 pb-6 md:pt-12 md:pb-8 ${revealCls(yechiReveal.revealed)}`}>
-        <div className="container">
-          <div className="mx-auto flex max-w-4xl justify-center">
-            <Button
-              asChild
-              className="h-11 rounded-full bg-primary px-6 text-sm uppercase tracking-[0.2em] text-primary-foreground hover:bg-primary/90 md:text-base"
-            >
-              <Link to="/community/join">
-                {t("joinCommunity")}
-                <ArrowRight className="ml-2 h-4 w-4 rtl:rotate-180" />
-              </Link>
-            </Button>
-          </div>
+      <section ref={yechiReveal.ref} className={`pb-10 md:pb-12 ${revealCls(yechiReveal.revealed)}`}>
+        <div className="container flex flex-col items-center gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[hsl(var(--gold-rich)/0.35)] bg-secondary/40 px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-accent md:text-xs">
+            <span className="h-1 w-1 rotate-45 bg-accent" />
+            {t("joinBadge")}
+            <span className="h-1 w-1 rotate-45 bg-accent" />
+          </span>
+          <Link
+            to="/community/join"
+            className="group relative inline-flex h-12 items-center gap-3 rounded-full border border-[hsl(var(--gold-rich)/0.5)] bg-primary/90 px-7 font-serif text-base tracking-wide text-primary-foreground shadow-soft backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.9)] hover:shadow-glow-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:h-14 md:px-9 md:text-lg"
+          >
+            <span className="pointer-events-none absolute inset-[3px] rounded-full border border-[hsl(var(--gold-rich)/0.2)]" />
+            {t("joinCommunity")}
+            <ArrowRight className="h-4 w-4 text-accent transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+          </Link>
         </div>
       </section>
 
