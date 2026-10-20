@@ -49,24 +49,24 @@ export function NoahideFaq() {
   const { i18n } = useTranslation();
   const faq = getNoahideFaq(i18n.language);
   return (
-    <section aria-labelledby="noahide-faq-title" className="bg-gradient-parchment pb-20 md:pb-28">
+    <section aria-labelledby="noahide-faq-title" className="bg-gradient-parchment pb-14 md:pb-20">
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{faq.eyebrow}</p>
-          <h2 id="noahide-faq-title" className="mt-3 font-serif text-3xl md:text-4xl">{faq.title}</h2>
-          <div className="gold-divider mx-auto mt-6 w-24" />
+          <h2 id="noahide-faq-title" className="mt-2 font-serif text-2xl md:text-3xl">{faq.title}</h2>
+          <div className="gold-divider mx-auto mt-4 w-20" />
         </div>
-        <Accordion type="single" collapsible className="mx-auto mt-10 max-w-3xl space-y-3">
+        <Accordion type="single" collapsible className="mx-auto mt-6 max-w-3xl rounded-md border border-[hsl(var(--gold-rich)/0.3)] bg-card px-4 shadow-soft md:mt-8 md:px-6">
           {faq.items.map((item, i) => (
             <AccordionItem
               key={i}
               value={`faq-${i}`}
-              className="rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.3)] bg-card px-5 shadow-soft transition-colors data-[state=open]:border-[hsl(var(--gold-rich)/0.7)]"
+              className="border-b border-[hsl(var(--gold-rich)/0.2)] shadow-[0_1px_0_hsl(var(--gold-rich)/0.08)] last:border-b-0 last:shadow-none"
             >
-              <AccordionTrigger className="text-start font-serif text-lg text-primary hover:no-underline md:text-xl">
+              <AccordionTrigger className="py-3 text-start font-serif text-base text-primary hover:no-underline data-[state=open]:text-accent md:py-4 md:text-lg">
                 {item.q}
               </AccordionTrigger>
-              <AccordionContent className="font-sans text-base leading-relaxed text-muted-foreground">
+              <AccordionContent className="pb-4 font-sans text-sm leading-relaxed text-muted-foreground md:text-base">
                 {item.a}
               </AccordionContent>
             </AccordionItem>
