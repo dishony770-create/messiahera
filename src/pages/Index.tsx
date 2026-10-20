@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { LawLineIcon } from "@/components/home/LawLineIcon";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
