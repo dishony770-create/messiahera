@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { LawLineIcon } from "@/components/home/LawLineIcon";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
@@ -257,35 +258,28 @@ const Index = () => {
 
 
           <div className="mx-auto mt-10 max-w-6xl md:mt-12">
-            <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-4">
-              {noahideLaws.slice(0, 4).map((l, i) => (
-                <button key={i} onClick={() => setOpenLaw(i)} className="group text-left">
-                  <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
-
-                    <span className="font-serif text-6xl font-bold text-accent">{i + 1}</span>
-                    <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
-                    <p className="mt-3 font-sans text-base leading-relaxed text-muted-foreground">{l.short}</p>
-                    <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
+            {[noahideLaws.slice(0, 4), noahideLaws.slice(4)].map((row, r) => (
+            <div key={r} className={r === 0 ? "grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6" : "mt-3 grid grid-cols-2 gap-3 md:mx-auto md:mt-6 md:max-w-[75%] md:grid-cols-3 md:gap-6"}>
+              {row.map((l, j) => {
+                const i = r * 4 + j;
+                return (
+                <button key={i} onClick={() => setOpenLaw(i)} className={`group text-start ${i === 6 ? "col-span-2 md:col-span-1" : ""}`}>
+                  <Card className="relative flex h-full flex-col items-center rounded-md border border-[hsl(var(--gold-rich)/0.45)] bg-card p-4 text-center shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-[hsl(var(--gold-rich)/0.8)] hover:shadow-elegant md:p-6">
+                    <span className="absolute start-2 top-2 flex h-7 w-7 items-center justify-center rounded-sm border border-[hsl(var(--gold-rich)/0.5)] font-serif text-sm font-bold text-accent">{i + 1}</span>
+                    <div className="mt-2 flex h-16 w-16 items-center justify-center rounded-sm border border-[hsl(var(--gold-rich)/0.35)] bg-secondary/40 text-accent transition-transform duration-300 group-hover:scale-105 md:h-20 md:w-20">
+                      <LawLineIcon index={i} className="h-11 w-11 md:h-14 md:w-14" />
+                    </div>
+                    <h3 className="mt-3 font-serif text-base leading-tight text-primary md:text-xl">{l.title}</h3>
+                    <p className="mt-2 line-clamp-3 font-sans text-xs leading-relaxed text-muted-foreground md:text-sm">{l.short}</p>
+                    <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[10px] uppercase tracking-widest text-primary transition-colors group-hover:text-accent md:text-xs">
                       {t("viewLawDetails")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
                   </Card>
                 </button>
-              ))}
+                );
+              })}
             </div>
-            <div className="mt-4 md:mt-6 grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-3 md:mx-auto md:max-w-[75%]">
-              {noahideLaws.slice(4).map((l, i) => (
-                <button key={i + 4} onClick={() => setOpenLaw(i + 4)} className="group text-left">
-                  <Card className="flex h-full min-h-[340px] flex-col items-center rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-6 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
-                    <span className="font-serif text-6xl font-bold text-accent">{i + 5}</span>
-                    <h3 className="mt-4 font-serif text-xl text-primary">{l.title}</h3>
-                    <p className="mt-3 font-sans text-base leading-relaxed text-muted-foreground">{l.short}</p>
-                    <span className="mt-auto pt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                      {t("viewLawDetails")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
-                    </span>
-                  </Card>
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </section>
