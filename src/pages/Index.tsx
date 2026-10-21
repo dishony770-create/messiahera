@@ -219,7 +219,7 @@ const Index = () => {
       </section>
 
       {/* Join Community CTA */}
-      <section ref={yechiReveal.ref} className={`pb-10 md:pb-12 ${revealCls(yechiReveal.revealed)}`}>
+      <section ref={yechiReveal.ref} className={`pb-6 md:pb-8 ${revealCls(yechiReveal.revealed)}`}>
         <div className="container flex flex-col items-center gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-[hsl(var(--gold-rich)/0.35)] bg-secondary/40 px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-accent md:text-xs">
             <span className="h-1 w-1 rotate-45 bg-accent" />
