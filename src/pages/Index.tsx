@@ -198,7 +198,7 @@ const Index = () => {
         </div>
       </section>
 
-<section id="welcome" ref={welcomeReveal.ref} className={`container pt-16 pb-10 md:pt-20 md:pb-12 ${revealCls(welcomeReveal.revealed)}`}>
+<section id="welcome" ref={welcomeReveal.ref} className={`container pt-10 pb-10 md:pt-14 md:pb-12 ${revealCls(welcomeReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("tidings")}</p>
           <div className="gold-divider mx-auto my-6 w-32" />
