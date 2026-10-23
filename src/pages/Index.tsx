@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LawLineIcon } from "@/components/home/LawLineIcon";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 import { NoahideFaq, getNoahideFaq } from "@/components/home/NoahideFaq";
 
@@ -196,19 +196,9 @@ const Index = () => {
             <Link to="/seven-laws">{t("heroCtaLaws")}</Link>
           </Button>
         </div>
-        <div className="mx-auto mt-10 h-px w-32 animate-fade-in bg-gradient-to-r from-transparent via-accent to-transparent" style={{ animationDelay: "0.9s" }} />
-        <a
-          href="#welcome"
-          aria-label={t("heroScrollHint")}
-          className="group mt-6 inline-flex animate-fade-in flex-col items-center gap-1 text-[10px] uppercase tracking-[0.3em] text-foreground transition-colors hover:text-accent md:text-xs"
-          style={{ animationDelay: "1.1s", animationFillMode: "both" }}
-        >
-          <span>{t("heroScrollHint")}</span>
-          <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden />
-        </a>
       </section>
 
-<section id="welcome" ref={welcomeReveal.ref} className={`container pt-16 pb-10 md:pt-20 md:pb-12 ${revealCls(welcomeReveal.revealed)}`}>
+<section id="welcome" ref={welcomeReveal.ref} className={`container pt-10 pb-10 md:pt-14 md:pb-12 ${revealCls(welcomeReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("tidings")}</p>
           <div className="gold-divider mx-auto my-6 w-32" />
