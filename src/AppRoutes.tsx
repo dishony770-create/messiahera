@@ -39,6 +39,7 @@ const AdminSiteContent = lazy(() => import("./pages/AdminSiteContent.tsx"));
 const AdminUsers = lazy(() => import("./pages/AdminUsers.tsx"));
 const AdminCron = lazy(() => import("./pages/AdminCron.tsx"));
 const AdminAuditLog = lazy(() => import("./pages/AdminAuditLog.tsx"));
+const AdminGmail = lazy(() => import("./pages/AdminGmail.tsx"));
 
 const RouteFallback = () => (
   <div className="flex min-h-[50vh] items-center justify-center text-sm text-muted-foreground">
@@ -84,6 +85,7 @@ export const AppRoutes = () => (
           <Route path="newsletter" element={<AdminNewsletter />} />
           <Route path="community" element={<AdminCommunity />} />
           <Route path="inbox" element={<AdminInbox />} />
+          <Route path="gmail" element={<AdminGmail />} />
           <Route path="whatsapp" element={<AdminWhatsApp />} />
           <Route path="site-content" element={<AdminSiteContent />} />
           <Route path="users" element={<AdminUsers />} />
