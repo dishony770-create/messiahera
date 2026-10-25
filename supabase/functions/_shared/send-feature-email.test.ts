@@ -13,7 +13,7 @@ Deno.test('managed feature sends preserve success, suppression and failure audit
   const sends: Record<string, unknown>[] = []
   globalThis.fetch = async (input, init) => {
     const url = input instanceof Request ? input.url : String(input)
-    const body = JSON.parse(String(init?.body ?? '{}'))
+    const body = JSON.parse(String(init && 'body' in init ? init.body : '{}'))
     if (url.includes('/rest/v1/email_send_log')) {
       audits.push(body)
       return new Response(null, { status: 201 })
