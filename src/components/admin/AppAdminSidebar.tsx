@@ -46,6 +46,7 @@ export const ADMIN_NAV: NavItem[] = [
   { title: "Article Views", url: "/admin/views", icon: Eye, perm: "views" },
   { title: "Newsletter", url: "/admin/newsletter", icon: Mail, perm: "newsletter" },
   { title: "Inbox", url: "/admin/inbox", icon: Inbox, perm: "inbox" },
+  { title: "Gmail · AI", url: "/admin/gmail", icon: Mail, superOnly: true },
   { title: "Contacts", url: "/admin/contacts", icon: Phone, perm: "contacts" },
   { title: "Community", url: "/admin/community", icon: Users, perm: "community" },
   { title: "Donations", url: "/admin/donations", icon: HandCoins, perm: "donations" },
