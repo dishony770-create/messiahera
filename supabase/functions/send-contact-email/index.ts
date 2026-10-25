@@ -1,3 +1,4 @@
+import { sendFeatureEmail } from '../_shared/send-feature-email.ts'
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { z } from "https://esm.sh/zod@3.23.8";
 
@@ -41,8 +42,10 @@ Deno.serve(async (req) => {
     }
     const { name, email, subject, message } = parsed.data;
 
-    const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-    const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
+    if (!SUPABASE_URL) throw new Error("Server configuration missing");
+    const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!SERVICE_ROLE) throw new Error("Server configuration missing");
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
@@ -76,46 +79,31 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Send admin notification through Lovable Emails (transactional)
-    const reference = submissionRef(row!.id);
-    const submittedAt = new Date(row!.created_at).toUTCString();
-
+    if (!row) throw new Error("Contact submission missing");
+    const reference = submissionRef(row.id);
+    const submittedAt = new Date(row.created_at).toUTCString();
     let emailSent = false;
     try {
-      const resp = await fetch(`${SUPABASE_URL}/functions/v1/send-transactional-email`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${SERVICE_ROLE}`,
-          "apikey": SERVICE_ROLE,
-        },
-        body: JSON.stringify({
-          templateName: "contact-admin-notification",
-          recipientEmail: ADMIN_RECIPIENT,
-          idempotencyKey: `contact-admin-${row!.id}`,
-          replyTo: `${name} <${email}>`,
-          templateData: {
-            name,
-            email,
-            subject,
-            message,
-            reference,
-            submittedAt,
-          },
-        }),
+      const result = await sendFeatureEmail("contact-admin-notification", ADMIN_RECIPIENT, {
+        idempotencyKey: `contact-admin-${row.id}`,
+        replyTo: `${name} <${email}>`,
+        templateData: { name, email, subject, message, reference, submittedAt },
       });
-      if (!resp.ok) {
-        const text = await resp.text();
-        console.error("Admin notification failed:", resp.status, text);
-      } else {
-        emailSent = true;
-      }
+      emailSent = result.sent;
     } catch (e) {
-      console.error("Admin notification threw:", e);
+      console.error("Admin notification failed:", e);
+    }
+    try {
+      await sendFeatureEmail("contact-confirmation", email, {
+        idempotencyKey: `contact-confirm-${row.id}`,
+        templateData: { name, subject, message, reference },
+      });
+    } catch (e) {
+      console.error("Contact confirmation failed:", e);
     }
 
     return new Response(
-      JSON.stringify({ success: true, id: row!.id, emailSent }),
+      JSON.stringify({ success: true, id: row.id, emailSent }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (e) {

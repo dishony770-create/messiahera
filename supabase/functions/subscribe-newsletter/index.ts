@@ -1,3 +1,4 @@
+import { sendFeatureEmail } from '../_shared/send-feature-email.ts'
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { z } from "https://esm.sh/zod@3.23.8";
 
@@ -31,23 +32,11 @@ Deno.serve(async (req) => {
     }
     const { email } = parsed.data;
 
-    const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-    const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
+    if (!SUPABASE_URL) throw new Error("Server configuration missing");
+    const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!SERVICE_ROLE) throw new Error("Server configuration missing");
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-
-    // Check suppression
-    const { data: suppressed } = await admin
-      .from("suppressed_emails")
-      .select("email")
-      .eq("email", email)
-      .maybeSingle();
-
-    if (suppressed) {
-      return new Response(
-        JSON.stringify({ error: "This email cannot be subscribed. Please contact support." }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-      );
-    }
 
     // Upsert subscriber (re-activate if previously unsubscribed)
     const { data: existing } = await admin
@@ -80,13 +69,9 @@ Deno.serve(async (req) => {
     // Send welcome only on (re)activation
     if (isNew) {
       try {
-        await admin.functions.invoke("send-transactional-email", {
-          body: {
-            templateName: "newsletter-welcome",
-            recipientEmail: email,
+        await sendFeatureEmail("newsletter-welcome", email, {
             idempotencyKey: `newsletter-welcome-${email}-${Date.now()}`,
-          },
-        });
+          });
       } catch (e) {
         console.error("Welcome email invoke failed:", e);
       }

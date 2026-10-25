@@ -1,3 +1,8 @@
+import * as React from 'npm:react@18.3.1'
+import { renderAsync } from 'npm:@react-email/components@0.0.22'
+import { EmailAPIError, sendLovableEmail } from 'npm:@lovable.dev/email-js@0.4.0'
+import { template } from '../_shared/transactional-email-templates/newsletter-custom.tsx'
+import { recordEmailOutcome } from '../_shared/email-audit.ts'
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 const corsHeaders = {
@@ -59,9 +64,12 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-    const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
+    if (!SUPABASE_URL) throw new Error("Server configuration missing");
+    const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!SERVICE_ROLE) throw new Error("Server configuration missing");
+    const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY");
+    if (!ANON_KEY) throw new Error("Server configuration missing");
 
     const authHeader = req.headers.get("Authorization") ?? "";
     const token = authHeader.replace(/^Bearer\s+/i, "");
@@ -176,21 +184,43 @@ Deno.serve(async (req) => {
     let sent = 0;
     for (const sub of subs) {
       try {
-        const { error } = await admin.functions.invoke("send-transactional-email", {
-          body: {
-            templateName: "newsletter-custom",
-            recipientEmail: sub.email,
-            idempotencyKey: `campaign-${campaignId}-${sub.id}`,
-            templateData: {
-              subject: campaign.subject,
-              intro_html: introHtml,
-              articles,
-            },
-          },
+        const idempotencyKey = `campaign-${campaignId}-${sub.id}`;
+        const element = React.createElement(template.component, {
+          subject: campaign.subject, intro_html: introHtml, articles,
         });
-        if (error) {
-          console.error(`Send failed for ${sub.email}:`, error);
-        } else {
+        const html = await renderAsync(element);
+        const text = await renderAsync(element, { plainText: true });
+        const apiKey = Deno.env.get('LOVABLE_API_KEY');
+        if (!apiKey) throw new Error('Email configuration missing');
+        let didSend = false;
+        for (;;) {
+          try {
+            await sendLovableEmail({
+              to: sub.email,
+              from: 'the-redemption-herald <noreply@messiahera.com>',
+              sender_domain: 'connect.messiahera.com',
+              subject: campaign.subject?.trim() || 'Update from MESSIAHERA',
+              html, text, purpose: 'transactional', label: 'newsletter-custom',
+              idempotency_key: idempotencyKey,
+            }, { apiKey, sendUrl: Deno.env.get('LOVABLE_SEND_URL') });
+            didSend = true;
+            await recordEmailOutcome('newsletter-custom', sub.email, 'sent', idempotencyKey);
+            break;
+          } catch (error) {
+            if (error instanceof EmailAPIError && error.code === 'recipient_suppressed') {
+              await recordEmailOutcome('newsletter-custom', sub.email, 'suppressed', idempotencyKey);
+              break;
+            }
+            if (error instanceof EmailAPIError && error.status === 429) {
+              await new Promise((resolve) => setTimeout(resolve, (error.retryAfterSeconds ?? 60) * 1000));
+              continue;
+            }
+            await recordEmailOutcome('newsletter-custom', sub.email, 'failed', idempotencyKey,
+              error instanceof Error ? error.message : String(error));
+            throw error;
+          }
+        }
+        if (didSend) {
           sent++;
           await admin
             .from("newsletter_subscribers")
@@ -198,7 +228,7 @@ Deno.serve(async (req) => {
             .eq("id", sub.id);
         }
       } catch (e) {
-        console.error(`Invoke threw for ${sub.email}:`, e);
+        console.error("Campaign send failed:", e);
       }
     }
 
