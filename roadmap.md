@@ -1,4 +1,4 @@
 # Email update
-- [ ] Convert feature email sends and preserve content and outcome records.
-- [ ] Preserve auth email branding and add delivery event reactions.
+- [x] Convert feature email sends and preserve content and outcome records.
+- [x] Preserve auth email branding and add delivery event reactions.
 - [ ] Validate replacements, remove legacy files, and deploy updated functions without publishing.
