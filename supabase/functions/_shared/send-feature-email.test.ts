@@ -21,7 +21,7 @@ Deno.test('managed feature sends preserve success, suppression and failure audit
     sends.push(body)
     return new Response(JSON.stringify(sendStatus === 200
       ? { success: true }
-      : { code: sendStatus === 403 ? 'recipient_suppressed' : 'internal_error', message: 'Test result' }),
+      : { type: sendStatus === 403 ? 'recipient_suppressed' : 'internal_error', message: 'Test result' }),
       { status: sendStatus, headers: { 'Content-Type': 'application/json' } })
   }
   try {
