@@ -29,7 +29,6 @@ const AdminArticleEdit = lazy(() => import("./pages/AdminArticleEdit.tsx"));
 const Contact = lazy(() => import("./pages/Contact.tsx"));
 const ContactThankYou = lazy(() => import("./pages/ContactThankYou.tsx"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
-const Unsubscribe = lazy(() => import("./pages/Unsubscribe.tsx"));
 const AdminNewsletter = lazy(() => import("./pages/AdminNewsletter.tsx"));
 const CommunityJoin = lazy(() => import("./pages/CommunityJoin.tsx"));
 const CampaignLanding = lazy(() => import("./pages/CampaignLanding.tsx"));
@@ -73,7 +72,6 @@ export const AppRoutes = () => (
         <Route path="/contact/thank-you" element={<ContactThankYou />} />
         <Route path="/auth" element={<Auth />} />
         <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/unsubscribe" element={<Unsubscribe />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="analytics" element={<AdminAnalytics />} />
