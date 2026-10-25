@@ -1,3 +1,4 @@
+import { sendFeatureEmail } from '../_shared/send-feature-email.ts'
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 const corsHeaders = {
@@ -12,9 +13,12 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-    const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
+    if (!SUPABASE_URL) throw new Error("Server configuration missing");
+    const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!SERVICE_ROLE) throw new Error("Server configuration missing");
+    const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY");
+    if (!ANON_KEY) throw new Error("Server configuration missing");
 
     // --- AUTH GUARD ---
     // Allow only: (a) the platform cron with the service-role key, or
@@ -121,17 +125,12 @@ Deno.serve(async (req) => {
     let sent = 0;
     for (const sub of subs) {
       try {
-        const { error } = await admin.functions.invoke("send-transactional-email", {
-          body: {
-            templateName: "newsletter-weekly-digest",
-            recipientEmail: sub.email,
+        const result = await sendFeatureEmail("newsletter-weekly-digest", sub.email, {
             idempotencyKey: `digest-${weekKey}-${sub.id}`,
             templateData: { articles: digestArticles },
-          },
-        });
-        if (error) {
-          console.error(`Send failed for ${sub.email}:`, error);
-        } else {
+            waitOnRateLimit: true,
+          });
+        if (result.sent) {
           sent++;
           await admin
             .from("newsletter_subscribers")
@@ -139,7 +138,7 @@ Deno.serve(async (req) => {
             .eq("id", sub.id);
         }
       } catch (e) {
-        console.error(`Invoke threw for ${sub.email}:`, e);
+        console.error("Digest send failed:", e);
       }
     }
 

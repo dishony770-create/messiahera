@@ -1,3 +1,4 @@
+import { sendFeatureEmail } from '../_shared/send-feature-email.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
@@ -66,21 +67,14 @@ Deno.serve(async (req) => {
     }
 
     const supabase = createClient(
-      Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
     )
-
-    // Suppression check
-    const { data: suppressed } = await supabase
-      .from('suppressed_emails')
-      .select('email')
-      .eq('email', email)
-      .maybeSingle()
 
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? null
     const ua = req.headers.get('user-agent') ?? null
 
-    const baseUrl = Deno.env.get('SUPABASE_URL')!
+    const baseUrl = Deno.env.get('SUPABASE_URL') ?? ''
 
     // Try insert. On unique-violation, treat as "already registered" and re-send certificate.
     const { data: inserted, error } = await supabase
@@ -115,24 +109,18 @@ Deno.serve(async (req) => {
 
         const certificateUrl = `${baseUrl}/functions/v1/generate-community-certificate?id=${existing.id}&token=${existing.download_token}`
 
-        if (!suppressed) {
           try {
-            await supabase.functions.invoke('send-transactional-email', {
-              body: {
-                templateName: 'community-membership-certificate',
-                recipientEmail: email,
-                idempotencyKey: `community-cert-resend-${existing.id}-${Date.now()}`,
+            await sendFeatureEmail('community-membership-certificate', email, {
+            idempotencyKey: `community-cert-resend-${existing.id}-${Date.now()}`,
                 templateData: {
                   fullName: existing.full_name,
                   certificateNumber: existing.certificate_number,
                   certificateUrl,
                 },
-              },
-            })
+          })
           } catch (e) {
             console.error('resend email failed', e)
           }
-        }
 
         return j({
           success: true,
@@ -150,32 +138,23 @@ Deno.serve(async (req) => {
 
     const certificateUrl = `${baseUrl}/functions/v1/generate-community-certificate?id=${inserted.id}&token=${inserted.download_token}`
 
-    if (!suppressed) {
       try {
-        await supabase.functions.invoke('send-transactional-email', {
-          body: {
-            templateName: 'community-membership-certificate',
-            recipientEmail: email,
+        await sendFeatureEmail('community-membership-certificate', email, {
             idempotencyKey: `community-cert-${inserted.id}`,
             templateData: {
               fullName,
               certificateNumber: inserted.certificate_number,
               certificateUrl,
             },
-          },
-        })
+          })
       } catch (e) {
         console.error('email send failed', e)
       }
-    }
 
     // Admin notification (always send, independent of recipient suppression)
     try {
-      await supabase.functions.invoke('send-transactional-email', {
-        body: {
-          templateName: 'community-admin-notification',
-          recipientEmail: 'connect@messiahera.com',
-          idempotencyKey: `community-admin-${inserted.id}`,
+      await sendFeatureEmail('community-admin-notification', 'connect@messiahera.com', {
+            idempotencyKey: `community-admin-${inserted.id}`,
           replyTo: `${fullName} <${email}>`,
           templateData: {
             fullName,
@@ -187,8 +166,7 @@ Deno.serve(async (req) => {
             certificateNumber: inserted.certificate_number,
             submittedAt: new Date().toUTCString(),
           },
-        },
-      })
+          })
     } catch (e) {
       console.error('admin notification failed', e)
     }
