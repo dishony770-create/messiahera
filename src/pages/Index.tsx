@@ -378,7 +378,7 @@ const Index = () => {
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {visibleArticles.map((a) => (
             <Link key={a.id} to={a.href} className="group block">
-              <article className="flex h-full flex-col rounded-2xl border border-[hsl(var(--gold-rich)/0.3)] bg-card p-4 transition-colors duration-300 group-hover:border-[hsl(var(--gold-rich)/0.6)]">
+              <article className="flex h-full flex-col rounded-2xl border border-[hsl(var(--gold-rich)/0.5)] bg-card p-4 shadow-soft transition-all duration-300 group-hover:border-[hsl(var(--gold-rich)/0.8)] group-hover:shadow-elegant">
                 <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted shadow-md ring-1 ring-black/5 transition-shadow duration-300 group-hover:shadow-lg">
                   <img
                     src={a.image}
@@ -411,7 +411,7 @@ const Index = () => {
               {tc("showMore")}
             </Button>
           )}
-          <Button asChild variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+          <Button asChild variant="outline" size="lg" className="border-primary bg-card text-primary hover:bg-primary hover:text-primary-foreground">
             <Link to="/articles">{tc("viewAll")}</Link>
           </Button>
         </div>
@@ -430,7 +430,7 @@ const Index = () => {
             {t("igrotBody")}
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+            <Button asChild size="lg" variant="outline" className="border-primary bg-card text-primary hover:bg-primary hover:text-primary-foreground">
               <Link to="/igrot-kodesh">{t("exploreLetters")}</Link>
             </Button>
             <Button asChild size="lg" className="btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground">

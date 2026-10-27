@@ -17,7 +17,7 @@
     --background: 0 0% 100%;
     --foreground: 222 47% 11%;
 
-    --card: 0 0% 100%;
+    --card: 40 45% 97%;
     --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
@@ -75,7 +75,7 @@
     /* Shadows */
     --shadow-elegant: 0 20px 50px -20px hsl(222 47% 11% / 0.25);
     --shadow-gold: 0 8px 30px -8px hsl(32 95% 44% / 0.4);
-    --shadow-soft: 0 2px 12px -2px hsl(222 47% 11% / 0.08);
+    --shadow-soft: 0 1px 2px hsl(222 47% 11% / 0.06), 0 6px 18px -6px hsl(222 47% 11% / 0.16);
     --shadow-glow-gold: 0 0 28px -4px hsl(var(--gold-shine) / 0.6), 0 0 64px -16px hsl(var(--accent) / 0.45);
     --shadow-glow-burgundy: 0 0 32px -6px hsl(var(--burgundy-rich) / 0.55);
 
