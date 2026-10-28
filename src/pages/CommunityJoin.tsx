@@ -166,9 +166,9 @@ const CommunityJoin = () => {
             {/* Declaration */}
             <section className="mb-10">
               <h2 className="flex items-center gap-4 text-center font-serif text-2xl font-semibold text-primary md:text-3xl">
-                <span className="h-px flex-1 bg-gold-rich/60" aria-hidden />
+                <span className="h-px w-8 flex-1 bg-gold-rich" aria-hidden />
                 <span>{t("communityJoin.declarationTitle")}</span>
-                <span className="h-px flex-1 bg-gold-rich/60" aria-hidden />
+                <span className="h-px w-8 flex-1 bg-gold-rich" aria-hidden />
               </h2>
 
               <p className="mx-auto mt-6 max-w-xl text-center font-serif text-xl font-medium leading-snug text-primary md:text-2xl">
