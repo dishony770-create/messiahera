@@ -87,7 +87,7 @@ const NoahideGuide = () => {
   return (
     <Layout>
       <section className="container mx-auto max-w-3xl px-4 py-8 md:py-12">
-        <header className="mb-6 rounded-2xl bg-navy p-6 text-center text-navy-foreground shadow-elegant">
+        <header className="mb-6 rounded-2xl bg-burgundy p-6 text-center text-burgundy-foreground shadow-elegant">
           <ScrollText className="mx-auto mb-2 h-8 w-8 text-accent" aria-hidden="true" />
           <h1 className="font-serif text-3xl font-bold text-accent md:text-4xl">{t.title}</h1>
           <p className="mx-auto mt-3 max-w-xl text-sm opacity-90 md:text-base">{t.intro}</p>
@@ -107,7 +107,7 @@ const NoahideGuide = () => {
           <div className="space-y-4">
             {messages.map((m) => (
               <div key={m.id} className={m.role === "user" ? "flex justify-end" : ""}>
-                <div className={m.role === "user" ? "max-w-[85%] rounded-2xl bg-navy px-4 py-2 text-navy-foreground" : "prose prose-sm max-w-none text-foreground"}>
+                <div className={m.role === "user" ? "max-w-[85%] rounded-2xl bg-burgundy px-4 py-2 text-burgundy-foreground" : "prose prose-sm max-w-none text-foreground"}>
                   {m.parts.map((p, i) => p.type === "text" ? (
                     m.role === "user" ? <p key={i} className="whitespace-pre-wrap">{p.text}</p> : <ReactMarkdown key={i}>{p.text}</ReactMarkdown>
                   ) : null)}
