@@ -13,8 +13,8 @@
   --lib-ink: #2E2A1F;
   --lib-ink-soft: #5A5444;
   --lib-line: #DDD4AE;
-  --lib-serif: var(--font-serif, Georgia), Georgia, "Times New Roman", serif;
-  --lib-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --lib-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --lib-sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   box-sizing: border-box;
   max-width: none;
