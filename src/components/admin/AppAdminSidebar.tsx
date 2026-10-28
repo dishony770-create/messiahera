@@ -51,7 +51,6 @@ export const ADMIN_NAV: NavItem[] = [
   { title: "Community", url: "/admin/community", icon: Users, perm: "community" },
   { title: "Donations", url: "/admin/donations", icon: HandCoins, perm: "donations" },
   { title: "WhatsApp", url: "/admin/whatsapp", icon: MessageCircle, perm: "whatsapp" },
-  { title: "Site Content", url: "/admin/site-content", icon: Settings, perm: "site_content" },
   { title: "Users & Permissions", url: "/admin/users", icon: ShieldCheck, perm: "manage_users" },
   { title: "Audit Log", url: "/admin/audit-log", icon: History, perm: "manage_users" },
   { title: "Cron Runs", url: "/admin/cron", icon: Clock, superOnly: true },
