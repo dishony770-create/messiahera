@@ -29,6 +29,13 @@ const Articles = () => {
     return true;
   });
 
+  const topics = [
+    { to: "/the-rebbe", title: t("topics.rebbeTitle") },
+    { to: "/770", title: "770" },
+    { to: "/moshiach", title: t("topics.moshiachTitle") },
+    { to: "/igrot-kodesh", title: t("topics.igrotTitle") },
+  ];
+
   return (
     <Layout>
       <Seo
@@ -42,110 +49,88 @@ const Articles = () => {
           inLanguage: "en-US",
         }}
       />
-      <section className="container py-20 md:py-28">
+      <section className="container py-8 md:py-14">
         <div className="text-center" data-reveal>
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("library")}</p>
-          <h1 className="mt-4 animate-bloom-in font-serif text-5xl md:text-7xl">{t("articles")}</h1>
-          <div className="gold-divider-ornate mx-auto mt-8 w-48" />
+          <h1 className="mt-2 animate-bloom-in font-serif text-4xl md:text-6xl">{t("articles")}</h1>
+          <div className="gold-divider-ornate mx-auto mt-4 w-40" />
         </div>
 
-        {/* Featured topic pages — accessible only from the library */}
-        <div className="mx-auto mt-14 max-w-5xl" data-reveal>
-          <p className="text-center text-xs uppercase tracking-[0.4em] text-accent">
-            {t("browseByTopic")}
-          </p>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {[
-              {
-                to: "/the-rebbe",
-                title: t("topics.rebbeTitle"),
-                desc: t("topics.rebbeDesc"),
-              },
-              {
-                to: "/770",
-                title: "770",
-                desc: t("topics.sevenSeventyDesc"),
-              },
-              {
-                to: "/moshiach",
-                title: t("topics.moshiachTitle"),
-                desc: t("topics.moshiachDesc"),
-              },
-              {
-                to: "/igrot-kodesh",
-                title: t("topics.igrotTitle"),
-                desc: t("topics.igrotDesc"),
-              },
-            ].map((p) => (
-              <Link key={p.to} to={p.to} className="group block">
-                <Card className="flex h-full items-start gap-3 rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant">
-                  <div className="flex-1">
-                    <h2 className="font-serif text-xl text-primary">{p.title}</h2>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
+        <div className="mt-6 md:mt-10 md:grid md:grid-cols-[240px_1fr] md:gap-10 lg:grid-cols-[260px_1fr]">
+          {/* Filters: horizontal strip on mobile, sticky sidebar on desktop */}
+          <aside className="md:sticky md:top-24 md:self-start">
+            <p className="hidden text-xs uppercase tracking-[0.3em] text-accent md:block">{t("browseByTopic")}</p>
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-3 md:flex-col md:overflow-visible md:px-0">
+              {topics.map((p) => (
+                <Link
+                  key={p.to}
+                  to={p.to}
+                  className="group flex shrink-0 items-center justify-between gap-2 rounded-full border border-[hsl(var(--gold-rich)/0.45)] bg-card px-4 py-2 font-serif text-sm text-primary shadow-soft transition-all hover:border-[hsl(var(--gold-rich))] md:rounded-lg md:py-2.5"
+                >
+                  <span className="whitespace-nowrap">{p.title}</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                </Link>
+              ))}
+            </div>
+
+            <p className="mt-6 hidden text-xs uppercase tracking-[0.3em] text-accent md:block">{t("categories", "Categories")}</p>
+            <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-2 md:mx-0 md:flex-col md:overflow-visible md:px-0">
+              {categories.map((c) => (
+                <button
+                  key={c}
+                  onClick={() => setActive(c)}
+                  className={cn(
+                    "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-start font-sans text-xs uppercase tracking-widest transition-all md:rounded-md",
+                    active === c
+                      ? "btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground"
+                      : "border-border bg-transparent text-muted-foreground hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
+                  )}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+
+            <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-5 md:flex-wrap md:overflow-visible md:px-0">
+              {(["All", ...CONTENT_TYPES.map((t) => t.value)] as TypeFilter[]).map((typ) => {
+                const label = typ === "All" ? t("all") : getContentTypeLabel(typ, i18n.language);
+                return (
+                  <button
+                    key={typ}
+                    onClick={() => setActiveType(typ)}
+                    className={cn(
+                      "shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 font-sans text-[11px] uppercase tracking-widest transition-all",
+                      activeType === typ
+                        ? "border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich)/0.15)] text-[hsl(var(--gold-deep))]"
+                        : "border-border bg-transparent text-muted-foreground hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
+                    )}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+
+          <div>
+            <div className="mt-4 md:hidden">
+              {filtered.length > 0 && (
+                <>
+                  <ArticleCard article={filtered[0]} index={0} />
+                  <div className="mt-6 space-y-4">
+                    {filtered.slice(1).map((a, i) => (
+                      <ArticleListCard key={a.id} article={a} index={i + 1} />
+                    ))}
                   </div>
-                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-wrap justify-center gap-2" data-reveal>
-          {categories.map((c) => (
-            <button
-              key={c}
-              onClick={() => setActive(c)}
-              className={cn(
-                "rounded-sm border px-4 py-2 font-sans text-xs uppercase tracking-widest transition-all",
-                active === c
-                  ? "btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground"
-                  : "border-border bg-transparent text-muted-foreground hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
+                </>
               )}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-4 flex flex-wrap justify-center gap-2" data-reveal>
-          {(["All", ...CONTENT_TYPES.map((t) => t.value)] as TypeFilter[]).map((typ) => {
-            const label = typ === "All" ? t("all") : getContentTypeLabel(typ, i18n.language);
-            return (
-              <button
-                key={typ}
-                onClick={() => setActiveType(typ)}
-                className={cn(
-                  "rounded-full border px-3 py-1 font-sans text-[11px] uppercase tracking-widest transition-all",
-                  activeType === typ
-                    ? "border-[hsl(var(--gold-rich))] bg-[hsl(var(--gold-rich)/0.15)] text-[hsl(var(--gold-deep))]"
-                    : "border-border bg-transparent text-muted-foreground hover:border-[hsl(var(--gold-rich))] hover:text-[hsl(var(--gold-rich))]",
-                )}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
-
-
-
-        {/* Mobile: featured first + compact list. Desktop: grid */}
-        <div className="mt-14 md:hidden">
-          {filtered.length > 0 && (
-            <>
-              <ArticleCard article={filtered[0]} index={0} />
-              <div className="mt-8 space-y-4">
-                {filtered.slice(1).map((a, i) => (
-                  <ArticleListCard key={a.id} article={a} index={i + 1} />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-        <div className="mt-14 hidden gap-10 md:grid md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((a, i) => (
-            <ArticleCard key={a.id} article={a} index={i} />
-          ))}
+            </div>
+            <div className="hidden gap-8 md:grid md:grid-cols-2 xl:grid-cols-3">
+              {filtered.map((a, i) => (
+                <ArticleCard key={a.id} article={a} index={i} />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </Layout>
