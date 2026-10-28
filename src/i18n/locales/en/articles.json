@@ -17,5 +17,15 @@
     "blog": "Blog",
     "article": "Article",
     "story": "Story"
-  }
+  },
+  "libTitle": "Library",
+  "libSub": "Articles, essays and stories on Messiah, redemption and the Seven Noahide Laws.",
+  "search": "Search the library",
+  "filterBy": "Filter by topic",
+  "countOne": "1 article",
+  "countMany": "{{n}} articles",
+  "countIn": "in {{topic}}",
+  "emptyTitle": "Nothing found",
+  "emptyText": "Try a different word, or look at all topics.",
+  "showAll": "Show everything"
 }

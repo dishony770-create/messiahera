@@ -17,5 +17,15 @@
     "blog": "Blog",
     "article": "Article",
     "story": "Récit"
-  }
+  },
+  "libTitle": "Bibliothèque",
+  "libSub": "Articles, essais et récits sur le Messie, la Rédemption et les Sept Lois noahides.",
+  "search": "Rechercher dans la bibliothèque",
+  "filterBy": "Filtrer par thème",
+  "countOne": "1 article",
+  "countMany": "{{n}} articles",
+  "countIn": "dans {{topic}}",
+  "emptyTitle": "Aucun résultat",
+  "emptyText": "Essayez un autre mot ou consultez tous les thèmes.",
+  "showAll": "Tout afficher"
 }
