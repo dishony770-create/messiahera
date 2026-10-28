@@ -292,7 +292,6 @@
     "title": "Join the Bnei Noach Community",
     "intro": "Accept upon yourself the Seven Noahide Commandments, sign digitally, and receive an official membership certificate by email.",
     "declarationTitle": "Declaration Before Heaven",
-    "declarationP1": "I accept before Almighty God and the Rabbinical Court of the Bnei Noach Community, which represents Him, the Seven Commandments of the Children of Noah. I renounce every form of idolatry and commit myself to striving each day to improve my observance of God's laws, as an expression of both my material and spiritual growth. I also believe in the coming of the true Messiah according to the Holy Torah, and I accept upon myself the kingship of the Lubavitcher Rebbe as King Messiah.",
     "declarationP2": "I have learned and acknowledge the Seven Universal Commandments given by God to humanity, and I wish to make them the ethical and spiritual foundation of my life:",
     "commandments": [
       "Not to worship idols.",
@@ -325,7 +324,13 @@
       "serverError": "Server error, please try again in a moment",
       "unexpected": "An unexpected error occurred"
     },
-    "success": "Welcome to the community! Your certificate has been sent to your email."
+    "success": "Welcome to the community! Your certificate has been sent to your email.",
+    "declarationLead": "I accept before Almighty God and the Rabbinical Court of the Bnei Noach Community, which represents Him, the Seven Commandments of the Children of Noah.",
+    "card1Strong": "I renounce every form of idolatry",
+    "card1Text": "and commit myself to striving each day to improve my observance of God's laws, as an expression of both my material and spiritual growth.",
+    "card2Pre": "I also",
+    "card2Strong": "believe in the coming of the true Messiah",
+    "card2Post": "according to the Holy Torah, and I accept upon myself the kingship of the Lubavitcher Rebbe as King Messiah."
   },
   "campaign": {
     "seoTitle": "Discover Your Place in God's Plan",

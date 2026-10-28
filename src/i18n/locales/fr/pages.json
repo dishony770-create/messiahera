@@ -292,7 +292,6 @@
     "title": "Rejoignez la communauté des Bné Noah",
     "intro": "Acceptez sur vous les Sept Commandements Noachides, signez numériquement et recevez un certificat officiel de membre par e-mail.",
     "declarationTitle": "Déclaration devant le Ciel",
-    "declarationP1": "J'accepte devant D-ieu Tout-Puissant et devant la Cour Rabbinique de la communauté Bné Noah qui Le représente, les Sept Commandements des Enfants de Noé. Je renonce à toute forme d'idolâtrie et m'engage à m'efforcer chaque jour d'améliorer mon observance des lois de D-ieu. Je crois également en la venue du véritable Messie selon la Sainte Torah, et j'accepte sur moi la royauté du Rabbi de Loubavitch en tant que Roi Messie.",
     "declarationP2": "J'ai appris et reconnais les Sept Commandements Universels donnés par D-ieu à l'humanité, et je souhaite en faire le fondement éthique et spirituel de ma vie :",
     "commandments": [
       "Ne pas adorer d'idoles.",
@@ -325,7 +324,13 @@
       "serverError": "Erreur serveur, veuillez réessayer dans un instant",
       "unexpected": "Une erreur inattendue est survenue"
     },
-    "success": "Bienvenue dans la communauté ! Votre certificat a été envoyé à votre e-mail."
+    "success": "Bienvenue dans la communauté ! Votre certificat a été envoyé à votre e-mail.",
+    "declarationLead": "J'accepte devant D-ieu Tout-Puissant et devant la Cour Rabbinique de la communauté Bné Noah qui Le représente, les Sept Commandements des Enfants de Noé.",
+    "card1Strong": "Je renonce à toute forme d'idolâtrie",
+    "card1Text": "et m'engage à m'efforcer chaque jour d'améliorer mon observance des lois de D-ieu.",
+    "card2Pre": "Je",
+    "card2Strong": "crois également en la venue du véritable Messie",
+    "card2Post": "selon la Sainte Torah, et j'accepte sur moi la royauté du Rabbi de Loubavitch en tant que Roi Messie."
   },
   "campaign": {
     "seoTitle": "Découvrez votre place dans le plan de D-ieu",
