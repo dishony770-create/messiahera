@@ -35,7 +35,6 @@ const CampaignLanding = lazy(() => import("./pages/CampaignLanding.tsx"));
 const AdminCommunity = lazy(() => import("./pages/AdminCommunity.tsx"));
 const AdminWhatsApp = lazy(() => import("./pages/AdminWhatsApp.tsx"));
 const AdminInbox = lazy(() => import("./pages/AdminInbox.tsx"));
-const AdminSiteContent = lazy(() => import("./pages/AdminSiteContent.tsx"));
 const AdminUsers = lazy(() => import("./pages/AdminUsers.tsx"));
 const AdminCron = lazy(() => import("./pages/AdminCron.tsx"));
 const AdminAuditLog = lazy(() => import("./pages/AdminAuditLog.tsx"));
@@ -87,7 +86,6 @@ export const AppRoutes = () => (
           <Route path="inbox" element={<AdminInbox />} />
           <Route path="gmail" element={<AdminGmail />} />
           <Route path="whatsapp" element={<AdminWhatsApp />} />
-          <Route path="site-content" element={<AdminSiteContent />} />
           <Route path="users" element={<AdminUsers />} />
           <Route path="cron" element={<AdminCron />} />
           <Route path="audit-log" element={<AdminAuditLog />} />
