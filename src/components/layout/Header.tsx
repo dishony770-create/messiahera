@@ -18,7 +18,6 @@ export const Header = () => {
     { to: "/", label: t("home"), shortLabel: t("home") },
     { to: "/the-rebbe", label: t("theRebbe"), shortLabel: t("theRebbe") },
     { to: "/seven-laws", label: t("sevenLaws"), shortLabel: t("sevenLaws") },
-    { to: "/guide", label: t("guide"), shortLabel: t("guide") },
     { to: "/community/join", label: t("joinLong"), shortLabel: t("join") },
     { to: "/articles", label: t("articles"), shortLabel: t("articles") },
     { to: "/about", label: t("about"), shortLabel: t("about") },
