@@ -45,7 +45,6 @@ const staticEntries: SitemapEntry[] = [
   { path: "/770", changefreq: "monthly", priority: "0.8" },
   { path: "/igrot-kodesh", changefreq: "monthly", priority: "0.8" },
   { path: "/seven-laws", changefreq: "monthly", priority: "0.9" },
-  { path: "/guide", changefreq: "monthly", priority: "0.7" },
   { path: "/seven-laws/expanded", changefreq: "monthly", priority: "0.7" },
   { path: "/articles", changefreq: "weekly", priority: "0.8" },
   { path: "/about", changefreq: "yearly", priority: "0.5" },
