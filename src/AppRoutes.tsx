@@ -15,6 +15,7 @@ const About = lazy(() => import("./pages/About.tsx"));
 const Messiah = lazy(() => import("./pages/Messiah.tsx"));
 const SevenSeventy = lazy(() => import("./pages/SevenSeventy.tsx"));
 const IgrotKodesh = lazy(() => import("./pages/IgrotKodesh.tsx"));
+const NoahideGuide = lazy(() => import("./pages/NoahideGuide.tsx"));
 const ArticleView = lazy(() => import("./pages/ArticleView.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Auth = lazy(() => import("./pages/Auth.tsx"));
@@ -63,6 +64,7 @@ export const AppRoutes = () => (
         <Route path="/770" element={<SevenSeventy />} />
         <Route path="/igrot-kodesh" element={<IgrotKodesh />} />
         <Route path="/seven-laws" element={<SevenLaws />} />
+        <Route path="/guide" element={<NoahideGuide />} />
         <Route path="/seven-laws/expanded" element={<NoahideLawsExpanded />} />
         <Route path="/seven-laws/:slug" element={<NoahideLessonPage />} />
         <Route path="/articles" element={<Articles />} />
