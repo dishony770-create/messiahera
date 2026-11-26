@@ -143,7 +143,7 @@ const AdminInbox = () => {
           ],
     );
     const csv = [header, ...rows]
-      .map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(","))
+      .map((r) => r.map(csvCell).join(","))
       .join("\n");
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -319,6 +319,13 @@ const AdminInbox = () => {
       </section>
     </>
   );
+};
+
+const csvCell = (c: unknown) => {
+  let s = String(c ?? "");
+  // Neutralize spreadsheet formulas planted by visitors.
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
 };
 
 export default AdminInbox;

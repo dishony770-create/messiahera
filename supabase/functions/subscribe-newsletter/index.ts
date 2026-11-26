@@ -58,13 +58,9 @@ Deno.serve(async (req) => {
         });
       }
       isNew = true;
-    } else if (existing.unsubscribed_at) {
-      await admin
-        .from("newsletter_subscribers")
-        .update({ unsubscribed_at: null, subscribed_at: new Date().toISOString() })
-        .eq("id", existing.id);
-      isNew = true;
     }
+    // Unsubscribed addresses are never re-activated from this public form:
+    // the requester has not proven they own the address.
 
     // Send welcome only on (re)activation
     if (isNew) {

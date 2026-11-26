@@ -84,7 +84,7 @@ const AdminCommunity = () => {
       m.country ?? "", m.city ?? "", m.phone ?? "", new Date(m.accepted_at).toISOString(),
     ]);
     const csv = [header, ...rows]
-      .map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(","))
+      .map((r) => r.map(csvCell).join(","))
       .join("\n");
     const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -170,6 +170,13 @@ const AdminCommunity = () => {
       </article>
     </>
   );
+};
+
+const csvCell = (c: unknown) => {
+  let s = String(c ?? "");
+  // Neutralize spreadsheet formulas planted by visitors.
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
 };
 
 export default AdminCommunity;

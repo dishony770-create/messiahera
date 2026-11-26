@@ -41,6 +41,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://messiahera.com/qa</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://messiahera.com/about</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
