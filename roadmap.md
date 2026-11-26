@@ -15,3 +15,4 @@
 - [x] Add threaded comments published only after administrator approval.
 - [x] Add manual Q&A authoring and recommendations from actual visitor searches in admin.
 - [x] Verify public and authenticated flows, mobile layout and rule tests.
+- [x] Add homepage Q&A navigation and an authorized admin dashboard management shortcut; verify both.

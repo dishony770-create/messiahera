@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LawLineIcon } from "@/components/home/LawLineIcon";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Star, Scroll, MessageCircle } from "lucide-react";
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 import { NoahideFaq, getNoahideFaq } from "@/components/home/NoahideFaq";
 import { QuestionBox } from "@/components/qa/QuestionBox";
@@ -202,6 +202,15 @@ const Index = () => {
       {/* Ask a question — directly under the main heading, before The Tidings */}
       <section aria-label="Ask a question" className="container pb-2 pt-2 md:pt-3">
         <QuestionBox />
+        <div className="mt-5 flex justify-center">
+          <Button asChild size="lg" className="min-h-12 gap-2 rounded-full px-6 shadow-soft">
+            <Link to="/qa">
+              <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+              {t("browseQa")}
+              <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
       </section>
 
       <section id="welcome" ref={welcomeReveal.ref} className={`container pt-10 pb-10 md:pt-14 md:pb-12 ${revealCls(welcomeReveal.revealed)}`}>

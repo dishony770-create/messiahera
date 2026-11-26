@@ -4,7 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { KpiCard } from "@/components/admin/KpiCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Mail, Users, Inbox, Eye, PenSquare, Send, BarChart3 } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
+import { Mail, Users, Inbox, Eye, PenSquare, Send, BarChart3, MessageCircle } from "lucide-react";
 
 type Stats = {
   totalViews: number;
@@ -22,6 +23,7 @@ type Activity = {
 };
 
 const AdminDashboard = () => {
+  const { can } = useAuth();
   const [stats, setStats] = useState<Stats | null>(null);
   const [activity, setActivity] = useState<Activity[]>([]);
 
@@ -126,6 +128,13 @@ const AdminDashboard = () => {
             <CardTitle className="font-serif text-xl">Quick actions</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
+            {can("inbox") && (
+              <Button asChild className="min-h-12 w-full justify-start gap-2">
+                <Link to="/admin/qa">
+                  <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" /> Manage Q&A
+                </Link>
+              </Button>
+            )}
             <Button asChild variant="outline" className="w-full justify-start">
               <Link to="/admin/newsletter">
                 <Send className="mr-2 h-4 w-4" /> Send newsletter
