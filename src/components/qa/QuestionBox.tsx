@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowUp, Sparkles } from "lucide-react";
+import { ArrowUp, Sparkles, Loader2, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { starterQuestions } from "@/lib/qa";
@@ -48,23 +48,22 @@ export function QuestionBox({
     <div
       lang="en"
       dir="ltr"
-      className="mx-auto w-full max-w-3xl text-left tracking-normal"
+      className="qa-assistant mx-auto w-full max-w-3xl text-left tracking-normal"
     >
       <div className="mb-3 flex items-center justify-center gap-2">
-        <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-soft">
-          <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-accent/30 [animation-duration:2.5s]" />
+        <span className="qa-avatar relative flex h-10 w-10 items-center justify-center rounded-full">
           <Sparkles className="relative h-4 w-4" aria-hidden="true" />
         </span>
-        <span className="text-sm font-semibold text-foreground">Geula <span className="font-normal text-muted-foreground">· your AI guide</span></span>
+        <span className="text-sm font-semibold text-foreground">Geula AI <span className="font-normal text-muted-foreground">· your guide</span></span>
       </div>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           ask(question);
         }}
-        className="group relative rounded-full bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] p-[2px] shadow-soft transition-shadow animate-[qa-flow_6s_linear_infinite] focus-within:shadow-lg"
+        className="qa-input-shell group relative rounded-[2rem] p-[2px] transition-shadow"
       >
-        <div className="flex items-center gap-2 rounded-full bg-card py-1.5 pl-5 pr-1.5">
+        <div className="qa-input-surface flex items-center gap-2 rounded-[1.9rem] py-2 pl-5 pr-2 sm:pl-6">
           <label className="min-w-0 flex-1">
             <span className="sr-only">Your question</span>
             <textarea
@@ -79,7 +78,7 @@ export function QuestionBox({
               rows={1}
               maxLength={500}
               placeholder="Ask Geula anything..."
-              className="block w-full resize-none bg-transparent py-2 text-base leading-relaxed text-foreground placeholder:text-muted-foreground focus:outline-none"
+              className="block min-h-12 w-full resize-none bg-transparent py-3 text-base leading-relaxed text-foreground placeholder:text-muted-foreground focus:outline-none"
             />
           </label>
           <Button
@@ -88,9 +87,9 @@ export function QuestionBox({
             size="icon"
             aria-label="Ask question"
             title="Ask question"
-            className="h-11 w-11 shrink-0 rounded-full bg-gradient-to-br from-primary to-accent transition-transform hover:scale-110"
+            className="qa-send h-12 w-12 shrink-0 rounded-full transition-transform motion-safe:hover:scale-105"
           >
-            <ArrowUp className="h-5 w-5" />
+            {busy ? <Loader2 className="h-5 w-5 motion-safe:animate-spin" /> : <ArrowUp className="h-5 w-5" />}
           </Button>
         </div>
       </form>
@@ -104,9 +103,10 @@ export function QuestionBox({
             variant="ghost"
             disabled={busy}
             onClick={() => ask(q)}
-            className="h-auto min-h-11 whitespace-normal rounded-full border border-accent/40 bg-card px-4 py-2 text-left text-xs font-normal leading-snug text-foreground transition-all hover:-translate-y-0.5 hover:border-accent hover:bg-secondary"
+            className="qa-suggestion h-auto min-h-12 max-w-full gap-2 whitespace-normal rounded-3xl border px-4 py-3 text-left text-xs font-normal leading-snug transition-all motion-safe:hover:-translate-y-0.5"
           >
-            <span>{q}</span>
+            <span className="min-w-0">{q}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Button>
         ))}
       </div>

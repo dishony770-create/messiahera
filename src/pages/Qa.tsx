@@ -27,6 +27,16 @@ export default function Qa() {
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
   const generation = useRef(0);
+  const answerRef = useRef<HTMLDivElement>(null);
+  const revealAnswer = () => {
+    const target = answerRef.current;
+    if (!target) return;
+    target.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
+    target.focus({ preventScroll: true });
+  };
   useEffect(() => {
     let active = true;
     supabase
@@ -115,6 +125,11 @@ export default function Qa() {
       generation.current++;
     };
   }, [q, id, submission, token]);
+  useEffect(() => {
+    if (busy || (!q && !id && !submission) || (!item && !searched && !error && !notice)) return;
+    const frame = requestAnimationFrame(revealAnswer);
+    return () => cancelAnimationFrame(frame);
+  }, [busy, item, searched, error, notice, q, id, submission]);
   return (
     <Layout>
       <Seo
@@ -140,9 +155,12 @@ export default function Qa() {
         <QuestionBox
           initial={q}
           busy={busy}
-          onAsk={(question) => setParams({ q: question })}
+          onAsk={(question) => {
+            if (question === q) revealAnswer();
+            else setParams({ q: question });
+          }}
         />
-        <div className="mx-auto mt-8 max-w-3xl">
+        <div ref={answerRef} tabIndex={-1} aria-label="Question and answer" className="mx-auto mt-8 max-w-3xl scroll-mt-28 focus:outline-none">
           {busy && (
             <div
               role="status"
@@ -279,6 +297,7 @@ export default function Qa() {
               <Link
                 key={a.id}
                 to={`/qa?id=${a.id}`}
+                onClick={() => { if (id === a.id) revealAnswer(); }}
                 className="flex min-h-16 items-center justify-between gap-4 border-b border-border py-4 text-base hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>{a.question}</span>

@@ -6,3 +6,4 @@
 - Q&A uses server-side semantic retrieval of published answers only; inbox permission authorizes answer management and comment moderation, and guest writes are validated and rate-limited in the feature function.
 - Q&A private answers use unguessable access links; recipient details never appear in public answers or comments, and answer notification retries use the submission ID as their stable email idempotency key.
 - Save rabbi answers and optional public entries atomically under a submission row lock to prevent concurrent duplicate answers; visitor-search recommendations are private to inbox-authorized administrators.
+- Keep Q&A assistant colors scoped to semantic CSS tokens and scroll/focus the result after selection resolves, honoring reduced-motion preferences; this keeps shared navigation accessible without changing the site-wide theme.
