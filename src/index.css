@@ -422,3 +422,6 @@
   transition: background-color 0.4s ease;
   border-radius: 3px;
 }
+
+@keyframes qa-flow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@media (prefers-reduced-motion: reduce) { [class*="qa-flow"], .animate-ping { animation: none !important; } }
