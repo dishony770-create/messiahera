@@ -126,9 +126,7 @@ Deno.serve(async (req) => {
           success: true,
           resent: true,
           code: 'email_already_registered',
-          error: 'This email is already registered. We resent your certificate.',
-          certificateNumber: existing.certificate_number,
-          certificateUrl,
+          error: 'This email is already registered. We resent your certificate to that address.',
         }, 200)
       }
 

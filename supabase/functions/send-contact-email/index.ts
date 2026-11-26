@@ -96,7 +96,8 @@ Deno.serve(async (req) => {
     try {
       await sendFeatureEmail("contact-confirmation", email, {
         idempotencyKey: `contact-confirm-${row.id}`,
-        templateData: { name, subject, message, reference },
+        // No caller-supplied text: this goes to an unverified address.
+        templateData: { reference },
       });
     } catch (e) {
       console.error("Contact confirmation failed:", e);
