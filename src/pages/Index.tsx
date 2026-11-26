@@ -164,9 +164,6 @@ const Index = () => {
       </section>
 
       {/* Hero text + CTAs — now below the image, on the white surface */}
-      <section aria-label="Ask a question" className="container pb-4 pt-5 md:pt-6">
-        <QuestionBox />
-      </section>
       <section className="container pt-12 pb-6 text-center md:pt-16 md:pb-8">
         <h1 className="mx-auto max-w-4xl animate-bloom-in font-serif text-4xl font-bold leading-[1.08] text-accent sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
           {t("heroH1Line1")}<br />{t("heroH1Line2")}
@@ -202,7 +199,12 @@ const Index = () => {
         </div>
       </section>
 
-<section id="welcome" ref={welcomeReveal.ref} className={`container pt-10 pb-10 md:pt-14 md:pb-12 ${revealCls(welcomeReveal.revealed)}`}>
+      {/* Ask a question — directly under the main heading, before The Tidings */}
+      <section aria-label="Ask a question" className="container pb-2 pt-2 md:pt-3">
+        <QuestionBox />
+      </section>
+
+      <section id="welcome" ref={welcomeReveal.ref} className={`container pt-10 pb-10 md:pt-14 md:pb-12 ${revealCls(welcomeReveal.revealed)}`}>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("tidings")}</p>
           <div className="gold-divider mx-auto my-6 w-32" />
