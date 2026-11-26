@@ -39,6 +39,8 @@ const AdminUsers = lazy(() => import("./pages/AdminUsers.tsx"));
 const AdminCron = lazy(() => import("./pages/AdminCron.tsx"));
 const AdminAuditLog = lazy(() => import("./pages/AdminAuditLog.tsx"));
 const AdminGmail = lazy(() => import("./pages/AdminGmail.tsx"));
+const Qa = lazy(() => import("./pages/Qa.tsx"));
+const AdminQa = lazy(() => import("./pages/AdminQa.tsx"));
 
 const RouteFallback = () => (
   <div className="flex min-h-[50vh] items-center justify-center text-sm text-muted-foreground">
@@ -65,6 +67,7 @@ export const AppRoutes = () => (
         <Route path="/seven-laws/expanded" element={<NoahideLawsExpanded />} />
         <Route path="/seven-laws/:slug" element={<NoahideLessonPage />} />
         <Route path="/articles" element={<Articles />} />
+        <Route path="/qa" element={<Qa />} />
         <Route path="/articles/:id" element={<ArticleView />} />
         <Route path="/articles/:topic/:id" element={<Navigate to="/articles" replace />} />
         <Route path="/about" element={<About />} />
@@ -85,6 +88,7 @@ export const AppRoutes = () => (
           <Route path="community" element={<AdminCommunity />} />
           <Route path="inbox" element={<AdminInbox />} />
           <Route path="gmail" element={<AdminGmail />} />
+          <Route path="qa" element={<AdminQa />} />
           <Route path="whatsapp" element={<AdminWhatsApp />} />
           <Route path="users" element={<AdminUsers />} />
           <Route path="cron" element={<AdminCron />} />

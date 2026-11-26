@@ -47,6 +47,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/seven-laws", changefreq: "monthly", priority: "0.9" },
   { path: "/seven-laws/expanded", changefreq: "monthly", priority: "0.7" },
   { path: "/articles", changefreq: "weekly", priority: "0.8" },
+  { path: "/qa", changefreq: "weekly", priority: "0.8" },
   { path: "/about", changefreq: "yearly", priority: "0.5" },
   { path: "/contact", changefreq: "yearly", priority: "0.6" },
   
@@ -74,6 +75,7 @@ const EXCLUDED_PATHS: Record<string, string> = {
   "community": "admin (nested under /admin)",
   "inbox": "admin (nested under /admin)",
   "gmail": "private Gmail assistant (nested under /admin)",
+  "qa": "private Q&A management (nested under /admin)",
   "whatsapp": "admin (nested under /admin)",
   "users": "admin (nested under /admin)",
   "cron": "admin (nested under /admin)",

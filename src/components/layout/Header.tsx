@@ -20,6 +20,7 @@ export const Header = () => {
     { to: "/seven-laws", label: t("sevenLaws"), shortLabel: t("sevenLaws") },
     { to: "/community/join", label: t("joinLong"), shortLabel: t("join") },
     { to: "/articles", label: t("articles"), shortLabel: t("articles") },
+    { to: "/qa", label: "Q&A", shortLabel: "Q&A" },
     { to: "/about", label: t("about"), shortLabel: t("about") },
   ];
 

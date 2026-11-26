@@ -7,3 +7,11 @@
 - [x] Add private Gmail inbox review, intent/urgency classification and editable reply drafts.
 - [x] Protect shared mailbox access, add rule tests and verify authenticated Gmail reads and live AI classification on desktop/mobile.
 - [ ] Verify reply draft saving with a real reply-worthy message: the loaded unread inbox contains only automated Google notifications, which correctly require no reply.
+
+# English Q&A
+- [x] Add shared question box below homepage portrait and on image-free Q&A page.
+- [x] Add semantic retrieval, existing-content starter answers and popular suggestions.
+- [x] Add private rabbi submissions, admin answers and email notification.
+- [x] Add threaded comments published only after administrator approval.
+- [x] Add manual Q&A authoring and recommendations from actual visitor searches in admin.
+- [x] Verify public and authenticated flows, mobile layout and rule tests.

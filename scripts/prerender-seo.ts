@@ -62,6 +62,11 @@ type PageMeta = {
 // when a page's title/description changes.
 const staticPages: PageMeta[] = [
   {
+    path: "/qa",
+    title: "Ask the Rabbi — Noahide Questions & Answers",
+    description: "Find answers about the Noahide Laws, Moshiach and faith. Explore the Q&A library, join the discussion or send your question to the site rabbi.",
+  },
+  {
     path: "/",
     title: "The King Is Ready. Is The World Ready?",
     description:

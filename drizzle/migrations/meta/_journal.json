@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795700088044,
+      "tag": "0000_english_qa",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795700159317,
+      "tag": "0001_qa_search_recommendations",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795700554153,
+      "tag": "0002_qa_atomic_answer",
+      "breakpoints": true
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Star, Scroll } from "lucide-react";
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
 import { NoahideFaq, getNoahideFaq } from "@/components/home/NoahideFaq";
+import { QuestionBox } from "@/components/qa/QuestionBox";
 
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
@@ -163,6 +164,9 @@ const Index = () => {
       </section>
 
       {/* Hero text + CTAs — now below the image, on the white surface */}
+      <section aria-label="Ask a question" className="container pb-4 pt-5 md:pt-6">
+        <QuestionBox />
+      </section>
       <section className="container pt-12 pb-6 text-center md:pt-16 md:pb-8">
         <h1 className="mx-auto max-w-4xl animate-bloom-in font-serif text-4xl font-bold leading-[1.08] text-accent sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
           {t("heroH1Line1")}<br />{t("heroH1Line2")}

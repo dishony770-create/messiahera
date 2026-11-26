@@ -3,3 +3,6 @@
 - Keep legacy email data tables as notification/audit records only, never as send-gating authority; preserve their constrained status and reason values.
 - Keep the scaffolded authentication email hook unchanged and customize only its templates so SDK verification and dispatch remain authoritative.
 - The Gmail assistant uses the connected workspace mailbox only behind server-validated super-admin access; replies are saved as Gmail drafts, never sent, to keep review mandatory.
+- Q&A uses server-side semantic retrieval of published answers only; inbox permission authorizes answer management and comment moderation, and guest writes are validated and rate-limited in the feature function.
+- Q&A private answers use unguessable access links; recipient details never appear in public answers or comments, and answer notification retries use the submission ID as their stable email idempotency key.
+- Save rabbi answers and optional public entries atomically under a submission row lock to prevent concurrent duplicate answers; visitor-search recommendations are private to inbox-authorized administrators.

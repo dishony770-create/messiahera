@@ -536,6 +536,178 @@ export type Database = {
         }
         Relationships: []
       }
+      qa_comments: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          item_id: string
+          name: string
+          parent_id: string | null
+          status: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          item_id: string
+          name: string
+          parent_id?: string | null
+          status?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          item_id?: string
+          name?: string
+          parent_id?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "qa_comments_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "qa_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "qa_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "qa_comments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      qa_items: {
+        Row: {
+          answer: string
+          created_at: string
+          embedding: number[] | null
+          id: string
+          published: boolean
+          question: string
+          search_count: number
+          source: string
+          source_path: string | null
+        }
+        Insert: {
+          answer: string
+          created_at?: string
+          embedding?: number[] | null
+          id?: string
+          published?: boolean
+          question: string
+          search_count?: number
+          source?: string
+          source_path?: string | null
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          embedding?: number[] | null
+          id?: string
+          published?: boolean
+          question?: string
+          search_count?: number
+          source?: string
+          source_path?: string | null
+        }
+        Relationships: []
+      }
+      qa_rate_limits: {
+        Row: {
+          hits: number
+          key: string
+          window_start: string
+        }
+        Insert: {
+          hits?: number
+          key: string
+          window_start?: string
+        }
+        Update: {
+          hits?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      qa_searches: {
+        Row: {
+          created_at: string
+          id: string
+          matched_id: string | null
+          question: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          matched_id?: string | null
+          question: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          matched_id?: string | null
+          question?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "qa_searches_matched_id_fkey"
+            columns: ["matched_id"]
+            isOneToOne: false
+            referencedRelation: "qa_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      qa_submissions: {
+        Row: {
+          access_token: string
+          answer: string | null
+          created_at: string
+          email: string
+          id: string
+          item_id: string | null
+          name: string
+          question: string
+          status: string
+        }
+        Insert: {
+          access_token?: string
+          answer?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          item_id?: string | null
+          name: string
+          question: string
+          status?: string
+        }
+        Update: {
+          access_token?: string
+          answer?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          item_id?: string | null
+          name?: string
+          question?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "qa_submissions_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "qa_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       share_events: {
         Row: {
           channel: string
@@ -740,6 +912,28 @@ export type Database = {
       }
       increment_article_like: { Args: { _article_id: string }; Returns: number }
       increment_article_view: { Args: { _article_id: string }; Returns: number }
+      qa_allow_request: {
+        Args: { _key: string; _limit: number }
+        Returns: boolean
+      }
+      qa_count_search: { Args: { _id: string }; Returns: undefined }
+      qa_match: {
+        Args: { _vector: number[] }
+        Returns: {
+          id: string
+          score: number
+        }[]
+      }
+      qa_record_answer: {
+        Args: {
+          _answer: string
+          _embedding: number[]
+          _id: string
+          _publish: boolean
+          _source: string
+        }
+        Returns: undefined
+      }
       set_article_views: {
         Args: { _article_id: string; _views: number }
         Returns: number
