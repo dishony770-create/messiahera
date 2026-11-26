@@ -197,6 +197,14 @@ Deno.serve(async (req) => {
         .select("id")
         .single();
       check(r.error);
+      try {
+        await sendFeatureEmail("qa-received", d.email, {
+          templateData: { name: d.name, question: d.question },
+          idempotencyKey: `qa-received-${r.data.id}`,
+        });
+      } catch (e) {
+        console.error("qa-received email failed", e);
+      }
       return json({ saved: true });
     }
     if (d.action === "comment") {

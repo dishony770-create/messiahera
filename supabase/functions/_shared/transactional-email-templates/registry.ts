@@ -17,9 +17,11 @@ import { template as newsletterCustom } from './newsletter-custom.tsx'
 import { template as communityMembershipCertificate } from './community-membership-certificate.tsx'
 import { template as communityAdminNotification } from './community-admin-notification.tsx'
 import { template as qaAnswer } from './qa-answer.tsx'
+import { template as qaReceived } from './qa-received.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'qa-answer': qaAnswer,
+  'qa-received': qaReceived,
   'contact-confirmation': contactConfirmation,
   'contact-admin-notification': contactAdminNotification,
   'newsletter-welcome': newsletterWelcome,

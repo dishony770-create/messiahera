@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { BookOpen, ArrowRight, Loader2, Mail } from "lucide-react";
+import { BookOpen, ArrowRight, Loader2, Mail, CheckCircle2 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,7 @@ export default function Qa() {
   const [email, setEmail] = useState("");
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
+  const [submitted, setSubmitted] = useState(false);
   const generation = useRef(0);
   const answerRef = useRef<HTMLDivElement>(null);
   const revealAnswer = () => {
@@ -109,6 +110,7 @@ export default function Qa() {
           if (run === generation.current) {
             setItem(r.item);
             setSearched(true);
+    setSubmitted(false);
           }
         }
       } catch (e) {
@@ -218,6 +220,15 @@ export default function Qa() {
               <blockquote className="my-4 border-l-2 border-accent pl-4 text-base">
                 {q}
               </blockquote>
+              {submitted ? (
+                <div role="status" className="border border-accent bg-card p-6 text-center">
+                  <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-accent" aria-hidden="true" />
+                  <p className="mb-1 text-lg font-semibold">Your question has been sent</p>
+                  <p className="text-sm text-muted-foreground">
+                    A confirmation email is on its way. We will email you again when the rabbi answers.
+                  </p>
+                </div>
+              ) : (
               <form
                 className="space-y-4"
                 onSubmit={async (e) => {
@@ -230,9 +241,10 @@ export default function Qa() {
                       name,
                       email,
                     });
-                    setNotice(
-                      "Your question has been sent to the rabbi. We will email you when the answer is ready.",
-                    );
+                    setSubmitted(true);
+                    setName("");
+                    setEmail("");
+                    setNotice("");
                   } catch (err) {
                     setNotice(
                       err instanceof Error
@@ -274,13 +286,14 @@ export default function Qa() {
                   reviewed to improve the library.
                 </p>
                 <Button
-                  disabled={sending || notice.startsWith("Your question has")}
+                  disabled={sending}
                   type="submit"
                 >
                   <Mail className="mr-2 h-4 w-4" />
                   {sending ? "Sending…" : "Send question to the rabbi"}
                 </Button>
               </form>
+              )}
             </section>
           )}
           {notice && (
