@@ -47,6 +47,7 @@ const input = z.discriminatedUnion("action", [
     published: z.boolean(),
   }),
   z.object({ action: z.literal("seed") }),
+  z.object({ action: z.literal("delete_submission"), id: z.string().uuid() }),
   z.object({
     action: z.literal("private"),
     id: z.string().uuid(),
@@ -84,7 +85,7 @@ Deno.serve(async (req) => {
     const check = (error: unknown) => {
       if (error) throw new Error("Database request failed");
     };
-    const manage = ["answer", "moderate", "save", "seed"].includes(d.action);
+    const manage = ["answer", "moderate", "save", "seed", "delete_submission"].includes(d.action);
     if (manage) {
       const token = req.headers
         .get("Authorization")
@@ -280,6 +281,11 @@ Deno.serve(async (req) => {
         : await db.from("qa_items").insert(data);
       check(r.error);
       return json({ saved: true });
+    }
+    if (d.action === "delete_submission") {
+      const r = await db.from("qa_submissions").delete().eq("id", d.id);
+      check(r.error);
+      return json({ deleted: true });
     }
     if (d.action === "answer") {
       const r = await db

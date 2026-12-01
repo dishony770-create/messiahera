@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Plus, Check, X, Edit3, Lightbulb } from "lucide-react";
+import { Plus, Check, X, Edit3, Lightbulb, Search, User, Mail, Copy, Clock, Send, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import {
@@ -22,7 +22,7 @@ export default function AdminQa() {
   const [searches, setSearches] = useState<
     { question: string; matched_id: string | null }[]
   >([]);
-  const [tab, setTab] = useState("library");
+  const [tab, setTab] = useState("questions");
   const [edit, setEdit] = useState<string | undefined>();
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
@@ -33,6 +33,8 @@ export default function AdminQa() {
   const [replySource, setReplySource] = useState("");
   const [share, setShare] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [qFilter, setQFilter] = useState<"pending" | "answered" | "all">("pending");
+  const [qSearch, setQSearch] = useState("");
   const [notice, setNotice] = useState("");
   const load = useCallback(async () => {
     const [a, b, c, d] = await Promise.all([
@@ -127,11 +129,11 @@ export default function AdminQa() {
       )}
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="my-4 flex h-auto flex-wrap justify-start">
-          <TabsTrigger value="library">Library</TabsTrigger>
           <TabsTrigger value="questions">
             Questions (
             {submissions.filter((s) => s.status === "pending").length})
           </TabsTrigger>
+          <TabsTrigger value="library">Library</TabsTrigger>
           <TabsTrigger value="comments">
             Comments ({comments.length})
           </TabsTrigger>
@@ -238,96 +240,153 @@ export default function AdminQa() {
           </div>
         </TabsContent>
         <TabsContent value="questions">
-          <div className="grid gap-8 lg:grid-cols-2">
-            <section>
-              {submissions.map((s) => (
-                <Button
-                  key={s.id}
-                  variant="ghost"
-                  onClick={() => {
-                    setSelected(s);
-                    setReply(s.answer ?? "");
-                    setReplySource("");
-                    setShare(false);
-                  }}
-                  className="flex h-auto w-full flex-col items-start whitespace-normal border-b border-border py-4 text-left"
-                >
-                  <span>{s.question}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {s.status} · {s.name} ·{" "}
-                    {new Date(s.created_at).toLocaleDateString("en")}
-                  </span>
-                </Button>
-              ))}
-              {!submissions.length && (
-                <p>No questions have been submitted yet.</p>
-              )}
-            </section>
-            {selected && (
-              <form
-                className="space-y-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void run(async () => {
-                    const result = await qaCall<{ email: string }>({
-                      action: "answer",
-                      id: selected.id,
-                      answer: reply,
-                      publish: share,
-                      source: replySource,
-                    });
-                    setSelected(null);
-                    return result.email === "suppressed"
-                      ? "Answer saved. Email was not sent because this recipient is suppressed."
-                      : "Answer saved and email notification sent.";
-                  }, "Answer saved and notification requested.");
-                }}
-              >
-                <h3 className="text-xl">{selected.question}</h3>
-                <p className="break-words text-sm">
-                  {selected.name} · {selected.email}
-                </p>
-                <label className="block text-sm">
-                  Your answer
-                  <Textarea
-                    required
-                    value={reply}
-                    readOnly={selected.status === "answered"}
-                    onChange={(e) => setReply(e.target.value)}
-                    maxLength={30000}
-                    className="mt-1 min-h-64"
-                  />
-                </label>
-                {selected.status === "pending" && (
-                  <>
-                    <label className="block text-sm">
-                      Sources
-                      <Textarea
-                        value={replySource}
-                        onChange={(e) => setReplySource(e.target.value)}
-                        maxLength={2000}
-                      />
+          {(() => {
+            const pending = submissions.filter((s) => s.status === "pending");
+            const answered = submissions.filter((s) => s.status !== "pending");
+            const base = qFilter === "pending" ? pending : qFilter === "answered" ? answered : submissions;
+            const term = qSearch.trim().toLowerCase();
+            const list = term
+              ? base.filter((s) => `${s.name} ${s.email} ${s.question}`.toLowerCase().includes(term))
+              : base;
+            const when = (d: string) =>
+              new Date(d).toLocaleString("he-IL", { dateStyle: "medium", timeStyle: "short" });
+            return (
+              <div dir="rtl" lang="he" className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                <section className="space-y-3">
+                  <div className="flex flex-wrap gap-2">
+                    {([
+                      ["pending", `ממתינות למענה (${pending.length})`],
+                      ["answered", `נענו (${answered.length})`],
+                      ["all", `הכל (${submissions.length})`],
+                    ] as const).map(([k, label]) => (
+                      <Button key={k} size="sm" variant={qFilter === k ? "default" : "outline"} onClick={() => setQFilter(k)}>
+                        {label}
+                      </Button>
+                    ))}
+                  </div>
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input value={qSearch} onChange={(e) => setQSearch(e.target.value)} placeholder="חיפוש לפי שם, מייל או שאלה" className="h-11 pr-9" />
+                  </div>
+                  <div className="space-y-2">
+                    {list.map((s) => {
+                      const active = selected?.id === s.id;
+                      return (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => {
+                            setSelected(s);
+                            setReply(s.answer ?? "");
+                            setReplySource("");
+                            setShare(false);
+                          }}
+                          className={`w-full rounded-lg border p-3 text-right transition-colors ${active ? "border-accent bg-secondary ring-2 ring-accent" : "border-border bg-card hover:bg-secondary/60"}`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="flex min-w-0 items-center gap-2 font-semibold">
+                              <User className="h-4 w-4 shrink-0 text-accent" />
+                              <span className="truncate">{s.name}</span>
+                            </span>
+                            <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${s.status === "pending" ? "bg-accent/20 text-foreground" : "bg-primary/10 text-primary"}`}>
+                              {s.status === "pending" ? "ממתין" : "נענה"}
+                            </span>
+                          </div>
+                          <p dir="auto" className="mt-1 line-clamp-2 text-sm">{s.question}</p>
+                          <p className="mt-1 text-xs text-muted-foreground" dir="ltr">{s.email} · {when(s.created_at)}</p>
+                        </button>
+                      );
+                    })}
+                    {!list.length && <p className="p-4 text-sm text-muted-foreground">אין שאלות להצגה.</p>}
+                  </div>
+                </section>
+                {selected ? (
+                  <form
+                    className="space-y-4 rounded-xl border border-border bg-card p-4 sm:p-6"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void run(async () => {
+                        const result = await qaCall<{ email: string }>({
+                          action: "answer",
+                          id: selected.id,
+                          answer: reply,
+                          publish: share,
+                          source: replySource,
+                        });
+                        setSelected(null);
+                        return result.email === "suppressed"
+                          ? "התשובה נשמרה, אך המייל לא נשלח כי הכתובת חסומה לקבלת מיילים."
+                          : "התשובה נשמרה ונשלח מייל לשואל.";
+                      }, "התשובה נשמרה.");
+                    }}
+                  >
+                    <div className="rounded-lg border border-accent/40 bg-secondary p-4">
+                      <p className="text-xs font-semibold text-muted-foreground">פרטי השואל</p>
+                      <p className="mt-1 flex items-center gap-2 text-lg font-bold">
+                        <User className="h-5 w-5 text-accent" /> {selected.name}
+                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2 text-sm" dir="ltr">
+                        <Mail className="h-4 w-4 text-accent" />
+                        <a href={`mailto:${selected.email}`} className="break-all font-medium underline">{selected.email}</a>
+                        <Button type="button" size="sm" variant="outline" onClick={() => { void navigator.clipboard.writeText(selected.email); setNotice("כתובת המייל הועתקה."); }}>
+                          <Copy className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                        <Clock className="h-4 w-4" /> נשלח: {when(selected.created_at)}
+                      </p>
+                      <p className="mt-1 text-sm">סטטוס: <strong>{selected.status === "pending" ? "ממתין למענה" : "נענה"}</strong></p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-muted-foreground">השאלה</p>
+                      <h3 dir="auto" className="mt-1 whitespace-pre-wrap break-words text-xl">{selected.question}</h3>
+                    </div>
+                    <label className="block text-sm font-medium">
+                      {selected.status === "pending" ? "התשובה שלך" : "התשובה שנשלחה"}
+                      <Textarea dir="auto" required value={reply} readOnly={selected.status !== "pending"} onChange={(e) => setReply(e.target.value)} maxLength={30000} className="mt-1 min-h-64" />
                     </label>
-                    <label className="flex min-h-12 items-center gap-3 text-sm">
-                      <Checkbox
-                        checked={share}
-                        onCheckedChange={(v) => setShare(v === true)}
-                      />
-                      Also publish this answer publicly (without contact
-                      details)
-                    </label>
-                  </>
+                    {selected.status === "pending" && (
+                      <>
+                        <label className="block text-sm font-medium">
+                          מקורות (לא חובה)
+                          <Textarea dir="auto" value={replySource} onChange={(e) => setReplySource(e.target.value)} maxLength={2000} className="mt-1" />
+                        </label>
+                        <label className="flex min-h-12 items-center gap-3 text-sm">
+                          <Checkbox checked={share} onCheckedChange={(v) => setShare(v === true)} />
+                          לפרסם גם בספריית השו"ת הציבורית (ללא שם ומייל השואל)
+                        </label>
+                      </>
+                    )}
+                    <div className="flex flex-wrap gap-2">
+                      <Button disabled={busy || !reply.trim()} type="submit">
+                        <Send className="ml-2 h-4 w-4" />
+                        {busy ? "שומר…" : selected.status === "pending" ? "שמור תשובה ושלח מייל לשואל" : "שלח שוב את המייל"}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        disabled={busy}
+                        onClick={() => {
+                          if (!window.confirm("למחוק את השאלה הזו לצמיתות?")) return;
+                          const id = selected.id;
+                          void run(async () => {
+                            await qaCall({ action: "delete_submission", id });
+                            setSelected(null);
+                          }, "השאלה נמחקה.");
+                        }}
+                      >
+                        <Trash2 className="ml-2 h-4 w-4" /> מחק (ספאם)
+                      </Button>
+                    </div>
+                  </form>
+                ) : (
+                  <div className="flex min-h-48 items-center justify-center rounded-xl border border-dashed border-border p-6 text-center text-muted-foreground">
+                    בחר שאלה מהרשימה כדי לראות את פרטי השואל ולענות.
+                  </div>
                 )}
-                <Button disabled={busy} type="submit">
-                  {busy
-                    ? "Saving…"
-                    : selected.status === "answered"
-                      ? "Retry email notification"
-                      : "Save answer & notify by email"}
-                </Button>
-              </form>
-            )}
-          </div>
+              </div>
+            );
+          })()}
         </TabsContent>
         <TabsContent value="comments">
           {comments.map((c) => (
