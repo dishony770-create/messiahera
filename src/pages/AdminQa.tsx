@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { qaStats } from "@/lib/qa-stats";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 export default function AdminQa() {
   const { can } = useAuth();
@@ -82,20 +83,16 @@ export default function AdminQa() {
       setBusy(false);
     }
   };
-  const recommended = Object.values(
-    searches.reduce<
-      Record<string, { question: string; count: number; unanswered: number }>
-    >((all, s) => {
-      const key = s.question.trim().toLowerCase();
-      const row = all[key] ?? { question: s.question, count: 0, unanswered: 0 };
-      row.count++;
-      if (!s.matched_id) row.unanswered++;
-      all[key] = row;
-      return all;
-    }, {}),
-  )
-    .sort((a, b) => b.unanswered - a.unanswered || b.count - a.count)
-    .slice(0, 20);
+  const stats = qaStats(searches);
+  const [statFilter, setStatFilter] = useState<"unanswered" | "answered" | "all">("unanswered");
+  const [statTopic, setStatTopic] = useState("all");
+  const statRows = stats.questions.filter(
+    (r) =>
+      (statTopic === "all" || r.topic === statTopic) &&
+      (statFilter === "all" ||
+        (statFilter === "unanswered" ? r.unanswered > 0 : r.unanswered === 0)),
+  );
+  const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
   if (!allowed)
     return <div className="p-6">Q&A management requires inbox permission.</div>;
   const draft = (q = "") => {
@@ -137,7 +134,7 @@ export default function AdminQa() {
           <TabsTrigger value="comments">
             Comments ({comments.length})
           </TabsTrigger>
-          <TabsTrigger value="recommendations">Recommendations</TabsTrigger>
+          <TabsTrigger value="recommendations">Statistics ({stats.unanswered} unanswered)</TabsTrigger>
         </TabsList>
         <TabsContent value="library">
           <div className="grid gap-8 lg:grid-cols-2">
@@ -441,34 +438,92 @@ export default function AdminQa() {
           ))}
           {!comments.length && <p>No comments are awaiting approval.</p>}
         </TabsContent>
-        <TabsContent value="recommendations">
-          <h3 className="flex items-center gap-2 text-xl">
-            <Lightbulb className="h-5 w-5 text-accent" />
-            What visitors are asking
-          </h3>
-          <p className="text-sm text-muted-foreground">
-            Based on the latest 1,000 searches. Questions without an existing
-            match are prioritized.
-          </p>
-          {recommended.map((r) => (
-            <div
-              key={r.question}
-              className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4"
-            >
-              <div className="min-w-0 flex-1">
-                <strong className="text-sm">{r.question}</strong>
-                <div className="text-xs text-muted-foreground">
-                  {r.count} searches · {r.unanswered} without an answer
-                </div>
+        <TabsContent value="recommendations" className="space-y-6">
+          <div>
+            <h3 className="flex items-center gap-2 text-xl">
+              <Lightbulb className="h-5 w-5 text-accent" />
+              What visitors are asking
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              Based on the latest 1,000 searches in the question box.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              { label: "Total searches", value: stats.total, tone: "text-foreground" },
+              { label: `Found an answer (${pct(stats.answered, stats.total)}%)`, value: stats.answered, tone: "text-emerald-700" },
+              { label: `No answer yet (${pct(stats.unanswered, stats.total)}%)`, value: stats.unanswered, tone: "text-amber-700" },
+            ].map((k) => (
+              <div key={k.label} className="rounded-lg border border-border bg-card p-4 shadow-soft">
+                <div className={`text-3xl font-semibold ${k.tone}`}>{k.value}</div>
+                <div className="text-sm text-muted-foreground">{k.label}</div>
               </div>
-              <Button variant="outline" onClick={() => draft(r.question)}>
-                Write an answer
-              </Button>
+            ))}
+          </div>
+          <div className="rounded-lg border border-border bg-card p-4 shadow-soft">
+            <h4 className="mb-3 font-semibold">Topics</h4>
+            <div className="space-y-3">
+              {stats.topics.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setStatTopic(statTopic === t.id ? "all" : t.id)}
+                  className={`block w-full rounded-md p-2 text-left transition hover:bg-secondary ${statTopic === t.id ? "bg-secondary ring-1 ring-accent" : ""}`}
+                >
+                  <div className="mb-1 flex justify-between text-sm">
+                    <span className="font-medium">{t.label}</span>
+                    <span className="text-muted-foreground">
+                      {t.total} searches · {t.unanswered} unanswered
+                    </span>
+                  </div>
+                  <div className="flex h-3 overflow-hidden rounded-full bg-muted">
+                    <div className="bg-emerald-600" style={{ width: `${pct(t.total - t.unanswered, stats.total)}%` }} />
+                    <div className="bg-amber-500" style={{ width: `${pct(t.unanswered, stats.total)}%` }} />
+                  </div>
+                </button>
+              ))}
+              {!stats.topics.length && <p className="text-sm">No searches yet.</p>}
             </div>
-          ))}
-          {!recommended.length && (
-            <p>Recommendations will appear as visitors ask questions.</p>
-          )}
+            <div className="mt-3 flex gap-4 text-xs text-muted-foreground">
+              <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-600" />Has an answer</span>
+              <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-500" />No answer</span>
+            </div>
+          </div>
+          <div>
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              {(["unanswered", "answered", "all"] as const).map((f) => (
+                <Button key={f} size="sm" variant={statFilter === f ? "default" : "outline"} onClick={() => setStatFilter(f)}>
+                  {f === "unanswered" ? "No answer" : f === "answered" ? "Has an answer" : "All"}
+                </Button>
+              ))}
+              {statTopic !== "all" && (
+                <Button size="sm" variant="ghost" onClick={() => setStatTopic("all")}>
+                  <X className="mr-1 h-4 w-4" />
+                  {stats.topics.find((t) => t.id === statTopic)?.label}
+                </Button>
+              )}
+            </div>
+            {statRows.slice(0, 50).map((r) => (
+              <div key={r.question} className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-3">
+                <div className="min-w-0 flex-1">
+                  <strong className="text-sm" dir="auto">{r.question}</strong>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <span className={`rounded-full px-2 py-0.5 font-medium ${r.unanswered ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}`}>
+                      {r.unanswered ? "No answer" : "Has an answer"}
+                    </span>
+                    <span>Asked {r.count}×</span>
+                    <span>· {stats.topics.find((t) => t.id === r.topic)?.label}</span>
+                  </div>
+                </div>
+                {r.unanswered > 0 && (
+                  <Button variant="outline" size="sm" onClick={() => draft(r.question)}>
+                    Write an answer
+                  </Button>
+                )}
+              </div>
+            ))}
+            {!statRows.length && <p className="py-4 text-sm">No questions in this view.</p>}
+          </div>
         </TabsContent>
       </Tabs>
     </div>
