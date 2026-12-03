@@ -457,3 +457,11 @@
 @keyframes qa-flow { 0% { background-position: 0% 50%; } 100% { background-position: 250% 50%; } }
 @keyframes qa-breathe { 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .qa-input-shell, .qa-avatar, .animate-ping { animation: none !important; } }
+
+/* Q&A page: modern teal accent, scoped so the site-wide theme stays unchanged */
+.qa-teal {
+  --accent: 192 82% 31%;
+  --accent-foreground: 0 0% 100%;
+  --ring: 192 82% 31%;
+  --accent-tint: 190 55% 95%;
+}

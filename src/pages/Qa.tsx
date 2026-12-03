@@ -166,7 +166,7 @@ export default function Qa() {
       <div
         lang="en"
         dir="ltr"
-        className="container py-8 tracking-normal sm:py-12"
+        className="qa-teal container py-8 tracking-normal sm:py-12"
       >
         <header className="mx-auto max-w-3xl text-center">
           <span className="text-sm text-accent">QUESTIONS & ANSWERS</span>
@@ -253,21 +253,32 @@ export default function Qa() {
             </article>
           )}
           {!busy && !item && q && (searched || error) && (
-            <section className="border-t border-accent/30 pt-6">
-              <h2 className="text-2xl">Ask the site rabbi</h2>
-              <p className="text-sm text-muted-foreground">
-                {searched
-                  ? "We haven’t found an existing answer to your question."
-                  : "You can send your question to the rabbi instead."}
-              </p>
-              <blockquote className="my-4 border-l-2 border-accent pl-4 text-base">
-                {q}
-              </blockquote>
+            <section className="mt-2 overflow-hidden rounded-3xl border border-accent/25 bg-card shadow-soft animate-fade-in motion-reduce:animate-none">
+              <div className="bg-[hsl(var(--accent-tint))] px-6 py-6 sm:px-8">
+                <div className="flex items-start gap-4">
+                  <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent text-accent-foreground shadow-soft">
+                    <Mail className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <h2 className="mb-1 text-2xl">Ask the site rabbi</h2>
+                    <p className="mb-0 text-sm text-muted-foreground">
+                      {searched
+                        ? "We haven’t found an existing answer to your question."
+                        : "You can send your question to the rabbi instead."}
+                    </p>
+                  </div>
+                </div>
+                <blockquote className="mb-0 mt-5 rounded-2xl border border-accent/20 bg-card px-5 py-4 text-base shadow-soft">
+                  <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-accent">Your question</span>
+                  {q}
+                </blockquote>
+              </div>
+              <div className="px-6 py-6 sm:px-8">
               {submitted ? (
-                <div role="status" className="border border-accent bg-card p-6 text-center">
-                  <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-accent" aria-hidden="true" />
+                <div role="status" className="rounded-2xl bg-[hsl(var(--accent-tint))] p-8 text-center animate-scale-in motion-reduce:animate-none">
+                  <CheckCircle2 className="mx-auto mb-3 h-12 w-12 text-accent" aria-hidden="true" />
                   <p className="mb-1 text-lg font-semibold">Your question has been sent</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="mb-0 text-sm text-muted-foreground">
                     A confirmation email is on its way. We will email you again when the rabbi answers.
                   </p>
                 </div>
@@ -300,24 +311,24 @@ export default function Qa() {
                 }}
               >
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="text-sm">
+                  <label className="text-sm font-medium">
                     Your name
                     <Input
                       required
                       maxLength={100}
-                      className="mt-1 h-12"
+                      className="mt-1.5 h-12 rounded-xl bg-background focus-visible:ring-accent"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       autoComplete="name"
                     />
                   </label>
-                  <label className="text-sm">
+                  <label className="text-sm font-medium">
                     Your email
                     <Input
                       required
                       type="email"
                       maxLength={254}
-                      className="mt-1 h-12"
+                      className="mt-1.5 h-12 rounded-xl bg-background focus-visible:ring-accent"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       autoComplete="email"
@@ -325,18 +336,20 @@ export default function Qa() {
                   </label>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Your contact details remain private. Search questions may be
+                  🔒 Your contact details remain private. Search questions may be
                   reviewed to improve the library.
                 </p>
                 <Button
                   disabled={sending}
                   type="submit"
+                  className="h-12 w-full rounded-full bg-accent px-8 text-accent-foreground hover:-translate-y-0.5 hover:bg-accent/90 sm:w-auto"
                 >
                   <Mail className="mr-2 h-4 w-4" />
                   {sending ? "Sending…" : "Send question to the rabbi"}
                 </Button>
               </form>
               )}
+              </div>
             </section>
           )}
           {notice && (
