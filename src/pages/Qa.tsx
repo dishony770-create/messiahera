@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { BookOpen, ArrowRight, Loader2, Mail, CheckCircle2 } from "lucide-react";
+import { BookOpen, ArrowRight, ArrowLeft, Loader2, Mail, CheckCircle2 } from "lucide-react";
+import { QA_TOPICS, topicOf } from "@/lib/qa-stats";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
@@ -17,8 +18,6 @@ export default function Qa() {
   const token = params.get("token");
   const [item, setItem] = useState<QaItem | null>(null);
   const [archive, setArchive] = useState<QaItem[]>([]);
-  const [offset, setOffset] = useState(0);
-  const [more, setMore] = useState(false);
   const [busy, setBusy] = useState(false);
   const [searched, setSearched] = useState(false);
   const [error, setError] = useState("");
@@ -45,22 +44,19 @@ export default function Qa() {
       .select("id,question,answer,source,source_path")
       .eq("published", true)
       .order("created_at", { ascending: false })
-      .range(offset, offset + 11)
+      .range(0, 499)
       .then(({ data, error }) => {
         if (active) {
           if (error) setError("The library could not be loaded.");
           else {
-            setArchive((previous) =>
-              offset ? [...previous, ...(data ?? [])] : (data ?? []),
-            );
-            setMore(data?.length === 12);
+            setArchive(data ?? []);
           }
         }
       });
     return () => {
       active = false;
     };
-  }, [offset]);
+  }, []);
   useEffect(() => {
     const run = ++generation.current;
     setItem(null);
@@ -132,6 +128,33 @@ export default function Qa() {
     const frame = requestAnimationFrame(revealAnswer);
     return () => cancelAnimationFrame(frame);
   }, [busy, item, searched, error, notice, q, id, submission]);
+  const topic = params.get("topic") ?? "all";
+  const topicLabel = (t: string) => QA_TOPICS.find((x) => x.id === t)?.label ?? "Other";
+  const usedTopics = [...new Set(archive.map((a) => topicOf(a.question)))].sort(
+    (a, b) => (a === "other" ? 1 : b === "other" ? -1 : QA_TOPICS.findIndex((t) => t.id === a) - QA_TOPICS.findIndex((t) => t.id === b)),
+  );
+  const filtered = archive.filter((a) => topic === "all" || topicOf(a.question) === topic);
+  const related = item && item.id !== "private"
+    ? archive.filter((a) => a.id !== item.id && topicOf(a.question) === topicOf(item.question))
+        .concat(archive.filter((a) => a.id !== item.id && topicOf(a.question) !== topicOf(item.question)))
+        .slice(0, 3)
+    : [];
+  const QCard = ({ a }: { a: QaItem }) => (
+    <Link
+      to={`/qa?id=${a.id}`}
+      onClick={() => { if (id === a.id) revealAnswer(); }}
+      className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5"
+    >
+      <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/10 font-serif text-xl font-bold text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground">?</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-base font-medium text-foreground sm:text-[17px]">{a.question}</span>
+        <span className="mt-0.5 hidden text-xs text-muted-foreground sm:block">{topicLabel(topicOf(a.question))}</span>
+      </span>
+      <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border text-accent transition-all group-hover:translate-x-1 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground motion-reduce:group-hover:translate-x-0">
+        <ArrowRight className="h-4 w-4" />
+      </span>
+    </Link>
+  );
   return (
     <Layout>
       <Seo
@@ -181,32 +204,52 @@ export default function Qa() {
             </p>
           )}
           {item && (
-            <article className="border-t border-accent/40 pt-6">
-              <span className="text-xs text-accent">
-                {item.id === "private"
-                  ? "PRIVATE ANSWER"
-                  : "FROM THE Q&A LIBRARY"}
-              </span>
-              <h2 className="mt-3 text-2xl tracking-normal sm:text-3xl">
-                {item.question}
-              </h2>
-              <div className="whitespace-pre-wrap break-words text-base leading-8">
-                {item.answer}
-              </div>
-              {item.source && (
-                <p className="mt-5 text-sm text-muted-foreground">
-                  Source: {item.source}
-                </p>
+            <article>
+              {id && (
+                <Link to="/qa" className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent hover:underline">
+                  <ArrowLeft className="h-4 w-4" /> All questions
+                </Link>
               )}
-              {item.source_path && (
-                <Button variant="outline" asChild className="mt-3">
-                  <Link to={item.source_path}>
-                    <BookOpen className="mr-2 h-4 w-4" />
-                    Read more
-                  </Link>
-                </Button>
+              <header className="rounded-2xl bg-primary p-6 text-primary-foreground sm:rounded-[20px] sm:p-8">
+                <span className="mb-3 inline-block rounded-full bg-primary-foreground/15 px-3 py-1 text-xs font-semibold">
+                  {item.id === "private" ? "PRIVATE ANSWER" : "FROM THE Q&A LIBRARY"}
+                </span>
+                <h2 className="mb-0 text-2xl font-bold tracking-normal text-primary-foreground sm:text-3xl">
+                  {item.question}
+                </h2>
+              </header>
+              <section className="relative mt-4 rounded-2xl border border-border bg-card p-6 shadow-soft before:absolute before:bottom-6 before:left-0 before:top-6 before:w-[5px] before:rounded-r before:bg-accent sm:rounded-[20px] sm:p-8">
+                <span className="mb-3 inline-block rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">Answer</span>
+                <div className="whitespace-pre-wrap break-words text-base leading-8 sm:text-lg">
+                  {item.answer}
+                </div>
+                {(item.source || item.source_path) && (
+                  <div className="mt-5 rounded-xl border border-dashed border-border bg-background p-4 text-sm text-muted-foreground">
+                    {item.source && <p className="mb-0">Source: {item.source}</p>}
+                    {item.source_path && (
+                      <Button variant="outline" asChild className="mt-3">
+                        <Link to={item.source_path}>
+                          <BookOpen className="mr-2 h-4 w-4" />
+                          Read more
+                        </Link>
+                      </Button>
+                    )}
+                  </div>
+                )}
+              </section>
+              {item.id !== "private" && (
+                <div className="mt-6 rounded-2xl border border-accent/30 bg-accent/5 p-5 sm:rounded-[20px] sm:p-7">
+                  <Discussion itemId={item.id} />
+                </div>
               )}
-              {item.id !== "private" && <Discussion itemId={item.id} />}
+              {related.length > 0 && (
+                <section className="mt-10">
+                  <h2 className="mb-4 text-2xl">More questions</h2>
+                  <div className="grid gap-3">
+                    {related.map((a) => <QCard key={a.id} a={a} />)}
+                  </div>
+                </section>
+              )}
             </article>
           )}
           {!busy && !item && q && (searched || error) && (
@@ -301,37 +344,37 @@ export default function Qa() {
               {notice}
             </div>
           )}
-          <section className="mt-12 border-t border-border pt-6">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="mb-0 text-2xl">Explore the Q&A</h2>
-              <BookOpen className="h-5 w-5 text-accent" />
+          {!id && !submission && (
+          <section className="mt-12" aria-labelledby="qa-explore">
+            <div className="mb-4 flex items-baseline justify-between gap-4">
+              <h2 id="qa-explore" className="mb-0 text-2xl sm:text-3xl">Explore the Q&A</h2>
+              <span className="text-sm text-muted-foreground">{filtered.length} questions</span>
             </div>
-            {archive.map((a) => (
-              <Link
-                key={a.id}
-                to={`/qa?id=${a.id}`}
-                onClick={() => { if (id === a.id) revealAnswer(); }}
-                className="flex min-h-16 items-center justify-between gap-4 border-b border-border py-4 text-base hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <span>{a.question}</span>
-                <ArrowRight className="h-4 w-4 shrink-0" />
-              </Link>
-            ))}
+            {usedTopics.length > 1 && (
+              <div role="group" aria-label="Filter by topic" className="mb-5 flex flex-wrap gap-2">
+                {["all", ...usedTopics].map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={topic === t}
+                    onClick={() => setParams((prev) => { const n = new URLSearchParams(prev); if (t === "all") n.delete("topic"); else n.set("topic", t); return n; }, { replace: true })}
+                    className="min-h-10 rounded-full border border-border bg-card px-4 text-sm text-muted-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground"
+                  >
+                    {t === "all" ? "All" : topicLabel(t)}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="grid gap-3">
+              {filtered.map((a) => <QCard key={a.id} a={a} />)}
+            </div>
             {!archive.length && (
               <p className="text-sm text-muted-foreground">
                 New answers will appear here as they are published.
               </p>
             )}
-            {more && (
-              <Button
-                variant="outline"
-                className="mt-4"
-                onClick={() => setOffset((o) => o + 12)}
-              >
-                More questions
-              </Button>
-            )}
           </section>
+          )}
         </div>
       </div>
     </Layout>

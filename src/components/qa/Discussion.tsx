@@ -71,7 +71,7 @@ export function Discussion({ itemId }: { itemId: string }) {
     );
   }
   return (
-    <section className="mt-10 border-t border-accent/25 pt-6">
+    <section>
       <h3 className="flex items-center gap-2 text-xl">
         <MessageCircle className="h-5 w-5 text-accent" />
         Discussion{" "}
