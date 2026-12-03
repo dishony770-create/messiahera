@@ -56,6 +56,8 @@ type PageMeta = {
   path: string;
   title: string;
   description: string;
+  /** Pre-built body HTML for data-driven pages the SSR bundle can't fetch. */
+  body?: string;
 };
 
 // Mirrors the <Seo /> calls in each src/pages/*.tsx file. Keep in sync
@@ -216,6 +218,25 @@ async function fetchCmsArticles(): Promise<
   }
 }
 
+type QaRow = { slug: string; question: string; answer: string };
+
+async function fetchQaItems(): Promise<QaRow[]> {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/qa_items?select=slug,question,answer&published=eq.true&slug=not.is.null&order=created_at.desc`,
+      { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } },
+    );
+    if (!res.ok) {
+      console.warn(`prerender-seo: Q&A fetch failed (${res.status}); skipping Q&A pages.`);
+      return [];
+    }
+    return await res.json();
+  } catch (e) {
+    console.warn("prerender-seo: Q&A fetch error; skipping Q&A pages.", e);
+    return [];
+  }
+}
+
 const escapeHtml = (s: string) =>
   s
     .replace(/&/g, "&amp;")
@@ -229,7 +250,7 @@ const truncate = (s: string, max: number) =>
 
 function rewriteHtml(template: string, meta: PageMeta): string {
   const fullTitle = `${truncate(meta.title, 60 - (SITE_NAME.length + 3))} | ${SITE_NAME}`;
-  const desc = truncate(meta.description, 158);
+  const desc = truncate(meta.description, 155);
   const url = `${BASE_URL}${meta.path}`;
   const tEsc = escapeHtml(fullTitle);
   const dEsc = escapeHtml(desc);
@@ -353,6 +374,36 @@ async function main() {
     });
   }
 
+  // Q&A: list page + one page per question, with static crawlable bodies.
+  const { QA_TOPICS, topicOf, relatedQuestions } = await import("../src/lib/qa-stats");
+    const qa = await fetchQaItems();
+  const label = (t: string) => QA_TOPICS.find((x) => x.id === t)?.label ?? "Other";
+  const qaLink = (r: QaRow) => `<li><a href="/qa/${escapeHtml(r.slug)}">${escapeHtml(r.question)}</a></li>`;
+  const qaList = pages.find((p) => p.path === "/qa");
+  if (qaList && qa.length) {
+    qaList.body = `<main lang="en"><h1>Ask. Learn. Connect.</h1><p>${escapeHtml(qaList.description)}</p><h2>Questions</h2><ul>${qa.map(qaLink).join("")}</ul></main>`;
+  }
+  const withId = qa.map((r) => ({ ...r, id: r.slug }));
+  for (const r of withId) {
+    const topic = topicOf(r.question);
+    const related = relatedQuestions(r, withId, topicOf);
+    const short = r.answer.replace(/\s+/g, " ").trim();
+    pages.push({
+      path: `/qa/${r.slug}`,
+      title: r.question,
+      description: short,
+      body:
+        `<main lang="en"><nav aria-label="Breadcrumb"><ol>` +
+        `<li><a href="/">Home</a></li><li><a href="/qa">Q&amp;A</a></li>` +
+        `<li><a href="/qa?topic=${topic}">${escapeHtml(label(topic))}</a></li>` +
+        `<li aria-current="page">${escapeHtml(r.question)}</li></ol></nav>` +
+        `<article><h1>${escapeHtml(r.question)}</h1><div>${escapeHtml(r.answer).replace(/\n/g, "<br>")}</div></article>` +
+        `<h2>Discussion</h2>` +
+        (related.length ? `<h2>More questions</h2><ul>${related.map(qaLink).join("")}</ul>` : "") +
+        `</main>`,
+    });
+  }
+
   // Try to load the SSR bundle so we can render real HTML into <div id="root">.
   // If it's missing or fails to load, we fall back to meta-only rewriting.
   type SSR = { render: (url: string) => { html: string } };
@@ -388,7 +439,9 @@ async function main() {
     if (seen.has(page.path)) continue;
     seen.add(page.path);
     let html = rewriteHtml(template, page);
-    if (ssr) {
+    if (page.body) {
+      html = injectBody(html, page.body);
+    } else if (ssr) {
       try {
         const { html: body } = ssr.render(page.path);
         if (body && body.length > 0) {

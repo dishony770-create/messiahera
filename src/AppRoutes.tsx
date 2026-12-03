@@ -68,6 +68,7 @@ export const AppRoutes = () => (
         <Route path="/seven-laws/:slug" element={<NoahideLessonPage />} />
         <Route path="/articles" element={<Articles />} />
         <Route path="/qa" element={<Qa />} />
+        <Route path="/qa/:slug" element={<Qa />} />
         <Route path="/articles/:id" element={<ArticleView />} />
         <Route path="/articles/:topic/:id" element={<Navigate to="/articles" replace />} />
         <Route path="/about" element={<About />} />

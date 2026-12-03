@@ -145,7 +145,7 @@ Deno.serve(async (req) => {
       check(logged.error);
       const exact = await db
         .from("qa_items")
-        .select("id,question,answer,source,source_path")
+        .select("id,slug,question,answer,source,source_path")
         .eq("published", true)
         .ilike("question", d.question.replace(/[%_]/g, ""))
         .limit(1);
@@ -170,7 +170,7 @@ Deno.serve(async (req) => {
           ) {
             const item = await db
               .from("qa_items")
-              .select("id,question,answer,source,source_path")
+              .select("id,slug,question,answer,source,source_path")
               .eq("id", best.id)
               .eq("published", true)
               .single();
@@ -313,8 +313,11 @@ Deno.serve(async (req) => {
       check(answered.error);
       const a = answered.data;
       if (!a?.answer) throw new Error("Answer not saved");
-      const link = a.item_id
-        ? `https://messiahera.com/qa?id=${a.item_id}`
+      const linked = a.item_id
+        ? await db.from("qa_items").select("slug").eq("id", a.item_id).maybeSingle()
+        : null;
+      const link = linked?.data?.slug
+        ? `https://messiahera.com/qa/${linked.data.slug}`
         : `https://messiahera.com/qa?submission=${a.id}&token=${a.access_token}`;
       const sent = await sendFeatureEmail("qa-answer", a.email, {
         templateData: {

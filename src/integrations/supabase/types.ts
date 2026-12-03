@@ -606,6 +606,7 @@ export type Database = {
           published: boolean
           question: string
           search_count: number
+          slug: string | null
           source: string
           source_path: string | null
         }
@@ -618,6 +619,7 @@ export type Database = {
           published?: boolean
           question: string
           search_count?: number
+          slug?: string | null
           source?: string
           source_path?: string | null
         }
@@ -629,6 +631,7 @@ export type Database = {
           published?: boolean
           question?: string
           search_count?: number
+          slug?: string | null
           source?: string
           source_path?: string | null
         }
@@ -963,6 +966,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      qa_slugify: { Args: { _text: string }; Returns: string }
       set_article_views: {
         Args: { _article_id: string; _views: number }
         Returns: number

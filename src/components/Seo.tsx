@@ -57,7 +57,7 @@ export const Seo = ({
     const fullTitle = title.length > MAX ? title.slice(0, MAX - 1) + "…" : title;
     document.title = `${fullTitle} | ${SITE_NAME}`;
 
-    const desc = description.length > 158 ? description.slice(0, 155) + "…" : description;
+    const desc = description.length > 155 ? description.slice(0, 154).trimEnd() + "…" : description;
 
     setMeta("name", "description", desc);
     setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");

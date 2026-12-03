@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { BookOpen, ArrowRight, ArrowLeft, Loader2, Mail, CheckCircle2 } from "lucide-react";
 import { QA_TOPICS, topicOf } from "@/lib/qa-stats";
 import { Layout } from "@/components/layout/Layout";
@@ -9,10 +9,12 @@ import { Input } from "@/components/ui/input";
 import { QuestionBox } from "@/components/qa/QuestionBox";
 import { Discussion } from "@/components/qa/Discussion";
 import { supabase } from "@/integrations/supabase/client";
-import { qaCall, type QaItem } from "@/lib/qa";
+import { qaCall, qaPath, relatedQuestions, type QaItem } from "@/lib/qa";
 export default function Qa() {
   const [params, setParams] = useSearchParams();
-  const q = params.get("q") ?? "";
+  const { slug } = useParams();
+  const navigate = useNavigate();
+  const q = slug ? "" : params.get("q") ?? "";
   const id = params.get("id");
   const submission = params.get("submission");
   const token = params.get("token");
@@ -41,7 +43,7 @@ export default function Qa() {
     let active = true;
     supabase
       .from("qa_items")
-      .select("id,question,answer,source,source_path")
+      .select("id,slug,question,answer,source,source_path")
       .eq("published", true)
       .order("created_at", { ascending: false })
       .range(0, 499)
@@ -63,7 +65,7 @@ export default function Qa() {
     setError("");
     setNotice("");
     setSearched(false);
-    if (!q && !id && !submission) return;
+    if (!q && !id && !submission && !slug) return;
     setBusy(true);
     const load = async () => {
       try {
@@ -86,15 +88,19 @@ export default function Qa() {
             );
             if (!a.answer) setNotice("Your question is waiting for an answer.");
           }
-        } else if (id) {
-          const r = await supabase
+        } else if (slug || id) {
+          const base = supabase
             .from("qa_items")
-            .select("id,question,answer,source,source_path")
-            .eq("id", id)
+            .select("id,slug,question,answer,source,source_path");
+          const r = await (slug ? base.eq("slug", slug) : base.eq("id", id))
             .eq("published", true)
             .maybeSingle();
           if (r.error) throw r.error;
           if (run === generation.current) {
+            if (!slug && r.data?.slug) {
+              navigate(qaPath(r.data), { replace: true });
+              return;
+            }
             setItem(r.data);
             if (!r.data) setError("This answer is not available.");
           }
@@ -104,6 +110,10 @@ export default function Qa() {
             question: q,
           });
           if (run === generation.current) {
+            if (r.item?.slug) {
+              navigate(qaPath(r.item));
+              return;
+            }
             setItem(r.item);
             setSearched(true);
     setSubmitted(false);
@@ -122,27 +132,26 @@ export default function Qa() {
     return () => {
       generation.current++;
     };
-  }, [q, id, submission, token]);
+  }, [q, id, submission, token, slug, navigate]);
   useEffect(() => {
-    if (busy || (!q && !id && !submission) || (!item && !searched && !error && !notice)) return;
+    if (busy || (!q && !id && !submission && !slug) || (!item && !searched && !error && !notice)) return;
     const frame = requestAnimationFrame(revealAnswer);
     return () => cancelAnimationFrame(frame);
-  }, [busy, item, searched, error, notice, q, id, submission]);
+  }, [busy, item, searched, error, notice, q, id, submission, slug]);
   const topic = params.get("topic") ?? "all";
   const topicLabel = (t: string) => QA_TOPICS.find((x) => x.id === t)?.label ?? "Other";
   const usedTopics = [...new Set(archive.map((a) => topicOf(a.question)))].sort(
     (a, b) => (a === "other" ? 1 : b === "other" ? -1 : QA_TOPICS.findIndex((t) => t.id === a) - QA_TOPICS.findIndex((t) => t.id === b)),
   );
   const filtered = archive.filter((a) => topic === "all" || topicOf(a.question) === topic);
-  const related = item && item.id !== "private"
-    ? archive.filter((a) => a.id !== item.id && topicOf(a.question) === topicOf(item.question))
-        .concat(archive.filter((a) => a.id !== item.id && topicOf(a.question) !== topicOf(item.question)))
-        .slice(0, 3)
-    : [];
+  const related = item && item.id !== "private" ? relatedQuestions(item, archive, topicOf) : [];
+  const isItemPage = !!slug && !!item && item.id !== "private";
+  const itemTopic = item ? topicOf(item.question) : "other";
+  const shortAnswer = item ? item.answer.replace(/\s+/g, " ").trim() : "";
   const QCard = ({ a }: { a: QaItem }) => (
     <Link
-      to={`/qa?id=${a.id}`}
-      onClick={() => { if (id === a.id) revealAnswer(); }}
+      to={qaPath(a)}
+      onClick={() => { if (slug && slug === a.slug) revealAnswer(); }}
       className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5"
     >
       <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/10 font-serif text-xl font-bold text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground">?</span>
@@ -157,22 +166,62 @@ export default function Qa() {
   );
   return (
     <Layout>
-      <Seo
-        title="Ask the Rabbi — Noahide Questions & Answers"
-        description="Find answers about the Noahide Laws, Moshiach and faith. Explore the Q&A library, join the discussion or send your question to the site rabbi."
-        canonicalPath="/qa"
-        noindex={!!submission}
-      />
+      {isItemPage ? (
+        <Seo
+          title={item.question}
+          description={shortAnswer}
+          canonicalPath={`/qa/${slug}`}
+          type="article"
+          jsonLd={{
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://messiahera.com/" },
+              { "@type": "ListItem", position: 2, name: "Q&A", item: "https://messiahera.com/qa" },
+              { "@type": "ListItem", position: 3, name: topicLabel(itemTopic), item: `https://messiahera.com/qa?topic=${itemTopic}` },
+              { "@type": "ListItem", position: 4, name: item.question, item: `https://messiahera.com/qa/${slug}` },
+            ],
+          }}
+        />
+      ) : (
+        <Seo
+          title="Ask the Rabbi — Noahide Questions & Answers"
+          description="Find answers about the Noahide Laws, Moshiach and faith. Explore the Q&A library, join the discussion or send your question to the site rabbi."
+          canonicalPath="/qa"
+          noindex={!!submission || (!!slug && !!error)}
+        />
+      )}
       <div
         lang="en"
         dir="ltr"
         className="qa-teal container py-8 tracking-normal sm:py-12"
       >
+        {slug && (
+          <nav aria-label="Breadcrumb" className="mx-auto mb-6 max-w-3xl text-sm text-muted-foreground">
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <li><Link to="/" className="hover:text-accent hover:underline">Home</Link></li>
+              <li aria-hidden="true">›</li>
+              <li><Link to="/qa" className="hover:text-accent hover:underline">Q&A</Link></li>
+              {item && item.id !== "private" && (
+                <>
+                  <li aria-hidden="true">›</li>
+                  <li><Link to={`/qa?topic=${itemTopic}`} className="hover:text-accent hover:underline">{topicLabel(itemTopic)}</Link></li>
+                  <li aria-hidden="true">›</li>
+                  <li aria-current="page" className="line-clamp-1 text-foreground">{item.question}</li>
+                </>
+              )}
+            </ol>
+          </nav>
+        )}
         <header className="mx-auto max-w-3xl text-center">
           <span className="text-sm text-accent">QUESTIONS & ANSWERS</span>
-          <h1 className="mt-3 text-3xl tracking-normal sm:text-5xl">
-            Ask. Learn. Connect.
-          </h1>
+          {slug ? (
+            <p className="mt-3 font-serif text-3xl tracking-normal sm:text-5xl">Ask. Learn. Connect.</p>
+          ) : (
+            <h1 className="mt-3 text-3xl tracking-normal sm:text-5xl">
+              Ask. Learn. Connect.
+            </h1>
+          )}
           <p className="text-base text-muted-foreground">
             The Noahide Laws, Moshiach & a life of faith.
           </p>
@@ -205,7 +254,7 @@ export default function Qa() {
           )}
           {item && (
             <article>
-              {id && (
+              {(id || slug) && (
                 <Link to="/qa" className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent hover:underline">
                   <ArrowLeft className="h-4 w-4" /> All questions
                 </Link>
@@ -214,9 +263,15 @@ export default function Qa() {
                 <span className="mb-3 inline-block rounded-full bg-primary-foreground/15 px-3 py-1 text-xs font-semibold">
                   {item.id === "private" ? "PRIVATE ANSWER" : "FROM THE Q&A LIBRARY"}
                 </span>
-                <h2 className="mb-0 text-2xl font-bold tracking-normal text-primary-foreground sm:text-3xl">
-                  {item.question}
-                </h2>
+                {slug ? (
+                  <h1 className="mb-0 text-2xl font-bold tracking-normal text-primary-foreground sm:text-3xl">
+                    {item.question}
+                  </h1>
+                ) : (
+                  <h2 className="mb-0 text-2xl font-bold tracking-normal text-primary-foreground sm:text-3xl">
+                    {item.question}
+                  </h2>
+                )}
               </header>
               <section className="relative mt-4 rounded-2xl border border-border bg-card p-6 shadow-soft before:absolute before:bottom-6 before:left-0 before:top-6 before:w-[5px] before:rounded-r before:bg-accent sm:rounded-[20px] sm:p-8">
                 <span className="mb-3 inline-block rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">Answer</span>

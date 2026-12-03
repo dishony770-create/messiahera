@@ -72,13 +72,13 @@ export function Discussion({ itemId }: { itemId: string }) {
   }
   return (
     <section>
-      <h3 className="flex items-center gap-2 text-xl">
+      <h2 className="flex items-center gap-2 text-xl">
         <MessageCircle className="h-5 w-5 text-accent" />
         Discussion{" "}
         <span className="text-sm text-muted-foreground">
           ({comments.length})
         </span>
-      </h3>
+      </h2>
       {error && <p role="alert">{error}</p>}
       {roots.map((c) => render(c))}
       {!comments.length && (

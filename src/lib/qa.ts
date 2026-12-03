@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 export type QaItem = {
   id: string;
+  slug?: string | null;
   question: string;
   answer: string;
   source: string;
@@ -50,3 +51,5 @@ export const starterQuestions = [
   "Does a non-Jew need to convert to Judaism to be close to God?",
   "What is the connection between the Noahide Laws and the coming of Moshiach?",
 ];
+
+export { qaPath, relatedQuestions } from "./qa-stats";

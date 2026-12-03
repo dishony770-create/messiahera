@@ -42,3 +42,18 @@ export function qaStats(rows: QaSearchRow[]) {
       .sort((a, b) => b.total - a.total),
   };
 }
+
+/** Canonical public URL path for a published Q&A item. */
+export const qaPath = (item: { id: string; slug?: string | null }) =>
+  item.slug ? `/qa/${item.slug}` : `/qa?id=${item.id}`;
+
+/** Three related questions: same topic only, excluding the current one. */
+export function relatedQuestions<T extends { id: string; question: string }>(
+  current: T,
+  all: T[],
+  topicOf: (q: string) => string,
+  limit = 3,
+): T[] {
+  const topic = topicOf(current.question);
+  return all.filter((a) => a.id !== current.id && topicOf(a.question) === topic).slice(0, limit);
+}

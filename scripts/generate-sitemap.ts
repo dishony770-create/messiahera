@@ -102,6 +102,8 @@ const staticArticleSlugs = [
 type DynamicSource = {
   pattern: string;
   resolve: () => Promise<SitemapEntry[]>;
+  /** True when the data source was unreachable (0 entries is then not a regression). */
+  unreachable?: () => boolean;
 };
 
 async function fetchCmsArticles(): Promise<{ slug: string; updated_at: string }[]> {
@@ -136,7 +138,37 @@ const noahideLessonSlugs = [
   "judicial-system",
 ];
 
+let qaUnreachable = false;
+async function fetchQaSlugs(): Promise<{ slug: string }[]> {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/qa_items?select=slug&published=eq.true&slug=not.is.null`,
+      { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } },
+    );
+    if (!res.ok) {
+      console.warn(`sitemap: Q&A fetch failed (${res.status}); skipping Q&A pages.`);
+      qaUnreachable = true;
+      return [];
+    }
+    return await res.json();
+  } catch (e) {
+    console.warn("sitemap: Q&A fetch error; skipping Q&A pages.", e);
+    qaUnreachable = true;
+    return [];
+  }
+}
+
 const dynamicSources: DynamicSource[] = [
+  {
+    pattern: "/qa/:slug",
+    resolve: async () =>
+      (await fetchQaSlugs()).map((q) => ({
+        path: `/qa/${q.slug}`,
+        changefreq: "monthly" as const,
+        priority: "0.7",
+      })),
+    unreachable: () => qaUnreachable,
+  },
   {
     pattern: "/articles/:id",
     resolve: async () => {
@@ -279,7 +311,10 @@ function runSelfChecks(
         errors.push(
           `dynamic route "${route}" exists in src/AppRoutes.tsx but has no registered source in dynamicSources[]`,
         );
-      } else if ((dynamicCounts[route] ?? 0) === 0) {
+      } else if (
+        (dynamicCounts[route] ?? 0) === 0 &&
+        !dynamicSources.find((s) => s.pattern === route)?.unreachable?.()
+      ) {
         errors.push(
           `dynamic route "${route}" produced 0 entries — verify the data source returns real rows`,
         );
