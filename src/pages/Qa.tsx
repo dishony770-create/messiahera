@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { QuestionBox } from "@/components/qa/QuestionBox";
 import { Discussion } from "@/components/qa/Discussion";
+import { QaLeadCapture, ShareAnswer, AnswerText } from "@/components/qa/QaLeadCapture";
 import { supabase } from "@/integrations/supabase/client";
 import { qaCall, qaPath, relatedQuestions, type QaItem } from "@/lib/qa";
 export default function Qa() {
@@ -275,9 +276,7 @@ export default function Qa() {
               </header>
               <section className="relative mt-4 rounded-2xl border border-border bg-card p-6 shadow-soft before:absolute before:bottom-6 before:left-0 before:top-6 before:w-[5px] before:rounded-r before:bg-accent sm:rounded-[20px] sm:p-8">
                 <span className="mb-3 inline-block rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">Answer</span>
-                <div className="whitespace-pre-wrap break-words text-base leading-8 sm:text-lg">
-                  {item.answer}
-                </div>
+                <AnswerText text={item.answer} slug={item.slug ?? undefined} />
                 {(item.source || item.source_path) && (
                   <div className="mt-5 rounded-xl border border-dashed border-border bg-background p-4 text-sm text-muted-foreground">
                     {item.source && <p className="mb-0">Source: {item.source}</p>}
@@ -292,6 +291,12 @@ export default function Qa() {
                   </div>
                 )}
               </section>
+              {item.id !== "private" && (
+                <>
+                  <ShareAnswer question={item.question} path={item.slug ? `/qa/${item.slug}` : "/qa"} />
+                  <QaLeadCapture />
+                </>
+              )}
               {item.id !== "private" && (
                 <div className="mt-6 rounded-2xl border border-accent/30 bg-accent/5 p-5 sm:rounded-[20px] sm:p-7">
                   <Discussion itemId={item.id} />
@@ -351,6 +356,7 @@ export default function Qa() {
                       email,
                     });
                     setSubmitted(true);
+                    window.__lovableEvents?.track?.("project.question_submitted", { placement: "no_answer" });
                     setName("");
                     setEmail("");
                     setNotice("");

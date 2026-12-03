@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.email_subscribed": {
+      "event_schema_version": 1,
+      "description": "A visitor subscribed to new answers by email.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "placement": {
+            "enum": [
+              "qa_answer"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.full_explanation_expanded": {
+      "event_schema_version": 1,
+      "description": "A visitor expanded a long Q&A answer with \"Read the full explanation\".",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "slug": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.qa_comment_submitted": {
+      "event_schema_version": 1,
+      "description": "A visitor submitted a comment (or reply) under a Q&A answer.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "is_reply": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.question_submitted": {
+      "event_schema_version": 1,
+      "description": "A visitor sent a new question to the rabbi for review.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "placement": {
+            "enum": [
+              "no_answer",
+              "answer_page"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

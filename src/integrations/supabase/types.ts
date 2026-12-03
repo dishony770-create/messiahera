@@ -492,6 +492,7 @@ export type Database = {
           email: string
           id: string
           last_sent_at: string | null
+          source_url: string | null
           subscribed_at: string
           unsubscribed_at: string | null
           updated_at: string
@@ -502,6 +503,7 @@ export type Database = {
           email: string
           id?: string
           last_sent_at?: string | null
+          source_url?: string | null
           subscribed_at?: string
           unsubscribed_at?: string | null
           updated_at?: string
@@ -511,6 +513,7 @@ export type Database = {
           email?: string
           id?: string
           last_sent_at?: string | null
+          source_url?: string | null
           subscribed_at?: string
           unsubscribed_at?: string | null
           updated_at?: string

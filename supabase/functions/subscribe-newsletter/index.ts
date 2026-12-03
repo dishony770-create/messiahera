@@ -10,6 +10,8 @@ const corsHeaders = {
 
 const BodySchema = z.object({
   email: z.string().trim().email().max(255).toLowerCase(),
+  // Page the visitor subscribed from; only same-site paths are kept.
+  source_url: z.string().trim().max(300).regex(/^\/[^\s]*$/).optional(),
 });
 
 Deno.serve(async (req) => {
@@ -30,7 +32,7 @@ Deno.serve(async (req) => {
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
-    const { email } = parsed.data;
+    const { email, source_url } = parsed.data;
 
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
     if (!SUPABASE_URL) throw new Error("Server configuration missing");
@@ -49,7 +51,7 @@ Deno.serve(async (req) => {
     if (!existing) {
       const { error: insErr } = await admin
         .from("newsletter_subscribers")
-        .insert({ email });
+        .insert({ email, source_url: source_url ?? null });
       if (insErr) {
         console.error("Insert error:", insErr);
         return new Response(JSON.stringify({ error: "Could not subscribe" }), {

@@ -101,6 +101,7 @@ export function Discussion({ itemId }: { itemId: string }) {
               body,
             });
             setBody("");
+            window.__lovableEvents?.track?.("project.qa_comment_submitted", { is_reply: !!reply });
             setReply(null);
             setNotice(
               "Thank you. Your comment will appear after administrator approval.",
