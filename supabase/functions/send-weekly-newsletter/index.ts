@@ -45,13 +45,11 @@ Deno.serve(async (req) => {
         });
       }
       const adminCheckClient = createClient(SUPABASE_URL, SERVICE_ROLE);
-      const { data: roleRow } = await adminCheckClient
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", claimsData.claims.sub)
-        .eq("role", "admin")
-        .maybeSingle();
-      if (!roleRow) {
+      const { data: allowed, error: permErr } = await adminCheckClient.rpc("has_permission", {
+        _user_id: claimsData.claims.sub,
+        _key: "newsletter",
+      });
+      if (permErr || allowed !== true) {
         return new Response(JSON.stringify({ error: "Forbidden" }), {
           status: 403,
           headers: { ...corsHeaders, "Content-Type": "application/json" },

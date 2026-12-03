@@ -28,8 +28,8 @@ Deno.serve(async (req) => {
   const userId = claimsData.claims.sub;
 
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-  const { data: roleRow } = await admin.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle();
-  if (!roleRow) {
+  const { data: allowed, error: permErr } = await admin.rpc("has_permission", { _user_id: userId, _key: "whatsapp" });
+  if (permErr || allowed !== true) {
     return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   }
 
