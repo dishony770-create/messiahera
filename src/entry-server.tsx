@@ -22,7 +22,7 @@ export function render(url: string): Promise<{ html: string }> {
           <AppRoutes />
         </StaticRouter>
       </TooltipProvider>
-    </QueryClientProvider>,
+    </QueryClientProvider>
   );
   // Streaming render waits for lazy route chunks (onAllReady), which
   // renderToString cannot, so lazy pages get their full content too.
