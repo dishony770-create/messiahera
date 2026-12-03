@@ -139,10 +139,10 @@ const noahideLessonSlugs = [
 ];
 
 let qaUnreachable = false;
-async function fetchQaSlugs(): Promise<{ slug: string }[]> {
+async function fetchQaSlugs(): Promise<{ slug: string; updated_at?: string }[]> {
   try {
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/qa_items?select=slug&published=eq.true&slug=not.is.null`,
+      `${SUPABASE_URL}/rest/v1/qa_items?select=slug,updated_at&published=eq.true&slug=not.is.null`,
       { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } },
     );
     if (!res.ok) {
@@ -164,6 +164,7 @@ const dynamicSources: DynamicSource[] = [
     resolve: async () =>
       (await fetchQaSlugs()).map((q) => ({
         path: `/qa/${q.slug}`,
+        lastmod: q.updated_at?.slice(0, 10),
         changefreq: "monthly" as const,
         priority: "0.7",
       })),

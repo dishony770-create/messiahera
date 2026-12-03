@@ -28,6 +28,7 @@ g.document = jsdom.window.document;
 try { g.navigator = jsdom.window.navigator; } catch { /* navigator is a read-only getter on newer Node — fine, jsdom's stays available via window */ }
 g.localStorage = jsdom.window.localStorage;
 g.sessionStorage = jsdom.window.sessionStorage;
+g.location = jsdom.window.location;
 g.HTMLElement = jsdom.window.HTMLElement;
 g.Element = jsdom.window.Element;
 g.Node = jsdom.window.Node;
@@ -58,7 +59,19 @@ type PageMeta = {
   description: string;
   /** Pre-built body HTML for data-driven pages the SSR bundle can't fetch. */
   body?: string;
+  /** Page-specific JSON-LD objects injected into the static <head>. */
+  jsonLd?: object[];
 };
+
+const crumbs = (items: [string, string][]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({
+    "@type": "ListItem", position: i + 1, name, item: `${BASE_URL}${path}`,
+  })),
+});
+// Escape "<" so JSON content can never close the script tag.
+const ldTag = (o: object) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
 // Mirrors the <Seo /> calls in each src/pages/*.tsx file. Keep in sync
 // when a page's title/description changes.
@@ -315,6 +328,10 @@ function rewriteHtml(template: string, meta: PageMeta): string {
     html = html.replace(/<\/title>/, `</title>\n    ${canonicalTag}`);
   }
 
+  if (meta.jsonLd?.length) {
+    html = html.replace(/<\/head>/, `${meta.jsonLd.map(ldTag).join("\n")}\n</head>`);
+  }
+
   return html;
 }
 
@@ -359,6 +376,7 @@ async function main() {
       path: `/articles/${a.id}`,
       title: a.title,
       description: a.excerpt,
+      jsonLd: [crumbs([["Home", "/"], ["Articles", "/articles"], [a.title, `/articles/${a.id}`]])],
     });
   }
 
@@ -371,6 +389,7 @@ async function main() {
       path: `/articles/${a.slug}`,
       title: a.title || a.slug,
       description: a.excerpt || `Read "${a.title}" on MESSIAHERA.`,
+      jsonLd: [crumbs([["Home", "/"], ["Articles", "/articles"], [a.title || a.slug, `/articles/${a.slug}`]])],
     });
   }
 
@@ -392,6 +411,14 @@ async function main() {
       path: `/qa/${r.slug}`,
       title: r.question,
       description: short,
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [{ "@type": "Question", name: r.question, acceptedAnswer: { "@type": "Answer", text: r.answer } }],
+        },
+        crumbs([["Home", "/"], ["Q&A", "/qa"], [label(topic), `/qa?topic=${topic}`], [r.question, `/qa/${r.slug}`]]),
+      ],
       body:
         `<main lang="en"><nav aria-label="Breadcrumb"><ol>` +
         `<li><a href="/">Home</a></li><li><a href="/qa">Q&amp;A</a></li>` +
@@ -406,7 +433,7 @@ async function main() {
 
   // Try to load the SSR bundle so we can render real HTML into <div id="root">.
   // If it's missing or fails to load, we fall back to meta-only rewriting.
-  type SSR = { render: (url: string) => { html: string } };
+  type SSR = { render: (url: string) => Promise<{ html: string }> };
   let ssr: SSR | null = null;
   const ssrEntry = resolve(DIST, "server/entry-server.js");
   if (existsSync(ssrEntry)) {
@@ -443,7 +470,7 @@ async function main() {
       html = injectBody(html, page.body);
     } else if (ssr) {
       try {
-        const { html: body } = ssr.render(page.path);
+        const { html: body } = await ssr.render(page.path);
         if (body && body.length > 0) {
           html = injectBody(html, body);
           ssrOk++;

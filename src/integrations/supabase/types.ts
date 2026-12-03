@@ -609,6 +609,7 @@ export type Database = {
           slug: string | null
           source: string
           source_path: string | null
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
@@ -622,6 +623,7 @@ export type Database = {
           slug?: string | null
           source?: string
           source_path?: string | null
+          updated_at?: string
         }
         Update: {
           answer?: string
@@ -634,6 +636,7 @@ export type Database = {
           slug?: string | null
           source?: string
           source_path?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
