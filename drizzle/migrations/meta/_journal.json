@@ -29,6 +29,13 @@
       "when": 1795701474892,
       "tag": "0003_restrict_site_settings_read",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796299040884,
+      "tag": "0004_restrict_role_check_functions",
+      "breakpoints": true
     }
   ]
 }

@@ -92,7 +92,9 @@ Deno.serve(async (req) => {
     }
 
     // Otherwise send invite email
-    const origin = req.headers.get("origin") ?? "https://messiahera.com";
+    const ALLOWED_ORIGINS = ["https://messiahera.com", "https://www.messiahera.com", "https://messiahera.lovable.app", "https://id-preview--a50b2b3a-76bc-47d1-a3c0-9755976b9c90.lovable.app"];
+    const requested = req.headers.get("origin") ?? "";
+    const origin = ALLOWED_ORIGINS.includes(requested) ? requested : "https://messiahera.com";
     const { error: inviteErr } = await admin.auth.admin.inviteUserByEmail(email, {
       redirectTo: `${origin}/reset-password`,
       data: { admin_invite: true, permissions: cleanPerms },

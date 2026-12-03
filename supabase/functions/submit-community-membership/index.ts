@@ -122,12 +122,8 @@ Deno.serve(async (req) => {
             console.error('resend email failed', e)
           }
 
-        return j({
-          success: true,
-          resent: true,
-          code: 'email_already_registered',
-          error: 'This email is already registered. We resent your certificate to that address.',
-        }, 200)
+        // Same response as a new registration so the form never reveals membership.
+        return j({ success: true }, 200)
       }
 
       console.error('insert error', (error as any).code, error.message)
@@ -169,15 +165,9 @@ Deno.serve(async (req) => {
       console.error('admin notification failed', e)
     }
 
-    const { data: countData } = await supabase.rpc('get_community_members_count')
 
     console.info('registration success', emailTag, inserted.certificate_number)
-    return j({
-      success: true,
-      certificateNumber: inserted.certificate_number,
-      certificateUrl,
-      totalCount: countData ?? null,
-    }, 200)
+    return j({ success: true }, 200)
   } catch (e) {
     console.error('server error', e)
     return err('server_error', 'Server error', 500)
