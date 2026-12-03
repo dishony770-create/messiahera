@@ -339,7 +339,7 @@ export default function Qa() {
                   <CheckCircle2 className="mx-auto mb-3 h-12 w-12 text-accent" aria-hidden="true" />
                   <p className="mb-1 text-lg font-semibold">Your question has been sent</p>
                   <p className="mb-0 text-sm text-muted-foreground">
-                    A confirmation email is on its way. We will email you again when the rabbi answers.
+                    The rabbi will review it, and we will email you as soon as the answer is ready.
                   </p>
                 </div>
               ) : (
