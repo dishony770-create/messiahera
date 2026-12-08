@@ -12,5 +12,6 @@
 - Prerendering uses renderToPipeableStream with onAllReady so lazy route chunks render fully into static HTML; renderToString drops Suspense content.
 - qa_items.updated_at is touched by a trigger on question/answer/published changes and feeds sitemap lastmod.
 - Q&A analytics use window.__lovableEvents project.* events registered in .lovable/events.json; question page views come from built-in page views, not a custom twin event.
-- About page and site footer use the scoped .vision-theme palette (sky→purple + yellow) in index.css; social profile URLs live only in src/components/social/SocialLinks.tsx so every placement stays in sync.
+- About page uses the scoped .vision-theme palette; social profile URLs live only in src/lib/social.ts so every placement stays in sync.
+- Shared design-system pieces live in src/components/brand (Button cta|primary|ghost, Section, PageHero, FeatureCard, PullQuote) plus layout/SiteHeader, layout/SiteFooter and social/SocialLinks; the shadcn ui/button stays untouched so existing pages keep their look until migrated.
 - Site palette lives in :root tokens of src/index.css (spec: .lovable/design.md); legacy gold/burgundy tokens are remapped and .text-accent renders purple because yellow text fails contrast on light backgrounds.

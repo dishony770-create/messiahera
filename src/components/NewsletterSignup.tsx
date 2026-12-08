@@ -85,12 +85,12 @@ export const NewsletterSignup = ({ variant = "footer", onSuccess }: NewsletterSi
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         aria-label={t("contact.email")}
-        className="h-11 rounded-full border-[var(--v-border)] bg-[var(--v-bg)] px-4 text-[var(--v-text)] placeholder:text-[var(--v-muted)] focus-visible:ring-[var(--v-purple)]"
+        className="h-11 rounded-full border-border bg-background px-4 text-foreground placeholder:text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
       />
       <Button
         type="submit"
         disabled={loading}
-        className="h-11 rounded-full border-0 bg-[var(--v-yellow)] px-5 font-semibold text-[var(--v-text)] hover:bg-[var(--v-yellow)] hover:brightness-95"
+        className="h-11 rounded-full border-0 bg-accent px-5 font-semibold text-accent-foreground hover:bg-accent hover:brightness-95"
       >
         {loading ? t("newsletterUi.loadingShort") : t("newsletterUi.joinShort")}
       </Button>

@@ -485,3 +485,32 @@
   .v-social.ig:hover { background: linear-gradient(45deg, #f09433, #dc2743 55%, #bc1888); }
   @media (prefers-reduced-motion: reduce) { .v-card, .v-social, .v-foot-social { transition: none; } .v-card:hover, .v-social:hover { transform: none; } }
 }
+
+/* Shared brand components (see src/components/brand) */
+@layer components {
+  .card-brand {
+    @apply relative overflow-hidden rounded-3xl border border-border bg-card text-card-foreground shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover;
+  }
+  .card-brand::before {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-[5px] bg-gradient-to-r from-sky to-primary;
+  }
+  .card-brand.card-alt::before {
+    @apply from-primary to-accent;
+  }
+  .eyebrow {
+    @apply font-sans text-xs font-semibold uppercase tracking-[0.24em] text-primary;
+  }
+  .reveal-up {
+    animation: reveal-up 0.8s ease-out both;
+  }
+  @keyframes reveal-up {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-up { animation: none; }
+    .card-brand { transition: none; }
+    .card-brand:hover { transform: none; }
+  }
+}
