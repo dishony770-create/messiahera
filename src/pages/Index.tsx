@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { HeroCollage } from "@/components/home/HeroCollage";
+import { Button as BrandButton } from "@/components/brand";
 
 import { useReveal } from "@/hooks/use-reveal";
 import { useSiteSetting } from "@/hooks/use-site-setting";
@@ -188,60 +189,90 @@ const Index = () => {
         </div>
       </section>
 
-      <section id="welcome" ref={welcomeReveal.ref} className={`container pt-10 pb-10 md:pt-14 md:pb-12 ${revealCls(welcomeReveal.revealed)}`}>
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("tidings")}</p>
-          <div className="gold-divider mx-auto my-6 w-32" />
-          <p className="mt-8 font-serif text-xl leading-relaxed text-foreground/90 md:text-2xl">
-            {t("intro")}
-          </p>
+      {/* Start Here */}
+      <section id="start-here" className="scroll-mt-20 py-14 md:py-24">
+        <div className="mx-auto max-w-[1080px] px-5">
+          <div className="reveal-up mx-auto mb-8 max-w-[720px] text-center md:mb-12">
+            <p className="eyebrow mb-3">{t("startHereEyebrow")}</p>
+            <h2 className="font-serif text-3xl font-semibold md:text-5xl">{t("startHereH2")}</h2>
+          </div>
+          <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 pt-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
+            {startHere.map((s, i) => {
+              const even = i % 2 === 1;
+              return (
+                <Link
+                  key={s.to}
+                  to={s.to}
+                  className={`card-brand ${even ? "card-alt" : ""} group flex w-[78%] max-w-[340px] shrink-0 snap-center flex-col p-7 lg:w-auto lg:max-w-none ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}
+                >
+                  <span className={`mb-4 grid h-[52px] w-[52px] place-items-center rounded-2xl ${even ? "bg-tint-purple text-primary" : "bg-tint-sky text-sky-deep"}`}>
+                    <s.icon className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <h3 className={`mb-2 font-serif font-semibold leading-tight ${i < 2 ? "text-3xl" : "text-2xl"}`}>{s.title}</h3>
+                  <p className="mb-5 text-[0.95rem] leading-7 text-muted-foreground">{s.desc}</p>
+                  <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                    {t("startLesson")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-
-
-
-
-
-
-
+      {/* The Tidings of Redemption */}
+      <section id="welcome" className="border-y border-border bg-secondary py-14 text-center md:py-24">
+        <div className="reveal-up mx-auto max-w-[1080px] px-5">
+          <p className="eyebrow mb-4">{t("tidings")}</p>
+          <p className="mx-auto max-w-[860px] font-serif text-xl font-medium leading-relaxed md:text-3xl md:leading-[1.55]">
+            <span aria-hidden="true" className="mb-2 block text-[5.5rem] leading-[0.6] text-[hsl(var(--accent))]">“</span>
+            {t("intro")}
+          </p>
+          <div className="mt-9 flex flex-col items-center gap-4">
+            <span className="rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-purple-deep">{t("joinBadge")}</span>
+            <BrandButton asChild variant="cta">
+              <Link to="/community/join">
+                {t("joinCommunity")} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+            </BrandButton>
+          </div>
+        </div>
+      </section>
 
       {/* The Seven Noahide Laws */}
-      <section className="bg-gradient-parchment pt-10 pb-20 md:pt-14 md:pb-28">
-        <div className="container">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("noahideEyebrow")}</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("noahideH2")}</h2>
-            <div className="gold-divider mx-auto mt-6 w-24" />
-            <p className="mt-6 font-serif text-lg leading-relaxed text-foreground md:text-xl">
-              {t("blueprintBody")}
-            </p>
+      <section className="py-14 md:py-24">
+        <div className="mx-auto max-w-[1080px] px-5">
+          <div className="reveal-up mx-auto mb-8 max-w-[720px] text-center md:mb-12">
+            <p className="eyebrow mb-3">{t("noahideEyebrow")}</p>
+            <h2 className="mb-4 font-serif text-3xl font-semibold md:text-5xl">{t("noahideH2")}</h2>
+            <p className="leading-7 text-muted-foreground">{t("blueprintBody")}</p>
           </div>
-
-
-          <div className="mx-auto mt-10 max-w-6xl md:mt-12">
-            {[noahideLaws.slice(0, 4), noahideLaws.slice(4)].map((row, r) => (
-            <div key={r} className={r === 0 ? "grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6" : "mt-3 grid grid-cols-2 gap-3 md:mx-auto md:mt-6 md:max-w-[75%] md:grid-cols-3 md:gap-6"}>
-              {row.map((l, j) => {
-                const i = r * 4 + j;
-                return (
-                <button key={i} onClick={() => setOpenLaw(i)} className={`group text-start ${i === 6 ? "col-span-2 md:col-span-1" : ""}`}>
-                  <Card className="relative flex h-full flex-col items-center rounded-md border border-[hsl(var(--gold-rich)/0.45)] bg-card p-4 text-center shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-[hsl(var(--gold-rich)/0.8)] hover:shadow-elegant md:p-6">
-                    <span className="absolute start-2 top-2 flex h-7 w-7 items-center justify-center rounded-sm border border-[hsl(var(--gold-rich)/0.5)] font-serif text-sm font-bold text-accent">{i + 1}</span>
-                    <div className="mt-2 flex h-16 w-16 items-center justify-center rounded-sm border border-[hsl(var(--gold-rich)/0.35)] bg-secondary/40 text-accent transition-transform duration-300 group-hover:scale-105 md:h-20 md:w-20">
-                      <LawLineIcon index={i} className="h-11 w-11 md:h-14 md:w-14" />
-                    </div>
-                    <h3 className="mt-3 font-serif text-base leading-tight text-primary md:text-xl">{l.title}</h3>
-                    <p className="mt-2 line-clamp-3 font-sans text-xs leading-relaxed text-muted-foreground md:text-sm">{l.short}</p>
-                    <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[10px] uppercase tracking-widest text-primary transition-colors group-hover:text-accent md:text-xs">
-                      {t("viewLawDetails")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
-                    </span>
-                  </Card>
-                </button>
-                );
-              })}
-            </div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {noahideLaws.map((l, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setOpenLaw(i)}
+                className="group flex flex-wrap items-start gap-x-4 rounded-3xl border border-border bg-card p-6 text-start shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-card-hover sm:flex-col sm:flex-nowrap"
+              >
+                <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[14px] bg-brand font-serif text-xl font-bold text-white shadow-[0_10px_20px_-10px_hsl(var(--primary)/0.7)] sm:mb-4">{i + 1}</span>
+                <span className="min-w-0 flex-1">
+                  <h3 className="mb-2 font-serif text-xl font-semibold leading-tight">{l.title}</h3>
+                  <p className="mb-4 text-sm leading-6 text-muted-foreground">{l.short}</p>
+                </span>
+                <span className="mt-auto inline-flex basis-full items-center gap-1 text-sm font-semibold text-primary">
+                  {t("viewLawDetails")} <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
+                </span>
+              </button>
             ))}
+            <div className="relative flex flex-col justify-center overflow-hidden rounded-3xl bg-band p-6 text-white">
+              <span aria-hidden="true" className="pointer-events-none absolute -end-[70px] -top-[70px] h-[200px] w-[200px] rounded-full bg-[radial-gradient(circle,hsl(var(--accent)/0.55),transparent_70%)]" />
+              <h3 className="relative mb-2 font-serif text-2xl font-semibold">{t("lawsAllTitle")}</h3>
+              <p className="relative mb-4 text-sm text-white/90">{t("lawsAllBody")}</p>
+              <BrandButton asChild variant="cta" className="relative self-start">
+                <Link to="/seven-laws">{t("noahideH2")} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></Link>
+              </BrandButton>
+            </div>
           </div>
         </div>
       </section>
@@ -273,70 +304,6 @@ const Index = () => {
           )}
         </DialogContent>
       </Dialog>
-
-      <section id="start-here" className="border-t border-[hsl(var(--gold-rich)/0.2)] py-20 md:py-28 scroll-mt-20">
-
-        <div className="container">
-          <div className="text-center">
-            <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("startHereEyebrow")}</p>
-            <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("startHereH2")}</h2>
-            <div className="gold-divider mx-auto mt-6 w-24" />
-          </div>
-
-
-          <div className="relative mt-12 overflow-hidden" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-            <div
-              className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(${isRtl ? "" : "-"}${startIdx * (100 / perView)}%)` }}
-            >
-              {startHere.map((s, i) => (
-                <div
-                  key={i}
-                  className="shrink-0 px-3"
-                  style={{ width: `${100 / perView}%` }}
-                >
-                  <Link to={s.to} className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-2xl">
-                    <Card className="group relative z-10 h-full overflow-hidden rounded-2xl border-2 border-[hsl(var(--gold-rich)/0.35)] bg-card p-8 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:border-[hsl(var(--gold-rich)/0.7)] hover:shadow-elegant cursor-pointer">
-                      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-shine))] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden />
-                      <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--gold-shine)/0.12)] ring-1 ring-[hsl(var(--gold-rich)/0.3)] transition-all duration-500 group-hover:bg-[hsl(var(--gold-shine)/0.2)] group-hover:ring-[hsl(var(--gold-rich)/0.6)]">
-                        <s.icon className="h-8 w-8 text-accent" strokeWidth={1.25} />
-                      </div>
-                      <h3 className="mt-6 font-serif text-2xl text-primary">{s.title}</h3>
-                      <p className="mt-3 font-sans text-base leading-relaxed text-foreground/75">{s.desc}</p>
-                      <span className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary transition-colors group-hover:text-accent">
-                        {t("startLesson")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
-                      </span>
-                    </Card>
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Nav buttons */}
-          <div className="mt-10 flex items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={retreat}
-              disabled={startIdx === 0}
-              aria-label={t("prevCard")}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={advance}
-              disabled={startIdx >= maxIdx}
-              aria-label={t("nextCard")}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-card text-primary shadow-soft transition-all hover:scale-110 hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-card disabled:hover:text-primary md:h-12 md:w-12"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
-
-        </div>
-      </section>
 
       {/* Featured articles */}
       <section className="bg-gradient-parchment py-20 md:py-28">
