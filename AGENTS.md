@@ -12,3 +12,4 @@
 - Prerendering uses renderToPipeableStream with onAllReady so lazy route chunks render fully into static HTML; renderToString drops Suspense content.
 - qa_items.updated_at is touched by a trigger on question/answer/published changes and feeds sitemap lastmod.
 - Q&A analytics use window.__lovableEvents project.* events registered in .lovable/events.json; question page views come from built-in page views, not a custom twin event.
+- About page and site footer use the scoped .vision-theme palette (sky→purple + yellow) in index.css; social profile URLs live only in src/components/social/SocialLinks.tsx so every placement stays in sync.

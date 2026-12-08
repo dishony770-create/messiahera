@@ -232,7 +232,9 @@
     "joinTitle": "Join the Journey",
     "joinBody": "This site is a resource for those seeking meaning, purpose, and a connection to the unfolding Redemption. Whether you are here to learn about the Seven Noahide Laws, discover the Rebbe's teachings, or take upon yourself a new act of kindness—you are a vital part of this global transformation.",
     "joinItalic": "The time is now. One good deed will change the world forever.",
-    "joinCta": "Get in touch"
+    "joinCta": "Get in touch",
+    "joinHeading": "You are a vital part of this transformation",
+    "followTitle": "Follow us & stay connected"
   },
   "newsletterUi": {
     "emailPlaceholder": "your@email.com",

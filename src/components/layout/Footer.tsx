@@ -1,77 +1,69 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { SOCIAL_LINKS, SocialIcon } from "@/components/social/SocialLinks";
 
 export const Footer = () => {
   const { t } = useTranslation("footer");
   const { t: tn } = useTranslation("nav");
-  const { t: tc } = useTranslation("common");
+  const links = [
+    ["/the-rebbe", tn("theRebbe")],
+    ["/seven-laws", tn("sevenLaws")],
+    ["/igrot-kodesh", tn("igrot")],
+    ["/articles", tn("articles")],
+    ["/contact", tn("contact")],
+  ] as const;
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-primary text-primary-foreground">
-      {/* Decorative sparkle field */}
-      <div
-        aria-hidden
-        className="bg-sparkle pointer-events-none absolute inset-0 opacity-60"
-      />
-      {/* Soft gold halo at top */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-radial-glow"
-      />
-
-      <div className="container relative py-14">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <Link
-              to="/"
-              aria-label="MessiahEra — home"
-              className="inline-flex items-center gap-3"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            >
-              <h3 className="inline-flex items-baseline gap-2.5">
-                <span className="shimmer-on-hover font-serif text-2xl text-gold-shine">MESSIAH</span>
-                <span className="font-mono text-sm font-bold uppercase tracking-[0.3em] text-[hsl(220_70%_70%)]">era</span>
-              </h3>
+    <footer className="vision-theme border-t border-[var(--v-border)] bg-white pb-10 pt-16 text-[var(--v-text)]">
+      <div className="container">
+        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1.2fr]">
+          <div>
+            <Link to="/" aria-label="MessiahEra — home" className="inline-block font-serif text-2xl font-bold">
+              MESSIAH<span className="v-grad-text">era</span>
             </Link>
-            <p className="mt-4 max-w-md font-sans text-base leading-[1.8] text-primary-foreground/80">
-              {t("tagline")}
-            </p>
+            <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-[var(--v-muted)]">{t("tagline")}</p>
+            <div className="mt-5 flex gap-3">
+              {SOCIAL_LINKS.map((s) => (
+                <a
+                  key={s.key}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="v-foot-social grid h-11 w-11 place-items-center rounded-full"
+                >
+                  <SocialIcon path={s.path} className="h-[18px] w-[18px]" />
+                </a>
+              ))}
+            </div>
           </div>
 
           <div>
-            <h4 className="font-serif text-xl font-bold text-accent">{t("explore")}</h4>
-            <ul className="mt-4 space-y-3 font-sans text-base">
-              <li><Link to="/the-rebbe" className="story-link hover:text-gold-shine">{tn("theRebbe")}</Link></li>
-              <li><Link to="/seven-laws" className="story-link hover:text-gold-shine">{tn("sevenLaws")}</Link></li>
-              <li><Link to="/igrot-kodesh" className="story-link hover:text-gold-shine">{tn("igrot")}</Link></li>
-              <li><Link to="/articles" className="story-link hover:text-gold-shine">{tn("articles")}</Link></li>
-              <li><Link to="/contact" className="story-link hover:text-gold-shine">{tn("contact")}</Link></li>
-              
+            <h4 className="v-foot-h">{t("explore")}</h4>
+            <ul className="grid gap-2 text-[0.95rem]">
+              {links.map(([to, label]) => (
+                <li key={to}>
+                  <Link to={to} className="inline-block py-1 text-[var(--v-muted)] transition-colors hover:text-[var(--v-purple)]">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="font-serif text-xl font-bold text-accent">{t("newsletter")}</h4>
-            <p className="mt-4 font-sans text-sm leading-relaxed text-primary-foreground/75">
-              {t("newsletterBlurb")}
-            </p>
+            <h4 className="v-foot-h">{t("newsletter")}</h4>
+            <p className="text-[0.95rem] text-[var(--v-muted)]">{t("newsletterBlurb")}</p>
             <div className="mt-4">
               <NewsletterSignup variant="footer" />
             </div>
           </div>
         </div>
 
-        <div className="relative mt-12 flex items-center justify-center" aria-hidden>
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich))] to-transparent" />
-          <span className="px-4 text-sm text-gold-shine">◆</span>
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[hsl(var(--gold-rich))] to-transparent" />
+        <div className="mt-12 border-t border-[var(--v-border)] pt-6 text-center text-sm text-[var(--v-muted)]">
+          <p className="whitespace-pre-line font-serif text-lg italic text-[var(--v-purple-deep)]">{t("yechi")}</p>
+          <p className="mt-3">{t("rights", { year: new Date().getFullYear() })}</p>
         </div>
-        <p className="mt-8 whitespace-pre-line text-center font-serif text-base italic leading-relaxed text-accent md:text-lg">
-          {t("yechi")}
-        </p>
-        <p className="mt-6 text-center font-sans text-xs uppercase tracking-[0.3em] text-primary-foreground/60">
-          {t("rights", { year: new Date().getFullYear() })}
-        </p>
       </div>
     </footer>
   );

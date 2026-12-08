@@ -232,7 +232,9 @@
     "joinTitle": "Rejoignez le voyage",
     "joinBody": "Ce site est une ressource pour ceux qui cherchent sens, but et lien avec la Rédemption en cours. Que vous soyez ici pour apprendre les Sept Lois Noachides, découvrir les enseignements du Rabbi ou accomplir un nouvel acte de bonté — vous êtes une partie vitale de cette transformation mondiale.",
     "joinItalic": "Le moment est venu. Une bonne action changera le monde pour toujours.",
-    "joinCta": "Nous contacter"
+    "joinCta": "Nous contacter",
+    "joinHeading": "Vous êtes un acteur essentiel de cette transformation",
+    "followTitle": "Suivez-nous et restez connectés"
   },
   "newsletterUi": {
     "emailPlaceholder": "votre@email.com",
