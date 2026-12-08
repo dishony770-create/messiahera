@@ -29,6 +29,7 @@ export default function Qa() {
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const generation = useRef(0);
   const answerRef = useRef<HTMLDivElement>(null);
   const revealAnswer = () => {
@@ -153,14 +154,14 @@ export default function Qa() {
     <Link
       to={qaPath(a)}
       onClick={() => { if (slug && slug === a.slug) revealAnswer(); }}
-      className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5"
+      className="group flex h-full items-center gap-4 rounded-[18px] border border-border bg-card px-5 py-4 shadow-card transition-all duration-200 hover:-translate-y-[3px] hover:border-primary/35 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/10 font-serif text-xl font-bold text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground">?</span>
+      <span aria-hidden="true" className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[13px] bg-tint-sky font-serif text-xl font-bold text-sky-deep group-even:bg-tint-purple group-even:text-primary">?</span>
       <span className="min-w-0 flex-1">
-        <span className="block text-base font-medium text-foreground sm:text-[17px]">{a.question}</span>
-        <span className="mt-0.5 hidden text-xs text-muted-foreground sm:block">{topicLabel(topicOf(a.question))}</span>
+        <span className="block text-[15px] font-semibold leading-snug text-foreground">{a.question}</span>
+        <span className="mt-0.5 block text-xs text-muted-foreground">{topicLabel(topicOf(a.question))}</span>
       </span>
-      <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border text-accent transition-all group-hover:translate-x-1 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground motion-reduce:group-hover:translate-x-0">
+      <span aria-hidden="true" className="shrink-0 text-primary transition-transform group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
         <ArrowRight className="h-4 w-4" />
       </span>
     </Link>
@@ -195,10 +196,10 @@ export default function Qa() {
       <div
         lang="en"
         dir="ltr"
-        className="qa-teal container py-8 tracking-normal sm:py-12"
+        className="tracking-normal"
       >
         {slug && (
-          <nav aria-label="Breadcrumb" className="mx-auto mb-6 max-w-3xl text-sm text-muted-foreground">
+          <nav aria-label="Breadcrumb" className="mx-auto max-w-3xl px-5 pt-6 text-sm text-muted-foreground">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <li><Link to="/" className="hover:text-accent hover:underline">Home</Link></li>
               <li aria-hidden="true">›</li>
@@ -214,16 +215,17 @@ export default function Qa() {
             </ol>
           </nav>
         )}
-        <header className="mx-auto max-w-3xl text-center">
-          <span className="text-sm text-accent">QUESTIONS & ANSWERS</span>
+        <div className="bg-hero-glow pb-10 pt-12 md:pb-16 md:pt-20"><div className="mx-auto max-w-[1080px] px-5">
+        <header className="reveal-up mx-auto max-w-3xl text-center">
+          <span className="mb-5 inline-block rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-purple-deep shadow-card">Questions & Answers</span>
           {slug ? (
-            <p className="mt-3 font-serif text-3xl tracking-normal sm:text-5xl">Ask. Learn. Connect.</p>
+            <p className="font-serif text-4xl font-bold leading-[1.05] md:text-6xl lg:text-7xl">Ask. Learn. <em className="bg-brand bg-clip-text text-transparent">Connect.</em></p>
           ) : (
-            <h1 className="mt-3 text-3xl tracking-normal sm:text-5xl">
-              Ask. Learn. Connect.
+            <h1 className="font-serif text-4xl font-bold leading-[1.05] md:text-6xl lg:text-7xl">
+              Ask. Learn. <em className="bg-brand bg-clip-text text-transparent">Connect.</em>
             </h1>
           )}
-          <p className="text-base text-muted-foreground">
+          <p className="mt-4 text-base text-muted-foreground md:text-xl">
             The Noahide Laws, Moshiach & a life of faith.
           </p>
         </header>
@@ -235,6 +237,8 @@ export default function Qa() {
             else setParams({ q: question });
           }}
         />
+        </div></div>
+        <div className="mx-auto max-w-[1080px] px-5 pb-14 md:pb-24">
         <div ref={answerRef} tabIndex={-1} aria-label="Question and answer" className="mx-auto mt-8 max-w-3xl scroll-mt-28 focus:outline-none">
           {busy && (
             <div
@@ -419,29 +423,36 @@ export default function Qa() {
             </div>
           )}
           {!id && !submission && (
-          <section className="mt-12" aria-labelledby="qa-explore">
+          <section className="relative left-1/2 mt-12 w-[min(1040px,calc(100vw-2.5rem))] -translate-x-1/2" aria-labelledby="qa-explore">
             <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h2 id="qa-explore" className="mb-0 text-2xl sm:text-3xl">Explore the Q&A</h2>
+              <h2 id="qa-explore" className="mb-0 font-serif text-3xl font-semibold md:text-[2.6rem]">Explore the Q&A</h2>
               <span className="text-sm text-muted-foreground">{filtered.length} questions</span>
             </div>
             {usedTopics.length > 1 && (
-              <div role="group" aria-label="Filter by topic" className="mb-5 flex flex-wrap gap-2">
+              <div role="group" aria-label="Filter by topic" className="-mx-5 mb-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {["all", ...usedTopics].map((t) => (
                   <button
                     key={t}
                     type="button"
                     aria-pressed={topic === t}
                     onClick={() => setParams((prev) => { const n = new URLSearchParams(prev); if (t === "all") n.delete("topic"); else n.set("topic", t); return n; }, { replace: true })}
-                    className="min-h-10 rounded-full border border-border bg-card px-4 text-sm text-muted-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground"
+                    className="min-h-11 shrink-0 rounded-full border border-border bg-card px-5 text-sm font-medium text-muted-foreground transition-all hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring aria-pressed:border-transparent aria-pressed:bg-brand aria-pressed:text-white aria-pressed:shadow-card-hover"
                   >
                     {t === "all" ? "All" : topicLabel(t)}
                   </button>
                 ))}
               </div>
             )}
-            <div className="grid gap-3">
-              {filtered.map((a) => <QCard key={a.id} a={a} />)}
+            <div className="grid gap-[0.9rem] md:grid-cols-2">
+              {(showAll ? filtered : filtered.slice(0, 8)).map((a) => <QCard key={a.id} a={a} />)}
             </div>
+            {filtered.length > 8 && (
+              <div className="mt-7 text-center">
+                <button type="button" onClick={() => setShowAll((v) => !v)} className="inline-flex min-h-12 items-center rounded-full border border-border bg-card px-8 font-semibold transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring">
+                  {showAll ? "Show fewer" : `Show all ${filtered.length} questions`}
+                </button>
+              </div>
+            )}
             {!archive.length && (
               <p className="text-sm text-muted-foreground">
                 New answers will appear here as they are published.
@@ -449,6 +460,7 @@ export default function Qa() {
             )}
           </section>
           )}
+        </div>
         </div>
       </div>
     </Layout>
