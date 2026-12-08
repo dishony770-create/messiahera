@@ -70,7 +70,9 @@
           "Une bonne action changera le monde pour de bon, pour toujours. Sera-t-elle la vôtre ?"
         ]
       }
-    ]
+    ],
+    "beginReading": "Commencer la lecture ↓",
+    "onThisPage": "Sur cette page"
   },
   "contact": {
     "seoTitle": "Contactez-nous",

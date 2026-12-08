@@ -70,7 +70,9 @@
           "One good deed will change the world for good, forever. Will it be yours?"
         ]
       }
-    ]
+    ],
+    "beginReading": "Begin reading ↓",
+    "onThisPage": "On this page"
   },
   "contact": {
     "seoTitle": "Contact Us — Get in Touch",
