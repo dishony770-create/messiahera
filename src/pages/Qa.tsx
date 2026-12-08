@@ -7,6 +7,7 @@ import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { QuestionBox } from "@/components/qa/QuestionBox";
+import { Section, Button as BrandButton } from "@/components/brand";
 import { Discussion } from "@/components/qa/Discussion";
 import { QaLeadCapture, ShareAnswer, AnswerText } from "@/components/qa/QaLeadCapture";
 import { supabase } from "@/integrations/supabase/client";
@@ -199,7 +200,7 @@ export default function Qa() {
         className="tracking-normal"
       >
         {slug && (
-          <nav aria-label="Breadcrumb" className="mx-auto max-w-3xl px-5 pt-6 text-sm text-muted-foreground">
+          <nav aria-label="Breadcrumb" className="mx-auto max-w-3xl px-5 pt-8 text-sm text-muted-foreground">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <li><Link to="/" className="hover:text-accent hover:underline">Home</Link></li>
               <li aria-hidden="true">›</li>
@@ -215,7 +216,7 @@ export default function Qa() {
             </ol>
           </nav>
         )}
-        <div className="bg-hero-glow pb-10 pt-12 md:pb-16 md:pt-20"><div className="mx-auto max-w-[1080px] px-5">
+        {!slug && (<div className="bg-hero-glow pb-10 pt-12 md:pb-16 md:pt-20"><div className="mx-auto max-w-[1080px] px-5">
         <header className="reveal-up mx-auto max-w-3xl text-center">
           <span className="mb-5 inline-block rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-purple-deep shadow-card">Questions & Answers</span>
           {slug ? (
@@ -237,9 +238,9 @@ export default function Qa() {
             else setParams({ q: question });
           }}
         />
-        </div></div>
+        </div></div>)}
         <div className="mx-auto max-w-[1080px] px-5 pb-14 md:pb-24">
-        <div ref={answerRef} tabIndex={-1} aria-label="Question and answer" className="mx-auto mt-8 max-w-3xl scroll-mt-28 focus:outline-none">
+        <div ref={answerRef} tabIndex={-1} aria-label="Question and answer" className={`mx-auto max-w-3xl scroll-mt-28 focus:outline-none ${slug ? "mt-6" : "mt-8"}`}>
           {busy && (
             <div
               role="status"
@@ -259,11 +260,17 @@ export default function Qa() {
           )}
           {item && (
             <article>
-              {(id || slug) && (
+              {id && !slug && (
                 <Link to="/qa" className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent hover:underline">
                   <ArrowLeft className="h-4 w-4" /> All questions
                 </Link>
               )}
+              {slug ? (
+                <header className="reveal-up">
+                  <Link to={`/qa?topic=${itemTopic}`} className="eyebrow mb-4 inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 shadow-card hover:border-primary/40">{topicLabel(itemTopic)}</Link>
+                  <h1 className="font-serif text-3xl font-bold leading-[1.1] md:text-5xl">{item.question}</h1>
+                </header>
+              ) : (
               <header className="rounded-2xl bg-primary p-6 text-primary-foreground sm:rounded-[20px] sm:p-8">
                 <span className="mb-3 inline-block rounded-full bg-primary-foreground/15 px-3 py-1 text-xs font-semibold">
                   {item.id === "private" ? "PRIVATE ANSWER" : "FROM THE Q&A LIBRARY"}
@@ -278,7 +285,8 @@ export default function Qa() {
                   </h2>
                 )}
               </header>
-              <section className="relative mt-4 rounded-2xl border border-border bg-card p-6 shadow-soft before:absolute before:bottom-6 before:left-0 before:top-6 before:w-[5px] before:rounded-r before:bg-accent sm:rounded-[20px] sm:p-8">
+              )}
+              <section className={slug ? "card-brand mt-8 rounded-3xl p-6 sm:p-10 [&_p]:max-w-[68ch] [&_p]:text-base [&_p]:leading-8 md:[&_p]:text-lg" : "relative mt-4 rounded-2xl border border-border bg-card p-6 shadow-soft before:absolute before:bottom-6 before:left-0 before:top-6 before:w-[5px] before:rounded-r before:bg-accent sm:rounded-[20px] sm:p-8"}>
                 <span className="mb-3 inline-block rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">Answer</span>
                 <AnswerText text={item.answer} slug={item.slug ?? undefined} />
                 {(item.source || item.source_path) && (
@@ -302,13 +310,13 @@ export default function Qa() {
                 </>
               )}
               {item.id !== "private" && (
-                <div className="mt-6 rounded-2xl border border-accent/30 bg-accent/5 p-5 sm:rounded-[20px] sm:p-7">
+                <div className="card-brand card-alt mt-8 rounded-3xl p-6 sm:p-8">
                   <Discussion itemId={item.id} />
                 </div>
               )}
               {related.length > 0 && (
                 <section className="mt-10">
-                  <h2 className="mb-4 text-2xl">More questions</h2>
+                  <h2 className="mb-4 font-serif text-2xl md:text-3xl">More questions</h2>
                   <div className="grid gap-3">
                     {related.map((a) => <QCard key={a.id} a={a} />)}
                   </div>
@@ -462,6 +470,16 @@ export default function Qa() {
           )}
         </div>
         </div>
+        {slug && (
+          <Section tone="band" aria-labelledby="qa-ask-band">
+            <div className="mx-auto max-w-3xl text-center">
+              <h2 id="qa-ask-band" className="font-serif text-3xl text-white md:text-5xl">Ask the site rabbi</h2>
+              <BrandButton asChild variant="cta" className="mt-8">
+                <Link to="/qa">Ask it here <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              </BrandButton>
+            </div>
+          </Section>
+        )}
       </div>
     </Layout>
   );
