@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 type QA = { q: string; a: string };
 type FaqSet = { eyebrow: string; title: string; items: QA[] };
@@ -40,6 +41,15 @@ export const noahideFaq: Record<"en" | "he" | "fr", FaqSet> = {
   },
 };
 
+// Each home question links to its full answer page, in the same order as the items above.
+const faqSlugs = [
+  "what-are-the-seven-noahide-laws-and-who-are-they-for",
+  "does-a-non-jew-need-to-convert-to-judaism-to-be-close-to-god",
+  "how-do-i-keep-the-seven-noahide-laws-in-daily-life",
+  "what-is-the-connection-between-the-noahide-laws-and-the-coming-of-moshiach",
+  "how-can-i-join-the-noahide-community-and-receive-a-certificate",
+];
+
 export function getNoahideFaq(lang: string): FaqSet {
   const key = lang?.slice(0, 2) as "en" | "he" | "fr";
   return noahideFaq[key] ?? noahideFaq.en;
@@ -49,29 +59,26 @@ export function NoahideFaq() {
   const { i18n } = useTranslation();
   const faq = getNoahideFaq(i18n.language);
   return (
-    <section aria-labelledby="noahide-faq-title" className="bg-gradient-parchment pb-14 md:pb-20">
-      <div className="container">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">{faq.eyebrow}</p>
-          <h2 id="noahide-faq-title" className="mt-2 font-serif text-2xl md:text-3xl">{faq.title}</h2>
-          <div className="gold-divider mx-auto mt-4 w-20" />
+    <section aria-labelledby="noahide-faq-title" className="pb-14 md:pb-24">
+      <div className="mx-auto max-w-[1080px] px-5">
+        <div className="reveal-up mx-auto mb-8 max-w-[720px] text-center md:mb-10">
+          <p className="eyebrow mb-3">{faq.eyebrow}</p>
+          <h2 id="noahide-faq-title" className="font-serif text-3xl font-semibold md:text-5xl">{faq.title}</h2>
         </div>
-        <Accordion type="single" collapsible className="mx-auto mt-6 max-w-3xl rounded-md border border-[hsl(var(--gold-rich)/0.3)] bg-card px-4 shadow-soft md:mt-8 md:px-6">
+        <ul className="mx-auto grid max-w-[820px] gap-3">
           {faq.items.map((item, i) => (
-            <AccordionItem
-              key={i}
-              value={`faq-${i}`}
-              className="border-b border-[hsl(var(--gold-rich)/0.2)] shadow-[0_1px_0_hsl(var(--gold-rich)/0.08)] last:border-b-0 last:shadow-none"
-            >
-              <AccordionTrigger className="py-3 text-start font-serif text-base text-primary hover:no-underline data-[state=open]:text-accent md:py-4 md:text-lg">
-                {item.q}
-              </AccordionTrigger>
-              <AccordionContent className="pb-4 font-sans text-sm leading-relaxed text-muted-foreground md:text-base">
-                {item.a}
-              </AccordionContent>
-            </AccordionItem>
+            <li key={i}>
+              <Link
+                to={`/qa/${faqSlugs[i]}`}
+                className="group flex items-center gap-4 rounded-[18px] border border-border bg-card px-5 py-4 shadow-card transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-card-hover"
+              >
+                <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-tint-purple font-serif font-bold text-primary">?</span>
+                <strong className="flex-1 text-start font-semibold leading-snug">{item.q}</strong>
+                <ArrowRight className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+            </li>
           ))}
-        </Accordion>
+        </ul>
       </div>
     </section>
   );

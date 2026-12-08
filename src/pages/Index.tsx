@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Star, Scroll, MessageCircle } from "lucide-react";
 import { SevenSeventyIcon } from "@/components/SevenSeventyIcon";
-import { NoahideFaq, getNoahideFaq } from "@/components/home/NoahideFaq";
+import { NoahideFaq } from "@/components/home/NoahideFaq";
 import { QuestionBox } from "@/components/qa/QuestionBox";
 
 import { Layout } from "@/components/layout/Layout";
@@ -134,44 +134,41 @@ const Index = () => {
               name: noahideLaws[i]?.title ?? slug,
             })),
           },
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: getNoahideFaq(i18n.language).items.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
-          },
         ]}
       />
       <HeroCollage />
 
       {/* Hero text + CTAs — now below the image, on the white surface */}
       <section className="container pt-12 pb-6 text-center md:pt-16 md:pb-8">
-        <h1 className="mx-auto max-w-4xl animate-bloom-in font-serif text-4xl font-bold leading-[1.08] text-accent sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
-          {t("heroH1Line1")}<br />{t("heroH1Line2")}
+        <p className="eyebrow mb-4 animate-fade-in">{t("heroEyebrow")}</p>
+        <h1 className="mx-auto max-w-4xl animate-bloom-in font-serif text-4xl font-bold leading-[1.05] text-foreground md:text-6xl lg:text-7xl">
+          {(() => {
+            const line = t("heroH1Line2");
+            const k = line.lastIndexOf(" ");
+            return (
+              <>
+                {t("heroH1Line1")} {line.slice(0, k + 1)}
+                <em className="bg-brand bg-clip-text pe-1 text-transparent">{line.slice(k + 1)}</em>
+              </>
+            );
+          })()}
         </h1>
         <p
-          className="mx-auto mt-6 max-w-2xl animate-fade-in font-serif text-lg leading-relaxed text-foreground md:mt-8 md:text-xl lg:text-2xl"
+          className="mx-auto mt-6 max-w-2xl animate-fade-in text-lg leading-relaxed text-muted-foreground md:mt-8 md:text-xl"
           style={{ animationDelay: "0.4s", animationFillMode: "both" }}
         >
           {t("heroSubtitle")}
         </p>
         <div
-          className="mt-8 flex animate-fade-in flex-col items-center justify-center gap-3 md:mt-10"
+          className="mt-8 flex animate-fade-in flex-wrap items-center justify-center gap-3 md:mt-10"
           style={{ animationDelay: "0.7s", animationFillMode: "both" }}
         >
-          <Button
-            asChild
-            size="lg"
-            className="btn-royal h-14 min-w-[260px] border-0 px-9 text-sm uppercase tracking-[0.2em] hover:text-burgundy-foreground md:text-base"
-          >
-            <Link to="/community/join">
-              {t("joinCommunity")}
-              <ArrowRight className="ml-2 h-4 w-4 rtl:rotate-180" />
-            </Link>
-          </Button>
+          <BrandButton asChild variant="cta">
+            <a href="#start-here">{t("heroCtaStart")} <span aria-hidden="true">↓</span></a>
+          </BrandButton>
+          <BrandButton asChild variant="ghost">
+            <Link to="/seven-laws">{t("heroCtaLaws")}</Link>
+          </BrandButton>
         </div>
       </section>
 
@@ -306,79 +303,69 @@ const Index = () => {
       </Dialog>
 
       {/* Featured articles */}
-      <section className="bg-gradient-parchment py-20 md:py-28">
-        <div className="container">
-        <div className="flex flex-col items-center text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("latest")}</p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("fromLibrary")}</h2>
-          <div className="gold-divider mt-6 w-24" />
-        </div>
-
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {visibleArticles.map((a) => (
-            <Link key={a.id} to={a.href} className="group block">
-              <article className="flex h-full flex-col rounded-2xl border border-[hsl(var(--gold-rich)/0.5)] bg-card p-4 shadow-soft transition-all duration-300 group-hover:border-[hsl(var(--gold-rich)/0.8)] group-hover:shadow-elegant">
-                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted shadow-md ring-1 ring-black/5 transition-shadow duration-300 group-hover:shadow-lg">
+      <section className="py-14 md:py-24">
+        <div className="mx-auto max-w-[1080px] px-5">
+          <div className="reveal-up mx-auto mb-8 max-w-[720px] text-center md:mb-12">
+            <p className="eyebrow mb-3">{t("latest")}</p>
+            <h2 className="font-serif text-3xl font-semibold md:text-5xl">{t("fromLibrary")}</h2>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleArticles.map((a, i) => (
+              <Link key={a.id} to={a.href} className={`card-brand ${i % 2 ? "card-alt" : ""} group flex flex-col overflow-hidden`}>
+                <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                   <img
                     src={a.image}
                     alt={a.title}
                     loading="lazy"
                     width={1024}
-                    height={768}
+                    height={640}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                  {a.category && (
+                    <span className="absolute start-3 top-3 rounded-full bg-card/95 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-purple-deep shadow-sm">
+                      {a.category}
+                    </span>
+                  )}
                 </div>
-                <p className="mt-4 text-xs uppercase tracking-widest text-accent">{a.category}</p>
-                <h3 className="mt-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy">{a.title}</h3>
-                <p className="mt-2 font-sans text-sm text-muted-foreground">{a.excerpt}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary group-hover:text-accent">
-                  {t("readArticle")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-                </span>
-              </article>
-            </Link>
-          ))}
-        </div>
-
-        <div className="mt-14 flex flex-col items-center gap-4">
-          {hasMore && (
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => setLoadCount((c) => c + 1)}
-              className="border-accent text-primary hover:bg-accent hover:text-accent-foreground"
-            >
-              {tc("showMore")}
-            </Button>
-          )}
-          <Button asChild variant="outline" size="lg" className="border-primary bg-card text-primary hover:bg-primary hover:text-primary-foreground">
-            <Link to="/articles">{tc("viewAll")}</Link>
-          </Button>
-        </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="mb-2 font-serif text-xl font-semibold leading-snug">{a.title}</h3>
+                  <p className="mb-4 line-clamp-4 text-sm leading-6 text-muted-foreground">{a.excerpt}</p>
+                  <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                    {t("readArticle")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            {hasMore && (
+              <BrandButton variant="ghost" onClick={() => setLoadCount((c) => c + 1)}>
+                {tc("showMore")}
+              </BrandButton>
+            )}
+            <BrandButton asChild variant="primary">
+              <Link to="/articles">{tc("viewAll")}</Link>
+            </BrandButton>
+          </div>
         </div>
       </section>
 
-
       {/* Igrot Kodesh */}
-      <section className="border-t border-[hsl(var(--gold-rich)/0.2)] py-20 md:py-28">
-        <div className="container">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent">{t("igrotEyebrow")}</p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">{t("igrotH2")}</h2>
-          <div className="gold-divider mx-auto mt-6 w-24" />
-          <p className="mt-6 font-serif text-lg italic leading-relaxed text-foreground/80">
-            {t("igrotBody")}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Button asChild size="lg" variant="outline" className="border-primary bg-card text-primary hover:bg-primary hover:text-primary-foreground">
-              <Link to="/igrot-kodesh">{t("exploreLetters")}</Link>
-            </Button>
-            <Button asChild size="lg" className="btn-royal border-0 text-burgundy-foreground hover:text-burgundy-foreground">
-              <a href="https://www.igrot.com/english/" target="_blank" rel="noopener noreferrer">
-                {t("writeToRebbe")}
-              </a>
-            </Button>
+      <section className="relative isolate overflow-hidden bg-band py-14 text-center text-white md:py-24">
+        <span aria-hidden="true" className="pointer-events-none absolute -end-28 -top-36 -z-10 h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,hsl(var(--accent)/0.45),transparent_70%)]" />
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-40 -start-28 -z-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,hsl(var(--sky)/0.5),transparent_70%)]" />
+        <div className="reveal-up mx-auto max-w-[1080px] px-5">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-accent">{t("igrotEyebrow")}</p>
+          <h2 className="font-serif text-3xl font-semibold text-white md:text-5xl">{t("igrotH2")}</h2>
+          <p className="mx-auto mb-8 mt-5 max-w-[680px] leading-7 text-white/90">{t("igrotBody")}</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <BrandButton asChild variant="cta">
+              <a href="https://www.igrot.com/english/" target="_blank" rel="noopener noreferrer">{t("writeToRebbe")}</a>
+            </BrandButton>
+            <Link to="/igrot-kodesh" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/50 bg-white/15 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/25">
+              {t("exploreLetters")}
+            </Link>
           </div>
-        </div>
         </div>
       </section>
 
