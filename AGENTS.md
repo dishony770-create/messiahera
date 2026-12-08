@@ -15,3 +15,4 @@
 - Shared design-system pieces live in src/components/brand (Button cta|primary|ghost, Section, PageHero, FeatureCard, PullQuote) plus layout/SiteHeader, layout/SiteFooter and social/SocialLinks; the shadcn ui/button stays untouched so existing pages keep their look until migrated.
 - Site palette lives in :root tokens of src/index.css (spec: .lovable/design.md); legacy gold/burgundy tokens are remapped and .text-accent renders purple because yellow text fails contrast on light backgrounds.
 - Inner pages follow .lovable/inner-pages.md (Lesson/Library/Form/Detail templates, closing band per page); restyle only, never change copy, routes, logic or images.
+- Editors cannot publish or set view counts on their own articles (super_admin exempt), enforced in the database, so publishing always has independent review.

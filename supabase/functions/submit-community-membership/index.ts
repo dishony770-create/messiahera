@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
     )
 
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? null
+    const ip = req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for')?.split(',').pop()?.trim() ?? null
     const ua = req.headers.get('user-agent') ?? null
 
     const baseUrl = Deno.env.get('SUPABASE_URL') ?? ''
@@ -95,33 +95,8 @@ Deno.serve(async (req) => {
 
     if (error) {
       if ((error as any).code === '23505') {
-        console.info('duplicate email — resending certificate', emailTag)
-        const { data: existing } = await supabase
-          .from('community_members')
-          .select('id, certificate_number, download_token, full_name')
-          .eq('email', email)
-          .maybeSingle()
-
-        if (!existing) {
-          console.error('duplicate but lookup failed', emailTag)
-          return err('server_error', 'Registration failed', 500)
-        }
-
-        const certificateUrl = `${baseUrl}/functions/v1/generate-community-certificate?id=${existing.id}&token=${existing.download_token}`
-
-          try {
-            await sendFeatureEmail('community-membership-certificate', email, {
-            idempotencyKey: `community-cert-resend-${existing.id}-${new Date().toISOString().slice(0, 10)}`,
-                templateData: {
-                  fullName: existing.full_name,
-                  certificateNumber: existing.certificate_number,
-                  certificateUrl,
-                },
-          })
-          } catch (e) {
-            console.error('resend email failed', e)
-          }
-
+        // Already a member: send nothing, so this form cannot be used to email existing members.
+        console.info('duplicate email — no email sent', emailTag)
         // Same response as a new registration so the form never reveals membership.
         return j({ success: true }, 200)
       }

@@ -107,7 +107,8 @@ Deno.serve(async (req) => {
         return json({ error: "Q&A administrator access required" }, 403);
     } else {
       const ip =
-        req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+        req.headers.get("cf-connecting-ip")?.trim() ||
+        req.headers.get("x-forwarded-for")?.split(",").pop()?.trim() || "unknown";
       const hash = await crypto.subtle.digest(
         "SHA-256",
         new TextEncoder().encode(ip),

@@ -71,6 +71,13 @@
       "when": 1796765292778,
       "tag": "0009_cms_article_slug_format",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796769039316,
+      "tag": "0010_security_publish_review_views_newsletter",
+      "breakpoints": true
     }
   ]
 }
