@@ -13,3 +13,4 @@
 - qa_items.updated_at is touched by a trigger on question/answer/published changes and feeds sitemap lastmod.
 - Q&A analytics use window.__lovableEvents project.* events registered in .lovable/events.json; question page views come from built-in page views, not a custom twin event.
 - About page and site footer use the scoped .vision-theme palette (sky→purple + yellow) in index.css; social profile URLs live only in src/components/social/SocialLinks.tsx so every placement stays in sync.
+- Site palette lives in :root tokens of src/index.css (spec: .lovable/design.md); legacy gold/burgundy tokens are remapped and .text-accent renders purple because yellow text fails contrast on light backgrounds.

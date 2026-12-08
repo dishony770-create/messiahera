@@ -14,6 +14,10 @@ export default {
     },
     extend: {
       colors: {
+        sky: { DEFAULT: "hsl(var(--sky))", deep: "hsl(var(--sky-deep))" },
+        "purple-deep": "hsl(var(--purple-deep))",
+        "yellow-soft": "hsl(var(--yellow-soft))",
+        tint: { sky: "hsl(var(--tint-sky))", purple: "hsl(var(--tint-purple))" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -59,11 +63,14 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
-        sans: ['"Fira Sans"', 'system-ui', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },
       backgroundImage: {
+        brand: 'var(--gradient-brand)',
+        'hero-glow': 'var(--gradient-hero-glow)',
+        band: 'var(--gradient-band)',
         'gradient-hero': 'var(--gradient-hero)',
         'gradient-gold': 'var(--gradient-gold)',
         'gradient-parchment': 'var(--gradient-parchment)',
@@ -72,6 +79,8 @@ export default {
         'gradient-radial-glow': 'var(--gradient-radial-glow)',
       },
       boxShadow: {
+        card: 'var(--shadow-card)',
+        'card-hover': 'var(--shadow-card-hover)',
         elegant: 'var(--shadow-elegant)',
         gold: 'var(--shadow-gold)',
         soft: 'var(--shadow-soft)',

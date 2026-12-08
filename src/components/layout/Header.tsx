@@ -38,8 +38,8 @@ export const Header = () => {
             aria-label="MessiahEra — home"
           >
             <span className="inline-flex items-baseline gap-2">
-              <span className="shimmer-on-hover font-serif text-xl text-gold-shine md:text-2xl">MESSIAH</span>
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.3em] text-[hsl(220_60%_25%)] md:text-sm">era</span>
+              <span className="font-serif text-xl font-bold text-foreground md:text-2xl">MESSIAH</span>
+              <span className="bg-brand-text font-serif text-xl font-bold italic md:text-2xl">era</span>
             </span>
           </Link>
 
@@ -64,7 +64,7 @@ export const Header = () => {
             <NavLink
               to="/contact"
               className={({ isActive }) =>
-                `rounded-full border p-2.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                `inline-flex items-center gap-2 rounded-full border px-4 py-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   isActive
                     ? "border-accent bg-accent/15 text-accent shadow-[0_0_0_1px_hsl(var(--accent)/0.4)]"
                     : "border-border/60 text-foreground/80 hover:border-accent hover:bg-accent/10 hover:text-accent"
@@ -72,7 +72,8 @@ export const Header = () => {
               }
               aria-label={t("contact")}
             >
-              <Mail className="h-4 w-4" />
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span className="text-sm font-medium">{t("contact")}</span>
             </NavLink>
           </nav>
 

@@ -13,106 +13,91 @@
 
 @layer base {
   :root {
-    /* Base: pure white, deep royal navy text */
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-
-    --card: 40 45% 97%;
-    --card-foreground: 222 47% 11%;
-
+    /* MESSIAHera "new era" palette — light, sky→purple gradients, yellow as the single action color. */
+    --background: 227 100% 98%;
+    --foreground: 244 47% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 244 47% 20%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-
-    /* Primary: deep royal navy #0F172A */
-    --primary: 222 47% 11%;
+    --popover-foreground: 244 47% 20%;
+    --primary: 262 83% 58%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 217 33% 25%;
+    --primary-glow: 190 81% 52%;
+    --secondary: 229 81% 96%;
+    --secondary-foreground: 244 47% 20%;
+    --muted: 229 81% 96%;
+    --muted-foreground: 236 19% 41%;
+    --accent: 43 96% 56%;
+    --accent-foreground: 244 47% 20%;
 
-    /* Secondary: royal light sky #F0F9FF */
-    --secondary: 204 100% 97%;
-    --secondary-foreground: 222 47% 11%;
+    /* Brand extras */
+    --sky: 190 81% 52%;
+    --sky-deep: 200 98% 39%;
+    --purple-deep: 263 69% 42%;
+    --yellow-soft: 47 100% 90%;
+    --tint-sky: 192 83% 93%;
+    --tint-purple: 260 100% 95%;
 
-    --muted: 204 100% 97%;
-    --muted-foreground: 215 25% 35%;
-
-    /* Accent: rich aristocratic gold #D97706 */
-    --accent: 32 95% 44%;
-    --accent-foreground: 0 0% 100%;
-
-    /* "Burgundy" family — remapped to royal navy so existing classes keep working */
-    --burgundy: 222 47% 11%;
+    /* Legacy families remapped so older classes follow the new palette */
+    --burgundy: 262 83% 58%;
     --burgundy-foreground: 0 0% 100%;
-    --burgundy-rich: 217 33% 25%;
-    --burgundy-deep: 222 60% 6%;
+    --burgundy-rich: 263 69% 42%;
+    --burgundy-deep: 263 69% 32%;
+    --gold-rich: 43 96% 56%;
+    --gold-shine: 47 100% 70%;
+    --gold-deep: 263 69% 42%;
 
-    /* "Gold" family — aristocratic gold */
-    --gold-rich: 32 95% 44%;
-    --gold-shine: 45 93% 47%;
-    --gold-deep: 28 90% 35%;
-
-    --destructive: 0 70% 42%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
+    --border: 229 44% 92%;
+    --input: 229 44% 92%;
+    --ring: 43 96% 56%;
+    --radius: 1rem;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 32 95% 44%;
+    --radius-article: 1rem;
+    --radius-article-hero: 1.5rem;
+    --radius-article-inline: 0.75rem;
 
-    --radius: 0.25rem;
+    --gradient-brand: linear-gradient(135deg, hsl(var(--sky)) 0%, hsl(var(--primary)) 100%);
+    --gradient-hero-glow:
+      radial-gradient(45% 60% at 12% 20%, hsl(var(--sky) / .30), transparent 70%),
+      radial-gradient(45% 60% at 88% 15%, hsl(var(--primary) / .26), transparent 70%),
+      radial-gradient(35% 45% at 50% 105%, hsl(var(--accent) / .32), transparent 70%);
+    --gradient-band: linear-gradient(135deg, hsl(var(--sky-deep)) 0%, hsl(var(--primary)) 55%, hsl(var(--purple-deep)) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(263 69% 22% / 0.78) 0%, hsl(262 83% 40% / 0.5) 50%, hsl(263 69% 18% / 0.88) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(47 100% 64%), hsl(40 96% 50%));
+    --gradient-parchment: linear-gradient(180deg, hsl(0 0% 100%), hsl(229 81% 96%));
+    --gradient-royal: var(--gradient-band);
+    --gradient-shimmer: linear-gradient(110deg, transparent 35%, hsl(0 0% 100% / 0.45) 50%, transparent 65%);
+    --gradient-radial-glow: var(--gradient-hero-glow);
 
-    /* Unified rounded-corner scale for all article imagery */
-    --radius-article: 0.75rem;
-    --radius-article-hero: 1rem;
-    --radius-article-inline: 0.5rem;
+    --shadow-card: 0 20px 40px -28px hsl(244 47% 20% / .35);
+    --shadow-card-hover: 0 28px 50px -26px hsl(262 83% 58% / .45);
+    --shadow-elegant: var(--shadow-card);
+    --shadow-gold: 0 10px 30px -10px hsl(43 96% 56% / 0.6);
+    --shadow-soft: 0 1px 2px hsl(244 47% 20% / 0.06), 0 6px 18px -6px hsl(244 47% 20% / 0.16);
+    --shadow-glow-gold: 0 0 28px -4px hsl(var(--accent) / 0.6), 0 0 64px -16px hsl(var(--accent) / 0.4);
+    --shadow-glow-burgundy: 0 0 32px -6px hsl(var(--primary) / 0.5);
 
-    /* Gradients */
-    --gradient-hero: linear-gradient(180deg, hsl(222 60% 6% / 0.88) 0%, hsl(222 47% 11% / 0.65) 50%, hsl(222 60% 6% / 0.95) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(45 93% 50%), hsl(28 90% 38%));
-    --gradient-parchment: linear-gradient(180deg, hsl(0 0% 100%), hsl(204 100% 97%));
-    --gradient-royal: linear-gradient(135deg, hsl(var(--burgundy-deep)) 0%, hsl(var(--burgundy)) 35%, hsl(var(--gold-deep)) 70%, hsl(var(--gold-rich)) 100%);
-    --gradient-shimmer: linear-gradient(110deg, transparent 35%, hsl(var(--gold-shine) / 0.55) 50%, transparent 65%);
-    --gradient-radial-glow: radial-gradient(circle at 50% 0%, hsl(var(--accent) / 0.18), transparent 60%);
-
-    /* Shadows */
-    --shadow-elegant: 0 20px 50px -20px hsl(222 47% 11% / 0.25);
-    --shadow-gold: 0 8px 30px -8px hsl(32 95% 44% / 0.4);
-    --shadow-soft: 0 1px 2px hsl(222 47% 11% / 0.06), 0 6px 18px -6px hsl(222 47% 11% / 0.16);
-    --shadow-glow-gold: 0 0 28px -4px hsl(var(--gold-shine) / 0.6), 0 0 64px -16px hsl(var(--accent) / 0.45);
-    --shadow-glow-burgundy: 0 0 32px -6px hsl(var(--burgundy-rich) / 0.55);
-
-    /* Decorative SVG patterns — gold dots */
-    --pattern-stars: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='%23d97706' fill-opacity='0.18'><circle cx='12' cy='28' r='1.2'/><circle cx='90' cy='14' r='0.8'/><circle cx='140' cy='44' r='1.4'/><circle cx='40' cy='80' r='1'/><circle cx='110' cy='96' r='1.2'/><circle cx='20' cy='130' r='0.9'/><circle cx='75' cy='148' r='1.3'/><circle cx='148' cy='118' r='0.8'/></g></svg>");
+    --pattern-stars: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='%237c3aed' fill-opacity='0.14'><circle cx='12' cy='28' r='1.2'/><circle cx='90' cy='14' r='0.8'/><circle cx='140' cy='44' r='1.4'/><circle cx='40' cy='80' r='1'/><circle cx='110' cy='96' r='1.2'/><circle cx='20' cy='130' r='0.9'/><circle cx='75' cy='148' r='1.3'/><circle cx='148' cy='118' r='0.8'/></g></svg>");
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 222 47% 11%;
+    --sidebar-foreground: 244 47% 20%;
+    --sidebar-primary: 262 83% 58%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 204 100% 97%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 32 95% 44%;
+    --sidebar-accent: 229 81% 96%;
+    --sidebar-accent-foreground: 244 47% 20%;
+    --sidebar-border: 229 44% 92%;
+    --sidebar-ring: 43 96% 56%;
   }
+}
 
-  .dark {
-    --background: 222 60% 6%;
-    --foreground: 0 0% 98%;
-    --card: 222 50% 10%;
-    --card-foreground: 0 0% 98%;
-    --popover: 222 50% 10%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 222 60% 6%;
-    --secondary: 222 40% 16%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 222 40% 16%;
-    --muted-foreground: 215 20% 70%;
-    --accent: 45 93% 50%;
-    --accent-foreground: 222 60% 6%;
-    --destructive: 0 62.8% 45%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 222 40% 20%;
-    --input: 222 40% 20%;
-    --ring: 45 93% 50%;
-  }
+/* Yellow is unreadable as text on light backgrounds: accent-colored text
+   (labels, eyebrows, icons) renders in purple; yellow stays for fills and rings. */
+@layer utilities {
+  .text-accent { color: hsl(var(--primary)); }
+  .bg-band .text-accent, .text-white .text-accent { color: hsl(var(--accent)); }
+  .bg-brand-text { background-image: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
 }
 
 @layer base {
@@ -144,8 +129,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight;
-    font-weight: 800;
-    line-height: 1.15;
+    font-weight: 650;
+    line-height: 1.1;
   }
   h1 {
     font-size: clamp(2.5rem, 5vw, 4.25rem);
@@ -211,10 +196,10 @@
 
 @layer utilities {
   .font-serif {
-    font-family: 'DM Serif Display', Georgia, serif;
+    font-family: 'Fraunces', Georgia, serif;
   }
   .font-sans {
-    font-family: 'Fira Sans', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
   }
   .font-mono {
     font-family: 'Geist Mono', ui-monospace, monospace;
@@ -243,8 +228,8 @@
   .bg-burgundy-foreground { background-color: hsl(var(--burgundy-foreground)); }
   .text-burgundy-rich { color: hsl(var(--burgundy-rich)); }
   .bg-burgundy-rich { background-color: hsl(var(--burgundy-rich)); }
-  .text-gold-rich { color: hsl(var(--gold-rich)); }
-  .text-gold-shine { color: hsl(var(--gold-shine)); }
+  .text-gold-rich { color: hsl(var(--purple-deep)); }
+  .text-gold-shine { color: hsl(var(--primary)); }
   .bg-gold-rich { background-color: hsl(var(--gold-rich)); }
 
   /* Gradient text — used for marquee headings */
@@ -306,7 +291,7 @@
 
   /* Drop-cap for opening paragraph (book-style) */
   .drop-cap::first-letter {
-    font-family: 'DM Serif Display', Georgia, serif;
+    font-family: 'Fraunces', Georgia, serif;
     color: hsl(var(--gold-rich));
     float: left;
     font-size: 3.6em;
