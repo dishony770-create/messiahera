@@ -146,7 +146,8 @@ Deno.serve(async (req) => {
       const { data: arts } = await admin
         .from("cms_articles")
         .select("id, title, excerpt")
-        .in("id", campaign.article_ids);
+        .in("id", campaign.article_ids)
+        .eq("status", "published");
       articles = (arts ?? []).map((a) => ({
         title: a.title,
         excerpt: (a.excerpt || "").slice(0, 240),

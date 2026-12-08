@@ -40,7 +40,7 @@ g.IntersectionObserver = class { observe(){} unobserve(){} disconnect(){} };
 g.ResizeObserver = class { observe(){} unobserve(){} disconnect(){} };
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
-import { resolve, dirname } from "path";
+import { resolve, dirname, sep } from "path";
 import { pathToFileURL } from "url";
 
 const BASE_URL = "https://messiahera.com";
@@ -343,6 +343,10 @@ function writeRouteHtml(path: string, html: string) {
   const target = cleanPath
     ? resolve(DIST, cleanPath, "index.html")
     : resolve(DIST, "index.html");
+  if (target !== resolve(DIST, "index.html") && !target.startsWith(DIST + sep)) {
+    console.warn(`[prerender] skipped unsafe path: ${path}`);
+    return;
+  }
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, html);
 }

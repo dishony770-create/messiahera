@@ -64,6 +64,13 @@
       "when": 1796312624058,
       "tag": "0008_bind_role_checks_to_caller",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796765292778,
+      "tag": "0009_cms_article_slug_format",
+      "breakpoints": true
     }
   ]
 }

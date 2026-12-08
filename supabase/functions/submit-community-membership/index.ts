@@ -111,7 +111,7 @@ Deno.serve(async (req) => {
 
           try {
             await sendFeatureEmail('community-membership-certificate', email, {
-            idempotencyKey: `community-cert-resend-${existing.id}-${Date.now()}`,
+            idempotencyKey: `community-cert-resend-${existing.id}-${new Date().toISOString().slice(0, 10)}`,
                 templateData: {
                   fullName: existing.full_name,
                   certificateNumber: existing.certificate_number,
