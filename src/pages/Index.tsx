@@ -12,9 +12,7 @@ import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-// Hero is served from /public as a pre-optimized WebP so it can be preloaded
-// from index.html (stable URL, no hashed asset name). Keeps LCP fast.
-const heroImg = "/hero-rebbe.webp";
+import { HeroCollage } from "@/components/home/HeroCollage";
 
 import { useReveal } from "@/hooks/use-reveal";
 import { useSiteSetting } from "@/hooks/use-site-setting";
@@ -146,22 +144,7 @@ const Index = () => {
           },
         ]}
       />
-      {/* Hero — image only, no text overlay */}
-      <section className="relative isolate overflow-hidden">
-        <div className="relative h-[60vh] min-h-[420px] w-full md:h-[78vh]">
-          <img
-            src={heroImg}
-            alt={t("heroAlt")}
-            className="no-round h-full w-full object-cover object-[center_22%] md:object-[center_25%]"
-            width={1920}
-            height={1080}
-            fetchPriority="high"
-            decoding="async"
-          />
-          {/* Soft fade into the white section below for an elegant transition */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-background" />
-        </div>
-      </section>
+      <HeroCollage />
 
       {/* Hero text + CTAs — now below the image, on the white surface */}
       <section className="container pt-12 pb-6 text-center md:pt-16 md:pb-8">
