@@ -1,3 +1,7 @@
+# Project monitoring review
+- [x] Verify and correct floating pen and /join closing headline contrast.
+- [x] Verify current individual Q&A page navigation and resolve outdated ask-box finding.
+
 # Email update
 - [x] Convert feature email sends and preserve content and outcome records.
 - [x] Preserve auth email branding and add delivery event reactions.

@@ -185,7 +185,7 @@ const CampaignLanding = () => {
         />
         <div className="container mx-auto max-w-3xl px-4">
           <h2 className="font-serif text-3xl font-semibold leading-tight md:text-5xl">
-            {t("campaign.finalTitle")} <span className="text-accent">{t("campaign.finalTitleAccent")}</span>
+            {t("campaign.finalTitle")} <span className="text-[hsl(var(--accent))]">{t("campaign.finalTitleAccent")}</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-white/80 md:text-lg">
             {t("campaign.finalIntro")}
