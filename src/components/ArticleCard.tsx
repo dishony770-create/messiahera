@@ -21,9 +21,10 @@ type Props = {
   article: ArticleCardData;
   index?: number;
   showCategory?: boolean;
+  variant?: "legacy" | "brand";
 };
 
-export const ArticleCard = ({ article: a, index = 0, showCategory = true }: Props) => {
+export const ArticleCard = ({ article: a, index = 0, showCategory = true, variant = "legacy" }: Props) => {
   const { i18n } = useTranslation();
 
   const hasMeta = typeof a.readingMinutes === "number" || typeof a.views === "number";
@@ -34,8 +35,8 @@ export const ArticleCard = ({ article: a, index = 0, showCategory = true }: Prop
       data-reveal
       style={{ transitionDelay: `${Math.min(index * 60, 480)}ms` }}
     >
-      <article className="flex h-full flex-col rounded-2xl border border-[hsl(var(--gold-rich)/0.5)] bg-card p-4 shadow-soft transition-all duration-300 group-hover:border-[hsl(var(--gold-rich)/0.8)] group-hover:shadow-elegant">
-        <div className="article-image aspect-[4/3] overflow-hidden bg-muted shadow-md ring-1 ring-black/5 transition-shadow duration-300 group-hover:shadow-lg">
+      <article className={variant === "brand" ? `card-brand flex h-full flex-col p-5 ${index % 2 ? "card-alt" : ""}` : "flex h-full flex-col rounded-2xl border border-[hsl(var(--gold-rich)/0.5)] bg-card p-4 shadow-soft transition-all duration-300 group-hover:border-[hsl(var(--gold-rich)/0.8)] group-hover:shadow-elegant"}>
+        <div className={variant === "brand" ? "aspect-[3/2] overflow-hidden rounded-2xl bg-muted" : "article-image aspect-[4/3] overflow-hidden bg-muted shadow-md ring-1 ring-black/5 transition-shadow duration-300 group-hover:shadow-lg"}>
           <img
             src={a.image}
             alt={a.title}
@@ -49,7 +50,7 @@ export const ArticleCard = ({ article: a, index = 0, showCategory = true }: Prop
           <p className="mt-4 flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest">
             {showCategory && a.category && <span className="text-accent">{a.category}</span>}
             {a.contentType && (
-              <span className="rounded-full border border-[hsl(var(--gold-rich)/0.5)] bg-[hsl(var(--gold-rich)/0.1)] px-2 py-0.5 text-[10px] tracking-wider text-[hsl(var(--gold-deep))]">
+              <span className={variant === "brand" ? "rounded-full border border-border bg-tint-purple px-2 py-0.5 text-[10px] tracking-wider text-primary" : "rounded-full border border-[hsl(var(--gold-rich)/0.5)] bg-[hsl(var(--gold-rich)/0.1)] px-2 py-0.5 text-[10px] tracking-wider text-[hsl(var(--gold-deep))]"}>
                 {getContentTypeLabel(a.contentType as CmsContentType, i18n.language)}
               </span>
             )}
@@ -58,7 +59,7 @@ export const ArticleCard = ({ article: a, index = 0, showCategory = true }: Prop
         <h2 className={`${showCategory && a.category ? "mt-2" : "mt-4"} font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy-rich`}>
           {a.title}
         </h2>
-        <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
+        <p className={`mt-2 font-sans text-sm leading-relaxed text-muted-foreground ${variant === "brand" ? "line-clamp-3" : ""}`}>{a.excerpt}</p>
         {(a.date || hasMeta) && (
           <div className="mt-auto pt-3">
             {a.date && (

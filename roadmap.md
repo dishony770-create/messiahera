@@ -1,3 +1,8 @@
+# Seven Laws page
+- [x] Restyle the hero, interactive course, Q&A links, related articles and closing band; preserve content and destinations.
+- [x] Verify completion/undo, keyboard navigation and layouts at 375, 768 and 1280px.
+- [x] Owner chose visit-only completion with refresh reset and no account.
+
 # Project monitoring review
 - [x] Verify and correct floating pen and /join closing headline contrast.
 - [x] Verify current individual Q&A page navigation and resolve outdated ask-box finding.

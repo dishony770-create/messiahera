@@ -16,4 +16,6 @@
 - Site palette lives in :root tokens of src/index.css (spec: .lovable/design.md); legacy gold/burgundy tokens are remapped and .text-accent renders purple because yellow text fails contrast on light backgrounds.
 - Accent highlights on solid primary/burgundy backgrounds use the explicit accent token rather than text-accent, so the light-background purple override cannot hide them.
 - Inner pages follow .lovable/inner-pages.md (Lesson/Library/Form/Detail templates, closing band per page); restyle only, never change copy, routes, logic or images.
+- Seven Laws course completion uses page-local React state and pure seven-laws-progress helpers; LawDiagram buttons share card navigation and completion state for accessible, consistent updates.
+- ArticleCard's opt-in brand variant uses the shared card tokens and 3:2 covers; legacy remains the default so migrating one page does not restyle other pages.
 - Editors cannot publish or set view counts on their own articles (super_admin exempt), enforced in the database, so publishing always has independent review.
