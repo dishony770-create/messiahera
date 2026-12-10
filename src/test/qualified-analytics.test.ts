@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { blockedReason, eligibleTime, isPreviewHost } from '../../supabase/functions/collect-analytics/policy';
-import { analyticsSessionId, canTrackPage, trackPageView } from '@/lib/analytics';
+import { analyticsSessionId, canTrackPage, trackPageView, qualifiedSignupAttribution } from '@/lib/analytics';
 const { invoke, getSession } = vi.hoisted(()=>({invoke:vi.fn(),getSession:vi.fn()}));
 vi.mock('@/integrations/supabase/client',()=>({supabase:{functions:{invoke},auth:{getSession}}}));
 let visibility='visible';
@@ -17,6 +17,13 @@ beforeEach(()=>{
 afterEach(()=>{cleanup();cleanup=()=>{};vi.useRealTimers();vi.restoreAllMocks();vi.unstubAllGlobals();});
 const views=()=>invoke.mock.calls.filter(([,o])=>o.body.type==='view');
 describe('Qualified view rules',()=>{
+  it('attributes a signup only after a qualified view and expires the reading ticket',async()=>{
+    vi.setSystemTime(new Date('2030-01-01'));
+    cleanup=trackPageView('/seven-laws');await vi.advanceTimersByTimeAsync(0);
+    expect(qualifiedSignupAttribution()).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(5020);expect(qualifiedSignupAttribution()).toEqual({ticket:'signed'});
+    await vi.advanceTimersByTimeAsync(1800001);expect(qualifiedSignupAttribution()).toBeUndefined();
+  });
   it('requires five seconds both on server clock and in the visible page',()=>{
     expect(eligibleTime(1000,5999,5)).toBe(false);
     expect(eligibleTime(1000,6000,4)).toBe(false);

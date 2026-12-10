@@ -47,6 +47,9 @@ const input = z.discriminatedUnion("action", [
     source: z.string().max(2000).default(""),
     published: z.boolean(),
     group_id: z.string().uuid().optional(),
+    analytics_topic: z.enum(["moshiach","laws","rebbe","science","purpose","prayer","770","other"]).nullable().optional(),
+    analytics_format: z.enum(["story","essay","qa","video"]).nullable().optional(),
+    analytics_tone: z.enum(["practical","inspirational","scholarly"]).nullable().optional(),
   }),
   z.object({ action: z.literal("seed") }),
   z.object({ action: z.literal("delete_submission"), id: z.string().uuid() }),
@@ -272,7 +275,11 @@ Deno.serve(async (req) => {
         return json({ saved: true, id: draft.data });
       }
       const embedding = d.answer ? await embed(`${d.question}\n${d.answer}`) : null;
-      const data = { question: d.question, answer: d.answer, source: d.source, published: d.published, embedding };
+      const data = { question: d.question, answer: d.answer, source: d.source, published: d.published, embedding,
+        ...(d.analytics_topic !== undefined ? { analytics_topic: d.analytics_topic } : {}),
+        ...(d.analytics_format !== undefined ? { analytics_format: d.analytics_format } : {}),
+        ...(d.analytics_tone !== undefined ? { analytics_tone: d.analytics_tone } : {}),
+      };
       const r = d.id
         ? await db.from("qa_items").update(data).eq("id", d.id).select("id").single()
         : await db.from("qa_items").insert(data).select("id").single();

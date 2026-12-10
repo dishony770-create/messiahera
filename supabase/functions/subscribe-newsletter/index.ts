@@ -1,14 +1,11 @@
+import { recordVerifiedSignup } from '../_shared/qualified-signup.ts'
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { sendFeatureEmail } from '../_shared/send-feature-email.ts'
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { z } from "https://esm.sh/zod@3.23.8";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
-
 const BodySchema = z.object({
+  analytics: z.object({ticket:z.string().max(3000)}).optional(),
   email: z.string().trim().email().max(255).toLowerCase(),
   // Page the visitor subscribed from; only same-site paths are kept.
   source_url: z.string().trim().max(300).regex(/^\/[^\s]*$/).optional(),
@@ -32,7 +29,7 @@ Deno.serve(async (req) => {
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
-    const { email, source_url } = parsed.data;
+    const { email, source_url, analytics } = parsed.data;
 
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
     if (!SUPABASE_URL) throw new Error("Server configuration missing");
@@ -49,9 +46,9 @@ Deno.serve(async (req) => {
 
     let isNew = false;
     if (!existing) {
-      const { error: insErr } = await admin
+      const { data: inserted, error: insErr } = await admin
         .from("newsletter_subscribers")
-        .insert({ email, source_url: source_url ?? null });
+        .insert({ email, source_url: source_url ?? null }).select("id").single();
       if (insErr) {
         console.error("Insert error:", insErr);
         return new Response(JSON.stringify({ error: "Could not subscribe" }), {
@@ -60,6 +57,7 @@ Deno.serve(async (req) => {
         });
       }
       isNew = true;
+      await recordVerifiedSignup(admin, req, analytics?.ticket, "newsletter", inserted.id);
     }
     // Unsubscribed addresses are never re-activated from this public form:
     // the requester has not proven they own the address.

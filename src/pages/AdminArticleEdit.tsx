@@ -23,6 +23,8 @@ import {
 import { Markdown } from "@/components/Markdown";
 import { ARCHIVE_IMAGES } from "@/lib/archive-images";
 import { cn } from "@/lib/utils";
+import { completeClassification } from "@/lib/content-taxonomy";
+import { ContentClassification } from "@/components/admin/ContentClassification";
 
 const empty: Partial<CmsArticle> = {
   slug: "",
@@ -205,6 +207,10 @@ const AdminArticleEdit = () => {
       toast({ title: "Title and slug are required", variant: "destructive" });
       return;
     }
+    if (!completeClassification(form)) {
+      toast({title:"Choose an insight topic, format and tone",variant:"destructive"});
+      return;
+    }
     setSaving(true);
     const status: CmsArticleStatus = nextStatus ?? (form.status as CmsArticleStatus) ?? "draft";
     const payload = {
@@ -214,6 +220,9 @@ const AdminArticleEdit = () => {
       body: form.body || "",
       category: form.category || ARTICLE_CATEGORIES[0],
       content_type: form.content_type || "article",
+      analytics_topic: form.analytics_topic || null,
+      analytics_format: form.analytics_format || null,
+      analytics_tone: form.analytics_tone || null,
       topic_slug: form.topic_slug?.trim() ? form.topic_slug.trim() : null,
       image_url: form.image_url?.trim() ? form.image_url.trim() : null,
       image_caption: form.image_caption?.trim() ? form.image_caption.trim() : null,
@@ -221,7 +230,7 @@ const AdminArticleEdit = () => {
       editor_name: form.editor_name?.trim() ? form.editor_name.trim() : null,
       display_date: form.display_date?.trim() || null,
       status,
-      author_id: user!.id,
+      ...(isNew ? { author_id: user!.id } : {}),
     };
     const res = isNew
       ? await supabase.from("cms_articles").insert(payload).select("id").maybeSingle()
@@ -362,6 +371,7 @@ const AdminArticleEdit = () => {
             </div>
 
             {/* Group A — Topic (what is it about) */}
+            <ContentClassification value={form} onChange={v=>setForm(f=>({...f,...v}))} text={form.body??""} />
             <div className="rounded-md border border-border/60 bg-muted/20 p-4">
               <div className="mb-1 text-sm font-semibold">Topic — נושא</div>
               <p className="mb-3 text-xs text-muted-foreground">

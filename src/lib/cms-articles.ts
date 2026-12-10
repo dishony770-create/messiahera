@@ -12,6 +12,11 @@ export type CmsArticle = {
   body: string;
   category: string;
   content_type: CmsContentType;
+  analytics_topic?: string | null;
+  analytics_format?: string | null;
+  analytics_tone?: string | null;
+  word_count?: number;
+  length_band?: string;
   topic_slug: string | null;
   image_url: string | null;
   image_caption: string | null;

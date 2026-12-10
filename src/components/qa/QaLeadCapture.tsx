@@ -1,3 +1,4 @@
+import { qualifiedSignupAttribution } from "@/lib/analytics";
 import { useState } from "react";
 import { z } from "zod";
 import { CheckCircle2, Mail, MessageCircleQuestion, Share2, Link2, ChevronDown } from "lucide-react";
@@ -98,7 +99,7 @@ function Subscribe() {
         if (!v.success) return setErr(v.error.issues[0].message);
         setBusy(true); setErr("");
         const { error } = await supabase.functions.invoke("subscribe-newsletter", {
-          body: { email: v.data, source_url: window.location.pathname.slice(0, 300) },
+          body: { email: v.data, source_url: window.location.pathname.slice(0, 300), analytics: qualifiedSignupAttribution() },
         });
         setBusy(false);
         if (error) return setErr("Could not subscribe. Please try again.");

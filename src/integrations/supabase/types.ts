@@ -123,6 +123,37 @@ export type Database = {
         }
         Relationships: []
       }
+      analytics_conversions: {
+        Row: {
+          conversion_key: string
+          created_at: string
+          id: string
+          kind: string
+          page_view_id: string
+          path: string
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          conversion_key: string
+          created_at?: string
+          id?: string
+          kind: string
+          page_view_id: string
+          path: string
+          session_id: string
+        }
+        Update: {
+          conversion_key?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          page_view_id?: string
+          path?: string
+          session_id?: string
+        }
+        Relationships: []
+      }
       analytics_events: {
         Row: {
           country: string | null
@@ -235,6 +266,9 @@ export type Database = {
       cms_articles: {
         Row: {
           additional_images: string[]
+          analytics_format: string | null
+          analytics_tone: string | null
+          analytics_topic: string | null
           author_id: string | null
           body: string
           category: string
@@ -246,16 +280,21 @@ export type Database = {
           id: string
           image_caption: string | null
           image_url: string | null
+          length_band: string
           published_at: string | null
           slug: string
           status: string
           title: string
           topic_slug: string | null
           updated_at: string
+          word_count: number
         }
         ComputedFields: never
         Insert: {
           additional_images?: string[]
+          analytics_format?: string | null
+          analytics_tone?: string | null
+          analytics_topic?: string | null
           author_id?: string | null
           body?: string
           category?: string
@@ -267,15 +306,20 @@ export type Database = {
           id?: string
           image_caption?: string | null
           image_url?: string | null
+          length_band?: string
           published_at?: string | null
           slug: string
           status?: string
           title: string
           topic_slug?: string | null
           updated_at?: string
+          word_count?: number
         }
         Update: {
           additional_images?: string[]
+          analytics_format?: string | null
+          analytics_tone?: string | null
+          analytics_topic?: string | null
           author_id?: string | null
           body?: string
           category?: string
@@ -287,12 +331,14 @@ export type Database = {
           id?: string
           image_caption?: string | null
           image_url?: string | null
+          length_band?: string
           published_at?: string | null
           slug?: string
           status?: string
           title?: string
           topic_slug?: string | null
           updated_at?: string
+          word_count?: number
         }
         Relationships: []
       }
@@ -386,6 +432,7 @@ export type Database = {
           dimensions: NonNullable<Json>
           engaged_seconds: number
           format: string
+          length_band: string
           path: string
           questions: number
           read_50: number
@@ -402,6 +449,7 @@ export type Database = {
           dimensions?: NonNullable<Json>
           engaged_seconds?: number
           format?: string
+          length_band?: string
           path: string
           questions?: number
           read_50?: number
@@ -417,6 +465,7 @@ export type Database = {
           dimensions?: NonNullable<Json>
           engaged_seconds?: number
           format?: string
+          length_band?: string
           path?: string
           questions?: number
           read_50?: number
@@ -573,6 +622,75 @@ export type Database = {
           id?: string
           token?: string
           used_at?: string | null
+        }
+        Relationships: []
+      }
+      insights_content_catalog: {
+        Row: {
+          format: string | null
+          length_band: string
+          path: string
+          title: string
+          tone: string | null
+          topic: string | null
+          word_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          format?: string | null
+          length_band?: string
+          path: string
+          title: string
+          tone?: string | null
+          topic?: string | null
+          word_count?: number
+        }
+        Update: {
+          format?: string | null
+          length_band?: string
+          path?: string
+          title?: string
+          tone?: string | null
+          topic?: string | null
+          word_count?: number
+        }
+        Relationships: []
+      }
+      insights_questions_daily: {
+        Row: {
+          date: string
+          questions: number
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          date: string
+          questions?: number
+          topic: string
+        }
+        Update: {
+          date?: string
+          questions?: number
+          topic?: string
+        }
+        Relationships: []
+      }
+      insights_settings: {
+        Row: {
+          id: number
+          updated_at: string
+          weights: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          updated_at?: string
+          weights?: NonNullable<Json>
+        }
+        Update: {
+          id?: number
+          updated_at?: string
+          weights?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -741,10 +859,14 @@ export type Database = {
       }
       qa_items: {
         Row: {
+          analytics_format: string | null
+          analytics_tone: string | null
+          analytics_topic: string | null
           answer: string
           created_at: string
           embedding: number[] | null
           id: string
+          length_band: string
           published: boolean
           question: string
           search_count: number
@@ -752,13 +874,18 @@ export type Database = {
           source: string
           source_path: string | null
           updated_at: string
+          word_count: number
         }
         ComputedFields: never
         Insert: {
+          analytics_format?: string | null
+          analytics_tone?: string | null
+          analytics_topic?: string | null
           answer: string
           created_at?: string
           embedding?: number[] | null
           id?: string
+          length_band?: string
           published?: boolean
           question: string
           search_count?: number
@@ -766,12 +893,17 @@ export type Database = {
           source?: string
           source_path?: string | null
           updated_at?: string
+          word_count?: number
         }
         Update: {
+          analytics_format?: string | null
+          analytics_tone?: string | null
+          analytics_topic?: string | null
           answer?: string
           created_at?: string
           embedding?: number[] | null
           id?: string
+          length_band?: string
           published?: boolean
           question?: string
           search_count?: number
@@ -779,6 +911,7 @@ export type Database = {
           source?: string
           source_path?: string | null
           updated_at?: string
+          word_count?: number
         }
         Relationships: []
       }
@@ -1234,6 +1367,10 @@ export type Database = {
       }
       increment_article_like: { Args: { _article_id: string }; Returns: number }
       increment_article_view: { Args: { _article_id: string }; Returns: number }
+      insights_length_band: { Args: { _words: number }; Returns: string }
+      insights_path_metadata: { Args: { _path: string }; Returns: Json }
+      insights_report: { Args: { _days?: number }; Returns: Json }
+      insights_word_count: { Args: { _text: string }; Returns: number }
       qa_allow_request: {
         Args: { _key: string; _limit: number }
         Returns: boolean

@@ -25,3 +25,5 @@
 
 - Questions Log extends /admin/qa under inbox permission; database triggers capture anonymous search/submission text, pg_trgm groups similar wording, and RLS-protected RPCs manage filters/merge/split/trash so public clients cannot access private asks.
 - Q&A draft creation locks its question group and reuses a linked or exact existing item; empty answers are draft-only so concurrent review cannot create duplicate or blank public answers.
+
+- Content insights uses content-taxonomy/insights helpers and the existing analytics screen; private analytics settings and nightly summaries drive reports, and feature-owned verified signup tickets prevent duplicate or unqualified conversions. Preserve original article authors on metadata edits.

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { ContentInsights } from "@/components/admin/ContentInsights";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,7 @@ type ArticleRow = {
   likes: number;
 };
 
-const AdminAnalytics = () => {
+const LegacyAnalytics = () => {
   const [articles, setArticles] = useState<ArticleRow[]>([]);
   const [shareEvents, setShareEvents] = useState<{ channel: string; created_at: string }[]>([]);
   const [growth, setGrowth] = useState<
@@ -260,6 +261,12 @@ const AdminAnalytics = () => {
       </Card>
     </section>
   );
+};
+
+const AdminAnalytics = () => {
+  const [params,setParams]=useSearchParams();
+  const insights=params.get("tab")==="insights";
+  return <><div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-4 pt-6" role="group" aria-label="Analytics sections">{[{key:"traffic",label:"Traffic & legacy"},{key:"insights",label:"Content insights"}].map(t=><Button key={t.key} variant={insights===(t.key==="insights")?"default":"outline"} onClick={()=>setParams(p=>{const next=new URLSearchParams(p);next.set("tab",t.key);return next;})}>{t.label}</Button>)}</div>{insights?<ContentInsights/>:<LegacyAnalytics/>}</>;
 };
 
 export default AdminAnalytics;

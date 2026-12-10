@@ -1,3 +1,4 @@
+import { qualifiedSignupAttribution } from "@/lib/analytics";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Input } from "@/components/ui/input";
@@ -25,7 +26,7 @@ export const NewsletterSignup = ({ variant = "footer", onSuccess }: NewsletterSi
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("subscribe-newsletter", {
-        body: { email: trimmed.toLowerCase() },
+        body: { email: trimmed.toLowerCase(), analytics: qualifiedSignupAttribution() },
       });
       if (error) throw error;
       if ((data as any)?.error) throw new Error((data as any).error);

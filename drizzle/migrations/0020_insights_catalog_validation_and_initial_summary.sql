@@ -1,0 +1,3 @@
+CREATE FUNCTION public.insights_catalog_validate() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN IF NEW.word_count<0 THEN RAISE EXCEPTION 'Invalid word count'; END IF; NEW.length_band=public.insights_length_band(NEW.word_count); RETURN NEW; END $$;
+CREATE TRIGGER insights_catalog_metadata BEFORE INSERT OR UPDATE ON public.insights_content_catalog FOR EACH ROW EXECUTE FUNCTION public.insights_catalog_validate();
+SELECT public.refresh_analytics_daily();

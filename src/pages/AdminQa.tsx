@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { QuestionsLog } from "@/components/admin/QuestionsLog";
+import { ContentClassification } from "@/components/admin/ContentClassification";
+import { classificationFields, completeClassification } from "@/lib/content-taxonomy";
+import type { ContentClassification as Classification } from "@/lib/content-taxonomy";
 import type { QuestionLogRow } from "@/lib/questions-log";
 import { Plus, Check, X, Edit3, Lightbulb, Search, User, Mail, Copy, Clock, Send, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -33,6 +36,7 @@ export default function AdminQa() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [source, setSource] = useState("");
+  const [classification, setClassification] = useState<Classification>({analytics_format:"qa"});
   const [published, setPublished] = useState(true);
   const [selected, setSelected] = useState<QaSubmission | null>(null);
   const [reply, setReply] = useState("");
@@ -46,7 +50,7 @@ export default function AdminQa() {
     const [a, b, c, d] = await Promise.all([
       supabase
         .from("qa_items")
-        .select("id,question,answer,source,published,search_count")
+        .select("id,question,answer,source,published,search_count,analytics_topic,analytics_format,analytics_tone")
         .order("created_at", { ascending: false }),
       supabase
         .from("qa_submissions")
@@ -102,11 +106,12 @@ export default function AdminQa() {
     return <div className="p-6">Q&A management requires inbox permission.</div>;
   const openLogDraft = async (row: QuestionLogRow) => {
     const saved = row.qa_item_id ? {id:row.qa_item_id} : await qaCall<{id:string}>({action:"save",question:row.text,answer:"",source:"",published:false,group_id:row.group_id});
-    const {data,error} = await supabase.from("qa_items").select("id,question,answer,source,published").eq("id",saved.id).single();
+    const {data,error} = await supabase.from("qa_items").select("id,question,answer,source,published,analytics_topic,analytics_format,analytics_tone").eq("id",saved.id).single();
     if(error) throw new Error("Could not open the linked Q&A.");
-    setEdit(data.id);setQuestion(data.question);setAnswer(data.answer);setSource(data.source);setPublished(data.published);setTab("library");await load();
+    setClassification(classificationFields(data));setEdit(data.id);setQuestion(data.question);setAnswer(data.answer);setSource(data.source);setPublished(data.published);setTab("library");await load();
   };
   const draft = (q = "") => {
+    setClassification({analytics_format:"qa"});
     setEdit(undefined);
     setQuestion(q);
     setAnswer("");
@@ -155,6 +160,7 @@ export default function AdminQa() {
               className="space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
+                if (!completeClassification(classification)) {setNotice("Choose an insight topic, format and tone.");return;}
                 void run(async () => {
                   await qaCall({
                     action: "save",
@@ -163,6 +169,7 @@ export default function AdminQa() {
                     answer,
                     source,
                     published,
+                    ...classificationFields(classification),
                   });
                   draft();
                 }, "Q&A saved.");
@@ -201,6 +208,7 @@ export default function AdminQa() {
                   className="mt-1"
                 />
               </label>
+              <ContentClassification value={classification} onChange={setClassification} text={answer} />
               <label className="flex min-h-12 items-center gap-3 text-sm">
                 <Checkbox
                   checked={published}
@@ -235,6 +243,7 @@ export default function AdminQa() {
                     aria-label={`Edit ${a.question}`}
                     title="Edit answer"
                     onClick={() => {
+                      setClassification(classificationFields(a));
                       setEdit(a.id);
                       setQuestion(a.question);
                       setAnswer(a.answer);

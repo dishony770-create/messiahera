@@ -127,6 +127,41 @@
       "when": 1796863583443,
       "tag": "0017_question_log_reopen_state",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796864253429,
+      "tag": "0018_content_taxonomy_and_private_insights",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796864327388,
+      "tag": "0019_insights_summary_report",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796864603695,
+      "tag": "0020_insights_catalog_validation_and_initial_summary",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796864668605,
+      "tag": "0021_insights_word_count_consistency",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796864741505,
+      "tag": "0022_insights_explicit_private_grants",
+      "breakpoints": true
     }
   ]
 }

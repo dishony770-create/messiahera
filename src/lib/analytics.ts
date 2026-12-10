@@ -3,6 +3,9 @@ import { supabase } from '@/integrations/supabase/client';
 const PUBLIC_HOSTS = new Set(['messiahera.com', 'www.messiahera.com', 'messiahera.lovable.app']);
 const SESSION_KEY = '_qualified_analytics_session';
 let memorySession: string | undefined;
+let lastQualifiedTicket: {ticket:string;at:number}|undefined;
+/** Last qualified reading page in this tab, valid for at most 30 minutes. */
+export function qualifiedSignupAttribution(){return lastQualifiedTicket&&Date.now()-lastQualifiedTicket.at<1800000?{ticket:lastQualifiedTicket.ticket}:undefined;}
 export function analyticsSessionId() {
   try {
     const stored=sessionStorage.getItem(SESSION_KEY);
@@ -44,7 +47,7 @@ export function trackPageView(path: string, lang='unknown') {
     const result=await send('view'); starting=false;
     if(result===null) {if(!stopped) timer=setTimeout(()=>void qualify(),1000);return;}
     accepted=result; counted=true;
-    if(accepted) {depth(); if(stopped || document.visibilityState!=='visible') void flush();}
+    if(accepted) {lastQualifiedTicket={ticket,at:Date.now()};depth(); if(stopped || document.visibilityState!=='visible') void flush();}
   };
   const schedule=()=>{clearTimeout(timer);if(!stopped && !counted && visibleSince!==null) timer=setTimeout(()=>void qualify(),Math.max(20,5000-visibleMs-(performance.now()-visibleSince)));};
   const pause=()=>{if(visibleSince!==null) {visibleMs+=performance.now()-visibleSince;visibleSince=null;}clearTimeout(timer);};

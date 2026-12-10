@@ -1,8 +1,10 @@
+import { recordVerifiedSignup } from '../_shared/qualified-signup.ts'
 import { sendFeatureEmail } from '../_shared/send-feature-email.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
 interface Body {
+  analytics?: {ticket?:unknown}
   fullName: string
   fatherName: string
   email: string
@@ -104,6 +106,8 @@ Deno.serve(async (req) => {
       console.error('insert error', (error as any).code, error.message)
       return err('server_error', 'Failed to register', 500)
     }
+
+    await recordVerifiedSignup(supabase, req, body.analytics?.ticket, "community", inserted.id)
 
     const certificateUrl = `${baseUrl}/functions/v1/generate-community-certificate?id=${inserted.id}&token=${inserted.download_token}`
 

@@ -1,3 +1,11 @@
+# Content insights — stage 3
+- [x] Add taxonomy to articles/Q&A and catalogue lesson metadata without changing public content.
+- [x] Connect qualified engagement, private question totals and verified signup attribution to nightly summaries.
+- [x] Build English Insights with persisted weights, comparisons and evidence-based summaries.
+- [x] Test scoring, permissions, saving classifications and browser flows; document limitations.
+
+- [ ] First nightly Insights refresh and real attributed signup: wait for published traffic and scheduled summaries.
+
 # Questions log — stage 2
 - [x] Add private question groups/log, source/language capture, management and retention rules.
 - [x] Extend existing Q&A admin with grouped/all asks, filters, drafts, merge/split, archive/trash/undo and CSV.

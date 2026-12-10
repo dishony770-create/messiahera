@@ -1,3 +1,4 @@
+import { qualifiedSignupAttribution } from "@/lib/analytics";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -101,6 +102,7 @@ const CommunityJoin = () => {
           phone: values.phone || undefined,
           signatureDataUrl,
           acceptDeclaration: true,
+          analytics: qualifiedSignupAttribution(),
         },
       });
       const payload = data as any;

@@ -1,5 +1,8 @@
 import { supabase } from "@/integrations/supabase/client";
 export type QaItem = {
+  analytics_topic?: string | null;
+  analytics_format?: string | null;
+  analytics_tone?: string | null;
   id: string;
   slug?: string | null;
   question: string;
