@@ -5,12 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/Seo";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
-import { AppAdminSidebar, ADMIN_NAV } from "./AppAdminSidebar";
+import { AppAdminSidebar } from "./AppAdminSidebar";
+import { currentAdminNav } from "@/lib/admin-navigation";
 import { Loader2 } from "lucide-react";
 
 const AdminLayout = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const { user, isAdmin, loading } = useAuth();
 
   useEffect(() => {
@@ -18,10 +19,7 @@ const AdminLayout = () => {
     if (!user) navigate("/auth");
   }, [loading, user, navigate]);
 
-  const current =
-    ADMIN_NAV.find((i) => i.url !== "/admin" && pathname.startsWith(i.url)) ??
-    ADMIN_NAV.find((i) => i.url === pathname) ??
-    ADMIN_NAV[0];
+  const current = currentAdminNav(pathname, search);
 
   const signOut = async () => {
     await supabase.auth.signOut();
@@ -54,7 +52,7 @@ const AdminLayout = () => {
   }
 
   return (
-    <SidebarProvider>
+    <SidebarProvider dir="ltr">
       <Seo title={`Admin — ${current.title}`} description="Admin" noindex />
       <div className="flex min-h-screen w-full bg-background">
         <AppAdminSidebar />

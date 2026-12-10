@@ -27,3 +27,5 @@
 - Q&A draft creation locks its question group and reuses a linked or exact existing item; empty answers are draft-only so concurrent review cannot create duplicate or blank public answers.
 
 - Content insights uses content-taxonomy/insights helpers and the existing analytics screen; private analytics settings and nightly summaries drive reports, and feature-owned verified signup tickets prevent duplicate or unqualified conversions. Preserve original article authors on metadata edits.
+
+- Admin navigation metadata and active/visibility helpers live in src/lib/admin-navigation.ts; sidebar and layout share them so query-based Insights links and preserved legacy pages have consistent titles. Navigation filtering retains existing permissions and never substitutes for server authorization.

@@ -19,6 +19,7 @@ import {
 } from "recharts";
 import { Eye, Heart, Share2 } from "lucide-react";
 import { SiteTrafficSection } from "@/components/admin/SiteTrafficSection";
+import { useAuth } from "@/hooks/use-auth";
 
 type ArticleRow = {
   slug: string;
@@ -264,9 +265,10 @@ const LegacyAnalytics = () => {
 };
 
 const AdminAnalytics = () => {
+  const { can } = useAuth();
   const [params,setParams]=useSearchParams();
   const insights=params.get("tab")==="insights";
-  return <><div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-4 pt-6" role="group" aria-label="Analytics sections">{[{key:"traffic",label:"Traffic & legacy"},{key:"insights",label:"Content insights"}].map(t=><Button key={t.key} variant={insights===(t.key==="insights")?"default":"outline"} onClick={()=>setParams(p=>{const next=new URLSearchParams(p);next.set("tab",t.key);return next;})}>{t.label}</Button>)}</div>{insights?<ContentInsights/>:<LegacyAnalytics/>}</>;
+  return <><div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-4 pt-6" role="group" aria-label="Analytics sections">{[{key:"traffic",label:"Traffic & legacy"},{key:"insights",label:"Content insights"}].map(t=><Button key={t.key} variant={insights===(t.key==="insights")?"default":"outline"} onClick={()=>setParams(p=>{const next=new URLSearchParams(p);next.set("tab",t.key);return next;})}>{t.label}</Button>)}{can("views") && <Button asChild variant="outline"><Link to="/admin/views">Legacy article views</Link></Button>}</div>{insights?<ContentInsights/>:<LegacyAnalytics/>}</>;
 };
 
 export default AdminAnalytics;

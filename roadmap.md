@@ -1,3 +1,8 @@
+# Admin navigation — stage 4
+- [x] Group navigation into five English sections, preserving permission filtering and existing pages.
+- [x] Link Content insights directly and keep legacy views reachable from Analytics and Articles.
+- [x] Verify active states, collapsed/mobile navigation and permission combinations.
+
 # Content insights — stage 3
 - [x] Add taxonomy to articles/Q&A and catalogue lesson metadata without changing public content.
 - [x] Connect qualified engagement, private question totals and verified signup attribution to nightly summaries.

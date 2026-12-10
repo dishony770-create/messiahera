@@ -18,7 +18,7 @@ type SortKey = (typeof SORT_OPTIONS)[number]["value"];
 
 const AdminArticles = () => {
   const navigate = useNavigate();
-  const { user, isAdmin, emailVerified, loading } = useAuth();
+  const { user, isAdmin, emailVerified, loading, can } = useAuth();
   const [rows, setRows] = useState<CmsArticle[]>([]);
   const [viewCounts, setViewCounts] = useState<Record<string, number>>({});
   const [filter, setFilter] = useState<(typeof STATUS_FILTERS)[number]>("all");
@@ -108,6 +108,9 @@ const AdminArticles = () => {
             <h1 className="mt-2 font-serif text-4xl md:text-5xl">Articles</h1>
           </div>
           <div className="flex flex-wrap gap-2">
+            {can("views") && <Button asChild variant="outline">
+              <Link to="/admin/views">Legacy article views</Link>
+            </Button>}
             <Button asChild>
               <Link to="/admin/articles/new">New article</Link>
             </Button>
