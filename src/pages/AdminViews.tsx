@@ -105,17 +105,18 @@ const AdminViews = () => {
       <section className="container py-10">
         <div>
           <p className="text-xs uppercase tracking-[0.4em] text-accent">Admin</p>
-          <h1 className="mt-2 font-serif text-4xl md:text-5xl">Article Views</h1>
+          <h1 className="mt-2 font-serif text-4xl md:text-5xl">Legacy Article Views</h1>
         </div>
 
 
+        <p className="mt-4 text-sm text-muted-foreground">Historical counts only. Edits here never change qualified analytics. New traffic is summarized nightly in Analytics.</p>
         <div className="mt-10 overflow-x-auto rounded-md border border-border">
           <table className="w-full font-sans text-sm">
             <thead className="bg-muted text-left text-xs uppercase tracking-widest text-muted-foreground">
               <tr>
                 <th className="px-4 py-3">Article</th>
-                <th className="px-4 py-3 text-right">Live views</th>
-                <th className="px-4 py-3">Set / Reset</th>
+                <th className="px-4 py-3 text-right">Legacy views</th>
+                <th className="px-4 py-3">Edit legacy only</th>
               </tr>
             </thead>
             <tbody>

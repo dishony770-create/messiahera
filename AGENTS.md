@@ -19,3 +19,6 @@
 - Seven Laws course completion uses page-local React state and pure seven-laws-progress helpers; LawDiagram buttons share card navigation and completion state for accessible, consistent updates.
 - ArticleCard's opt-in brand variant uses the shared card tokens and 3:2 covers; legacy remains the default so migrating one page does not restyle other pages.
 - Editors cannot publish or set view counts on their own articles (super_admin exempt), enforced in the database, so publishing always has independent review.
+
+- Owner-requested qualified traffic uses collect-analytics signed elapsed-time tickets and service-only atomic rolling-session/path deduplication; built-in Lovable visits stay separate to avoid duplicate platform events.
+- Admin traffic reports read RLS-protected UTC nightly daily_stats, never raw event scans; legacy counts stay labeled and rank articles unchanged until a separate migration is approved.

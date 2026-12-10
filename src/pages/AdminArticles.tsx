@@ -12,7 +12,7 @@ const STATUS_FILTERS: ("all" | CmsArticleStatus)[] = ["all", "draft", "pending",
 const SORT_OPTIONS = [
   { value: "newest", label: "Newest first" },
   { value: "oldest", label: "Oldest first" },
-  { value: "views", label: "Most viewed" },
+  { value: "views", label: "Most viewed (legacy)" },
 ] as const;
 type SortKey = (typeof SORT_OPTIONS)[number]["value"];
 
@@ -167,7 +167,7 @@ const AdminArticles = () => {
                 <th className="px-4 py-3">Topic</th>
                 <th className="px-4 py-3">Type</th>
                 <th className="px-4 py-3">Published</th>
-                <th className="px-4 py-3">Views</th>
+                <th className="px-4 py-3">Legacy views</th>
                 <th className="px-4 py-3">Actions</th>
               </tr>
             </thead>

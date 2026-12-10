@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Clock, Eye } from "lucide-react";
+import { Clock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ArticleCardData } from "@/components/ArticleCard";
 import { getContentTypeLabel, type CmsContentType } from "@/lib/cms-articles";
@@ -12,7 +12,7 @@ type Props = {
 export const ArticleListCard = ({ article: a, index = 0 }: Props) => {
   const { i18n } = useTranslation();
 
-  const hasMeta = typeof a.readingMinutes === "number" || typeof a.views === "number";
+  const hasMeta = typeof a.readingMinutes === "number";
   return (
     <Link
       to={a.href}
@@ -50,12 +50,6 @@ export const ArticleListCard = ({ article: a, index = 0 }: Props) => {
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3 w-3" />
                   {a.readingMinutes} min
-                </span>
-              )}
-              {typeof a.views === "number" && a.views > 0 && (
-                <span className="inline-flex items-center gap-1">
-                  <Eye className="h-3 w-3" />
-                  {a.views.toLocaleString()}
                 </span>
               )}
             </p>

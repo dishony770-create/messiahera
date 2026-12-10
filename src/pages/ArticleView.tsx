@@ -5,7 +5,7 @@ import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { articles } from "@/data/articles";
-import { useTrackArticleView, useArticleViewCounts } from "@/hooks/use-article-views";
+import { useArticleViewCounts } from "@/hooks/use-article-views";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "react-i18next";
 import { getContentTypeLabel, type CmsArticle, type CmsContentType } from "@/lib/cms-articles";
@@ -19,7 +19,7 @@ import { renderInline } from "@/data/articles";
 import { topics } from "@/data/topics";
 import type { TopicSlug } from "@/data/articles";
 import { articleReadingMinutes } from "@/lib/reading-time";
-import { Clock, Eye } from "lucide-react";
+import { Clock } from "lucide-react";
 import { extractFootnotes, FootnotesList } from "@/components/Footnotes";
 
 const ArticleView = () => {
@@ -55,7 +55,6 @@ const ArticleView = () => {
   // Fall back to bundled static article only when CMS has no published version.
   const staticArticle = !cmsArticle ? articles.find((a) => a.id === id) : undefined;
 
-  useTrackArticleView(staticArticle?.id ?? cmsArticle?.slug);
 
   const currentId = staticArticle?.id ?? cmsArticle?.slug ?? id;
   const { all: allArticles } = useAllArticles();
@@ -265,19 +264,13 @@ const ArticleView = () => {
             const minutes = articleReadingMinutes(
               staticArticle ?? (cmsArticle ? { body: cmsArticle.body } : null),
             );
-            const liveViews = viewCounts[display.slug] ?? (staticArticle?.views ?? 0);
             return (
               <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs uppercase tracking-widest text-muted-foreground">
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5" />
                   {t("articleView.minRead", { count: minutes })}
                 </span>
-                {liveViews > 0 && (
-                  <span className="inline-flex items-center gap-1">
-                    <Eye className="h-3.5 w-3.5" />
-                    {t("articleView.views", { count: liveViews.toLocaleString() })}
-                  </span>
-                )}
+
               </p>
             );
           })()}

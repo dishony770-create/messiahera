@@ -104,6 +104,96 @@ export type Database = {
         }
         Relationships: []
       }
+      analytics_config: {
+        Row: {
+          counting_since: string
+          id: number
+          public_counts_enabled: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          counting_since?: string
+          id?: number
+          public_counts_enabled?: boolean
+        }
+        Update: {
+          counting_since?: string
+          id?: number
+          public_counts_enabled?: boolean
+        }
+        Relationships: []
+      }
+      analytics_events: {
+        Row: {
+          country: string | null
+          created_at: string
+          device: string
+          id: string
+          lang: string
+          meta: NonNullable<Json>
+          page_view_id: string
+          path: string
+          referrer: string | null
+          session_id: string
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          country?: string | null
+          created_at?: string
+          device?: string
+          id?: string
+          lang?: string
+          meta?: NonNullable<Json>
+          page_view_id: string
+          path: string
+          referrer?: string | null
+          session_id: string
+          type: string
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          device?: string
+          id?: string
+          lang?: string
+          meta?: NonNullable<Json>
+          page_view_id?: string
+          path?: string
+          referrer?: string | null
+          session_id?: string
+          type?: string
+        }
+        Relationships: []
+      }
+      analytics_quality_daily: {
+        Row: {
+          admins_excluded: number
+          bots_filtered: number
+          date: string
+          duplicates_removed: number
+          early_rejected: number
+          previews_excluded: number
+        }
+        ComputedFields: never
+        Insert: {
+          admins_excluded?: number
+          bots_filtered?: number
+          date: string
+          duplicates_removed?: number
+          early_rejected?: number
+          previews_excluded?: number
+        }
+        Update: {
+          admins_excluded?: number
+          bots_filtered?: number
+          date?: string
+          duplicates_removed?: number
+          early_rejected?: number
+          previews_excluded?: number
+        }
+        Relationships: []
+      }
       article_likes: {
         Row: {
           article_id: string
@@ -286,6 +376,55 @@ export type Database = {
           message?: string
           name?: string
           subject?: string
+        }
+        Relationships: []
+      }
+      daily_stats: {
+        Row: {
+          completions: number
+          date: string
+          dimensions: NonNullable<Json>
+          engaged_seconds: number
+          format: string
+          path: string
+          questions: number
+          read_50: number
+          signups: number
+          topic: string
+          unique_sessions: number
+          unique_views: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          completions?: number
+          date: string
+          dimensions?: NonNullable<Json>
+          engaged_seconds?: number
+          format?: string
+          path: string
+          questions?: number
+          read_50?: number
+          signups?: number
+          topic?: string
+          unique_sessions?: number
+          unique_views?: number
+          updated_at?: string
+        }
+        Update: {
+          completions?: number
+          date?: string
+          dimensions?: NonNullable<Json>
+          engaged_seconds?: number
+          format?: string
+          path?: string
+          questions?: number
+          read_50?: number
+          signups?: number
+          topic?: string
+          unique_sessions?: number
+          unique_views?: number
+          updated_at?: string
         }
         Relationships: []
       }
@@ -973,6 +1112,27 @@ export type Database = {
         Returns: undefined
       }
       qa_slugify: { Args: { _text: string }; Returns: string }
+      record_analytics_quality: {
+        Args: { _reason: string }
+        Returns: undefined
+      }
+      record_qualified_event: {
+        Args: {
+          _device: string
+          _lang: string
+          _page_view_id: string
+          _path: string
+          _referrer: string
+          _seconds: number
+          _session_id: string
+          _type: string
+        }
+        Returns: boolean
+      }
+      refresh_analytics_daily: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       set_article_views: {
         Args: { _article_id: string; _views: number }
         Returns: number

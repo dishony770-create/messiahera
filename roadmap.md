@@ -1,3 +1,11 @@
+# Analytics — stage 1
+- [x] Audit counters, grants and existing data.
+- [x] Add private qualified events, server filtering and nightly summaries; preserve legacy history.
+- [x] Replace browser increments, hide public counts and show counting-since in English admin.
+- [x] Verify eligibility, deduplication, authorization, summaries and browser behavior.
+- [ ] First nightly scheduled run: waits for 02:31 UTC (manual aggregation verified).
+- [ ] Independent published-site comparison: needs 1–2 weeks of live traffic.
+
 # Seven Laws page
 - [x] Restyle the hero, interactive course, Q&A links, related articles and closing band; preserve content and destinations.
 - [x] Verify completion/undo, keyboard navigation and layouts at 375, 768 and 1280px.

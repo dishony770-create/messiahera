@@ -80,7 +80,7 @@ const AdminDashboard = () => {
   return (
     <section className="container py-8">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard label="Total article views" value={(stats?.totalViews ?? 0).toLocaleString()} icon={Eye} accent="gold" />
+        <KpiCard label="Legacy article views" value={(stats?.totalViews ?? 0).toLocaleString()} icon={Eye} accent="gold" />
         <KpiCard label="Newsletter subscribers" value={stats?.subscribersActive ?? 0} icon={Mail} accent="burgundy" />
         <KpiCard label="Community members" value={stats?.community ?? 0} icon={Users} accent="gold" />
         <KpiCard label="Contact submissions" value={stats?.unreadContacts ?? 0} icon={Inbox} accent="burgundy" />

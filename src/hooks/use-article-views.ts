@@ -29,24 +29,6 @@ export const useArticleViewCounts = () => {
   return { counts, loaded };
 };
 
-/** Increment the view counter for an article exactly once per mount (per tab). */
-export const useTrackArticleView = (articleId: string | undefined) => {
-  useEffect(() => {
-    if (!articleId) return;
-    // De-dupe within a session to avoid double-counting Strict Mode remounts.
-    const key = `viewed:${articleId}`;
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, "1");
-    supabase.rpc("increment_article_view", { _article_id: articleId }).then(({ error }) => {
-      if (error) {
-        // Roll back the dedupe flag so a future visit can retry.
-        sessionStorage.removeItem(key);
-        console.warn("Failed to record article view", error);
-      }
-    });
-  }, [articleId]);
-};
-
 /**
  * Sort articles: posts from the last 7 days first (newest first),
  * then the rest by total views (live counts merged with seed values).

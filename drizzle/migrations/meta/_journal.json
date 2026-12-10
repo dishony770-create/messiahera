@@ -78,6 +78,27 @@
       "when": 1796769039316,
       "tag": "0010_security_publish_review_views_newsletter",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796861880667,
+      "tag": "0011_qualified_analytics_events_and_nightly_stats",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796862123029,
+      "tag": "0012_restrict_qualified_analytics_table_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796862209988,
+      "tag": "0013_analytics_daily_aggregation_grouped_dimensions",
+      "breakpoints": true
     }
   ]
 }

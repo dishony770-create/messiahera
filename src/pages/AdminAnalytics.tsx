@@ -124,13 +124,13 @@ const AdminAnalytics = () => {
       <div className="mt-10 mb-4">
         <h2 className="font-serif text-2xl">Content engagement</h2>
         <p className="text-xs text-muted-foreground">
-          Article views, likes, subscriber and community growth, and share channels.
+          Legacy article views (old counting method), likes, subscriber and community growth, and share channels.
         </p>
       </div>
 
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard label="Article views" value={totals.totalViews.toLocaleString()} icon={Eye} accent="gold" />
+        <KpiCard label="Legacy article views" value={totals.totalViews.toLocaleString()} icon={Eye} accent="gold" />
         <KpiCard label="Article likes" value={totals.totalLikes.toLocaleString()} icon={Heart} accent="burgundy" />
         <KpiCard label="Avg likes / article" value={totals.avgLikes} icon={Heart} />
         <KpiCard label="Shares last 7 days" value={totals.sharesWeek} icon={Share2} accent="gold" />
@@ -203,7 +203,7 @@ const AdminAnalytics = () => {
           <div>
             <CardTitle className="font-serif text-xl">Top articles</CardTitle>
             <p className="text-xs text-muted-foreground">
-              {articles.length} published · {totals.zeroViewPct}% with zero views
+              {articles.length} published · {totals.zeroViewPct}% with zero legacy views
             </p>
           </div>
           <Button asChild variant="outline" size="sm">
@@ -215,7 +215,7 @@ const AdminAnalytics = () => {
             <thead className="border-b border-border bg-muted/40 text-left text-xs uppercase tracking-widest text-muted-foreground">
               <tr>
                 <th className="px-4 py-3">Article</th>
-                <th className="px-4 py-3 text-right">Views</th>
+                <th className="px-4 py-3 text-right">Legacy views</th>
                 <th className="px-4 py-3 text-right">Likes</th>
                 <th className="px-4 py-3"></th>
               </tr>
