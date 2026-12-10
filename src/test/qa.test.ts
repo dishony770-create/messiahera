@@ -3,9 +3,17 @@ import {
   COMMENT_STATUS,
   acceptableMatch,
   mayManage,
+  maySaveAnswer,
+  questionLanguage,
   publicAnswer,
 } from "../../supabase/functions/qa-service/rules";
 describe("Q&A rules", () => {
+  it("tags Hebrew questions independently of the English question box", () => { expect(questionLanguage("מהן שבע מצוות בני נח?")).toBe("he"); });
+  it("tags French questions even without accented letters", () => { expect(questionLanguage("Comment appliquer les lois de Noe ?")).toBe("fr"); });
+  it("tags English questions as English", () => { expect(questionLanguage("What are the Seven Noahide Laws?")).toBe("en"); });
+  it("allows an empty private draft but never an empty published answer", () => {
+    expect(maySaveAnswer(false, "")).toBe(true);expect(maySaveAnswer(true, "  ")).toBe(false);expect(maySaveAnswer(true, "Reviewed answer")).toBe(true);
+  });
   it("requires administrator approval before comments publish", () => {
     expect(COMMENT_STATUS).toBe("pending");
   });

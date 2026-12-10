@@ -22,3 +22,6 @@
 
 - Owner-requested qualified traffic uses collect-analytics signed elapsed-time tickets and service-only atomic rolling-session/path deduplication; built-in Lovable visits stay separate to avoid duplicate platform events.
 - Admin traffic reports read RLS-protected UTC nightly daily_stats, never raw event scans; legacy counts stay labeled and rank articles unchanged until a separate migration is approved.
+
+- Questions Log extends /admin/qa under inbox permission; database triggers capture anonymous search/submission text, pg_trgm groups similar wording, and RLS-protected RPCs manage filters/merge/split/trash so public clients cannot access private asks.
+- Q&A draft creation locks its question group and reuses a linked or exact existing item; empty answers are draft-only so concurrent review cannot create duplicate or blank public answers.

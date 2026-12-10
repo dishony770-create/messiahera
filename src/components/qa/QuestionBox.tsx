@@ -11,7 +11,7 @@ export function QuestionBox({
 }: {
   initial?: string;
   busy?: boolean;
-  onAsk?: (question: string) => void;
+  onAsk?: (question: string, source: "geula_ai" | "popular_chip") => void;
 }) {
   const [question, setQuestion] = useState(initial);
   const [suggestions, setSuggestions] = useState(starterQuestions);
@@ -39,10 +39,10 @@ export function QuestionBox({
       active = false;
     };
   }, []);
-  const ask = (q: string) => {
+  const ask = (q: string, source: "geula_ai" | "popular_chip" = "geula_ai") => {
     if (q.trim().length < 5 || busy) return;
-    if (onAsk) onAsk(q.trim());
-    else navigate(`/qa?q=${encodeURIComponent(q.trim())}`);
+    if (onAsk) onAsk(q.trim(), source);
+    else navigate(`/qa?q=${encodeURIComponent(q.trim())}&source=${source}`);
   };
   return (
     <div
@@ -102,7 +102,7 @@ export function QuestionBox({
             key={q}
             variant="ghost"
             disabled={busy}
-            onClick={() => ask(q)}
+            onClick={() => ask(q, "popular_chip")}
             className="qa-suggestion h-auto min-h-12 max-w-full gap-2 whitespace-normal rounded-3xl border px-4 py-3 text-left text-xs font-normal leading-snug transition-all motion-safe:hover:-translate-y-0.5"
           >
             <span className="min-w-0">{q}</span>

@@ -6,14 +6,15 @@ import {
 } from "npm:@lovable.dev/ai-gateway@0.1.14";
 import { z } from "npm:zod@3";
 import { sendFeatureEmail } from "../_shared/send-feature-email.ts";
-import { acceptableMatch, COMMENT_STATUS, mayManage, publicAnswer } from "./rules.ts";
+import { acceptableMatch, COMMENT_STATUS, mayManage, maySaveAnswer, publicAnswer, questionLanguage } from "./rules.ts";
 import starter from "./starter.json" with { type: "json" };
 const question = z.string().trim().min(5).max(500);
 const input = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("search"), question }),
+  z.object({ action: z.literal("search"), question, source: z.enum(["geula_ai", "popular_chip"]).default("geula_ai"), lang: z.enum(["en", "he", "fr"]).optional() }),
   z.object({
     action: z.literal("submit"),
     question,
+    lang: z.enum(["en", "he", "fr"]).optional(),
     name: z.string().trim().min(1).max(100),
     email: z.string().email().max(254),
     website: z.string().max(100).default(""),
@@ -42,9 +43,10 @@ const input = z.discriminatedUnion("action", [
     action: z.literal("save"),
     id: z.string().uuid().optional(),
     question,
-    answer: z.string().trim().min(1).max(30000),
+    answer: z.string().trim().max(30000),
     source: z.string().max(2000).default(""),
     published: z.boolean(),
+    group_id: z.string().uuid().optional(),
   }),
   z.object({ action: z.literal("seed") }),
   z.object({ action: z.literal("delete_submission"), id: z.string().uuid() }),
@@ -83,7 +85,7 @@ Deno.serve(async (req) => {
     if (!url || !key) return json({ error: "Service unavailable" }, 503);
     const db = createClient(url, key, { auth: { persistSession: false } });
     const check = (error: unknown) => {
-      if (error) throw new Error("Database request failed");
+      if (error) { console.error("Q&A database failure", typeof error === "object" && error && "code" in error ? String(error.code) : "unknown"); throw new Error("Database request failed"); }
     };
     const manage = ["answer", "moderate", "save", "seed", "delete_submission"].includes(d.action);
     if (manage) {
@@ -96,7 +98,8 @@ Deno.serve(async (req) => {
         error,
       } = await db.auth.getUser(token);
       if (error || !user) return json({ error: "Sign in required" }, 401);
-      const perm = await db.rpc("has_permission", {
+      const caller = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false } });
+      const perm = await caller.rpc("has_permission", {
         _user_id: user.id,
         _key: "inbox",
       });
@@ -140,7 +143,7 @@ Deno.serve(async (req) => {
     if (d.action === "search") {
       const logged = await db
         .from("qa_searches")
-        .insert({ question: d.question })
+        .insert({ question: d.question, source: d.source, lang: d.lang ?? questionLanguage(d.question) })
         .select("id")
         .single();
       check(logged.error);
@@ -195,7 +198,7 @@ Deno.serve(async (req) => {
       if (d.website) return json({ error: "Invalid submission" }, 400);
       const r = await db
         .from("qa_submissions")
-        .insert({ question: d.question, name: d.name, email: d.email })
+        .insert({ question: d.question, name: d.name, email: d.email, lang: d.lang ?? questionLanguage(d.question) })
         .select("id")
         .single();
       check(r.error);
@@ -262,19 +265,23 @@ Deno.serve(async (req) => {
       return json({ saved: true });
     }
     if (d.action === "save") {
-      const embedding = await embed(`${d.question}\n${d.answer}`);
-      const data = {
-        question: d.question,
-        answer: d.answer,
-        source: d.source,
-        published: d.published,
-        embedding,
-      };
+      if (!maySaveAnswer(d.published, d.answer)) return json({ error: "A published answer cannot be empty." }, 400);
+      if (d.group_id && !d.id) {
+        const draft = await db.rpc("question_log_create_draft", { _group: d.group_id });
+        check(draft.error);
+        return json({ saved: true, id: draft.data });
+      }
+      const embedding = d.answer ? await embed(`${d.question}\n${d.answer}`) : null;
+      const data = { question: d.question, answer: d.answer, source: d.source, published: d.published, embedding };
       const r = d.id
-        ? await db.from("qa_items").update(data).eq("id", d.id)
-        : await db.from("qa_items").insert(data);
+        ? await db.from("qa_items").update(data).eq("id", d.id).select("id").single()
+        : await db.from("qa_items").insert(data).select("id").single();
       check(r.error);
-      return json({ saved: true });
+      if (d.group_id) {
+        const linked = await db.rpc("question_log_link_draft", { _group: d.group_id, _item: r.data.id });
+        check(linked.error);
+      }
+      return json({ saved: true, id: r.data.id });
     }
     if (d.action === "delete_submission") {
       const r = await db.from("qa_submissions").delete().eq("id", d.id);

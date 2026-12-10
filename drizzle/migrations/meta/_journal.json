@@ -99,6 +99,34 @@
       "when": 1796862209988,
       "tag": "0013_analytics_daily_aggregation_grouped_dimensions",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796863034774,
+      "tag": "0014_private_questions_log_and_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796863191527,
+      "tag": "0015_atomic_question_log_drafts",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796863516670,
+      "tag": "0016_allow_empty_private_qa_drafts",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796863583443,
+      "tag": "0017_question_log_reopen_state",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { QuestionsLog } from "@/components/admin/QuestionsLog";
+import type { QuestionLogRow } from "@/lib/questions-log";
 import { Plus, Check, X, Edit3, Lightbulb, Search, User, Mail, Copy, Clock, Send, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -23,7 +26,9 @@ export default function AdminQa() {
   const [searches, setSearches] = useState<
     { question: string; matched_id: string | null }[]
   >([]);
-  const [tab, setTab] = useState("questions");
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("tab") ?? "questions";
+  const setTab = (value: string) => setParams(p => { const next=new URLSearchParams(p);next.set("tab",value);return next; });
   const [edit, setEdit] = useState<string | undefined>();
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
@@ -95,6 +100,12 @@ export default function AdminQa() {
   const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
   if (!allowed)
     return <div className="p-6">Q&A management requires inbox permission.</div>;
+  const openLogDraft = async (row: QuestionLogRow) => {
+    const saved = row.qa_item_id ? {id:row.qa_item_id} : await qaCall<{id:string}>({action:"save",question:row.text,answer:"",source:"",published:false,group_id:row.group_id});
+    const {data,error} = await supabase.from("qa_items").select("id,question,answer,source,published").eq("id",saved.id).single();
+    if(error) throw new Error("Could not open the linked Q&A.");
+    setEdit(data.id);setQuestion(data.question);setAnswer(data.answer);setSource(data.source);setPublished(data.published);setTab("library");await load();
+  };
   const draft = (q = "") => {
     setEdit(undefined);
     setQuestion(q);
@@ -131,11 +142,13 @@ export default function AdminQa() {
             {submissions.filter((s) => s.status === "pending").length})
           </TabsTrigger>
           <TabsTrigger value="library">Library</TabsTrigger>
+          <TabsTrigger value="log">Questions log</TabsTrigger>
           <TabsTrigger value="comments">
             Comments ({comments.length})
           </TabsTrigger>
           <TabsTrigger value="recommendations">Statistics ({stats.unanswered} unanswered)</TabsTrigger>
         </TabsList>
+        <TabsContent value="log"><QuestionsLog onDraft={openLogDraft} onBulkDraft={async rows => { for (const row of rows) { if (!row.qa_item_id) await qaCall({action:"save",question:row.text,answer:"",source:"",published:false,group_id:row.group_id}); } await load();setTab("library");setNotice("Selected Q&A drafts are ready for review. Nothing was published."); }} /></TabsContent>
         <TabsContent value="library">
           <div className="grid gap-8 lg:grid-cols-2">
             <form
@@ -172,7 +185,7 @@ export default function AdminQa() {
               <label className="block text-sm">
                 Answer in English
                 <Textarea
-                  required
+                  required={published}
                   maxLength={30000}
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
@@ -196,10 +209,10 @@ export default function AdminQa() {
                 Publish in the public library
               </label>
               <Button
-                disabled={busy || !question.trim() || !answer.trim()}
+                disabled={busy || !question.trim() || (published && !answer.trim())}
                 type="submit"
               >
-                {busy ? "Saving…" : "Save Q&A"}
+                {busy ? "Saving…" : published ? "Save Q&A" : "Save draft"}
               </Button>
             </form>
             <section>

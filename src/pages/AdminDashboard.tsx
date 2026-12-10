@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { KpiCard } from "@/components/admin/KpiCard";
@@ -24,6 +25,10 @@ type Activity = {
 
 const AdminDashboard = () => {
   const { can } = useAuth();
+  const unanswered = useQuery({queryKey:["unanswered-questions"],enabled:can("inbox"),queryFn:async()=>{
+    const {count,error}=await supabase.from("questions_log").select("id",{count:"exact",head:true}).eq("status","new").is("deleted_at",null);
+    if(error) throw new Error("Could not load unanswered questions."); return count ?? 0;
+  }});
   const [stats, setStats] = useState<Stats | null>(null);
   const [activity, setActivity] = useState<Activity[]>([]);
 
@@ -79,6 +84,8 @@ const AdminDashboard = () => {
 
   return (
     <section className="container py-8">
+      {can("inbox") && <Card className="mb-6"><CardHeader><CardTitle className="font-serif text-xl">Unanswered questions</CardTitle></CardHeader><CardContent className="flex flex-wrap items-center justify-between gap-4"><p className="text-sm">{unanswered.isPending ? "Loading…" : unanswered.error ? "Could not load unanswered questions." : `${unanswered.data} asks without an answer in the private log.`}</p><Button asChild variant="outline"><Link to="/admin/qa?tab=log&status=new&days=0">Review unanswered questions</Link></Button></CardContent></Card>}
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard label="Legacy article views" value={(stats?.totalViews ?? 0).toLocaleString()} icon={Eye} accent="gold" />
         <KpiCard label="Newsletter subscribers" value={stats?.subscribersActive ?? 0} icon={Mail} accent="burgundy" />

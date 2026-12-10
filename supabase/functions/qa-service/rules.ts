@@ -12,3 +12,12 @@ export function publicAnswer(
 ) {
   return publish ? { question, answer, published: true } : null;
 }
+
+/** Empty answers are allowed only in private drafts. */
+export function maySaveAnswer(published: boolean, answer: string) { return !published || answer.trim().length > 0; }
+
+export function questionLanguage(text: string): "en" | "he" | "fr" {
+  if (/\p{Script=Hebrew}/u.test(text)) return "he";
+  if (/[àâçéèêëîïôùûüœ]|\b(comment|pourquoi|quelles?|quels?|est-ce|peut-on|dois-je)\b/i.test(text)) return "fr";
+  return "en";
+}

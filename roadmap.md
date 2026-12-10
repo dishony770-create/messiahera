@@ -1,3 +1,11 @@
+# Questions log — stage 2
+- [x] Add private question groups/log, source/language capture, management and retention rules.
+- [x] Extend existing Q&A admin with grouped/all asks, filters, drafts, merge/split, archive/trash/undo and CSV.
+- [x] Add unanswered dashboard card; verify rules, access and browser/download flows.
+- [x] Owner chose keep until manually deleted; no age-based automatic deletion.
+
+- [ ] First nightly Trash cleanup: waits for 02:45 UTC; age-based deletion stays disabled.
+
 # Analytics — stage 1
 - [x] Audit counters, grants and existing data.
 - [x] Add private qualified events, server filtering and nightly summaries; preserve legacy history.

@@ -17,6 +17,7 @@ export default function Qa() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const q = slug ? "" : params.get("q") ?? "";
+  const searchSource = params.get("source") === "popular_chip" ? "popular_chip" : "geula_ai";
   const id = params.get("id");
   const submission = params.get("submission");
   const token = params.get("token");
@@ -111,6 +112,7 @@ export default function Qa() {
           const r = await qaCall<{ item: QaItem | null }>({
             action: "search",
             question: q,
+            source: searchSource,
           });
           if (run === generation.current) {
             if (r.item?.slug) {
@@ -135,7 +137,7 @@ export default function Qa() {
     return () => {
       generation.current++;
     };
-  }, [q, id, submission, token, slug, navigate]);
+  }, [q, id, submission, token, slug, navigate, searchSource]);
   useEffect(() => {
     if (busy || (!q && !id && !submission && !slug) || (!item && !searched && !error && !notice)) return;
     const frame = requestAnimationFrame(revealAnswer);
@@ -233,9 +235,9 @@ export default function Qa() {
         <QuestionBox
           initial={q}
           busy={busy}
-          onAsk={(question) => {
+          onAsk={(question, source) => {
             if (question === q) revealAnswer();
-            else setParams({ q: question });
+            else setParams({ q: question, source });
           }}
         />
         </div></div>)}

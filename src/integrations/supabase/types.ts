@@ -805,21 +805,27 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          lang: string
           matched_id: string | null
           question: string
+          source: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
+          lang?: string
           matched_id?: string | null
           question: string
+          source?: string
         }
         Update: {
           created_at?: string
           id?: string
+          lang?: string
           matched_id?: string | null
           question?: string
+          source?: string
         }
         Relationships: [
           {
@@ -839,6 +845,7 @@ export type Database = {
           email: string
           id: string
           item_id: string | null
+          lang: string
           name: string
           question: string
           status: string
@@ -851,6 +858,7 @@ export type Database = {
           email: string
           id?: string
           item_id?: string | null
+          lang?: string
           name: string
           question: string
           status?: string
@@ -862,6 +870,7 @@ export type Database = {
           email?: string
           id?: string
           item_id?: string | null
+          lang?: string
           name?: string
           question?: string
           status?: string
@@ -875,6 +884,142 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      question_groups: {
+        Row: {
+          created_at: string
+          id: string
+          lang: string
+          qa_item_id: string | null
+          text: string
+          text_normalized: string
+          topic_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          lang?: string
+          qa_item_id?: string | null
+          text: string
+          text_normalized: string
+          topic_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          lang?: string
+          qa_item_id?: string | null
+          text?: string
+          text_normalized?: string
+          topic_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_groups_qa_item_id_fkey"
+            columns: ["qa_item_id"]
+            isOneToOne: false
+            referencedRelation: "qa_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      questions_log: {
+        Row: {
+          answered_at: string | null
+          created_at: string
+          deleted_at: string | null
+          group_id: string
+          id: string
+          lang: string
+          qa_item_id: string | null
+          search_id: string | null
+          source: string
+          status: string
+          submission_id: string | null
+          text: string
+          text_normalized: string
+          topic_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answered_at?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          group_id: string
+          id?: string
+          lang?: string
+          qa_item_id?: string | null
+          search_id?: string | null
+          source?: string
+          status?: string
+          submission_id?: string | null
+          text: string
+          text_normalized: string
+          topic_id?: string
+        }
+        Update: {
+          answered_at?: string | null
+          created_at?: string
+          deleted_at?: string | null
+          group_id?: string
+          id?: string
+          lang?: string
+          qa_item_id?: string | null
+          search_id?: string | null
+          source?: string
+          status?: string
+          submission_id?: string | null
+          text?: string
+          text_normalized?: string
+          topic_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "questions_log_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "question_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "questions_log_qa_item_id_fkey"
+            columns: ["qa_item_id"]
+            isOneToOne: false
+            referencedRelation: "qa_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "questions_log_search_id_fkey"
+            columns: ["search_id"]
+            isOneToOne: true
+            referencedRelation: "qa_searches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "questions_log_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: true
+            referencedRelation: "qa_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      questions_log_settings: {
+        Row: {
+          id: number
+          retention_days: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          retention_days?: number
+        }
+        Update: {
+          id?: number
+          retention_days?: number
+        }
+        Relationships: []
       }
       share_events: {
         Row: {
@@ -1112,6 +1257,56 @@ export type Database = {
         Returns: undefined
       }
       qa_slugify: { Args: { _text: string }; Returns: string }
+      question_log_create_draft: { Args: { _group: string }; Returns: string }
+      question_log_link_draft: {
+        Args: { _group: string; _item: string }
+        Returns: undefined
+      }
+      question_log_normalize: { Args: { _text: string }; Returns: string }
+      question_log_record: {
+        Args: {
+          _created: string
+          _item: string
+          _lang: string
+          _search: string
+          _source: string
+          _status: string
+          _submission: string
+          _text: string
+        }
+        Returns: undefined
+      }
+      question_log_text: { Args: { _text: string }; Returns: string }
+      question_log_topic: { Args: { _text: string }; Returns: string }
+      questions_log_list: {
+        Args: {
+          _days?: number
+          _grouped?: boolean
+          _limit?: number
+          _offset?: number
+          _search?: string
+          _sort?: string
+          _source?: string
+          _status?: string
+          _topic?: string
+          _trash?: boolean
+        }
+        Returns: Json
+      }
+      questions_log_manage: {
+        Args: {
+          _action: string
+          _ids?: string[]
+          _retention?: number
+          _target?: string
+          _topic?: string
+        }
+        Returns: undefined
+      }
+      questions_log_retention: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       record_analytics_quality: {
         Args: { _reason: string }
         Returns: undefined
