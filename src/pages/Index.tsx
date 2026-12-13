@@ -254,7 +254,7 @@ const Index = () => {
               >
                 <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[14px] bg-brand font-serif text-xl font-bold text-white shadow-[0_10px_20px_-10px_hsl(var(--primary)/0.7)] sm:mb-4">{i + 1}</span>
                 <span className="min-w-0 flex-1">
-                  <h3 className="mb-2 font-serif text-xl font-semibold leading-tight">{l.title}</h3>
+                  <h3 className="mb-2 line-clamp-2 font-serif text-xl font-semibold leading-tight">{l.title}</h3>
                   <p className="mb-4 text-sm leading-6 text-muted-foreground">{l.short}</p>
                 </span>
                 <span className="mt-auto inline-flex basis-full items-center gap-1 text-sm font-semibold text-primary">

@@ -56,7 +56,7 @@ export const ArticleCard = ({ article: a, index = 0, showCategory = true, varian
             )}
           </p>
         ) : null}
-        <h2 className={`${showCategory && a.category ? "mt-2" : "mt-4"} font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy-rich`}>
+        <h2 className={`${showCategory && a.category ? "mt-2" : "mt-4"} line-clamp-2 font-serif text-2xl leading-snug transition-colors group-hover:text-burgundy-rich`}>
           {a.title}
         </h2>
         <p className={`mt-2 font-sans text-sm leading-relaxed text-muted-foreground ${variant === "brand" ? "line-clamp-3" : ""}`}>{a.excerpt}</p>

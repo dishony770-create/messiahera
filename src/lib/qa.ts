@@ -5,6 +5,10 @@ export type QaItem = {
   analytics_tone?: string | null;
   id: string;
   slug?: string | null;
+  seo_title?: string | null;
+  short_title?: string | null;
+  meta_description?: string | null;
+  og_image?: string | null;
   question: string;
   answer: string;
   source: string;

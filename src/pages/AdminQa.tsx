@@ -1,3 +1,5 @@
+import { TitleEditor } from "@/components/admin/TitleEditor";
+import { metadataFields, type TitleMetadata } from "@/lib/seo-titles";
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { QuestionsLog } from "@/components/admin/QuestionsLog";
@@ -33,6 +35,7 @@ export default function AdminQa() {
   const tab = params.get("tab") ?? "questions";
   const setTab = (value: string) => setParams(p => { const next=new URLSearchParams(p);next.set("tab",value);return next; });
   const [edit, setEdit] = useState<string | undefined>();
+  const [titles, setTitles] = useState<TitleMetadata>({});
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [source, setSource] = useState("");
@@ -50,7 +53,7 @@ export default function AdminQa() {
     const [a, b, c, d] = await Promise.all([
       supabase
         .from("qa_items")
-        .select("id,question,answer,source,published,search_count,analytics_topic,analytics_format,analytics_tone")
+        .select("id,question,answer,source,published,search_count,analytics_topic,analytics_format,analytics_tone,slug,seo_title,short_title,meta_description,og_image")
         .order("created_at", { ascending: false }),
       supabase
         .from("qa_submissions")
@@ -106,11 +109,12 @@ export default function AdminQa() {
     return <div className="p-6">Q&A management requires inbox permission.</div>;
   const openLogDraft = async (row: QuestionLogRow) => {
     const saved = row.qa_item_id ? {id:row.qa_item_id} : await qaCall<{id:string}>({action:"save",question:row.text,answer:"",source:"",published:false,group_id:row.group_id});
-    const {data,error} = await supabase.from("qa_items").select("id,question,answer,source,published,analytics_topic,analytics_format,analytics_tone").eq("id",saved.id).single();
+    const {data,error} = await supabase.from("qa_items").select("id,question,answer,source,published,analytics_topic,analytics_format,analytics_tone,slug,seo_title,short_title,meta_description,og_image").eq("id",saved.id).single();
     if(error) throw new Error("Could not open the linked Q&A.");
-    setClassification(classificationFields(data));setEdit(data.id);setQuestion(data.question);setAnswer(data.answer);setSource(data.source);setPublished(data.published);setTab("library");await load();
+    setTitles(metadataFields(data));setClassification(classificationFields(data));setEdit(data.id);setQuestion(data.question);setAnswer(data.answer);setSource(data.source);setPublished(data.published);setTab("library");await load();
   };
   const draft = (q = "") => {
+    setTitles({});
     setClassification({analytics_format:"qa"});
     setEdit(undefined);
     setQuestion(q);
@@ -163,6 +167,7 @@ export default function AdminQa() {
                 if (!completeClassification(classification)) {setNotice("Choose an insight topic, format and tone.");return;}
                 void run(async () => {
                   await qaCall({
+                    ...metadataFields(titles),
                     action: "save",
                     id: edit,
                     question,
@@ -208,6 +213,7 @@ export default function AdminQa() {
                   className="mt-1"
                 />
               </label>
+              <TitleEditor title={question} intro={answer} value={titles} onChange={setTitles} path={`/qa/${items.find(i=>i.id===edit)?.slug || ""}`} />
               <ContentClassification value={classification} onChange={setClassification} text={answer} />
               <label className="flex min-h-12 items-center gap-3 text-sm">
                 <Checkbox
@@ -243,6 +249,7 @@ export default function AdminQa() {
                     aria-label={`Edit ${a.question}`}
                     title="Edit answer"
                     onClick={() => {
+                      setTitles(metadataFields(a));
                       setClassification(classificationFields(a));
                       setEdit(a.id);
                       setQuestion(a.question);

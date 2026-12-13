@@ -1,0 +1,10 @@
+ALTER TABLE public.cms_articles ADD COLUMN short_title text, ADD COLUMN seo_title text, ADD COLUMN meta_description text, ADD COLUMN og_image text;
+ALTER TABLE public.qa_items ADD COLUMN short_title text, ADD COLUMN seo_title text, ADD COLUMN meta_description text, ADD COLUMN og_image text;
+CREATE TABLE public.pages_seo (path text NOT NULL CHECK (path ~ '^/[a-z0-9/-]*$'), lang text NOT NULL DEFAULT 'en' CHECK (lang IN ('en','he','fr')), short_title text, seo_title text, meta_description text, og_image text, updated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(path,lang));
+GRANT SELECT ON public.pages_seo TO anon,authenticated;
+GRANT INSERT,UPDATE,DELETE ON public.pages_seo TO authenticated;
+GRANT ALL ON public.pages_seo TO service_role;
+ALTER TABLE public.pages_seo ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public page metadata" ON public.pages_seo FOR SELECT TO anon,authenticated USING (true);
+CREATE POLICY "Site content editors manage page metadata" ON public.pages_seo FOR ALL TO authenticated USING (public.has_permission(auth.uid(),'site_content')) WITH CHECK (public.has_permission(auth.uid(),'site_content'));
+CREATE TRIGGER pages_seo_touch BEFORE UPDATE ON public.pages_seo FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();

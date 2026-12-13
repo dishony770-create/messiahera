@@ -1,3 +1,9 @@
+# Managed titles and SEO
+- [x] Add optional article/Q&A title metadata and protected public page overrides.
+- [x] Add editor previews/counters and Pages SEO bulk management.
+- [x] Connect public cards, route metadata and prerendered HTML.
+- [x] Verify fallbacks, access, desktop/mobile editing and static output.
+
 # Community join upgrade
 - [x] Require all seven explicit confirmations and record new acceptance without changing legacy members.
 - [x] Restyle the existing declaration form with progress, pill inputs, signature alternative and in-place confirmation.

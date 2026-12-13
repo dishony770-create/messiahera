@@ -14,7 +14,7 @@ export function QuestionBox({
   onAsk?: (question: string, source: "geula_ai" | "popular_chip") => void;
 }) {
   const [question, setQuestion] = useState(initial);
-  const [suggestions, setSuggestions] = useState(starterQuestions);
+  const [suggestions, setSuggestions] = useState(starterQuestions.map(question=>({question,label:question})));
   const [popular, setPopular] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {
@@ -24,14 +24,14 @@ export function QuestionBox({
     let active = true;
     supabase
       .from("qa_items")
-      .select("question,search_count")
+      .select("question,short_title,search_count")
       .eq("published", true)
       .order("search_count", { ascending: false })
       .order("created_at")
       .limit(3)
       .then(({ data }) => {
         if (active && data?.length === 3) {
-          setSuggestions(data.map((i) => i.question));
+          setSuggestions(data.map((i) => ({question:i.question,label:i.short_title?.trim() || i.question})));
           setPopular(data.every((i) => i.search_count > 0));
         }
       });
@@ -99,13 +99,13 @@ export function QuestionBox({
       <div className="mt-2 flex flex-wrap justify-center gap-2">
         {suggestions.map((q) => (
           <Button
-            key={q}
+            key={q.question}
             variant="ghost"
             disabled={busy}
-            onClick={() => ask(q, "popular_chip")}
+            onClick={() => ask(q.question, "popular_chip")}
             className="qa-suggestion h-auto min-h-12 max-w-full gap-2 whitespace-normal rounded-3xl border px-4 py-3 text-left text-xs font-normal leading-snug transition-all motion-safe:hover:-translate-y-0.5"
           >
-            <span className="min-w-0">{q}</span>
+            <span className="min-w-0 line-clamp-2">{q.label}</span>
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Button>
         ))}

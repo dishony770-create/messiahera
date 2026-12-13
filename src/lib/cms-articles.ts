@@ -8,6 +8,10 @@ export type CmsArticle = {
   id: string;
   slug: string;
   title: string;
+  seo_title?: string | null;
+  short_title?: string | null;
+  meta_description?: string | null;
+  og_image?: string | null;
   excerpt: string;
   body: string;
   category: string;

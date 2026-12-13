@@ -1,3 +1,5 @@
+import { brandedTitle, socialImage } from "@/lib/seo-titles";
+import { usePageSeo } from "@/hooks/use-page-seo";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -50,14 +52,15 @@ export const Seo = ({
 }: SeoProps) => {
   const { pathname } = useLocation();
 
-  useEffect(() => {
-    // Final document.title is `${title} | ${SITE_NAME}` (suffix = " | MESSIAHERA" = 15 chars).
-    // Cap so the full title stays ≤ 60 chars.
-    const MAX = 60 - (SITE_NAME.length + 3);
-    const fullTitle = title.length > MAX ? title.slice(0, MAX - 1) + "…" : title;
-    document.title = `${fullTitle} | ${SITE_NAME}`;
+  const override = usePageSeo(canonicalPath ?? pathname);
+  title = override?.seo_title?.trim() || title;
+  description = override?.meta_description?.trim() || description;
+  image = override?.og_image?.trim() || image;
 
-    const desc = description.length > 155 ? description.slice(0, 154).trimEnd() + "…" : description;
+  useEffect(() => {
+    const fullTitle = brandedTitle(title);
+    document.title = fullTitle;
+    const desc = description;
 
     setMeta("name", "description", desc);
     setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
@@ -65,7 +68,7 @@ export const Seo = ({
     const origin = typeof window !== "undefined" ? window.location.origin : "";
     const path = canonicalPath ?? pathname;
     const url = `${origin}${path}`;
-    const imgUrl = image.startsWith("http") ? image : `${origin}${image}`;
+    const imgUrl = socialImage(image, origin) || socialImage(DEFAULT_IMAGE, origin)!;
 
     setLink("canonical", url);
 

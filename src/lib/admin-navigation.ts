@@ -18,6 +18,7 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard, end: true, group: "Insights & Overview" },
   { title: "Analytics", url: "/admin/analytics", icon: BarChart3, perm: "analytics", group: "Insights & Overview" },
   { title: "Content Insights", url: "/admin/analytics?tab=insights", icon: Sparkles, perm: "analytics", group: "Insights & Overview" },
+  { title: "Pages SEO", url: "/admin/pages-seo", icon: FileText, perm: "site_content", group: "Content" },
   { title: "Articles", url: "/admin/articles", icon: FileText, perm: "articles", group: "Content" },
   { title: "Q&A", url: "/admin/qa", icon: MessageCircle, perm: "inbox", group: "Content" },
   { title: "Community", url: "/admin/community", icon: Users, perm: "community", group: "Audience & Growth" },

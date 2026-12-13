@@ -25,7 +25,7 @@ const Articles = () => {
   const query = q.trim().toLowerCase();
   const filtered = all.filter((a) => {
     if (topic !== ALL && a.category !== topic) return false;
-    if (query && !`${a.title} ${a.excerpt} ${a.category}`.toLowerCase().includes(query)) return false;
+    if (query && !`${a.title} ${a.headline} ${a.excerpt} ${a.category}`.toLowerCase().includes(query)) return false;
     return true;
   });
 
@@ -108,7 +108,7 @@ const Articles = () => {
                   )}
                   <div className="lib-card__body">
                     {a.category && <span className="lib-card__topic">{a.category}</span>}
-                    <h2 className="lib-card__title">{a.title}</h2>
+                    <h2 className="lib-card__title line-clamp-2">{a.title}</h2>
                     {a.excerpt && <p className="lib-card__excerpt">{a.excerpt}</p>}
                     <div className="lib-card__meta">
                       {a.date && <span>{a.date}</span>}

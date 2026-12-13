@@ -47,7 +47,7 @@ export default function Qa() {
     let active = true;
     supabase
       .from("qa_items")
-      .select("id,slug,question,answer,source,source_path")
+      .select("id,slug,question,answer,source,source_path,seo_title,short_title,meta_description,og_image")
       .eq("published", true)
       .order("created_at", { ascending: false })
       .range(0, 499)
@@ -95,7 +95,7 @@ export default function Qa() {
         } else if (slug || id) {
           const base = supabase
             .from("qa_items")
-            .select("id,slug,question,answer,source,source_path");
+            .select("id,slug,question,answer,source,source_path,seo_title,short_title,meta_description,og_image");
           const r = await (slug ? base.eq("slug", slug) : base.eq("id", id))
             .eq("published", true)
             .maybeSingle();
@@ -161,7 +161,7 @@ export default function Qa() {
     >
       <span aria-hidden="true" className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[13px] bg-tint-sky font-serif text-xl font-bold text-sky-deep group-even:bg-tint-purple group-even:text-primary">?</span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-semibold leading-snug text-foreground">{a.question}</span>
+        <span className="block line-clamp-2 text-[15px] font-semibold leading-snug text-foreground">{a.short_title?.trim() || a.question}</span>
         <span className="mt-0.5 block text-xs text-muted-foreground">{topicLabel(topicOf(a.question))}</span>
       </span>
       <span aria-hidden="true" className="shrink-0 text-primary transition-transform group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
@@ -173,8 +173,9 @@ export default function Qa() {
     <Layout>
       {isItemPage ? (
         <Seo
-          title={item.question}
-          description={shortAnswer}
+          title={item.seo_title?.trim() || item.question}
+          image={item.og_image || undefined}
+          description={item.meta_description?.trim() || shortAnswer.slice(0,150)}
           canonicalPath={`/qa/${slug}`}
           type="article"
           jsonLd={{
@@ -212,7 +213,7 @@ export default function Qa() {
                   <li aria-hidden="true">›</li>
                   <li><Link to={`/qa?topic=${itemTopic}`} className="hover:text-accent hover:underline">{topicLabel(itemTopic)}</Link></li>
                   <li aria-hidden="true">›</li>
-                  <li aria-current="page" className="line-clamp-1 text-foreground">{item.question}</li>
+                  <li aria-current="page" className="line-clamp-1 text-foreground">{item.short_title?.trim() || item.question}</li>
                 </>
               )}
             </ol>
@@ -270,7 +271,7 @@ export default function Qa() {
               {slug ? (
                 <header className="reveal-up">
                   <Link to={`/qa?topic=${itemTopic}`} className="eyebrow mb-4 inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 shadow-card hover:border-primary/40">{topicLabel(itemTopic)}</Link>
-                  <h1 className="font-serif text-3xl font-bold leading-[1.1] md:text-5xl">{item.question}</h1>
+                  <h1 className="text-balance font-serif text-3xl font-bold leading-[1.1] md:text-5xl">{item.question}</h1>
                 </header>
               ) : (
               <header className="rounded-2xl bg-primary p-6 text-primary-foreground sm:rounded-[20px] sm:p-8">

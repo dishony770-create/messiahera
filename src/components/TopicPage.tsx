@@ -1,3 +1,4 @@
+import { usePagesSeo } from "@/hooks/use-page-seo";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Layout } from "@/components/layout/Layout";
@@ -14,7 +15,7 @@ type Props = {
 };
 
 export const TopicPage = ({ topicSlug, heroImage }: Props) => {
-  const { t } = useTranslation("topics");
+  const { t, i18n } = useTranslation("topics");
   const eyebrow = t(`${topicSlug}.eyebrow`);
   const title = t(`${topicSlug}.title`);
   const subtitle = t(`${topicSlug}.subtitle`);
@@ -22,6 +23,8 @@ export const TopicPage = ({ topicSlug, heroImage }: Props) => {
 
   const { articles: cms } = usePublishedArticles();
   const { counts } = useArticleViewCounts();
+  const {data:pageSeo}=usePagesSeo();
+  const lang=i18n.language.startsWith("he")?"he":i18n.language.startsWith("fr")?"fr":"en";
 
   const cards = useMemo<(ArticleCardData & { publishedAt: string })[]>(() => {
     const cmsCards = cms
@@ -29,7 +32,7 @@ export const TopicPage = ({ topicSlug, heroImage }: Props) => {
       .map((a) => ({
         id: a.slug,
         href: `/articles/${a.slug}`,
-        title: a.title,
+        title: a.short_title?.trim() || a.title,
         excerpt: a.excerpt,
         image: a.image_url || "/placeholder.svg",
         date: a.display_date || undefined,
@@ -44,7 +47,7 @@ export const TopicPage = ({ topicSlug, heroImage }: Props) => {
       .map((a) => ({
         id: a.id,
         href: `/articles/${a.id}`,
-        title: a.title,
+        title: pageSeo?.find(r=>r.path===`/articles/${a.id}`&&r.lang===lang)?.short_title?.trim() || a.title,
         excerpt: a.excerpt,
         image: a.image,
         date: a.date,
@@ -57,7 +60,7 @@ export const TopicPage = ({ topicSlug, heroImage }: Props) => {
       if (diff !== 0) return diff;
       return +new Date(b.publishedAt) - +new Date(a.publishedAt);
     });
-  }, [cms, topicSlug, counts]);
+  }, [cms, topicSlug, counts, pageSeo, lang]);
 
   return (
     <Layout>

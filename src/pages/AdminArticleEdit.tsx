@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 const MAX_INLINE_IMAGES = 5;
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { TitleEditor } from "@/components/admin/TitleEditor";
+import { metadataFields } from "@/lib/seo-titles";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -214,6 +216,7 @@ const AdminArticleEdit = () => {
     setSaving(true);
     const status: CmsArticleStatus = nextStatus ?? (form.status as CmsArticleStatus) ?? "draft";
     const payload = {
+      ...metadataFields(form),
       slug: form.slug!.trim(),
       title: form.title!.trim(),
       excerpt: form.excerpt?.trim() || "",
@@ -371,6 +374,7 @@ const AdminArticleEdit = () => {
             </div>
 
             {/* Group A — Topic (what is it about) */}
+            <TitleEditor title={form.title || ""} intro={form.excerpt || form.body || ""} value={form} onChange={v=>setForm(f=>({...f,...v}))} path={`/articles/${form.slug || ""}`} image={form.image_url || undefined} />
             <ContentClassification value={form} onChange={v=>setForm(f=>({...f,...v}))} text={form.body??""} />
             <div className="rounded-md border border-border/60 bg-muted/20 p-4">
               <div className="mb-1 text-sm font-semibold">Topic — נושא</div>

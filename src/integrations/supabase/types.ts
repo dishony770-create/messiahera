@@ -281,7 +281,11 @@ export type Database = {
           image_caption: string | null
           image_url: string | null
           length_band: string
+          meta_description: string | null
+          og_image: string | null
           published_at: string | null
+          seo_title: string | null
+          short_title: string | null
           slug: string
           status: string
           title: string
@@ -307,7 +311,11 @@ export type Database = {
           image_caption?: string | null
           image_url?: string | null
           length_band?: string
+          meta_description?: string | null
+          og_image?: string | null
           published_at?: string | null
+          seo_title?: string | null
+          short_title?: string | null
           slug: string
           status?: string
           title: string
@@ -332,7 +340,11 @@ export type Database = {
           image_caption?: string | null
           image_url?: string | null
           length_band?: string
+          meta_description?: string | null
+          og_image?: string | null
           published_at?: string | null
+          seo_title?: string | null
+          short_title?: string | null
           slug?: string
           status?: string
           title?: string
@@ -817,6 +829,37 @@ export type Database = {
         }
         Relationships: []
       }
+      pages_seo: {
+        Row: {
+          lang: string
+          meta_description: string | null
+          og_image: string | null
+          path: string
+          seo_title: string | null
+          short_title: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          lang?: string
+          meta_description?: string | null
+          og_image?: string | null
+          path: string
+          seo_title?: string | null
+          short_title?: string | null
+          updated_at?: string
+        }
+        Update: {
+          lang?: string
+          meta_description?: string | null
+          og_image?: string | null
+          path?: string
+          seo_title?: string | null
+          short_title?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       qa_comments: {
         Row: {
           body: string
@@ -873,9 +916,13 @@ export type Database = {
           embedding: number[] | null
           id: string
           length_band: string
+          meta_description: string | null
+          og_image: string | null
           published: boolean
           question: string
           search_count: number
+          seo_title: string | null
+          short_title: string | null
           slug: string | null
           source: string
           source_path: string | null
@@ -892,9 +939,13 @@ export type Database = {
           embedding?: number[] | null
           id?: string
           length_band?: string
+          meta_description?: string | null
+          og_image?: string | null
           published?: boolean
           question: string
           search_count?: number
+          seo_title?: string | null
+          short_title?: string | null
           slug?: string | null
           source?: string
           source_path?: string | null
@@ -910,9 +961,13 @@ export type Database = {
           embedding?: number[] | null
           id?: string
           length_band?: string
+          meta_description?: string | null
+          og_image?: string | null
           published?: boolean
           question?: string
           search_count?: number
+          seo_title?: string | null
+          short_title?: string | null
           slug?: string | null
           source?: string
           source_path?: string | null

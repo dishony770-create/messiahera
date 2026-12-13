@@ -40,6 +40,7 @@ const AdminCron = lazy(() => import("./pages/AdminCron.tsx"));
 const AdminAuditLog = lazy(() => import("./pages/AdminAuditLog.tsx"));
 const AdminGmail = lazy(() => import("./pages/AdminGmail.tsx"));
 const Qa = lazy(() => import("./pages/Qa.tsx"));
+const AdminPagesSeo = lazy(() => import("./pages/AdminPagesSeo.tsx"));
 const AdminQa = lazy(() => import("./pages/AdminQa.tsx"));
 
 const RouteFallback = () => (
@@ -89,6 +90,7 @@ export const AppRoutes = () => (
           <Route path="community" element={<AdminCommunity />} />
           <Route path="inbox" element={<AdminInbox />} />
           <Route path="gmail" element={<AdminGmail />} />
+          <Route path="pages-seo" element={<AdminPagesSeo />} />
           <Route path="qa" element={<AdminQa />} />
           <Route path="whatsapp" element={<AdminWhatsApp />} />
           <Route path="users" element={<AdminUsers />} />

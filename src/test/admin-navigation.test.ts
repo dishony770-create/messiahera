@@ -5,8 +5,12 @@ const titles = (permissions: PermissionKey[], superAdmin = false) => visibleAdmi
 describe("Admin navigation", () => {
   it("shows the five approved groups for super admins without inactive entries", () => {
     expect(visibleAdminGroups(() => false, true).map(g => g.title)).toEqual(ADMIN_GROUPS);
-    expect(titles([], true)).toHaveLength(13);
+    expect(titles([], true)).toHaveLength(14);
     for (const title of ["Donations", "WhatsApp", "Article Views"]) expect(titles([], true)).not.toContain(title);
+  });
+  it("shows Pages SEO only to site content editors", () => {
+    expect(titles(["site_content"])).toEqual(["Dashboard", "Pages SEO"]);
+    expect(currentAdminNav("/admin/pages-seo", "").title).toBe("Pages SEO");
   });
   it("keeps dashboard and hides empty groups without granted permissions", () => {
     expect(titles([])).toEqual(["Dashboard"]);

@@ -33,7 +33,7 @@ export const ArticleListCard = ({ article: a, index = 0 }: Props) => {
             </p>
           )}
 
-          <h3 className="mt-1 font-serif text-base leading-snug line-clamp-3 transition-colors group-hover:text-burgundy-rich">
+          <h3 className="mt-1 font-serif text-base leading-snug line-clamp-2 transition-colors group-hover:text-burgundy-rich">
             {a.title}
           </h3>
           <p className="mt-1 hidden font-sans text-xs leading-relaxed text-muted-foreground line-clamp-2 sm:block">

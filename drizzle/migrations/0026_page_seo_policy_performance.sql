@@ -1,0 +1,4 @@
+DROP POLICY "Site content editors manage page metadata" ON public.pages_seo;
+CREATE POLICY "Site editors insert metadata" ON public.pages_seo FOR INSERT TO authenticated WITH CHECK ((select public.has_permission((select auth.uid()),'site_content')));
+CREATE POLICY "Site editors update metadata" ON public.pages_seo FOR UPDATE TO authenticated USING ((select public.has_permission((select auth.uid()),'site_content'))) WITH CHECK ((select public.has_permission((select auth.uid()),'site_content')));
+CREATE POLICY "Site editors delete metadata" ON public.pages_seo FOR DELETE TO authenticated USING ((select public.has_permission((select auth.uid()),'site_content')));

@@ -1,3 +1,4 @@
+import { usePagesSeo } from "@/hooks/use-page-seo";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
@@ -44,6 +45,8 @@ const SevenLaws = () => {
   const { t: tt } = useTranslation("topics");
   const { articles: cms } = usePublishedArticles();
   const { counts } = useArticleViewCounts();
+  const {data:pageSeo}=usePagesSeo();
+  const lang=i18n.language.startsWith("he")?"he":i18n.language.startsWith("fr")?"fr":"en";
 
   const title = tt("seven-laws.title");
   const subtitle = tt("seven-laws.subtitle");
@@ -55,7 +58,7 @@ const SevenLaws = () => {
       .map((a) => ({
         id: a.slug,
         href: `/articles/${a.slug}`,
-        title: a.title,
+        title: a.short_title?.trim() || a.title,
         excerpt: a.excerpt,
         image: a.image_url || "/placeholder.svg",
         date: a.display_date || undefined,
@@ -70,7 +73,7 @@ const SevenLaws = () => {
       .map((a) => ({
         id: a.id,
         href: `/articles/${a.id}`,
-        title: a.title,
+        title: pageSeo?.find(r=>r.path===`/articles/${a.id}`&&r.lang===lang)?.short_title?.trim() || a.title,
         excerpt: a.excerpt,
         image: a.image,
         date: a.date,
@@ -83,7 +86,7 @@ const SevenLaws = () => {
       if (diff !== 0) return diff;
       return +new Date(b.publishedAt) - +new Date(a.publishedAt);
     });
-  }, [cms, counts]);
+  }, [cms, counts, pageSeo, lang]);
 
   return (
     <Layout>

@@ -96,19 +96,25 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/qa/who-is-the-lubavitcher-rebbe</loc>
+    <loc>https://messiahera.com/qa/what-is-the-beit-hamikdash-the-holy-temple</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/qa/what-is-the-messiah</loc>
+    <loc>https://messiahera.com/qa/is-the-beit-hamikdash-only-for-jews</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/qa/why-do-we-say-the-lubavitcher-rebbe-is-the-messiah</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/what-will-we-be-doing-in-the-redemption</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -138,20 +144,92 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/qa/what-will-we-be-doing-in-the-redemption</loc>
+    <loc>https://messiahera.com/qa/what-is-the-messiah</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/qa/what-is-the-beit-hamikdash-the-holy-temple</loc>
+    <loc>https://messiahera.com/qa/what-is-the-regents-prayer</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/can-a-noahide-observe-shabbat</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/can-a-noahide-celebrate-holidays-and-which-ones</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/does-a-noahide-need-to-keep-kosher</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/who-is-the-lubavitcher-rebbe</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/qa/is-the-beit-hamikdash-only-for-jews</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://messiahera.com/qa/what-is-the-jewish-view-of-the-afterlife-and-the-reward-for-keeping-the-seven-co</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/how-does-judaism-view-other-religions</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/can-a-noahide-be-a-holy-person-and-how</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/who-is-the-messiah-and-what-will-the-messianic-era-look-like</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/why-is-the-rebbe-at-the-center-of-the-worldwide-noahide-movement</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/does-keeping-the-seven-laws-mean-joining-a-new-religion</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/what-if-i-made-mistakes-before-i-learned-about-the-seven-commandments</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/can-anyone-write-to-the-rebbe-for-a-blessing</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/qa/can-and-or-must-a-noahide-pray</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -187,127 +265,139 @@
   </url>
   <url>
     <loc>https://messiahera.com/articles/why-do-people-take-their-own-lives</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/the-lubavitcher-rebbe-why-budgets-and-police-can-t-stop-crime</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/articles/hebrew-the-holy-tongue</loc>
-    <lastmod>2026-07-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/articles/the-rebbe-as-moshiach</loc>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/articles/the-planet-is-warming</loc>
-    <lastmod>2026-05-26</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/articles/extension-of-moses-in-every-generation</loc>
-    <lastmod>2026-05-26</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/articles/the-moshiach-flag-uniting-me-and-we</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://messiahera.com/articles/moshiach-angel-or-man</loc>
-    <lastmod>2026-08-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://messiahera.com/articles/the-divine-journey-of-the-messiahs-emissaries-the-secret-of-global-transformatio</loc>
-    <lastmod>2026-11-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://messiahera.com/articles/taking-off</loc>
-    <lastmod>2026-05-26</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/articles/the-grand-scheme-of-things</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/articles/prophecy-fulfilled</loc>
-    <lastmod>2026-05-27</lastmod>
+    <loc>https://messiahera.com/articles/moshiach-angel-or-man</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://messiahera.com/articles/faith-and-reason</loc>
-    <lastmod>2026-05-28</lastmod>
+    <loc>https://messiahera.com/articles/the-divine-journey-of-the-messiahs-emissaries-the-secret-of-global-transformatio</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/taking-off</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/articles/believing-leaders</loc>
-    <lastmod>2026-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://messiahera.com/articles/beyond-the-strait-whats-really-happening-at-the-worlds-most-watched-waterway</loc>
-    <lastmod>2026-06-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://messiahera.com/articles/the-miracles-continue</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://messiahera.com/articles/doing-good-is-not-enough</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://messiahera.com/articles/the-imprisonment-and-release-of-rabbi-dovber-of-lubavitch-the-mitteler-rebbe</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://messiahera.com/articles/back-to-eden</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/articles/the-question-he-couldnt-let-go-of</loc>
-    <lastmod>2026-06-11</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/faith-and-reason</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/education-the-answer-to-crime</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/prophecy-fulfilled</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/beyond-the-strait-whats-really-happening-at-the-worlds-most-watched-waterway</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/the-miracles-continue</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/doing-good-is-not-enough</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/the-imprisonment-and-release-of-rabbi-dovber-of-lubavitch-the-mitteler-rebbe</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://messiahera.com/articles/back-to-eden</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/articles/the-land-of-israel-is-non-negotiable</loc>
-    <lastmod>2026-06-26</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://messiahera.com/articles/conquering-death-the-secret-behind-the-eternal-code-and-the-revolution-that-will</loc>
-    <lastmod>2026-06-26</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

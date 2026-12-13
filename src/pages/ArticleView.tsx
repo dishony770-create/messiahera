@@ -1,3 +1,5 @@
+import { plainIntro } from "@/lib/seo-titles";
+import { usePageSeo } from "@/hooks/use-page-seo";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
@@ -25,6 +27,7 @@ import { extractFootnotes, FootnotesList } from "@/components/Footnotes";
 const ArticleView = () => {
   const { i18n, t } = useTranslation("pages");
   const { id = "" } = useParams();
+  const pageMetadata = usePageSeo(`/articles/${id}`);
   const [cmsArticle, setCmsArticle] = useState<CmsArticle | null>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -200,9 +203,9 @@ const ArticleView = () => {
   return (
     <Layout>
       <Seo
-        title={display.title}
-        description={display.excerpt}
-        image={display.image}
+        title={cmsArticle?.seo_title?.trim() || display.title}
+        description={cmsArticle?.meta_description?.trim() || plainIntro(display.excerpt || cmsArticle?.body || "").slice(0,150)}
+        image={cmsArticle?.og_image?.trim() || display.image}
         type="article"
         canonicalPath={`/articles/${display.slug}`}
         jsonLd={[
@@ -228,7 +231,7 @@ const ArticleView = () => {
               ...(topic
                 ? [{ "@type": "ListItem", position: 2, name: topic.title, item: `/${topic.slug}` }]
                 : [{ "@type": "ListItem", position: 2, name: "Articles", item: "/articles" }]),
-              { "@type": "ListItem", position: 3, name: display.title, item: `/articles/${display.slug}` },
+              { "@type": "ListItem", position: 3, name: cmsArticle?.short_title?.trim() || pageMetadata?.short_title?.trim() || display.title, item: `/articles/${display.slug}` },
             ],
           },
         ]}
@@ -251,7 +254,7 @@ const ArticleView = () => {
             )}
           </p>
 
-          <h1 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{display.title}</h1>
+          <h1 className="mt-4 text-balance font-serif text-4xl leading-tight md:text-5xl">{display.title}</h1>
           {display.date && (
             <p className="mt-3 font-sans text-xs uppercase tracking-widest text-muted-foreground">{display.date}</p>
           )}

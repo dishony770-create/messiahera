@@ -1,3 +1,5 @@
+import { usePagesSeo } from "@/hooks/use-page-seo";
+import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
 import { articles as staticArticles } from "@/data/articles";
 import { usePublishedArticles } from "@/hooks/use-published-articles";
@@ -8,6 +10,7 @@ import type { CmsContentType } from "@/lib/cms-articles";
 
 export type AllArticleItem = ArticleCardData & {
   category: string;
+  headline: string;
   contentType?: CmsContentType;
   publishedAt: string;
 };
@@ -18,13 +21,17 @@ export type AllArticleItem = ArticleCardData & {
  */
 export const useAllArticles = () => {
   const { articles: cmsArticles, loading } = usePublishedArticles();
+  const {data:pageSeo}=usePagesSeo();
+  const {i18n}=useTranslation();
+  const lang=i18n.language.startsWith("he")?"he":i18n.language.startsWith("fr")?"fr":"en";
   const { counts } = useArticleViewCounts();
 
   const all = useMemo<AllArticleItem[]>(() => {
     const cms: AllArticleItem[] = cmsArticles.map((a) => ({
       id: a.slug,
       href: `/articles/${a.slug}`,
-      title: a.title,
+      headline: a.title,
+      title: a.short_title?.trim() || a.title,
       excerpt: a.excerpt,
       image: a.image_url || "/placeholder.svg",
       category: a.category,
@@ -40,7 +47,8 @@ export const useAllArticles = () => {
       .map((a) => ({
         id: a.id,
         href: `/articles/${a.id}`,
-        title: a.title,
+        headline: a.title,
+        title: pageSeo?.find(r=>r.path===`/articles/${a.id}`&&r.lang===lang)?.short_title?.trim() || a.title,
         excerpt: a.excerpt,
         image: a.image,
         category: a.category,
@@ -54,7 +62,7 @@ export const useAllArticles = () => {
       if (diff !== 0) return diff;
       return +new Date(b.publishedAt) - +new Date(a.publishedAt);
     });
-  }, [cmsArticles, counts]);
+  }, [cmsArticles, counts, pageSeo, lang]);
 
   return { all, loading };
 };

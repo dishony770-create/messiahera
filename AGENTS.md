@@ -32,3 +32,5 @@
 
 - Community join UI and handler share the strict seven-boolean acceptance helper; new acceptance evidence is versioned while legacy member records stay unchanged.
 - Newsletter popup eligibility and frequency rules live in newsletter-popup helpers; reuse existing signup and never claim double opt-in or reactivation on a privacy-preserving response.
+
+- Title metadata uses seo-titles helpers for independent H1/short/SEO values and suffix handling; CMS/Q&A fields keep entity permissions, pages_seo holds public localized main/bundled overrides under site_content permission. Update browser and prerender metadata together; previews are approximate, and saving requires publishing for crawler HTML.

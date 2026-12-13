@@ -17,6 +17,7 @@
 // The Supabase client references `localStorage` at module load time, and
 // several components touch `window` / `document`. We give them a real DOM
 // to render against.
+import { brandedTitle, plainIntro, socialImage, type TitleMetadata } from "../src/lib/seo-titles";
 import { JSDOM } from "jsdom";
 const jsdom = new JSDOM("<!doctype html><html><body></body></html>", {
   url: "https://messiahera.com/",
@@ -45,7 +46,7 @@ import { pathToFileURL } from "url";
 
 const BASE_URL = "https://messiahera.com";
 const SITE_NAME = "MESSIAHERA";
-const DIST = resolve("dist");
+const DIST = resolve(process.env.SEO_DIST_DIR || "dist");
 
 const SUPABASE_URL =
   process.env.VITE_SUPABASE_URL ?? "https://yeuwdmtqzxvporrlcxnu.supabase.co";
@@ -54,6 +55,7 @@ const SUPABASE_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlldXdkbXRxenh2cG9ycmxjeG51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MjQyODYsImV4cCI6MjA5NDEwMDI4Nn0.zYFLzIBXgxy41U-OSbVf6ZxmH4WyrpMLfBhc5J3AuYg";
 
 type PageMeta = {
+  image?: string;
   path: string;
   title: string;
   description: string;
@@ -208,11 +210,11 @@ const staticArticles: { id: string; title: string; excerpt: string }[] = [
 ];
 
 async function fetchCmsArticles(): Promise<
-  { slug: string; title: string; excerpt: string | null }[]
+  ({ slug: string; title: string; excerpt: string | null; image_url?: string; body?: string } & TitleMetadata)[]
 > {
   try {
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/cms_articles?select=slug,title,excerpt&status=eq.published`,
+      `${SUPABASE_URL}/rest/v1/cms_articles?select=slug,title,excerpt,body,image_url,seo_title,short_title,meta_description,og_image&status=eq.published`,
       {
         headers: {
           apikey: SUPABASE_ANON_KEY,
@@ -231,12 +233,12 @@ async function fetchCmsArticles(): Promise<
   }
 }
 
-type QaRow = { slug: string; question: string; answer: string };
+type QaRow = { slug: string; question: string; answer: string } & TitleMetadata;
 
 async function fetchQaItems(): Promise<QaRow[]> {
   try {
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/qa_items?select=slug,question,answer&published=eq.true&slug=not.is.null&order=created_at.desc`,
+      `${SUPABASE_URL}/rest/v1/qa_items?select=slug,question,answer,seo_title,short_title,meta_description,og_image&published=eq.true&slug=not.is.null&order=created_at.desc`,
       { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } },
     );
     if (!res.ok) {
@@ -262,8 +264,8 @@ const truncate = (s: string, max: number) =>
   s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
 
 function rewriteHtml(template: string, meta: PageMeta): string {
-  const fullTitle = `${truncate(meta.title, 60 - (SITE_NAME.length + 3))} | ${SITE_NAME}`;
-  const desc = truncate(meta.description, 155);
+  const fullTitle = brandedTitle(meta.title);
+  const desc = meta.description;
   const url = `${BASE_URL}${meta.path}`;
   const tEsc = escapeHtml(fullTitle);
   const dEsc = escapeHtml(desc);
@@ -320,6 +322,12 @@ function rewriteHtml(template: string, meta: PageMeta): string {
     `<meta name="twitter:description" content="${dEsc}">`,
   );
 
+  const image = socialImage(meta.image);
+  if (image) {
+    setOrInjectMeta(/<meta\s+property="og:image"[^>]*>/, /<meta\s+property="og:type"[^>]*>/, `<meta property="og:image" content="${escapeHtml(image)}">`);
+    setOrInjectMeta(/<meta\s+name="twitter:image"[^>]*>/, /<meta\s+name="twitter:card"[^>]*>/, `<meta name="twitter:image" content="${escapeHtml(image)}">`);
+  }
+
   // <link rel="canonical"> — replace if present, otherwise inject after <title>
   const canonicalTag = `<link rel="canonical" href="${uEsc}" />`;
   if (/<link\s+rel="canonical"[^>]*>/.test(html)) {
@@ -374,8 +382,11 @@ async function main() {
     });
   }
 
+  const cms = await fetchCmsArticles();
+  const cmsIds = new Set(cms.map(a=>a.slug));
   // Static articles
   for (const a of staticArticles) {
+    if (cmsIds.has(a.id)) continue;
     pages.push({
       path: `/articles/${a.id}`,
       title: a.title,
@@ -385,15 +396,14 @@ async function main() {
   }
 
   // CMS articles
-  const cms = await fetchCmsArticles();
-  const staticIds = new Set(staticArticles.map((a) => a.id));
   for (const a of cms) {
-    if (!a.slug || staticIds.has(a.slug)) continue;
+    if (!a.slug) continue;
     pages.push({
       path: `/articles/${a.slug}`,
-      title: a.title || a.slug,
-      description: a.excerpt || `Read "${a.title}" on MESSIAHERA.`,
-      jsonLd: [crumbs([["Home", "/"], ["Articles", "/articles"], [a.title || a.slug, `/articles/${a.slug}`]])],
+      title: a.seo_title?.trim() || a.title || a.slug,
+      image: a.og_image || a.image_url,
+      description: a.meta_description?.trim() || plainIntro(a.excerpt || a.body || "").slice(0,150),
+      jsonLd: [crumbs([["Home", "/"], ["Articles", "/articles"], [a.short_title?.trim() || a.title || a.slug, `/articles/${a.slug}`]])],
     });
   }
 
@@ -401,7 +411,7 @@ async function main() {
   const { QA_TOPICS, topicOf, relatedQuestions } = await import("../src/lib/qa-stats");
     const qa = await fetchQaItems();
   const label = (t: string) => QA_TOPICS.find((x) => x.id === t)?.label ?? "Other";
-  const qaLink = (r: QaRow) => `<li><a href="/qa/${escapeHtml(r.slug)}">${escapeHtml(r.question)}</a></li>`;
+  const qaLink = (r: QaRow) => `<li><a href="/qa/${escapeHtml(r.slug)}">${escapeHtml(r.short_title?.trim() || r.question)}</a></li>`;
   const qaList = pages.find((p) => p.path === "/qa");
   if (qaList && qa.length) {
     qaList.body = `<main lang="en"><h1>Ask. Learn. Connect.</h1><p>${escapeHtml(qaList.description)}</p><h2>Questions</h2><ul>${qa.map(qaLink).join("")}</ul></main>`;
@@ -413,26 +423,37 @@ async function main() {
     const short = r.answer.replace(/\s+/g, " ").trim();
     pages.push({
       path: `/qa/${r.slug}`,
-      title: r.question,
-      description: short,
+      title: r.seo_title?.trim() || r.question,
+      image: r.og_image || undefined,
+      description: r.meta_description?.trim() || short.slice(0,150),
       jsonLd: [
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: [{ "@type": "Question", name: r.question, acceptedAnswer: { "@type": "Answer", text: r.answer } }],
         },
-        crumbs([["Home", "/"], ["Q&A", "/qa"], [label(topic), `/qa?topic=${topic}`], [r.question, `/qa/${r.slug}`]]),
+        crumbs([["Home", "/"], ["Q&A", "/qa"], [label(topic), `/qa?topic=${topic}`], [r.short_title?.trim() || r.question, `/qa/${r.slug}`]]),
       ],
       body:
         `<main lang="en"><nav aria-label="Breadcrumb"><ol>` +
         `<li><a href="/">Home</a></li><li><a href="/qa">Q&amp;A</a></li>` +
         `<li><a href="/qa?topic=${topic}">${escapeHtml(label(topic))}</a></li>` +
-        `<li aria-current="page">${escapeHtml(r.question)}</li></ol></nav>` +
+        `<li aria-current="page">${escapeHtml(r.short_title?.trim() || r.question)}</li></ol></nav>` +
         `<article><h1>${escapeHtml(r.question)}</h1><div>${escapeHtml(r.answer).replace(/\n/g, "<br>")}</div></article>` +
         `<h2>Discussion</h2>` +
         (related.length ? `<h2>More questions</h2><ul>${related.map(qaLink).join("")}</ul>` : "") +
         `</main>`,
     });
+  }
+
+  const overridesResponse = await fetch(`${SUPABASE_URL}/rest/v1/pages_seo?select=*&lang=eq.en`, {headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`}});
+  if (!overridesResponse.ok) throw new Error("Could not load saved page SEO; refusing stale metadata output.");
+  const overrides = await overridesResponse.json() as ({path:string} & TitleMetadata)[];
+  for (const page of pages) {
+    const override = overrides.find(r=>r.path===page.path);
+    if (override?.seo_title?.trim()) page.title=override.seo_title.trim();
+    if (override?.meta_description?.trim()) page.description=override.meta_description.trim();
+    if (override?.og_image?.trim()) page.image=override.og_image.trim();
   }
 
   // Try to load the SSR bundle so we can render real HTML into <div id="root">.

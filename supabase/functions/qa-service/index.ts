@@ -46,11 +46,16 @@ const input = z.discriminatedUnion("action", [
     answer: z.string().trim().max(30000),
     source: z.string().max(2000).default(""),
     published: z.boolean(),
+    seo_title: z.string().max(1000).nullable().optional(),
+    short_title: z.string().max(1000).nullable().optional(),
+    meta_description: z.string().max(3000).nullable().optional(),
+    og_image: z.string().url().max(3000).nullable().optional(),
     group_id: z.string().uuid().optional(),
     analytics_topic: z.enum(["moshiach","laws","rebbe","science","purpose","prayer","770","other"]).nullable().optional(),
     analytics_format: z.enum(["story","essay","qa","video"]).nullable().optional(),
     analytics_tone: z.enum(["practical","inspirational","scholarly"]).nullable().optional(),
   }),
+  z.object({ action: z.literal("metadata"), id: z.string().uuid(), seo_title: z.string().max(1000).nullable(), short_title: z.string().max(1000).nullable(), meta_description: z.string().max(3000).nullable(), og_image: z.string().url().max(3000).nullable() }),
   z.object({ action: z.literal("seed") }),
   z.object({ action: z.literal("delete_submission"), id: z.string().uuid() }),
   z.object({
@@ -90,7 +95,7 @@ Deno.serve(async (req) => {
     const check = (error: unknown) => {
       if (error) { console.error("Q&A database failure", typeof error === "object" && error && "code" in error ? String(error.code) : "unknown"); throw new Error("Database request failed"); }
     };
-    const manage = ["answer", "moderate", "save", "seed", "delete_submission"].includes(d.action);
+    const manage = ["answer", "moderate", "save", "metadata", "seed", "delete_submission"].includes(d.action);
     if (manage) {
       const token = req.headers
         .get("Authorization")
@@ -152,7 +157,7 @@ Deno.serve(async (req) => {
       check(logged.error);
       const exact = await db
         .from("qa_items")
-        .select("id,slug,question,answer,source,source_path")
+        .select("id,slug,question,answer,source,source_path,seo_title,short_title,meta_description,og_image")
         .eq("published", true)
         .ilike("question", d.question.replace(/[%_]/g, ""))
         .limit(1);
@@ -177,7 +182,7 @@ Deno.serve(async (req) => {
           ) {
             const item = await db
               .from("qa_items")
-              .select("id,slug,question,answer,source,source_path")
+              .select("id,slug,question,answer,source,source_path,seo_title,short_title,meta_description,og_image")
               .eq("id", best.id)
               .eq("published", true)
               .single();
@@ -267,6 +272,10 @@ Deno.serve(async (req) => {
       }
       return json({ saved: true });
     }
+    if (d.action === "metadata") {
+      const {error} = await db.from("qa_items").update({seo_title:d.seo_title,short_title:d.short_title,meta_description:d.meta_description,og_image:d.og_image}).eq("id",d.id).select("id").single();
+      check(error);return json({saved:true});
+    }
     if (d.action === "save") {
       if (!maySaveAnswer(d.published, d.answer)) return json({ error: "A published answer cannot be empty." }, 400);
       if (d.group_id && !d.id) {
@@ -275,7 +284,9 @@ Deno.serve(async (req) => {
         return json({ saved: true, id: draft.data });
       }
       const embedding = d.answer ? await embed(`${d.question}\n${d.answer}`) : null;
-      const data = { question: d.question, answer: d.answer, source: d.source, published: d.published, embedding,
+      const data = {
+        ...Object.fromEntries(["seo_title","short_title","meta_description","og_image"].filter(k=>d[k]!==undefined).map(k=>[k,d[k]])),
+        question: d.question, answer: d.answer, source: d.source, published: d.published, embedding,
         ...(d.analytics_topic !== undefined ? { analytics_topic: d.analytics_topic } : {}),
         ...(d.analytics_format !== undefined ? { analytics_format: d.analytics_format } : {}),
         ...(d.analytics_tone !== undefined ? { analytics_tone: d.analytics_tone } : {}),
