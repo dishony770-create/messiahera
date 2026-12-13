@@ -1,6 +1,61 @@
 {
   "schema_version": 1,
   "events": {
+    "project.popup_shown": {
+      "event_schema_version": 1,
+      "description": "Newsletter popup shown after qualified reading.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.popup_dismiss": {
+      "event_schema_version": 1,
+      "description": "Visitor dismissed the newsletter popup.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "type": "object"
+      }
+    },
+    "project.popup_submit": {
+      "event_schema_version": 1,
+      "description": "Newsletter signup request succeeded from the popup.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "type": "object"
+      }
+    },
+
     "project.email_subscribed": {
       "event_schema_version": 1,
       "description": "A visitor subscribed to new answers by email.",

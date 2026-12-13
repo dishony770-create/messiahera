@@ -1,19 +1,18 @@
+import { z } from 'npm:zod@3'
+import { acceptsAllCommandments, COMMUNITY_DECLARATION_VERSION } from '../_shared/community-acceptance.ts'
 import { recordVerifiedSignup } from '../_shared/qualified-signup.ts'
 import { sendFeatureEmail } from '../_shared/send-feature-email.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
-interface Body {
-  analytics?: {ticket?:unknown}
-  fullName: string
-  fatherName: string
-  email: string
-  country?: string
-  city?: string
-  phone?: string
-  signatureDataUrl: string
-  acceptDeclaration: boolean
-}
+const bodySchema = z.object({
+  analytics: z.object({ticket: z.unknown().optional()}).optional(),
+  fullName: z.string(), fatherName: z.string(), email: z.string(),
+  country: z.string().max(100).optional(), city: z.string().max(100).optional(),
+  phone: z.string().max(40).optional(), signatureDataUrl: z.string(),
+  acceptDeclaration: z.boolean(), acceptedCommandments: z.unknown().optional(),
+  website: z.string().max(200).optional(),
+})
 
 const isEmail = (s: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s)
 
@@ -30,9 +29,16 @@ function err(code: string, message: string, status: number) {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+  if (req.method !== 'POST') return err('method_not_allowed', 'Method not allowed', 405)
 
   try {
-    const body = await req.json() as Body
+    const parsed = bodySchema.safeParse(await req.json().catch(() => null))
+    if (!parsed.success) return err('invalid_request', 'Please check your form details', 400)
+    const body = parsed.data
+    if (body.website) return err('invalid_request', 'Invalid submission', 400)
+    if (!acceptsAllCommandments(body.acceptedCommandments)) {
+      return err('commandments_required', 'You must explicitly accept all seven commandments to join the community', 400)
+    }
     const fullName = (body.fullName ?? '').trim()
     const fatherName = (body.fatherName ?? '').trim()
     const email = (body.email ?? '').trim().toLowerCase()
@@ -76,9 +82,16 @@ Deno.serve(async (req) => {
     const ip = req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for')?.split(',').pop()?.trim() ?? null
     const ua = req.headers.get('user-agent') ?? null
 
+    // The existing service-only hourly limiter keeps repeated submissions bounded.
+    const fingerprint = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip || email))
+    const key = 'community:' + Array.from(new Uint8Array(fingerprint)).map(byte => byte.toString(16).padStart(2, '0')).join('')
+    const {data: allowed, error: rateError} = await supabase.rpc('qa_allow_request', {_key: key, _limit: 10})
+    if (rateError) return err('server_error', 'Please try again later', 503)
+    if (!allowed) return err('rate_limited', 'Too many attempts. Please try again later', 429)
+
     const baseUrl = Deno.env.get('SUPABASE_URL') ?? ''
 
-    // Try insert. On unique-violation, treat as "already registered" and re-send certificate.
+    // Try insert. Repeat submissions must remain indistinguishable and send no email.
     const { data: inserted, error } = await supabase
       .from('community_members')
       .insert({
@@ -89,6 +102,8 @@ Deno.serve(async (req) => {
         city: body.city?.trim() || null,
         phone: body.phone?.trim() || null,
         signature_data_url: sig,
+        accepted_commandments: body.acceptedCommandments,
+        declaration_version: COMMUNITY_DECLARATION_VERSION,
         ip_address: ip,
         user_agent: ua,
       })

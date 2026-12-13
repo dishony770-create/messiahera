@@ -1,3 +1,4 @@
+import { popupSubscribed } from "@/lib/newsletter-popup";
 import { qualifiedSignupAttribution } from "@/lib/analytics";
 import { useState } from "react";
 import { z } from "zod";
@@ -89,7 +90,7 @@ function Subscribe() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [err, setErr] = useState("");
-  if (done) return <Done title="You're subscribed!" text="New answers will arrive in your inbox." />;
+  if (done) return <Done title="Request received" text="New subscribers will receive updates. If you previously unsubscribed, this request does not change that preference." />;
   return (
     <form
       noValidate
@@ -98,11 +99,12 @@ function Subscribe() {
         const v = emailSchema.safeParse(email);
         if (!v.success) return setErr(v.error.issues[0].message);
         setBusy(true); setErr("");
-        const { error } = await supabase.functions.invoke("subscribe-newsletter", {
+        const { data, error } = await supabase.functions.invoke("subscribe-newsletter", {
           body: { email: v.data, source_url: window.location.pathname.slice(0, 300), analytics: qualifiedSignupAttribution() },
         });
         setBusy(false);
-        if (error) return setErr("Could not subscribe. Please try again.");
+        if (error || data?.error) return setErr("Could not subscribe. Please try again.");
+        popupSubscribed();
         setDone(true);
         track("project.email_subscribed", { placement: "qa_answer" });
       }}

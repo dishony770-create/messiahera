@@ -104,7 +104,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: () => vo
       <div className="space-y-2">
         <div
           ref={wrapperRef}
-          className="h-44 w-full overflow-hidden rounded-md border-2 border-dashed border-accent/40 bg-background text-foreground"
+          className="h-44 w-full overflow-hidden rounded-2xl border-2 border-dashed border-primary/30 bg-background text-foreground"
         >
           <SignatureCanvas
             ref={(r) => {
@@ -130,7 +130,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: () => vo
               onChange?.();
             }}
           >
-            <Eraser className="mr-1 h-3.5 w-3.5" /> Clear
+            <Eraser className="me-1 h-3.5 w-3.5" /> Clear
           </Button>
         </div>
       </div>

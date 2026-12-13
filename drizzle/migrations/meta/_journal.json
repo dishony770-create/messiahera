@@ -169,6 +169,13 @@
       "when": 1796990998110,
       "tag": "0023_close_member_insert_and_publish_review",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797126886494,
+      "tag": "0024_community_explicit_seven_commandments",
+      "breakpoints": true
     }
   ]
 }

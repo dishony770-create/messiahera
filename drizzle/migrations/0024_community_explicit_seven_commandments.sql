@@ -1,0 +1,4 @@
+ALTER TABLE public.community_members ADD COLUMN accepted_commandments boolean[], ADD COLUMN declaration_version text;
+ALTER TABLE public.community_members ADD CONSTRAINT community_all_seven_accepted CHECK (accepted_commandments IS NULL OR (accepted_commandments = ARRAY[true,true,true,true,true,true,true]));
+COMMENT ON COLUMN public.community_members.accepted_commandments IS 'Explicit seven-commandment acceptance for new registrations; NULL means legacy evidence was not recorded.';
+COMMENT ON COLUMN public.community_members.declaration_version IS 'Version of the existing declaration explicitly accepted at registration.';

@@ -345,10 +345,12 @@ export type Database = {
       community_members: {
         Row: {
           accepted_at: string
+          accepted_commandments: boolean[] | null
           certificate_number: string
           city: string | null
           country: string | null
           created_at: string
+          declaration_version: string | null
           download_token: string
           email: string
           father_name: string
@@ -363,10 +365,12 @@ export type Database = {
         ComputedFields: never
         Insert: {
           accepted_at?: string
+          accepted_commandments?: boolean[] | null
           certificate_number?: string
           city?: string | null
           country?: string | null
           created_at?: string
+          declaration_version?: string | null
           download_token?: string
           email: string
           father_name: string
@@ -380,10 +384,12 @@ export type Database = {
         }
         Update: {
           accepted_at?: string
+          accepted_commandments?: boolean[] | null
           certificate_number?: string
           city?: string | null
           country?: string | null
           created_at?: string
+          declaration_version?: string | null
           download_token?: string
           email?: string
           father_name?: string

@@ -29,3 +29,6 @@
 - Content insights uses content-taxonomy/insights helpers and the existing analytics screen; private analytics settings and nightly summaries drive reports, and feature-owned verified signup tickets prevent duplicate or unqualified conversions. Preserve original article authors on metadata edits.
 
 - Admin navigation metadata and active/visibility helpers live in src/lib/admin-navigation.ts; sidebar and layout share them so query-based Insights links and preserved legacy pages have consistent titles. Navigation filtering retains existing permissions and never substitutes for server authorization.
+
+- Community join UI and handler share the strict seven-boolean acceptance helper; new acceptance evidence is versioned while legacy member records stay unchanged.
+- Newsletter popup eligibility and frequency rules live in newsletter-popup helpers; reuse existing signup and never claim double opt-in or reactivation on a privacy-preserving response.

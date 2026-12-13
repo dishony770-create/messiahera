@@ -1,3 +1,11 @@
+# Community join upgrade
+- [x] Require all seven explicit confirmations and record new acceptance without changing legacy members.
+- [x] Restyle the existing declaration form with progress, pill inputs, signature alternative and in-place confirmation.
+- [x] Verify UI and deployed rejection of partial/malformed acceptance; preserve certificate and duplicate privacy behavior.
+- [x] Update existing newsletter popup presentation and display rules without inventing email confirmation functionality.
+- [x] Verify desktop/mobile popup, keyboard focus, suppression and simulated signup.
+- [ ] Real new-member certificate delivery: waits for an owner-approved genuine registration; no test emails sent.
+
 # Admin navigation — stage 4
 - [x] Group navigation into five English sections, preserving permission filtering and existing pages.
 - [x] Link Content insights directly and keep legacy views reachable from Analytics and Articles.
