@@ -1,6 +1,9 @@
 import { popupSubscribed } from "@/lib/newsletter-popup";
 import { qualifiedSignupAttribution } from "@/lib/analytics";
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
+import { autoLink } from "@/components/AutoLink";
+import { linkContext } from "@/lib/internal-links";
 import { z } from "zod";
 import { CheckCircle2, Mail, MessageCircleQuestion, Share2, Link2, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,12 +29,13 @@ const pill = "h-12 rounded-full bg-accent px-7 text-accent-foreground hover:bg-a
 export function AnswerText({ text, slug }: { text: string; slug?: string }) {
   const long = text.length > 700;
   const [open, setOpen] = useState(!long);
+  const { pathname } = useLocation();
   return (
     <div>
       <div
         className={`whitespace-pre-wrap break-words text-base leading-8 sm:text-lg ${open ? "" : "relative max-h-72 overflow-hidden after:absolute after:inset-x-0 after:bottom-0 after:h-20 after:bg-gradient-to-t after:from-card"}`}
       >
-        {text}
+        {autoLink([text], linkContext(pathname))}
       </div>
       {!open && (
         <Button

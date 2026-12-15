@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { articles } from "@/data/articles";
 import { useArticleViewCounts } from "@/hooks/use-article-views";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,6 +23,10 @@ import type { TopicSlug } from "@/data/articles";
 import { articleReadingMinutes } from "@/lib/reading-time";
 import { Clock } from "lucide-react";
 import { extractFootnotes, FootnotesList } from "@/components/Footnotes";
+import { useQuery } from "@tanstack/react-query";
+import { autoLink } from "@/components/AutoLink";
+import { articleQuestions, linkContext } from "@/lib/internal-links";
+import { qaPath } from "@/lib/qa-stats";
 
 const ArticleView = () => {
   const { i18n, t } = useTranslation("pages");
@@ -30,6 +34,23 @@ const ArticleView = () => {
   const pageMetadata = usePageSeo(`/articles/${id}`);
   const [cmsArticle, setCmsArticle] = useState<CmsArticle | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const english = i18n.language.startsWith("en");
+  // Published questions, to connect each English article with its Q&A topic.
+  const { data: questions = [] } = useQuery({
+    queryKey: ["qa-article-links"],
+    enabled: english,
+    staleTime: 300000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("qa_items")
+        .select("id,slug,question,short_title")
+        .eq("published", true)
+        .order("created_at", { ascending: false })
+        .range(0, 499);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
 
 
   useEffect(() => {
@@ -131,6 +152,7 @@ const ArticleView = () => {
         renderBody: () => {
           const imageRe = /^!\[([^\]]*)\]\(([^)]+)\)$/;
           const { content: bodyContent, notes } = extractFootnotes(staticArticle.body);
+          const links = linkContext(`/articles/${staticArticle.id}`, english);
           const imageIdxs = bodyContent
             .map((p, i) => (imageRe.test(p.trim()) ? i : -1))
             .filter((i) => i >= 0);
@@ -171,7 +193,7 @@ const ArticleView = () => {
                     );
                   }
                 }
-                return <p key={i}>{renderInline(p)}</p>;
+                return <p key={i}>{autoLink(renderInline(p), links)}</p>;
               })}
               <div className="clear-both" />
               <FootnotesList notes={notes} />
@@ -193,9 +215,10 @@ const ArticleView = () => {
         topicSlug: (cmsArticle!.topic_slug as TopicSlug | null) ?? undefined,
         editorName: cmsArticle!.editor_name ?? null,
         gallery: [] as string[],
-        renderBody: () => <Markdown source={cmsArticle!.body} />,
+        renderBody: () => <Markdown source={cmsArticle!.body} autoLinks />,
       };
 
+  const topicQuestions = english ? articleQuestions(display, questions) : [];
   const topic = display.topicSlug ? topics[display.topicSlug] : undefined;
   const backHref = topic ? `/${topic.slug}` : "/articles";
   const backLabel = topic ? t("articleView.backToTopic", { topic: topic.title }) : t("articleView.backToArticles");
@@ -331,6 +354,26 @@ const ArticleView = () => {
           <LikeButton articleId={display.slug} />
           <ShareButtons title={display.title} path={`/articles/${display.slug}`} />
         </div>
+
+        {topicQuestions.length > 0 && (
+          <section aria-labelledby="article-questions" className="card-brand mx-auto mt-16 max-w-3xl rounded-3xl p-6 sm:p-8">
+            <p className="eyebrow">Questions &amp; Answers</p>
+            <h2 id="article-questions" className="mt-2 font-serif text-2xl md:text-3xl">Questions on this topic</h2>
+            <ul className="mt-5 grid gap-2">
+              {topicQuestions.map((q) => (
+                <li key={q.id}>
+                  <Link
+                    to={qaPath(q)}
+                    className="flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-border bg-background px-4 py-3 text-start font-medium transition-colors hover:border-primary/40 hover:text-primary"
+                  >
+                    <span>{q.short_title?.trim() || q.question}</span>
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-primary rtl:rotate-180" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {recommendations.length > 0 && (
           <div className="mx-auto mt-20 max-w-4xl">

@@ -1,3 +1,8 @@
+# Internal links (English)
+- [x] Link the first mention of each key term in articles and answers to its main page.
+- [x] Add "Deepen your understanding" under answers and "Questions on this topic" under articles.
+- [x] Include the same links in the static pages search engines read.
+
 # Managed titles and SEO
 - [x] Add optional article/Q&A title metadata and protected public page overrides.
 - [x] Add editor previews/counters and Pages SEO bulk management.

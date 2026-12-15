@@ -61,6 +61,8 @@ type PageMeta = {
   description: string;
   /** Pre-built body HTML for data-driven pages the SSR bundle can't fetch. */
   body?: string;
+  /** Static HTML appended after the rendered body (data the SSR bundle can't fetch). */
+  extra?: string;
   /** Page-specific JSON-LD objects injected into the static <head>. */
   jsonLd?: object[];
 };
@@ -210,11 +212,11 @@ const staticArticles: { id: string; title: string; excerpt: string }[] = [
 ];
 
 async function fetchCmsArticles(): Promise<
-  ({ slug: string; title: string; excerpt: string | null; image_url?: string; body?: string } & TitleMetadata)[]
+  ({ slug: string; title: string; excerpt: string | null; category?: string | null; image_url?: string; body?: string } & TitleMetadata)[]
 > {
   try {
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/cms_articles?select=slug,title,excerpt,body,image_url,seo_title,short_title,meta_description,og_image&status=eq.published`,
+      `${SUPABASE_URL}/rest/v1/cms_articles?select=slug,title,excerpt,category,body,image_url,seo_title,short_title,meta_description,og_image&status=eq.published`,
       {
         headers: {
           apikey: SUPABASE_ANON_KEY,
@@ -417,9 +419,21 @@ async function main() {
     qaList.body = `<main lang="en"><h1>Ask. Learn. Connect.</h1><p>${escapeHtml(qaList.description)}</p><h2>Questions</h2><ul>${qa.map(qaLink).join("")}</ul></main>`;
   }
   const withId = qa.map((r) => ({ ...r, id: r.slug }));
+  // Internal links: key terms inside answers, guides/articles under each answer, questions under each article.
+  const { linkContext, linkHtml, deepenLinks, articleQuestions } = await import("../src/lib/internal-links");
+  const linkable = [
+    ...cms.filter((a) => a.slug).map((a) => ({ href: `/articles/${a.slug}`, title: a.short_title?.trim() || a.title || a.slug, excerpt: a.excerpt, category: a.category })),
+    ...staticArticles.filter((a) => !cmsIds.has(a.id)).map((a) => ({ href: `/articles/${a.id}`, title: a.title, excerpt: a.excerpt, category: null })),
+  ];
+  for (const a of linkable) {
+    const page = pages.find((p) => p.path === a.href);
+    const asked = articleQuestions(a, withId);
+    if (page && asked.length) page.extra = `<aside><h2>Questions on this topic</h2><ul>${asked.map(qaLink).join("")}</ul></aside>`;
+  }
   for (const r of withId) {
     const topic = topicOf(r.question);
     const related = relatedQuestions(r, withId, topicOf);
+    const deepen = deepenLinks(r, linkable);
     const short = r.answer.replace(/\s+/g, " ").trim();
     pages.push({
       path: `/qa/${r.slug}`,
@@ -439,7 +453,8 @@ async function main() {
         `<li><a href="/">Home</a></li><li><a href="/qa">Q&amp;A</a></li>` +
         `<li><a href="/qa?topic=${topic}">${escapeHtml(label(topic))}</a></li>` +
         `<li aria-current="page">${escapeHtml(r.short_title?.trim() || r.question)}</li></ol></nav>` +
-        `<article><h1>${escapeHtml(r.question)}</h1><div>${escapeHtml(r.answer).replace(/\n/g, "<br>")}</div></article>` +
+        `<article><h1>${escapeHtml(r.question)}</h1><div>${linkHtml(r.answer, linkContext(`/qa/${r.slug}`)).replace(/\n/g, "<br>")}</div></article>` +
+        (deepen.length ? `<h2>Deepen your understanding</h2><ul>${deepen.map((d) => `<li><a href="${escapeHtml(d.href)}">${escapeHtml(d.title)}</a></li>`).join("")}</ul>` : "") +
         `<h2>Discussion</h2>` +
         (related.length ? `<h2>More questions</h2><ul>${related.map(qaLink).join("")}</ul>` : "") +
         `</main>`,
@@ -492,12 +507,12 @@ async function main() {
     seen.add(page.path);
     let html = rewriteHtml(template, page);
     if (page.body) {
-      html = injectBody(html, page.body);
+      html = injectBody(html, page.body + (page.extra ?? ""));
     } else if (ssr) {
       try {
         const { html: body } = await ssr.render(page.path);
         if (body && body.length > 0) {
-          html = injectBody(html, body);
+          html = injectBody(html, body + (page.extra ?? ""));
           ssrOk++;
         }
       } catch (e) {

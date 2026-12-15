@@ -12,6 +12,8 @@ import { Discussion } from "@/components/qa/Discussion";
 import { QaLeadCapture, ShareAnswer, AnswerText } from "@/components/qa/QaLeadCapture";
 import { supabase } from "@/integrations/supabase/client";
 import { qaCall, qaPath, relatedQuestions, type QaItem } from "@/lib/qa";
+import { deepenLinks } from "@/lib/internal-links";
+import { useAllArticles } from "@/hooks/use-all-articles";
 export default function Qa() {
   const [params, setParams] = useSearchParams();
   const { slug } = useParams();
@@ -23,6 +25,7 @@ export default function Qa() {
   const token = params.get("token");
   const [item, setItem] = useState<QaItem | null>(null);
   const [archive, setArchive] = useState<QaItem[]>([]);
+  const { all: allArticles } = useAllArticles();
   const [busy, setBusy] = useState(false);
   const [searched, setSearched] = useState(false);
   const [error, setError] = useState("");
@@ -152,6 +155,7 @@ export default function Qa() {
   const related = item && item.id !== "private" ? relatedQuestions(item, archive, topicOf) : [];
   const isItemPage = !!slug && !!item && item.id !== "private";
   const itemTopic = item ? topicOf(item.question) : "other";
+  const deepen = item && item.id !== "private" ? deepenLinks(item, allArticles) : [];
   const shortAnswer = item ? item.answer.replace(/\s+/g, " ").trim() : "";
   const QCard = ({ a }: { a: QaItem }) => (
     <Link
@@ -306,6 +310,28 @@ export default function Qa() {
                   </div>
                 )}
               </section>
+              {deepen.length > 0 && (
+                <section aria-labelledby="deepen-heading" className="card-brand mt-8 rounded-3xl p-6 sm:p-8">
+                  <p className="eyebrow">Keep learning</p>
+                  <h2 id="deepen-heading" className="mt-2 font-serif text-2xl md:text-3xl">Deepen your understanding</h2>
+                  <ul className="mt-5 grid gap-2">
+                    {deepen.map((d) => (
+                      <li key={d.href}>
+                        <Link
+                          to={d.href}
+                          className="flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-border bg-background px-4 py-3 text-start transition-colors hover:border-primary/40 hover:text-primary"
+                        >
+                          <span>
+                            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-primary">{d.kind === "guide" ? "Guide" : "Article"}</span>
+                            <span className="mt-0.5 block font-medium">{d.title}</span>
+                          </span>
+                          <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
               {item.id !== "private" && (
                 <>
                   <ShareAnswer question={item.question} path={item.slug ? `/qa/${item.slug}` : "/qa"} />

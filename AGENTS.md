@@ -34,3 +34,5 @@
 - Newsletter popup eligibility and frequency rules live in newsletter-popup helpers; reuse existing signup and never claim double opt-in or reactivation on a privacy-preserving response.
 
 - Title metadata uses seo-titles helpers for independent H1/short/SEO values and suffix handling; CMS/Q&A fields keep entity permissions, pages_seo holds public localized main/bundled overrides under site_content permission. Update browser and prerender metadata together; previews are approximate, and saving requires publishing for crawler HTML.
+
+- Internal linking rules live in src/lib/internal-links.ts (term map, first-mention-per-page, no self-links, Q&A↔article matching); the browser (AutoLink, Markdown autoLinks opt-in) and prerender-seo share it so crawler HTML matches the page. English only; admin previews and emails stay unlinked.

@@ -1,7 +1,12 @@
+import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { renderInline } from "@/data/articles";
+import { autoLink } from "@/components/AutoLink";
+import { linkContext } from "@/lib/internal-links";
 import { extractFootnotes, FootnotesList } from "@/components/Footnotes";
 
-type Props = { source: string };
+/** autoLinks: link the first mention of each key term (public English article pages only). */
+type Props = { source: string; autoLinks?: boolean };
 
 const imageRe = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
 
@@ -14,7 +19,10 @@ const parseCaption = (raw: string): { caption: string; position: "left" | "right
   return { caption: raw.trim(), position: "center" };
 };
 
-export const Markdown = ({ source }: Props) => {
+export const Markdown = ({ source, autoLinks = false }: Props) => {
+  const { pathname } = useLocation();
+  const { i18n } = useTranslation();
+  const links = linkContext(pathname, autoLinks && i18n.language.startsWith("en"));
   const blocks = source
     .replace(/\r\n/g, "\n")
     .split(/\n\s*\n/)
@@ -66,7 +74,7 @@ export const Markdown = ({ source }: Props) => {
             </h1>
           );
         }
-        return <p key={i} className="mb-6 text-lg md:text-xl leading-[1.85] text-foreground/90">{renderInline(block)}</p>;
+        return <p key={i} className="mb-6 text-lg md:text-xl leading-[1.85] text-foreground/90">{autoLink(renderInline(block), links)}</p>;
       })}
       <div className="clear-both" />
       <FootnotesList notes={notes} />
